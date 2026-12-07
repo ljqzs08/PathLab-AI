@@ -25,14 +25,41 @@ html[data-theme=dark]{color-scheme:dark;--paper:#101c19;--surface:#192a25;--ink:
 .dot{background:var(--visited);border-color:var(--border-control)}.dot-pick{background:var(--blue-bg);border-color:var(--blue)}.dot-engine{background:var(--amber-bg);border-color:var(--amber)}.dot-wall{background:repeating-linear-gradient(135deg,var(--wall-a) 0px,var(--wall-a) 3px,var(--wall-b) 3px,var(--wall-b) 6px)}.dot-path{border-color:var(--route)}.gate-drop{background:var(--entry);border-color:var(--border-control)}.gate-drop.over{background:var(--stop)}.option,select{background:var(--entry);border-color:var(--border-control)}.option[aria-pressed=true] b{color:var(--pressed-ink)}.primary{color:var(--primary-ink)}.ghost{border-color:var(--border-control)}button:disabled{background:var(--disabled);border-color:var(--disabled);color:var(--disabled-ink)}.band i{background:var(--bar-g)}.band i+i{background:var(--bar-h);border-inline-start:2px solid var(--surface)}.readouts div{background:var(--entry)}.readouts .metric-change{border-color:var(--border-control)}.callout{background:var(--tint)}
 .endpoint{display:grid;place-items:center;height:15px;width:15px;border-radius:3px;background:var(--stop);font:.69rem var(--mono);font-weight:750;color:var(--ink)}.mock-copy h2[tabindex="-1"]:focus{outline:none}.gate-drop[data-state=note]{border-style:solid;border-color:var(--line);background:transparent}.cell.gate:not(.closed){z-index:auto}.cell.gate:not(.closed) span{background:var(--entry);padding:3px 5px;border-radius:4px}.swatch .paper{background:#f3f1e9;color:#182d2a;border-color:#d7ded6}.swatch .forest{background:#174d40;color:#fffefa}.swatch .blue{background:#e8f0fc;color:#205395;border-color:#205395}.swatch .amber{background:#faebd2;color:#774208;border-color:#774208}
 @media print{.theme-toggle{display:none}html[data-theme=dark]{color-scheme:light;--paper:white;--surface:white;--ink:#182d2a;--muted:#4d625c;--line:#d7ded6;--brand:#174d40;--tint:#e7eee7}}
+
+
+/* National-track showcase uses the same theme tokens as the lesson. */
+:root{--race-bfs:#205395;--race-bfs-fill:#b8cdeb;--race-astar:#774208;--race-astar-fill:#f3cf93;--race-grid:#b8c7bb}
+html[data-theme=dark]{--race-bfs:#a8ccff;--race-bfs-fill:#3a5878;--race-astar:#f2c481;--race-astar-fill:#624723;--race-grid:#4d6659}
+.mark .mark-scan{opacity:0;transform-box:fill-box;transform-origin:center;stroke-dasharray:36;stroke-dashoffset:0}
+.mark .mark-route,.mark .mark-tip{transform-box:fill-box;transform-origin:center;opacity:1}
+.mark.motion-on .mark-scan{animation:mark-scan 1.1s ease both}.mark.motion-on .mark-route{animation:mark-route 1.1s ease both}.mark.motion-on .mark-tip{animation:mark-tip 1.1s ease both}
+@keyframes mark-scan{0%{opacity:0;transform:scale(.68)}25%{opacity:.85;transform:scale(1.12)}66%,100%{opacity:0;transform:scale(.84)}}
+@keyframes mark-route{0%,23%{opacity:0;stroke-dashoffset:40}30%{opacity:1}75%,100%{opacity:1;stroke-dashoffset:0}}
+@keyframes mark-tip{0%,58%{opacity:0;transform:translateX(-3px)}85%,100%{opacity:1;transform:translateX(0)}}
+.show-frame,.show-intro{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 40px #14271d12}
+.show-frame{padding:clamp(12px,2.7vw,26px)}.show-tools{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}.show-map-select{display:grid;gap:3px;font-size:.87rem;font-weight:750;min-width:0;max-width:100%;color:var(--ink)}.show-map-select select{min-width:min(240px,100%)}
+.show-boards,.intro-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,2.4vw,24px)}.show-boards{max-width:820px;margin-inline:auto}.show-track{margin:0;min-width:0;padding:clamp(5px,1.6vw,12px);border:1px solid var(--line);border-radius:12px;background:var(--board)}.show-track.bfs{--track:var(--race-bfs)}.show-track.astar{--track:var(--race-astar)}.show-track figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 9px;align-items:baseline;padding:1px 1px 6px;font-weight:750;font-size:.85rem;color:var(--track)}.show-track figcaption small{font-weight:600;color:var(--muted);font-size:.72rem}.show-track .track-data{color:var(--ink);font-size:.79rem;font-variant-numeric:tabular-nums}.show-track canvas{width:100%;height:auto;aspect-ratio:1;display:block;background:var(--cell);border:1px solid var(--line);border-radius:6px;image-rendering:auto}
+.show-legend{margin:12px 0;display:flex;flex-wrap:wrap;gap:3px 14px;font-size:.79rem;color:var(--muted)}.show-legend span{display:inline-flex;align-items:center;gap:4px}.show-legend i{display:inline-block;width:13px;height:11px;border-radius:2px}.wall-key{background:repeating-linear-gradient(135deg,var(--wall-a) 0,var(--wall-a) 3px,var(--wall-b) 3px,var(--wall-b) 6px);border:1px solid var(--wall-line)}.expanded-key{background:var(--race-bfs-fill);border:1px dotted var(--race-bfs)}.expanded-key.astar-key{background:var(--race-astar-fill);border-color:var(--race-astar)}.show-legend .line-key{height:0;border-top:2px solid var(--route);border-radius:0}
+.show-player{display:grid;gap:4px 12px;margin-bottom:12px}.show-player-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}.show-player label{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;font-weight:700;color:var(--ink)}.show-player output{font-family:var(--mono);color:var(--brand);flex:0 0 auto}.show-player input{width:100%;margin:0;min-height:44px;accent-color:var(--brand);cursor:pointer}.show-result{padding:9px 12px;border-radius:9px;border-inline-start:3px solid var(--brand);background:var(--tint);color:var(--brand);font-size:.9rem;font-weight:700;overflow-wrap:anywhere}.show-foot{margin-top:9px;color:var(--muted);font-size:.8rem}
+.show-intro{width:min(calc(100% - 28px),580px);max-height:calc(100% - 28px);box-sizing:border-box;padding:clamp(13px,3.5vw,24px);overflow:auto;overscroll-behavior:contain}.show-intro::backdrop{background:#101c19a8}.intro-head{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;margin-bottom:7px}.show-intro h2{font-size:clamp(1.35rem,4.4vw,2rem);letter-spacing:-.025em}.intro-lede{margin:4px 0 11px;color:var(--muted);font-size:.86rem}.intro-boards{gap:8px;margin-bottom:9px}.intro-boards .show-track{padding:6px}.show-intro .ghost{white-space:nowrap}.show-intro .show-result{font-size:.83rem}
+@media(max-width:640px){.show-map-select{flex:1 1 170px}.show-track figcaption small{display:none}.show-track .track-data{flex-basis:100%;font-size:.72rem}.show-tools{align-items:end}.show-player-actions{gap:5px}.show-player-actions button{padding-inline:9px}.show-legend{gap:3px 9px}}
+@media (prefers-reduced-motion:reduce){.mark .mark-scan{opacity:0}.mark .mark-route,.mark .mark-tip{animation:none!important;stroke-dashoffset:0;opacity:1}}
+@media print{.show-player,.show-intro,.show-tools{display:none!important}.show-frame{box-shadow:none}}
+
+.mark .mark-route{stroke-dasharray:40;stroke-dashoffset:0}
+.show-live{display:none;color:var(--muted);font-family:var(--mono);font-size:.8rem;text-align:center}
+.show-boards:is([data-view="bfs"],[data-view="astar"]){grid-template-columns:minmax(0,1fr);max-width:440px}
+.show-boards[data-view="bfs"] .astar,.show-boards[data-view="astar"] .bfs{display:none}
+.show-boards:is([data-view="bfs"],[data-view="astar"]) .show-live{display:block}
+@media(max-width:640px){.show-map-select select{min-width:0}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="wrap"><a class="brand" href="#top" aria-label="PathLab AI，回到顶部"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6h14v11h-6v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="18" r="1.9" fill="currentColor"/><circle cx="12" cy="11" r="1.9" fill="currentColor"/></svg></span>PathLab AI</a><div class="mast-tools"><span class="meta">国赛设计与交付 · 2026.12.07</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" hidden>深色预览</button></div></div></header>
+<header class="mast"><div class="wrap"><a class="brand" href="#top" aria-label="PathLab AI，回到顶部"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><g class="mark-scan" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"><path d="m12 3 9 9-9 9-9-9Z"/><path d="m12 7 5 5-5 5-5-5Z"/></g><path class="mark-route" pathLength="40" d="M4 18V7h7v6h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path class="mark-tip" d="m16 10 3 3-3 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle class="mark-tip" cx="4" cy="18" r="1.7" fill="currentColor"/></svg></span>PathLab AI</a><div class="mast-tools"><span class="meta">国赛设计与交付 · 2026.12.07</span><button class="theme-toggle" type="button" id="theme-toggle" aria-pressed="false" hidden>深色预览</button></div></div></header>
 <main class="wrap" id="main">
 <header class="hero"><div><span class="over">方向 05 · 设计执行稿</span><h1>一格之差</h1><p class="lede"><strong>国赛只主推一堂课：</strong>先做一个选择，再检验选择的理由；亲手改变地图，最后在陌生地图上独立判断。</p></div><div class="heronote"><b>先做好一屏，再铺开统一 UI。</b>这是改版方案与可点样稿。正式作品、源码、旧报告和参赛包均未替换。</div></header>
-<nav class="nav" aria-label="执行稿目录"><a class="nav-feature" href="#prototype">先试一题 ↓</a><a href="#backlog">问题与操作</a><a href="#pages">逐页设计</a><a href="#system">UI 规范</a><a href="#accept">验收与排期</a><a href="#sources">核对依据</a></nav>
+<nav class="nav" aria-label="执行稿目录"><a class="nav-feature" href="#prototype">先试一题 ↓</a><a href="#showcase">大地图竞速</a><a href="#backlog">问题与操作</a><a href="#pages">逐页设计</a><a href="#system">UI 规范</a><a href="#accept">验收与排期</a><a href="#sources">核对依据</a></nav>
 <section id="prototype" class="mock" aria-labelledby="mock-title">
 <div class="mockbar"><b>路径实验室 / 校园配送</b><span class="chip chip-amber">可操作设计样稿 · 不计入原成绩</span></div>
 <ol class="mock-stages" aria-label="四个实验阶段"><li aria-current="step">01 先猜</li><li>02 找理由</li><li>03 改一格</li><li>04 换图</li></ol>
@@ -45,10 +72,46 @@ html[data-theme=dark]{color-scheme:dark;--paper:#101c19;--surface:#192a25;--ink:
 <p class="visually-hidden" id="mock-status" role="status" aria-atomic="true"></p>
 <div class="mock-foot"><span>使用现有引擎核验过的固定案例；本样稿不调用求解器、不写存档。</span><a href="#pages">查看正式改版边界 ↓</a></div>
 </section>
+
+<section id="showcase" class="section" aria-labelledby="showcase-title">
+<header class="section-head"><div><span class="over">01 / 国赛展示</span><h2 id="showcase-title">20×20 大地图竞速</h2></div><p>沿用同一张校园地图、起点、终点和墙。还在搜索的一边，每轮展开一个格子。先比展开多少格，再看最终路线几步；不比较真实运行时间。</p></header>
+<div class="show-frame">
+  <div class="show-tools">
+    <label class="show-map-select" for="race-map">选择地图<select id="race-map" disabled><option value="courtyard">教学楼绕行 · 有差异</option><option value="corridor">单通道 · 可并列</option></select></label>
+    <label class="show-map-select" for="race-view" id="race-view-field" hidden>视图<select id="race-view"><option value="both">并排查看</option><option value="bfs">放大 BFS</option><option value="astar">放大 A*</option></select></label>
+    <button type="button" id="intro-replay" class="ghost" hidden>重看 3 秒开场</button>
+  </div>
+  <noscript><p class="noscript">静态结果：绕行图 BFS 展开 299 格，A* 展开 70 格，最短路都是 23 步；单通道中双方展开 23 格，最短路也都是 23 步。</p></noscript>
+  <div class="show-boards" id="race-boards" data-view="both">
+    <figure class="show-track bfs"><figcaption><span class="track-name">BFS <small>广度优先搜索</small></span><span class="track-data" id="race-bfs-data">等待播放</span></figcaption><canvas id="race-bfs-map" width="440" height="440" role="img" aria-label="BFS：20 乘 20 搜索图"></canvas></figure>
+    <figure class="show-track astar"><figcaption><span class="track-name">A* <small>按估计引导搜索</small></span><span class="track-data" id="race-astar-data">等待播放</span></figcaption><canvas id="race-astar-map" width="440" height="440" role="img" aria-label="A 星：20 乘 20 搜索图"></canvas></figure>
+    <p class="show-live" id="race-live"></p>
+  </div>
+  <div class="show-legend"><span>S 起点</span><span>G 终点</span><span><i class="wall-key" aria-hidden="true"></i>墙</span><span><i class="expanded-key" aria-hidden="true"></i>BFS 已展开</span><span><i class="expanded-key astar-key" aria-hidden="true"></i>A* 已展开</span><span><i class="line-key" aria-hidden="true"></i>最终路线（到达后显示）</span></div>
+  <div class="show-player" id="race-player" hidden>
+    <div class="show-player-actions"><button type="button" class="primary" id="race-play">播放对照</button><button type="button" class="ghost" id="race-prev">上一步</button><button type="button" class="ghost" id="race-next">下一步</button><button type="button" class="ghost" id="race-reset">重置</button></div>
+    <label for="race-progress">共同刻度 · 展开轮次 <output id="race-position" for="race-progress">0 / 299</output></label>
+    <input id="race-progress" type="range" min="0" max="299" value="0" step="1">
+  </div>
+  <p class="show-result" id="race-result">去看看这张图上，两种搜索需要检查多少格。</p>
+  <p id="race-announcement" class="visually-hidden" role="status" aria-atomic="true"></p>
+  <p class="show-foot">样稿回放现有 BFS / A* 引擎的固定事件。选中终点时停止，终点不计入展开；不测实际运行耗时，不写存档。</p>
+</div>
+</section>
+<dialog id="show-intro" class="show-intro" aria-labelledby="show-intro-title">
+  <div class="intro-head"><span class="over">PATHLAB AI / 开场</span><button type="button" class="ghost" id="intro-close" autofocus>跳过开场</button></div>
+  <h2 id="show-intro-title">同一张地图，谁查的格子更少？</h2>
+  <p class="intro-lede">两边搜索同一张地图。这里看展开格数，不比较真实运行时间。</p>
+  <div class="intro-boards" aria-hidden="true">
+    <figure class="show-track bfs"><figcaption>BFS <b id="intro-bfs-data">0 格</b></figcaption><canvas id="intro-bfs-map" width="300" height="300"></canvas></figure>
+    <figure class="show-track astar"><figcaption>A* <b id="intro-astar-data">0 格</b></figcaption><canvas id="intro-astar-map" width="300" height="300"></canvas></figure>
+  </div>
+  <p id="intro-summary" class="show-result">比较两种算法展开的格子。</p>
+</dialog>
 <section id="backlog" class="section" aria-labelledby="backlog-title">
-<header class="section-head"><div><span class="over">01 / 修改清单</span><h2 id="backlog-title">十二项问题，按交付优先级处理</h2></div><p>P0 是国赛版本的必改或必核项；P1 是主体验稳定后再做的深化。90 秒是体验设计目标，不设倒计时；旧能力优先复用。</p></header>
+<header class="section-head"><div><span class="over">02 / 修改清单</span><h2 id="backlog-title">十四项问题，按交付优先级处理</h2></div><p>P0 是国赛版本的必改或必核项；P1 是已纳入本版的展示与证据深化，在主课稳定后接入。90 秒是体验设计目标，不设倒计时；旧能力优先复用。</p></header>
 <div class="matrix">
-<article class="issue"><div class="issue-top"><span class="chip">P0 · UX-01</span><h3>评委入口太绕</h3></div><dl><div><dt>问题</dt><dd>正式材料先进入导航，作品还有欢迎和八站选择；评委要找的不是课程目录。</dd></div><div><dt>操作</dt><dd>正式材料以「开始 90 秒挑战」为主，次入口为「复现与开发证据」。作品首页直接呈现一格之差，不弹强制欢迎。</dd></div><div><dt>验收</dt><dd>入口只指向一个冻结版本；首次访客不用作者介绍，看见两个可点候选并能说出下一步。</dd></div></dl></article>
+<article class="issue"><div class="issue-top"><span class="chip">P0 · UX-01</span><h3>评委入口太绕</h3></div><dl><div><dt>问题</dt><dd>正式材料先进入导航，作品还有欢迎和八站选择；评委要找的不是课程目录。</dd></div><div><dt>操作</dt><dd>正式材料以「开始 90 秒挑战」为主，次入口为「复现与开发证据」。首页只播一次可立即跳过的三秒搜索对照，不另弹欢迎说明；收尾聚焦「先试一题」。</dd></div><div><dt>验收</dt><dd>入口只指向一个冻结版本；首次访客不用作者介绍；可立即跳过开场，看见两个可点候选并能说出下一步。</dd></div></dl></article>
 <article class="issue"><div class="issue-top"><span class="chip">P0 · EDU-01</span><h3>选对不等于理由成立</h3></div><dl><div><dt>问题</dt><dd>已有预测门控和错因，但首屏没有把「碰巧选对」与「懂规则」分开。</dd></div><div><dt>操作</dt><dd>从同一真实候选快照取两格。先选格、再选理由（允许不确定）、提交后同时标出我的选择和引擎选择；并列两段数条。仅根据提交理由给反馈。</dd></div><div><dt>验收</dt><dd>选对＋错理由、选对＋正确理由、选错、不确定均有对应反馈。提交前不显示答案、总分优先提示或最终路线，也不让读屏提前读到答案。</dd></div></dl></article>
 <article class="issue"><div class="issue-top"><span class="chip">P0 · EDU-02</span><h3>让开门动作说明一个规律</h3></div><dl><div><dt>问题</dt><dd>只看拖拽后路径移动，仍可能误以为估计值会随墙改变。</dd></div><div><dt>操作</dt><dd>先猜再放行门格；限制只改一格、端点不变。上线时重用确定性求解器，联动地图、估计值、最短路步数。</dd></div><div><dt>验收</dt><dd>同一 5×5 真例，门关闭／打开时起点估计均为 4，最短路 8 → 4；再关门恢复；拖拽、点按、键盘都能走完整流程。</dd></div></dl></article>
 <article class="issue"><div class="issue-top"><span class="chip">P0 · EDU-03</span><h3>陌生图用首答证明，而不是把访问当掌握</h3></div><dl><div><dt>问题</dt><dd>练习重做和看过页面只能证明参与。练习反例不能再当迁移题。</dd></div><div><dt>操作</dt><dd>练习与测评题分离；换图改起终点、墙形、候选排列，首答同时考选择和理由。可以重练，但不能覆盖首答。</dd></div><div><dt>验收</dt><dd>首次提交前不给提示或最终路径；结尾写「在这道新题使用了规则／下一步该练什么」，不称长期掌握。</dd></div></dl></article>
@@ -58,16 +121,18 @@ html[data-theme=dark]{color-scheme:dark;--paper:#101c19;--surface:#192a25;--ink:
 <article class="issue"><div class="issue-top"><span class="chip">P0 · SUB-02</span><h3>执行自检不能代替开发证据</h3></div><dl><div><dt>问题</dt><dd>现有实现、共享协作原文及 U01 真实纠正都保留，不能假定三条完整人为引导链已满足。</dd></div><div><dt>操作</dt><dd>把 C01 引擎、C02 交互、C03 反馈分别连到原 Prompt、实际变更、真实纠正（如有）、验收和 Git 提交。新模块真实留证；缺项显式标注并核对官方口径。</dd></div><div><dt>验收</dt><dd>评委可访问仓库和细粒度历史，核对至少 3 条核心迭代 Prompt 链；不重复计同一纠正，不把产品内按钮当作整个复现。</dd></div></dl></article>
 <article class="issue"><div class="issue-top"><span class="chip">P0 · SUB-03</span><h3>只维护一个国赛冻结版本</h3></div><dl><div><dt>问题</dt><dd>旧 Release、源码镜像、复现命令、视频录制对象和正式 HTML 可能被误拿成同版。</dd></div><div><dt>操作</dt><dd>冻结后用同一编号对应 HTML、源码提交、README、PDF、视频、证据。分开「双击体验」和「10 分钟源码复现」；已有 16 页技术 PDF 重点补意图控制、真人观察与复现证据，可交叉对应同版视频的实测片段。</dd></div><div><dt>验收</dt><dd>陌生机器能从指定版本复现同一增强主件；技术 PDF ≤30 页；校验包、隐私及资产版权；本人核对上传项和晋级状态。旧包继续存档，不反写。</dd></div></dl></article>
 <article class="issue"><div class="issue-top"><span class="chip">P0 · EDU-04</span><h3>真人学习效果仍未验证</h3></div><dl><div><dt>问题</dt><dd>早期评语指出看完没学会 A*；自动测试通过不等于真人会用。</dd></div><div><dt>操作</dt><dd>先找 3 位未学过 A* 的同学走查，记录首次卡点并改一次。条件允许，再用 6–10 位新人做不同图的同难度前后测，交换 A/B 题顺序，不口头带做。</dd></div><div><dt>验收</dt><dd>经参与者同意后匿名记录首答；公开「选对且理由正确」的人数、匿名失败案例、样本与缺失值，不做显著性或学习时长承诺。若尚未实测，不冒充完成。</dd></div></dl></article>
-<article class="issue"><div class="issue-top"><span class="chip">P1 · EXP-01</span><h3>双轨对照有价值，但只能放在主课之后</h3></div><dl><div><dt>问题</dt><dd>原练习舱已能拖 A* 回放轮次；自由实验已有编辑和并列指标，但要切换算法看过程。直接做竞速会混淆展开量和耗时。</dd></div><div><dt>操作</dt><dd>同一地图、同一输入、以真实展开次数为共享刻度做 BFS/A* 同屏对照。手机默认用可切换视图；保留同一刻度、计数和路线长度。</dd></div><div><dt>验收</dt><dd>到达的一边冻结；同步标签显示「第 N 次展开」而非「第 N 秒」。要分清路径步数、展开格数、实际耗时，不宣称 A* 在所有条件都更快。</dd></div></dl></article>
+<article class="issue"><div class="issue-top"><span class="chip">P1 · EXP-01</span><h3>大地图竞速：同一把尺比较搜索量</h3></div><dl><div><dt>问题</dt><dd>单轨回放不容易看到两种搜索足迹的差别；用秒计或预设赢家都会误导。</dd></div><div><dt>操作</dt><dd>从现有 BFS/A* 引擎取得真实展开事件；同图、同起终点、同规则，按展开轮次在 20×20 地图上同步回放。可暂停、拖动进度、单步、换图，手机可放大任一侧。</dd></div><div><dt>验收</dt><dd>先到的一边冻结；路线步数与展开格数分别显示。绕行图为 299/70 格、同为 23 步；单通道为 23/23 格。能明确显示并列，不把展开差异说成运行快慢。</dd></div></dl></article>
+<article class="issue"><div class="issue-top"><span class="chip">P1 · UI-02</span><h3>动态 Logo：由搜索波纹收束为路径箭头</h3></div><dl><div><dt>问题</dt><dd>现有静态标志没表达「探索到选择」的过程；循环装饰又容易打断读题。</dd></div><div><dt>操作</dt><dd>复用页眉小尺寸 SVG，开场收尾、悬停或键盘聚焦时播一次约 1.1 秒，让扩散轮廓收束为路径箭头。</dd></div><div><dt>验收</dt><dd>大小与布局固定，不持续循环；减少动态模式显示静态标志；不妨碍导航或移动端点击。</dd></div></dl></article>
+<article class="issue"><div class="issue-top"><span class="chip">P1 · UI-03</span><h3>三秒开场：默认自动播放，可立刻退出</h3></div><dl><div><dt>问题</dt><dd>只靠长篇欢迎难以直观看懂差异；锁住教学入口又会增加负担。</dd></div><div><dt>操作</dt><dd>正常打开首页默认播一次同图搜索对照，3 秒内自动回到页面。保留跳过、Esc 和重看；直达课程或竞速锚点不弹窗，减少动态时默认不自动播、手动打开只看结果。</dd></div><div><dt>验收</dt><dd>播放不占新的课程成绩，不剧透后续候选题；支持即时退出和焦点恢复，用真实展开格数，不把示例动画时间当算法耗时。</dd></div></dl></article>
 <article class="issue"><div class="issue-top"><span class="chip">P1 · PROOF-01</span><h3>证据过深、评委找不到关键信息</h3></div><dl><div><dt>问题</dt><dd>完整归档与历史样本应保留，但主流程不适合显示全部报告和日志。</dd></div><div><dt>操作</dt><dd>「复现本轮」显示地图、候选、引擎选择、指标、版本与重跑状态；证据页提供「只体验／核对协作／重现源码」三个任务入口。</dd></div><div><dt>验收</dt><dd>一个界面操作能检查真实例子；失败显示期望值与实际值。完整脚本、Prompt 和验收日志仍可从证据页追溯。</dd></div></dl></article>
 </div>
-<div class="callout"><p><strong>本轮不排：</strong>强制开场动画、动态 Logo、算法竞速排行、20×20 大地图、Three.js、在线 AI 出题、加权 A*、错因卡册、时间胶囊。若后来加脚本导览，标为「示例回放」；按规则写的对话不宣传为实时大模型。</p><p><strong>原建议中应纠正：</strong>不是缺滑块；不能把学生离散预测连成真实心理轨迹；当前引擎不做「BFS 比 A* 少展开 10%」挑战；展开更少不代表路径更短，更不能当作运行更快。方案参考交互原则，不复制对标网站的页面或素材。</p></div>
+<div class="callout"><p><strong>本轮不排：</strong>跨用户竞速排行榜、不可跳过的长开场、Three.js、在线 AI 出题、加权 A*、错因卡册、时间胶囊。若后来加脚本导览，标为「示例回放」；按规则写的对话不宣传为实时大模型。</p><p><strong>原建议中应纠正：</strong>不是缺滑块；不能把学生离散预测连成真实心理轨迹；当前引擎不做「BFS 比 A* 少展开 10%」挑战；展开更少不代表路径更短，更不能当作运行更快。方案参考交互原则，不复制对标网站的页面或素材。</p></div>
 </section>
 <section id="pages" class="section" aria-labelledby="pages-title">
-<header class="section-head"><div><span class="over">02 / 页面架构</span><h2 id="pages-title">逐页改什么，哪些功能不动</h2></div><p>四个模块直接面向评委：材料入口、90 秒体验、完整课程、复现证据。其他功能只收纳，不删除。</p></header>
+<header class="section-head"><div><span class="over">03 / 页面架构</span><h2 id="pages-title">逐页改什么，哪些功能不动</h2></div><p>评委先看三秒开场，随后可做 90 秒体验或查看大地图竞速。完整课程和复现证据单独进入，旧功能只收纳不删除。</p></header>
 <div class="pages">
-<details open><summary><span class="index">00</span>正式参赛材料入口</summary><div class="pagefact"><p><b>改：</b>顶区左侧说明作品价值，主按钮进新国赛挑战，次入口看视频与复现；当前版本/离线提示紧邻按钮。介绍、技术 PDF、源码恢复、开发证据以短任务名称导览。</p><p><b>不动：</b>旧包及历史发布。正式 ZIP 整包解压才展示材料导航；另留主 HTML 双击直达体验。</p></div></details>
-<details open><summary><span class="index">01</span>产品首页＋新挑战</summary><div class="pagefact"><p><b>桌面：</b>题目与决策在左，地图在右。切换「猜／解释／开门／换图」沿用同一框；尽量不整屏跳动。进入实验就给可点候选，介绍移到题目旁一句白话。</p><p><b>手机：</b>题目 → 地图 → 候选 → 理由 → 提交，读到哪就点到哪；页底主按钮只在不遮地图、解释、浏览器安全区时固定。</p><p><b>不动：</b>双主题、课程快捷入口、正式内容底层行为。首屏只建议一个主操作；完整课程与复现为文字级导航。90 秒不计时，进入、退出或重试不清空旧成绩。</p></div></details>
+<details open><summary><span class="index">00</span>正式参赛材料入口</summary><div class="pagefact"><p><b>改：</b>顶区左侧说明作品价值，主按钮进新国赛挑战，次入口看竞速、视频与复现；当前版本/离线提示紧邻按钮。介绍、技术 PDF、源码恢复、开发证据以短任务名称导览。</p><p><b>不动：</b>旧包及历史发布。正式 ZIP 整包解压才展示材料导航；另留主 HTML 双击直达体验。</p></div></details>
+<details open><summary><span class="index">01</span>产品首页＋新挑战</summary><div class="pagefact"><p><b>桌面：</b>题目与决策在左，地图在右。切换「猜／解释／开门／换图」沿用同一框；尽量不整屏跳动。进入实验就给可点候选，介绍移到题目旁一句白话。</p><p><b>手机：</b>题目 → 地图 → 候选 → 理由 → 提交，读到哪就点到哪；页底主按钮只在不遮地图、解释、浏览器安全区时固定。</p><p><b>不动：</b>双主题、课程快捷入口、正式内容底层行为。首屏只建议一个主操作；完整课程、竞速与复现为次级导航。默认开场 3 秒内可结束，移除原有重复欢迎层；不挡直达链接。90 秒不计时，进入、退出或重试不清空旧成绩。</p></div></details>
 <details><summary><span class="index">02</span>认识 A* 与常驻词典</summary><div class="pagefact"><p><b>改：</b>首用白话定义「已走／估计剩余／合计」，再给 g/h/f 缩写与例子；每页一概念、一题一反馈。词典打开/关闭保持焦点，能从当前页返回。</p><p><b>不动：</b>原有顺序和术语纠错。「已走」是当前已知从起点到这个候选的步数，不是配送员真的走过；「估计还要」按横竖距离算，可能忽略绕路；「合计」用来排序，不保证是真实路线长度。</p></div></details>
 <details><summary><span class="index">03</span>生活里的 A*</summary><div class="pagefact"><p><b>改：</b>一屏集中在校园配送情境。第一层只给一个可点地图案例，日常类比放二级；可从同一张图跳回规则解释。</p><p><b>不动：</b>原案例；不要暗示所有导航软件一定用同一种算法。</p></div></details>
 <details><summary><span class="index">04</span>图解 A* 与原零基础练习舱</summary><div class="pagefact"><p><b>改：</b>每张图一个结论、一个操作；数值用同轴分段条，不叠 25 个标签。练习舱原回放保留，入口从「继续探索」进入，和新主课区别命名。</p><p><b>不动：</b>原五步练习、首答记录和导航。在手机/读屏保留逐步文案，不用 Canvas 图形承担全部信息。</p></div></details>
@@ -75,12 +140,12 @@ html[data-theme=dark]{color-scheme:dark;--paper:#101c19;--surface:#192a25;--ink:
 <details><summary><span class="index">06</span>互动入门课</summary><div class="pagefact"><p><b>改：</b>整合术语、章节进度和操作状态，预留提示位置；统一选题、答案和错因组件。把「已练过」和「首答表现」分列。</p><p><b>不动：</b>原先测再学再测、原题库和评分。国赛短体验独立判定，不把两个成绩相加。</p></div></details>
 <details><summary><span class="index">07</span>闯关游戏</summary><div class="pagefact"><p><b>改：</b>操作成功使用克制反馈，失败先给可重试提示；奶娃只在用户主动呼出或需要解释时出现。保留鼓励，不用连环浮层或长期动画。</p><p><b>不动：</b>原游戏内容、星级和规则。无障碍触摸、暂停和退出都可用；结果不与国赛迁移测试混同。</p></div></details>
 <details><summary><span class="index">08</span>任务工作台、存档与辅助复盘</summary><div class="pagefact"><p><b>改：</b>桌面地图与操作并排，移动端按「地图 → 预测 → 证据」叠排。运行中说明锁定了哪些输入；保存、导出、导入、还原明确反馈。辅助复盘放结果区，显示「本机整理、复制后自行提问」。</p><p><b>不动：</b>四关、预测门控、证据引用、导入预览/确认、版本化存档。不自动发送内容，不把离线产品说成已联调模型。</p></div></details>
-<details><summary><span class="index">09</span>自由实验</summary><div class="pagefact"><p><b>改：</b>编辑状态区分起点、终点、墙和已访问；有撤销、重置、不可达提示。双轨是后续；先补共有刻度、冻结指标和窄屏切换，不能把墙改动后的旧结果叠到新地图。</p><p><b>不动：</b>原编辑、预设、预测后实跑。桌面允许拖动，手机与键盘可用按钮/逐格操作。</p></div></details>
+<details><summary><span class="index">09</span>自由实验</summary><div class="pagefact"><p><b>改：</b>编辑状态区分起点、终点、墙和已访问；有撤销、重置、不可达提示。大地图竞速作为独立的双轨回放，不替换自由实验；共同刻度、冻结指标和窄屏放大可复用，原编辑地图改动后的旧结果不能叠到新地图。</p><p><b>不动：</b>原编辑、预设、预测后实跑。桌面允许拖动，手机与键盘可用按钮/逐格操作。</p></div></details>
 <details><summary><span class="index">10</span>复现与开发证据</summary><div class="pagefact"><p><b>改：</b>示例先给输入/输出/版本/重跑结果；旁边给正式链路入口。每条链用「我限制了什么 → AI 给了什么 → 我发现什么 → 如何验证」，真实跳转到源码、历史或日志。</p><p><b>不动：</b>原 C01/C02/C03 共享原文与 U01 纠正边界。咨询和自动化验证不充当用户引导修 Bug，不用一遍竞赛答辩冒充完整开发历史。</p></div></details>
 </div>
 </section>
 <section id="system" class="section" aria-labelledby="system-title">
-<header class="section-head"><div><span class="over">03 / UI 规范</span><h2 id="system-title">用同一套视觉语言讲清楚算法</h2></div><p>方向：「校园路径实验室」。纸白和松绿压住底色，蓝色只给我的选择，琥珀只给真实事件或差分。</p></header>
+<header class="section-head"><div><span class="over">04 / UI 规范</span><h2 id="system-title">用同一套视觉语言讲清楚算法</h2></div><p>方向：「校园路径实验室」。纸白和松绿压住底色。练习里，蓝色实线标记我的选择，琥珀虚线标记引擎选择；竞速里，蓝、琥珀分别标记 BFS、A* 的搜索足迹，并用标题与图例说明。</p></header>
 <div class="swatches" aria-label="亮色主题色板">
 <div class="swatch"><span class="paper">页面底色</span><b>暖纸白</b><code>#F3F1E9</code></div>
 <div class="swatch"><span class="forest">主操作／最终路线</span><b>松林绿</b><code>#174D40</code></div>
@@ -93,30 +158,30 @@ html[data-theme=dark]{color-scheme:dark;--paper:#101c19;--surface:#192a25;--ink:
 <p><b>布局：</b>正文最大宽约 1140–1184 px；产品核心尽量在一屏看到问题和选择，但不压缩可读性。手机地图居中且不横滚，44×44 px 作为主操作触控目标；密集网格保留同功能可访问候选卡，不靠 hover。</p>
 <p><b>明暗：</b>浅色先过验收，暗色沿用同一语义，建议底色 <code>#101C19</code>、面板 <code>#192A25</code>、正文 <code>#E8F1EC</code>；本样稿右上可切换，正式版仍需实测强调色、墙纹、禁用和焦点对比。不上第二套结构，不默认启动动画。</p>
 <p><b>组件状态：</b>覆盖默认、指向、焦点、已选、禁用、计算中、空、不可达、失败与恢复。按钮只承担一个主任务，禁用要写原因；错误解释贴着操作，读屏只播报重要变化。</p>
-<p><b>动效与交互：</b>提交后允许 160–220 ms 局部过渡；默认不自动播、无闪烁、不用抖动惩罚。支持减少动态，回放随时暂停或单步。拖动可点按和键盘替代，弹层 Esc 可关并回原控件。</p>
+<p><b>动效与交互：</b>提交后允许 160–220 ms 局部过渡；只有首页三秒开场默认自动播；其他回放按需启动，无闪烁或抖动惩罚。Logo 单次播放；支持减少动态，回放随时暂停或单步。拖动可点按和键盘替代，弹层 Esc 可关并回原控件。</p>
 </div>
 </section>
 <section id="accept" class="section" aria-labelledby="accept-title">
-<header class="section-head"><div><span class="over">04 / 国赛验收</span><h2 id="accept-title">每个阶段都有可以打勾的交付条件</h2></div><p>下列是开发目标，不是已通过的产品测试。官网评分为 25% 复现、25% 实用价值、20% 创新与意图控制、15% 工程、15% 体验。</p></header>
+<header class="section-head"><div><span class="over">05 / 国赛验收</span><h2 id="accept-title">每个阶段都有可以打勾的交付条件</h2></div><p>下列是开发目标，不是已通过的产品测试。官网评分为 25% 复现、25% 实用价值、20% 创新与意图控制、15% 工程、15% 体验。</p></header>
 <ol class="timeline" aria-label="建议工作排期，北京时间">
 <li><time datetime="2026-12-12">12 月 7–12 日</time><b>冻结基线、做通主课</b>把固定样稿落到真实引擎；优先做好移动和键盘。并行准备报名与录屏计划。</li>
-<li><time datetime="2026-12-18">12 月 13–18 日</time><b>统一 UI、找人试</b>先观察三位新人，修首屏卡点；再做陌生图测试。整理协作过程与复现步骤。</li>
+<li><time datetime="2026-12-18">12 月 13–18 日</time><b>统一 UI、找人试</b>先观察三位新人，修首屏卡点；再做陌生图测试。并行接入竞速、开场与 Logo，整理真实协作与复现步骤。</li>
 <li><time datetime="2026-12-24">12 月 19–24 日</time><b>锁版、录制、清洁复验</b>冻结 HTML 和提交，重录视频，更新 PDF/README，在新目录按评审路径复现，留出正式提交缓冲。</li>
 <li><time datetime="2026-12-27T15:00:00+08:00">12 月 27 日 15:00</time><b>官方公告截止</b>公告 No.10105：北京时间 12 月 7 日 18:00 开通作品提交，12 月 27 日 15:00 截止报名缴费与作品提交。本人以账户内须知核对。</li>
 </ol>
 <div class="section-head" style="margin-top:26px"><div><h3>最后一次自检，按这个顺序</h3></div><p>不把「设计好看」「自动检查」「真人学会」「赛事合规」混成同一个勾。</p></div>
 <ul class="checklist">
 <li class="check"><span class="index">01</span><div><b>首屏：</b>让没见过作品的人打开新挑战入口，目标 10 秒内能指出并点击一个候选；若做不到，先改文案/层级，不继续加功能。</div></li>
-<li class="check"><span class="index">02</span><div><b>教学：</b>逐项测试预测、错因、开关门、陌生图首答；答案不剧透、错理由不标懂。若实现双轨，再核验同步刻度、到达冻结与平局。</div></li>
+<li class="check"><span class="index">02</span><div><b>教学：</b>逐项测试预测、错因、开关门、陌生图首答；答案不剧透、错理由不标懂。另核验大地图双轨同步刻度、到达冻结与并列路线。</div></li>
 <li class="check"><span class="index">03</span><div><b>工程：</b>独立运行核心断言与浏览器回归；关闭网络无自动请求；开/关门数据与真实事件一致；旧四关、原存档和原视频保全。旧素材加载不得挡住核心课，视频与扩展课按需加载。验收目标：新鲜浏览器打开离线作品后，约 2 秒内能点候选；目标手机门格操作到结果更新 p95 ≤200 ms。注明设备、测法和真实结果，超预算先减负，不把目标写成实测。</div></li>
-<li class="check"><span class="index">04</span><div><b>视觉与无障碍：</b>至少 320/390/768/1440 px，检查 200% 放大、浅/深色、Tab/Esc、减少动态、真实安卓与 iPhone；重点查地图标签、按钮/桌宠遮挡、焦点恢复、画面跳动及白话可读性。</div></li>
+<li class="check"><span class="index">04</span><div><b>视觉与无障碍：</b>至少 320/390/768/1440 px，检查 200% 放大、浅/深色、Tab/Esc、减少动态、真实安卓与 iPhone；重点查地图标签、按钮/桌宠遮挡、焦点恢复、画面跳动及白话可读性；另测开场自动结束、跳过/Esc、重看、静态结果及 Logo 不循环。</div></li>
 <li class="check"><span class="index">05</span><div><b>复现：</b>从未用过项目的机器以匿名路径下载，双击看核心课；从独立工作副本按 README 安装、校验并计时，写清联网安装与离线运行边界。</div></li>
 <li class="check"><span class="index">06</span><div><b>提交：</b>核对版权/隐私、视频参数/有效协作区间、PDF页数、真实 Prompt 链、仓库权限及材料对版。未获发布授权不外发；未见平台回执不宣称提交完成。</div></li>
 </ul>
-<p class="closing"><strong>删减原则：</strong>如果国赛前来不及，先砍双轨新视图和高级视觉效果；不能砍真实理由反馈、门格单因素实验、陌生题、原作保护或正式视频与开发证据。不能以「完美」或「一定获奖」代替实际验收。</p>
+<p class="closing"><strong>交付边界：</strong>大地图竞速、动态 Logo 和三秒开场均已纳入方案；开发时先保证可读的双轨、可跳过的开场和静态降级，不用额外效果拖延主线、真人验收或正式材料。不能以「完美」或「一定获奖」代替实际验收。</p>
 </section>
 <section id="sources" class="section" aria-labelledby="sources-title">
-<header class="section-head"><div><span class="over">05 / 依据与范围</span><h2 id="sources-title">来源与原件</h2></div><p>规则和公告来自组织方。其他交互作品是设计参考，不是 PathLab 新功能的实测或唯一性证明。</p></header>
+<header class="section-head"><div><span class="over">06 / 依据与范围</span><h2 id="sources-title">来源与原件</h2></div><p>规则和公告来自组织方。其他交互作品是设计参考，不是 PathLab 新功能的实测或唯一性证明。</p></header>
 <div class="sources">
 <details><summary>赛项与无障碍参考</summary><ul><li><a target="_blank" rel="noopener noreferrer" href="https://www.boxuegu.com/matchTrack/detail/?id=10039">传智杯官方赛道详情（方向 5、评分与提交要求）</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.boxuegu.com/matchNotice/detail/?id=10105">组委会 2026-12-03 国赛安排</a>。日期冲突时参考较新组委会公告。</li><li><a target="_blank" rel="noopener noreferrer" href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html">W3C：拖拽的单指针替代操作</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C：文字对比度</a>。44 px 为本方案主要触控目标，不是赛事硬条款。</li></ul></details>
 <details><summary>交互参考与之前的建议</summary><ul><li><a target="_blank" rel="noopener noreferrer" href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Red Blob Games：直接操作地图</a>；<a target="_blank" rel="noopener noreferrer" href="https://phet.colorado.edu/en/simulations/balancing-act">PhET：预测、改变条件并检查结果</a>；<a target="_blank" rel="noopener noreferrer" href="https://poloclub.github.io/transformer-explainer/">Transformer Explainer：操控后立即联动</a>；<a target="_blank" rel="noopener noreferrer" href="https://visualgo.net/en/sssp">VisuAlgo：讲解与探索分层</a>。</li><li><a href="国赛一等奖冲刺-设计与范式诊断-20261207.html">原设计与范式诊断</a> · <a href="创意升级清单-20261207.html">原创意升级清单</a> · <a href="国赛提升建议-20261207.html">工作区原国赛提升建议</a>。原件仅供追溯，不代表全部采纳。</li><li><a href="../../docs/verification-astar-primer.md">早期预指导评语与验收边界</a> · <a href="../../delivery/PathLab-AI-正式参赛文件-20261115/00-打开最新参赛材料.html">现有正式参赛材料入口</a>。本报告为工作区内部设计执行稿，不是当前对外发件入口。</li></ul></details>
@@ -286,6 +351,176 @@ html[data-theme=dark]{color-scheme:dark;--paper:#101c19;--surface:#192a25;--ink:
     themeButton.setAttribute('aria-pressed',String(dark));
   });
   render();
+})();
+</script>
+
+<script id="race-cases" type="application/json">{"courtyard":{"n":20,"rows":["....................",".........#..........",".........#..........",".........#..#####...",".........#..........","....................",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#....#.....","....####.#....#.....",".........#....#.....",".........#....#.....",".........#....#.....",".........#..........","...................."],"s":182,"g":197,"bfs":{"exp":[182,162,183,202,181,142,163,161,184,203,222,201,180,122,143,141,164,160,185,204,223,242,221,200,102,123,121,144,140,165,186,205,224,243,262,241,220,82,103,101,124,120,145,166,187,206,225,244,263,282,261,240,62,83,81,104,100,125,146,167,188,207,226,245,264,283,302,281,260,42,63,61,84,80,105,126,147,168,208,227,246,265,303,322,301,280,22,43,41,64,60,85,106,127,148,228,247,266,304,323,342,321,300,2,23,21,44,40,65,86,107,128,248,267,305,324,343,362,341,320,3,1,24,20,45,66,87,108,268,306,325,344,363,382,361,340,4,0,25,46,67,88,109,288,307,326,345,364,383,381,360,5,26,47,68,110,308,327,346,365,384,380,6,27,48,90,111,130,328,347,366,385,7,28,70,91,112,131,150,348,367,386,8,50,71,92,113,132,151,170,368,387,9,30,51,93,114,133,152,171,190,388,10,31,52,94,115,134,153,172,191,210,389,11,32,53,95,116,135,154,173,192,211,230,390,12,33,54,96,117,136,155,174,193,212,231,250,370,391,13,34,55,97,118,137,156,175,194,213,232,251,270,350,371,392,14,35,56,77,98,119,138,157,176,195,214,233,252,271,290,330,351,372,393,15,36,57,78,99,139,158,177,196,215,234,253,272,291,310,331,352,373,394,16,37,58,79,159,178],"path":[182,162,142,122,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,137,157,177,197]},"astar":{"exp":[182,183,184,185,186,187,188,168,208,167,207,166,206,165,205,164,204,163,203,162,202,181,148,228,147,227,146,226,145,225,144,224,143,223,142,161,222,201,180,128,248,127,247,126,246,125,245,124,244,123,243,122,141,160,242,221,200,108,109,110,111,112,113,114,115,116,117,137,157,177],"path":[182,183,184,185,186,187,188,168,148,128,108,109,110,111,112,113,114,115,116,117,137,157,177,197]}},"corridor":{"n":20,"rows":["####################","####################","####################","####################","####################","##................##","##.##############.##","##.##############.##","##.##############.##","##.##############.##","####################","####################","####################","####################","####################","####################","####################","####################","####################","####################"],"s":182,"g":197,"bfs":{"exp":[182,162,142,122,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,137,157,177],"path":[182,162,142,122,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,137,157,177,197]},"astar":{"exp":[182,162,142,122,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,137,157,177],"path":[182,162,142,122,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,137,157,177,197]}}}</script>
+<script>
+(() => {
+  'use strict';
+  const by=id=>document.getElementById(id);
+  const fixtures=JSON.parse(by('race-cases').textContent);
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const pageMark=document.querySelector('.brand .mark'), brandLink=pageMark.closest('a');
+  const raceMap=by('race-map'), raceView=by('race-view'), player=by('race-player'), seek=by('race-progress'), position=by('race-position');
+  const play=by('race-play'), prev=by('race-prev'), next=by('race-next'), reset=by('race-reset');
+  const replay=by('intro-replay'), dialog=by('show-intro'), closeButton=by('intro-close');
+  const raceSummary=by('race-result'), introSummary=by('intro-summary'), announcement=by('race-announcement');
+  const algorithms=['bfs','astar'];
+  const labels={bfs:'BFS',astar:'A*'};
+  const tracks=Object.fromEntries(['race','intro'].map(panel=>[panel,Object.fromEntries(algorithms.map(key=>{
+    const canvas=by(panel+'-'+key+'-map');
+    return [key,{canvas,ctx:canvas.getContext('2d'),label:by(panel+'-'+key+'-data'),base:null}];
+  }))]));
+  const max=f=>Math.max(f.bfs.exp.length,f.astar.exp.length);
+  const reached=(r,step)=>step>=r.exp.length;
+  const count=(r,step)=>Math.min(r.exp.length,step);
+  let race=fixtures.courtyard, step=motion.matches?max(race):0, raf=0, playing=false;
+  let introRaf=0, introStep=0, introSource='', introOpened=false;
+  const duration=3000, revealAt=1800;
+  function animateMark(){
+    if(motion.matches)return;
+    pageMark.classList.remove('motion-on');
+    pageMark.getBoundingClientRect();
+    pageMark.classList.add('motion-on');
+  }
+  brandLink.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')animateMark()});
+  brandLink.addEventListener('focus',animateMark);
+  pageMark.querySelector('.mark-route').addEventListener('animationend',()=>pageMark.classList.remove('motion-on'));
+  function makeBase(track,map,theme){
+    const style=getComputedStyle(document.documentElement), color=name=>style.getPropertyValue(name).trim();
+    const width=track.canvas.width, tile=width/map.n;
+    const result={map,theme,fill:{bfs:color('--race-bfs-fill'),astar:color('--race-astar-fill')},accent:{bfs:color('--race-bfs'),astar:color('--race-astar')}, route:color('--route'),endpoint:color('--stop'),ink:color('--ink'),canvas:document.createElement('canvas')};
+    result.canvas.width=result.canvas.height=width;
+    const ctx=result.canvas.getContext('2d');
+    ctx.fillStyle=color('--cell');ctx.fillRect(0,0,width,width);
+    for(let y=0;y<map.n;y++)for(let x=0;x<map.n;x++){
+      if(map.rows[y][x]!=='#')continue;
+      const left=x*tile,top=y*tile;
+      ctx.fillStyle=color('--wall-a');ctx.fillRect(left,top,tile,tile);
+      ctx.strokeStyle=color('--wall-line');ctx.lineWidth=.9;
+      ctx.beginPath();ctx.moveTo(left+2,top+tile-2);ctx.lineTo(left+tile-2,top+2);ctx.stroke();
+    }
+    ctx.strokeStyle=color('--race-grid');ctx.lineWidth=.75;ctx.beginPath();
+    for(let i=1;i<map.n;i++){
+      const n=i*tile;ctx.moveTo(n,0);ctx.lineTo(n,width);ctx.moveTo(0,n);ctx.lineTo(width,n);
+    }
+    ctx.stroke();return result;
+  }
+  function draw(track,key,map,k){
+    const ctx=track.ctx;if(!ctx)return;
+    const canvas=track.canvas, width=canvas.width, tile=width/map.n;
+    const theme=document.documentElement.dataset.theme||'light';
+    const base=track.base?.map===map&&track.base.theme===theme?track.base:(track.base=makeBase(track,map,theme));
+    const co=id=>[(id%map.n)*tile,Math.floor(id/map.n)*tile];
+    const data=map[key], expanded=count(data,k), done=reached(data,k);
+    ctx.clearRect(0,0,width,width);ctx.drawImage(base.canvas,0,0);
+    ctx.fillStyle=base.fill[key];
+    for(let i=0;i<expanded;i++){
+      const [x,y]=co(data.exp[i]); ctx.fillRect(x+1,y+1,tile-2,tile-2);
+    }
+    if(done){
+      ctx.beginPath();ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=tile*.26;ctx.strokeStyle=base.route;
+      data.path.forEach((id,i)=>{const [x,y]=co(id);ctx[i?'lineTo':'moveTo'](x+tile/2,y+tile/2)});
+      ctx.stroke();
+    }else if(expanded){
+      const [x,y]=co(data.exp[expanded-1]);ctx.fillStyle=base.accent[key];
+      ctx.beginPath();ctx.arc(x+tile/2,y+tile/2,tile*.16,0,Math.PI*2);ctx.fill();
+    }
+    ctx.font='bold '+Math.round(tile*.62)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const [id,text] of [[map.s,'S'],[map.g,'G']]){
+      const [x,y]=co(id);ctx.fillStyle=base.endpoint;ctx.fillRect(x+1,y+1,tile-2,tile-2);
+      ctx.fillStyle=base.ink;ctx.fillText(text,x+tile/2,y+tile/2+.4);
+    }
+  }
+  const summary=map=>{
+    const b=map.bfs.exp.length,a=map.astar.exp.length,length=map.bfs.path.length-1;
+    return b===a?'展开格数并列：双方都是 '+b+' 格，最短路线都是 '+length+' 步。':'BFS 展开 '+b+' 格，A* 展开 '+a+' 格；最短路线同为 '+length+' 步。';
+  };
+  function panelMessage(text){ if(raceSummary.textContent!==text)raceSummary.textContent=text; }
+  function updateRace(notify=false){
+    const end=max(race), done=step===end;
+    for(const key of algorithms){
+      const r=race[key], expanded=count(r,step), finished=reached(r,step), t=tracks.race[key];
+      t.label.textContent=expanded+' 格 · '+(finished?'到达 / '+(r.path.length-1)+' 步':step?'搜索中':'待开始');
+      t.canvas.setAttribute('aria-label',labels[key]+'：20 乘 20，已展开 '+expanded+' 格'+(finished?'，路线 '+(r.path.length-1)+' 步':'，尚未到达终点'));
+      draw(t,key,race,step);
+    }
+    by('race-live').textContent='BFS '+count(race.bfs,step)+' 格 / A* '+count(race.astar,step)+' 格';
+    seek.max=String(end);seek.value=String(step);
+    seek.setAttribute('aria-valuetext','第 '+step+' 轮，共 '+end+' 轮');
+    position.value=step+' / '+end;
+    play.textContent=motion.matches?'看最终结果':playing?'暂停对照':done?'再播一次':'播放对照';
+    play.disabled=motion.matches&&done;
+    prev.disabled=!step;next.disabled=done;reset.disabled=!step&&!playing;
+    const text=done?summary(race):step===0?'两种算法从相同起点出发，看看这一张图需要各展开多少格。':reached(race.astar,step)||reached(race.bfs,step)?'先到的一边已冻结；另一边仍在按相同的展开轮次搜索。':'同一展开刻度。图里的着色表示算法检查过的区域，不是人走过的路线。';
+    panelMessage(text);
+    if(notify)announcement.textContent=done?text:'第 '+step+' 轮。BFS 展开 '+count(race.bfs,step)+' 格，A* 展开 '+count(race.astar,step)+' 格。';
+  }
+  function stopRace(){ if(raf)cancelAnimationFrame(raf);raf=0;playing=false; }
+  function goTo(k){stopRace();step=Math.max(0,Math.min(max(race),k));updateRace(true)}
+  function playRace(){
+    if(motion.matches){goTo(max(race));return;}
+    if(playing){stopRace();updateRace();return;}
+    const end=max(race), ms=Math.max(1400,end*16);if(step===end)step=0;
+    const from=step,t0=performance.now();playing=true;updateRace();
+    const tick=time=>{
+      const k=Math.min(end,from+Math.max(0,Math.floor((time-t0)*end/ms)));
+      if(k!==step){step=k;if(k===end){stopRace();updateRace(true);return;}updateRace();}
+      raf=requestAnimationFrame(tick);
+    };
+    raf=requestAnimationFrame(tick);
+  }
+  function drawIntro(k){
+    const map=fixtures.courtyard;introStep=k;
+    for(const key of algorithms){
+      const r=map[key], t=tracks.intro[key];t.label.textContent=count(r,k)+' 格';draw(t,key,map,k);
+    }
+    const text=k===max(map)?summary(map):'用同一刻度，比较两种算法已经展开多少格。';
+    if(introSummary.textContent!==text)introSummary.textContent=text;
+  }
+  function stopIntro(){if(introRaf)cancelAnimationFrame(introRaf);introRaf=0;}
+  function openIntro(source){
+    if(typeof dialog.showModal!=='function'||dialog.open)return;
+    if(source==='auto'&&(introOpened||location.hash||motion.matches||document.hidden)){animateMark();return;}
+    stopRace();updateRace();introOpened=true;introSource=source;
+    closeButton.textContent=motion.matches?'返回页面':'跳过开场';
+    dialog.showModal();closeButton.focus({preventScroll:true});
+    const end=max(fixtures.courtyard);
+    if(motion.matches){drawIntro(end);return;}
+    drawIntro(0);const t0=performance.now();
+    const tick=time=>{
+      const delta=Math.max(0,time-t0), k=Math.min(end,Math.floor(delta*end/revealAt));
+      if(k!==introStep)drawIntro(k);
+      if(delta>=duration){introRaf=0;dialog.close();return;}
+      introRaf=requestAnimationFrame(tick);
+    };
+    introRaf=requestAnimationFrame(tick);
+  }
+  raceMap.disabled=false;by('race-view-field').hidden=false;player.hidden=false;replay.hidden=false;
+  raceView.addEventListener('change',()=>{by('race-boards').dataset.view=raceView.value});
+  raceMap.addEventListener('change',()=>{race=fixtures[raceMap.value]||fixtures.courtyard;goTo(motion.matches?max(race):0)});
+  play.addEventListener('click',playRace);
+  prev.addEventListener('click',()=>goTo(step-1));next.addEventListener('click',()=>goTo(step+1));reset.addEventListener('click',()=>goTo(0));
+  seek.addEventListener('input',()=>goTo(Number(seek.value)));
+  replay.addEventListener('click',()=>openIntro('manual'));
+  closeButton.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{
+    stopIntro();const returnTo=introSource==='manual'?replay:document.querySelector('.nav-feature');introSource='';
+    returnTo.focus({preventScroll:true});animateMark();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stopRace();updateRace();}});
+  by('theme-toggle').addEventListener('click',()=>{updateRace();if(dialog.open)drawIntro(introStep);});
+  motion.addEventListener('change',()=>{
+    stopRace();pageMark.classList.remove('motion-on');updateRace();
+    if(motion.matches&&dialog.open){
+      stopIntro();
+      if(introSource==='auto')dialog.close();else{closeButton.textContent='返回页面';drawIntro(max(fixtures.courtyard));}
+    }
+  });
+  updateRace();
+  if(location.hash||motion.matches||typeof dialog.showModal!=='function')animateMark();
+  else requestAnimationFrame(()=>openIntro('auto'));
 })();
 </script>
 </body>
