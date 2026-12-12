@@ -1737,6 +1737,74 @@ body:not(.light-theme) #nx-home{--nx-ink:#edf9f4;--nx-brand:#96ebcd;--nx-brand-h
 #nx-home .nx-cell.cand:not(button){cursor:default}
 #nx-home .nx-cell:focus-visible{outline:3px solid #ffe289;outline-offset:2px}
 #nx-home .nx-scrub button:disabled{opacity:.55}
+
+/* 从第一题的真实候选出发：片头网格先展开，再对齐首页地图。 */
+html:has(#nx-opening[open]){overflow:hidden}
+#nx-opening{--film-mint:#9bf2c9;--film-gold:#ffce83;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;border:0;background:transparent;color:#f1fff9;font-family:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;isolation:isolate;box-sizing:border-box;outline:0}
+#nx-opening::backdrop{background:transparent}
+#nx-opening[open]{display:grid;place-items:center}
+#nx-opening *{box-sizing:border-box}
+.nx-film-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 26% 52%,#22584c 0,transparent 53%),linear-gradient(123deg,#0a2c27,#061e1d 86%);overflow:hidden;z-index:-1}
+.nx-film-bg:before{content:'';position:absolute;inset:0;background:radial-gradient(#abffe735 .85px,transparent 1.2px) 50% 50%/23px 23px;mask-image:linear-gradient(90deg,black 10%,transparent 72%)}
+.nx-film-bg svg{position:absolute;width:100%;height:100%;opacity:.4}
+.nx-film-edge{position:absolute;inset:clamp(20px,5vh,65px) 5.3vw auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nx-film-logo{display:inline-flex;gap:10px;align-items:center;color:#ecfff5;font:750 22px/1.2 system-ui,sans-serif;letter-spacing:-.04em}
+.nx-film-logo svg{width:35px;height:35px;color:var(--film-mint)}.nx-film-logo sup{font-size:13px;color:var(--film-mint);letter-spacing:.01em}
+#nx-opening button{border:1px solid #95c3b580;border-radius:100px;background:#0a2926bb;color:#ecfaf4;min-height:42px;display:flex;align-items:center;gap:13px;padding:8px 17px;cursor:pointer;font-size:14px}
+#nx-opening button:hover{background:#205449}#nx-opening button:focus-visible{outline:3px solid var(--film-gold);outline-offset:4px}
+#nx-opening kbd{font:12px Consolas,monospace;color:#c7e7e0;border:1px solid #b5efdd55;border-radius:5px;padding:2px 5px}
+.nx-film-stage{display:grid;grid-template-columns:auto 1fr;gap:clamp(65px,10vw,203px);width:max-content;max-width:94vw;align-items:center;perspective:1200px}
+.nx-film-map{--size:min(33vw,55vh,530px);display:grid;position:relative;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);width:var(--size);height:var(--size);transform-origin:0 0;isolation:isolate}
+.nx-film-map:before{content:'';position:absolute;inset:-4%;border:1px solid #9aeec537;background:#0e342ecd;box-shadow:0 0 0 6px #ffffff04,0 24px 86px #00151088;border-radius:7%}
+.nx-film-cell{position:relative;margin:3.2%;border-radius:15%;display:grid;place-items:center;border:1px solid #54897699;background:linear-gradient(145deg,#2b574b,#1d433b);font:750 clamp(16px,2.1vw,36px)/1 Consolas,monospace;box-shadow:inset 0 1px 0 #ccffed19,0 4px 0 #092e2a}
+.nx-film-cell.wall{border-color:#36594f;background:repeating-linear-gradient(135deg,#102d29 0,#102d29 6px,#1b3e37 6px,#1b3e37 12px);box-shadow:inset 0 4px 7px #00161388}
+.nx-film-cell.seen{background:#3c7c65;border-color:#80c8af}
+.nx-film-cell.start,.nx-film-cell.goal,.nx-film-cell.choice{z-index:3;background:var(--film-mint);color:#0e3729;box-shadow:0 0 29px #82f2c338,0 4px 0 #4b9074}
+.nx-film-cell.start:after{content:"";position:absolute;left:calc(50% - 3px);top:82%;border-radius:3px;width:6px;height:46%;background:#69dbab;box-shadow:0 0 9px #44bd94;transform-origin:top}
+.nx-film-cell.goal{background:var(--film-gold);color:#543014;box-shadow:0 0 30px #ffc85722,0 4px 0 #926738}
+.nx-film-cell.choice{background:#ecf5ff;color:#194579;border-color:#9bcaff;box-shadow:0 0 26px #75b7ff4a,0 4px 0 #5584ad}
+.nx-film-cell.choice:after{content:'';position:absolute;inset:-5px;border:1px solid #abd4ff;border-radius:20%;opacity:0}
+.nx-film-path{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:var(--film-mint);filter:drop-shadow(0 0 6px #98ffd2);pointer-events:none}
+.nx-film-path polyline{stroke-dasharray:1;stroke-dashoffset:0}
+.nx-film-copy{position:relative;width:min(39vw,630px)}
+.nx-film-copy small{display:flex;align-items:center;gap:13px;color:var(--film-mint);font:650 clamp(14px,1.2vw,20px)/1.5 "Microsoft YaHei UI",sans-serif;letter-spacing:.2em}
+.nx-film-copy small:before{content:'';width:36px;height:2px;background:currentColor}
+#nx-opening h2{font-size:clamp(55px,7.65vw,146px);font-weight:850;line-height:1.16;letter-spacing:.018em;margin:.17em 0 .23em;color:#f2fff8;white-space:nowrap}
+#nx-opening h2 em{font-style:normal;color:var(--film-gold)}
+#nx-opening p{margin:0;color:#c4ded3;font-size:clamp(17px,1.65vw,30px);line-height:1.7;letter-spacing:.015em}
+#nx-opening p b{color:#f5fffa}
+.nx-film-footer{position:absolute;inset:auto 5.3vw clamp(22px,5vh,62px);display:flex;align-items:center;gap:22px;color:#badbce;font:14px/1.6 'Microsoft YaHei',sans-serif;letter-spacing:.06em}
+.nx-film-footer>span{display:flex;align-items:center;gap:10px;white-space:nowrap}.nx-film-footer b{font:700 15px Consolas,monospace;color:var(--film-mint)}.nx-film-footer b:last-child{color:var(--film-gold)}
+.nx-film-footer i{position:relative;flex:1;height:2px;background:#9ad2c12e;border-radius:2px;overflow:hidden}
+.nx-film-footer i:before{content:'';display:block;height:100%;transform-origin:left;background:linear-gradient(90deg,#88e5bf,var(--film-gold))}
+@media(prefers-reduced-motion:no-preference){
+ #nx-opening[open] .nx-film-cell{animation:nx-build .5s cubic-bezier(.2,.76,.28,1) var(--delay) backwards}
+ #nx-opening[open] .nx-film-cell.seen{animation:nx-build .5s ease-out var(--delay) backwards,nx-scan .43s ease-out var(--scan) backwards}
+ #nx-opening[open] .nx-film-cell.start:after{animation:nx-join .32s 1.5s backwards}
+ #nx-opening[open] .nx-film-cell.choice{animation:nx-arrive .5s cubic-bezier(.22,.8,.38,1.4) 1.76s backwards}
+ #nx-opening[open] .nx-film-cell.choice:after{animation:nx-ring .95s ease-out 2.05s}
+ #nx-opening[open] .nx-film-path polyline{animation:nx-branch 1s ease-in-out .82s backwards}
+ #nx-opening[open] .nx-film-copy>*{animation:nx-rise .55s ease-out .15s backwards}
+ #nx-opening[open] .nx-film-copy h2{animation-delay:.32s}
+ #nx-opening[open] .nx-film-copy p{animation-delay:1.22s}
+ #nx-opening[open] .nx-film-footer i:before{animation:nx-clock 3.8s linear both}
+ #nx-opening[open] .nx-film-bg svg{animation:nx-contour 4s ease-out both}
+ #nx-opening[open] .nx-film-map{animation:nx-tilt 1.85s cubic-bezier(.15,.78,.28,1) backwards}
+ #nx-opening[open].exit :is(.nx-film-bg,.nx-film-edge,.nx-film-copy,.nx-film-footer){transition:opacity .44s ease;opacity:0}
+ #nx-opening[open].exit .nx-film-map{transition:transform .5s cubic-bezier(.34,.04,.22,1),opacity .18s .34s;opacity:0;transform:var(--dock,scale(.98))}
+ #nx-opening[open].exit .nx-film-map:before,#nx-opening[open].exit .nx-film-path{transition:opacity .23s;opacity:0}
+}
+@keyframes nx-tilt{from{transform:translate3d(2%,4%,0) rotateX(18deg) rotateZ(-7deg) scale(.94)}}
+@keyframes nx-contour{from{transform:translateX(-3%) scale(1.08);opacity:.15}}
+@keyframes nx-join{from{transform:scaleY(0)}}
+@keyframes nx-clock{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes nx-scan{0%{background:#21483e}45%{background:#a9fadc;box-shadow:0 0 32px #90ffe5}}
+@keyframes nx-build{from{transform:translateY(22px) scale(.86);opacity:0}}
+@keyframes nx-arrive{from{transform:scale(.72);opacity:.08;color:transparent;background:#21483e}}
+@keyframes nx-ring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.44)}}
+@keyframes nx-branch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nx-rise{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:760px) and (orientation:portrait){.nx-film-stage{display:flex;flex-direction:column;gap:5vh}.nx-film-map{--size:min(54vw,33vh)}.nx-film-copy{width:90vw;text-align:center}.nx-film-copy small{justify-content:center}.nx-film-copy small:before{display:none}#nx-opening h2{font-size:min(14vw,8vh)}#nx-opening p{font-size:16px}.nx-film-footer{font-size:12px;gap:10px}.nx-film-logo{font-size:17px}#nx-opening kbd{display:none}}
 </style>
 <!-- E037:STYLE:END -->
 </head>
@@ -2342,7 +2410,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     <h1 id="nx-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24H16V8H27" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="5" cy="24" r="4" fill="currentColor"/><circle cx="27" cy="8" r="4" fill="#df8e29"/></svg>一格之差 <span>A* 路径实验室</span></h1>
     <nav class="nx-band-nav" aria-label="快速体验">
       ${quiet('shortcut','双门实验')}${quiet('race','20 × 20 竞速')}
-      <button type="button" class="nx-link" data-nx="intro-replay">播放开场</button>
+      <button type="button" class="nx-link" data-nx="intro-replay">重播开场</button>
       <button type="button" class="nx-link" data-nx="course">完整课程 ↓</button>
     </nav>
   </div>
@@ -2692,7 +2760,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       case 'goto':location.hash=d.hash;break;
       case 'race':scrollTo(race);race.querySelector('h2').focus({preventScroll:true});break;
       case 'course':{const h=root.querySelector('#view-home .intro');if(h){scrollTo(h);h.querySelector('h1')?.setAttribute('tabindex','-1');h.querySelector('h1')?.focus({preventScroll:true});}break;}
-      case 'intro-replay':openIntro(b);break;
+      case 'intro-replay':startFilm(b);break;
     }
   });
   home.addEventListener('dragstart', e => { if (e.target.id === 'nx-gate' && st.gateReady && !st.gateOpen) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'pathlab-gate'); } });
@@ -2719,7 +2787,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     </div>
     <p class="nx-show-legend"><span><i class="nx-key nx-key-stop">S</i>起点</span><span><i class="nx-key nx-key-stop">G</i>终点</span><span><i class="nx-key nx-key-wall"></i>墙</span><span><i class="nx-swatch bfs"></i>BFS 已展开（蓝）</span><span><i class="nx-swatch astar"></i>A* 已展开（琥珀）</span><span><i class="nx-swatch line"></i>最终路线（到达后显示）</span></p>
     <div class="nx-player">
-      <div class="nx-actions"><button type="button" class="nx-primary" id="nx-race-play">播放对照</button><button type="button" class="nx-ghost" id="nx-race-prev">上一步</button><button type="button" class="nx-ghost" id="nx-race-next">下一步</button><button type="button" class="nx-ghost" id="nx-race-reset">重置</button></div>
+      <div class="nx-actions"><button type="button" class="nx-primary" id="nx-race-play">播放对照</button><button type="button" class="nx-ghost" id="nx-race-prev">上一步</button><button type="button" class="nx-ghost" id="nx-race-next">下一步</button><button type="button" class="nx-ghost" id="nx-race-reset">重置</button><button type="button" class="nx-ghost" id="nx-preview">3 秒速览</button></div>
       <label class="nx-seek">共同刻度 · 展开轮次 <output id="nx-race-pos"></output><input type="range" id="nx-race-seek" min="0" value="0"></label>
     </div>
     <p class="nx-result" id="nx-race-result"></p>
@@ -2727,7 +2795,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     <p class="nx-fine">由页面内引擎实时生成展开事件：终点被选中时停止，终点不计入展开；先到的一边冻结。展开更少不代表路线更短，也不等于运行更快。</p>
   </div>`;
   const intro = el('dialog', { id: 'nx-intro', class: 'nx-scope nx-intro', 'aria-labelledby': 'nx-intro-title' });
-  intro.innerHTML = `<div class="nx-intro-head"><p class="nx-over">PATHLAB AI · 开场</p><button type="button" class="nx-ghost" id="nx-intro-close">跳过开场</button></div>
+  intro.innerHTML = `<div class="nx-intro-head"><p class="nx-over">PATHLAB AI · 竞速速览</p><button type="button" class="nx-ghost" id="nx-intro-close">关闭速览</button></div>
   <h2 id="nx-intro-title">同一张地图，谁查的格子更少？</h2><p class="nx-fine">两边搜索同一张地图。这里看展开格数，不比较真实运行时间。</p>
   <div class="nx-tracks nx-intro-tracks"><figure class="nx-track bfs"><figcaption>BFS <span class="nx-track-data" id="nx-intro-bfs-data"></span></figcaption><canvas id="nx-intro-bfs" width="320" height="320" aria-hidden="true"></canvas></figure><figure class="nx-track astar"><figcaption>A* <span class="nx-track-data" id="nx-intro-astar-data"></span></figcaption><canvas id="nx-intro-astar" width="320" height="320" aria-hidden="true"></canvas></figure></div>
   <p class="nx-result" id="nx-intro-summary"></p>`;
@@ -2812,8 +2880,8 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   function stopIntro() { if (introRaf) cancelAnimationFrame(introRaf); introRaf = 0; }
   function openIntro(opener) {
     if (typeof intro.showModal !== 'function' || intro.open) return;
-    introOpener = opener || null; stopRace();
-    I('nx-intro-close').textContent = motion.matches ? '返回页面' : '跳过开场';
+    introOpener = opener || null; stopRace(); updateRace();
+    I('nx-intro-close').textContent = motion.matches ? '返回页面' : '关闭速览';
     intro.showModal(); I('nx-intro-close').focus({ preventScroll: true });
     const end = maxStep(races.courtyard);
     if (motion.matches) return drawIntro(end);
@@ -2821,6 +2889,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     const tick = time => { const dt = Math.max(0, time - t0), k = Math.min(end, Math.floor(dt * end / 1800)); if (k !== introStep) drawIntro(k); if (dt >= 3000) { introRaf = 0; intro.close(); return; } introRaf = requestAnimationFrame(tick); };
     introRaf = requestAnimationFrame(tick);
   }
+  R('nx-preview').addEventListener('click',e=>openIntro(e.currentTarget));
   I('nx-intro-close').addEventListener('click', () => intro.close());
   intro.addEventListener('close', () => {
     stopIntro();
@@ -2828,6 +2897,55 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     if (back && back.isConnected) back.focus({ preventScroll: true });
     introOpener = null; animateMark();
   });
+
+
+  /* Short, skippable lesson opening. No storage; no winner, costs or answer in this scene. */
+  const film = el('dialog', { id:'nx-opening', 'aria-labelledby':'nx-film-title', 'aria-describedby':'nx-film-question' });
+  const firstMap=cases.main;
+  const mountains = Array.from({length:15},(_,i)=>`<path transform="translate(${i*16} ${i*13})" d="M-260 540C-10 440 -170 740 110 734S340 520 578 747S880 711 1184 730S1304 419 1640 455"/>`).join('');
+  const scene=firstMap.rows.flatMap((row,y)=>[...row].map((ch,x)=>{
+    const pos=[x,y], cand=firstMap.c.find(c=>same(c.xy,pos));
+    const order=firstMap.seen.findIndex(v=>same(pos,v));
+    const role=cand?'choice':same(pos,firstMap.s)?'start':same(pos,firstMap.g)?'goal':ch==='#'?'wall':order>=0?'seen':'';
+    const name=cand?.id || (role==='start'?'S':role==='goal'?'G':'');
+    return `<span class="nx-film-cell ${role}" style="--delay:${(4-x+y)*49}ms;--scan:${820+order*220}ms">${name}</span>`;
+  })).join('');
+  film.innerHTML=`<div class="nx-film-bg" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#549d84" stroke-width="1"><g>${mountains}</g><g transform="translate(1440 900) rotate(180)">${mountains}</g></svg></div>
+    <div class="nx-film-edge"><span class="nx-film-logo">${$('#nx-title svg').outerHTML}<span>PathLab <sup>AI</sup></span></span><button id="nx-film-skip" type="button" autofocus>跳过开场 <kbd>Esc</kbd></button></div>
+    <div class="nx-film-stage"><div class="nx-film-map" aria-hidden="true">${scene}<svg class="nx-film-path" viewBox="0 0 500 500">${firstMap.c.map(q=>lineFor(firstMap.routes[q.id],'branch').replace('<polyline ','<polyline pathLength="1" ')).join('')}</svg></div>
+      <div class="nx-film-copy"><small>A* 路径实验室</small><h2 id="nx-film-title">一格<em>之差</em></h2><p id="nx-film-question">同一个终点，两种选择。<br><b>下一格，先查 A 还是 B？</b></p></div></div>
+    <div class="nx-film-footer" aria-hidden="true"><span><b>S</b> 起点　<b>G</b> 终点</span><i></i><span>校园配送 · 01</span></div>`;
+  const filmSkip=film.querySelector('#nx-film-skip'), filmMap=film.querySelector('.nx-film-map');
+  let openingTimer=0, opener=null;
+  function closeFilm(){
+    clearTimeout(openingTimer);
+    if(!film.open)return;
+    film.close();film.classList.remove('exit');
+    const back=opener || $('#nx-stage-title');opener=null;
+    if(back?.isConnected)back.focus({preventScroll:true});
+    animateMark();
+  }
+  function startFilm(from){
+    if(film.open||typeof film.showModal!=='function'||document.querySelector('dialog[open]'))return;
+    if(!from && (motion.matches||document.hidden||!home.isConnected))return;
+    stopRace();updateRace();opener=from||null;
+    filmMap.style.removeProperty('--dock');
+    filmSkip.innerHTML=motion.matches?'返回练习':'跳过开场 <kbd>Esc</kbd>';
+    film.showModal();filmSkip.focus({preventScroll:true});
+    if(motion.matches)return;
+    openingTimer=setTimeout(()=>{
+      const fromRect=filmMap.getBoundingClientRect(), dest=board.getBoundingClientRect();
+      if(st.stage===0 && !st.pick && dest.width && dest.top>=0 && dest.bottom<=innerHeight){
+        filmMap.style.setProperty('--dock',`translate(${dest.left-fromRect.left}px,${dest.top-fromRect.top}px) scale(${dest.width/fromRect.width})`);
+      }
+      film.classList.add('exit'); openingTimer=setTimeout(closeFilm,530);
+    },3270);
+  }
+  filmSkip.addEventListener('click',closeFilm);
+  film.addEventListener('cancel',e=>{e.preventDefault();closeFilm()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)closeFilm()});
+  motion.addEventListener('change',()=>{if(motion.matches)closeFilm()});
+  window.addEventListener('hashchange',closeFilm);
 
   /* ---------- animated logo (UI-02): one 1.1 s pass, never loops ---------- */
   function animateMark() {
@@ -2862,9 +2980,13 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   motion.addEventListener('change', () => { stopRace(); updateRace(); if (motion.matches && intro.open) { stopIntro(); drawIntro(maxStep(races.courtyard)); I('nx-intro-close').textContent = '返回页面'; } });
   window.addEventListener('hashchange', () => { if (playing) { stopRace(); updateRace(); } });
 
-  document.body.append(intro);
+  document.body.append(intro,film);
   attach(); render(); updateRace();
-  animateMark();
+  if(!location.hash || location.hash==='#home'){
+    // Wait for the original React home to be mounted, but never interrupt a later station visit.
+    const launch=()=>{attach(); if(!location.hash||location.hash==='#home')startFilm();};
+    if(home.isConnected) launch(); else requestAnimationFrame(launch);
+  }else animateMark();
 })();
 </script>
 <!-- E037:SCRIPT:END -->

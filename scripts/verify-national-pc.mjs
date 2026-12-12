@@ -65,6 +65,19 @@ try{
     const sameWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     const memory=()=>p.evaluate(()=>JSON.stringify(localStorage));
     await p.goto(pathToFileURL(file).href);await l('#nx-submit').waitFor();await p.waitForTimeout(320);
+    if(width===1440){
+      assert.equal(await p.locator('dialog[open]').count(),0,'no auto motion when reduced');
+    }else{
+      assert.equal(await l('#nx-opening').isVisible(),true,'home must play the introduction');
+      assert.equal(await p.locator('.nx-film-cell.choice').count(),2);
+      assert.deepEqual(await p.locator('.nx-film-cell.choice').allTextContents(),['A','B']);
+      if(width===1366){
+        await l('#nx-opening.exit').waitFor({timeout:4600});
+        assert.match(await l('.nx-film-map').evaluate(e=>e.style.getPropertyValue('--dock')),/translate/);
+        await l('#nx-opening').waitFor({state:'hidden',timeout:1600});
+      }else if(width===1093)await p.keyboard.press('Escape');
+      else await click('#nx-film-skip');
+    }
     assert.equal(await p.locator('dialog[open]').count(),0);await sameWidth();
     const r=await box('#nx-submit');await box('#nx-board');assert.ok(await l('#nx-submit').isDisabled());
     await click('#nx-pick-A');await choose('reason','sum');await box('#nx-submit');
@@ -109,12 +122,21 @@ try{
     await act('race');await p.waitForTimeout(800);await box('#nx-race-play');await sameWidth();
     await p.selectOption('#nx-race-guess','astar');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*299.*70.*23/);
     await p.selectOption('#nx-race-map','corridor');await p.selectOption('#nx-race-guess','tie');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*并列.*23/);
-    await act('intro-replay');await l('#nx-intro[open]').waitFor();await click('#nx-intro-close');
+    await click('#nx-preview');await l('#nx-intro[open]').waitFor();await click('#nx-intro-close');
+    await act('intro-replay');await l('#nx-opening[open]').waitFor();
+    if(width===1440)assert.equal(await text('#nx-film-skip'),'返回练习');
+    await click('#nx-film-skip');assert.equal(await p.evaluate(()=>document.activeElement.dataset.nx),'intro-replay');
+    assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
     await click('#pl-theme-toggle');assert.ok(await p.evaluate(()=>!document.body.classList.contains('light-theme')));
     for(const id of ['intro','life','pictures','video','primer','game','lab','playground','home']){
       await click(`.station-nav a[href="#${id}"]`);await l('#view-'+id).waitFor();
     }
     await l('.nx-summary').waitFor();assert.equal(await p.locator('#nx-home').count(),1);
+    assert.equal(await p.locator('dialog[open]').count(),0,'returning home should not start another intro');
+    if(width===1366){
+      await p.goto(pathToFileURL(file).href+'#video');await p.reload();await l('#view-video').waitFor();
+      assert.equal(await p.locator('dialog[open]').count(),0,'direct station links must not be interrupted');
+    }
     assert.deepEqual(errors,[]);await p.close();console.log(`PASS: ${width} interaction, doors, quizzes, isolation, race and eight stations`);
   }
   console.log('Edge '+browser.version());
