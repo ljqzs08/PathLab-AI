@@ -1840,6 +1840,85 @@ html:has(#nx-opening[open]){overflow:hidden}
 #route-title{scroll-margin-top:12px}
 @media(max-width:1200px){#nx-home .nx-band-nav{gap:6px}#nx-home .nx-band-nav button{padding-inline:7px;font-size:13px}}
 @media(max-width:650px){#nx-hunt-board{width:min(100%,310px)}.nx-hunt-stats>div{padding:8px}.nx-hunt-stats strong{font-size:15px}#nx-home .nx-studio-bar{padding-inline:13px}}
+
+/* Shared course rhythm. Keep the map, next action and feedback in the same reading area. */
+body.light-theme{--pc-paper:#fff;--pc-ink:#11352e;--pc-soft:#e6f3ed;--pc-rule:#cdded6;--pc-focus:#105e4e;--pc-label:#415e55;--pc-accent:#1455ae;--pc-blue:#e6efff}
+body:not(.light-theme){--pc-paper:#172b28;--pc-ink:#f2fcf7;--pc-soft:#203e36;--pc-rule:#3c6155;--pc-focus:#a0efd1;--pc-label:#c0d9ce;--pc-accent:#b1d0ff;--pc-blue:#233957}
+#pathlab-root .station-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'kicker guide' 'title guide' 'desc guide';column-gap:24px;align-items:center;padding:23px 0 19px;position:relative}
+#pathlab-root .station-head .eyebrow{grid-area:kicker;color:var(--pc-focus);letter-spacing:.08em;font:700 12px/1.45 'Microsoft YaHei',sans-serif}
+#pathlab-root .station-head h1{grid-area:title;color:var(--pc-ink);font-size:clamp(24px,2.12vw,34px);margin:4px 0;line-height:1.3}
+#pathlab-root .station-head p:not(.eyebrow){grid-area:desc;color:var(--pc-label);font-size:14px;line-height:1.65;max-width:52em;margin:2px 0 0}
+.nx-guide{grid-area:guide;display:flex;gap:15px;align-items:center;align-self:center;flex-wrap:wrap;justify-content:flex-end;max-width:360px}
+.nx-guide>span{font-weight:600;font-size:13px;color:var(--pc-label)}
+#pathlab-root .nx-tool,.nx-topic-link{border:1px solid var(--pc-rule);border-radius:9px;background:var(--pc-paper);color:var(--pc-focus);padding:8px 13px;cursor:pointer;line-height:1.45;font:600 13px/1.45 'Microsoft YaHei UI',system-ui,sans-serif;min-height:36px}
+#pathlab-root .nx-guide button,#pathlab-root .nx-tool:hover,.nx-topic-link:hover{background:var(--pc-soft);border-color:var(--pc-focus)}
+#pathlab-root .nx-tool:focus-visible,.nx-topic-link:focus-visible{outline:3px solid var(--pc-accent);outline-offset:3px}
+#pathlab-root .nx-guide button:hover,#pathlab-root .nx-guide button[aria-pressed=true]{color:var(--pc-paper);background:var(--pc-focus)}
+#pathlab-root .station .journey-card,#pathlab-root .station .route-card,#pathlab-root #astar-primer,#pathlab-root #free-playground,#pathlab-root .station .map-panel,#pathlab-root .station .briefing-panel,#pathlab-root .progress-panel{border-color:var(--pc-rule);box-shadow:0 7px 24px #0c30290a}
+#pathlab-root .station .journey-card,#pathlab-root .station .route-card{background:var(--pc-paper)}
+#pathlab-root .station .route-card{position:relative;padding:20px;gap:9px;transition:transform .16s,border-color .16s,box-shadow .16s}
+#pathlab-root .route .route-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#pathlab-root .route .section-label h2{color:var(--pc-ink);font-size:clamp(20px,1.75vw,28px);font-weight:750;letter-spacing:0}
+#pathlab-root .route-card span:not(.route-number){font-size:13px;line-height:1.65;color:var(--pc-label)}
+#pathlab-root .route-card .route-number{background:var(--pc-soft);color:var(--pc-focus);font:700 15px Consolas,monospace}
+#pathlab-root .route-list li:nth-child(n+5) .route-number{background:var(--pc-blue);color:var(--pc-accent)}
+#pathlab-root .route-card:after{content:'↗';position:absolute;top:17px;right:18px;font-size:20px;color:var(--pc-focus)}
+#pathlab-root .route-card:hover{border-color:var(--pc-focus);box-shadow:0 9px 20px #0c302915;transform:translateY(-2px)}
+#pathlab-root .station .route-card strong{font-size:17px;color:var(--pc-ink)}
+#pathlab-root .route-card small{color:var(--pc-label);font-size:12px}
+#pathlab-root .home-extra{position:relative}#pathlab-root .nx-return{margin-top:12px}
+#pathlab-root .station .naiwa-bubble{box-shadow:0 4px 18px #071b1510}
+#pathlab-root .station .naiwa-figure{max-height:92px;object-fit:contain}
+#pathlab-root .station .naiwa{margin-block:8px 15px;align-items:center}
+#pathlab-root .station .naiwa-line{line-height:1.65}
+#pathlab-root .station .intro-dots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:10px;max-width:760px}
+#pathlab-root .station .intro-dots button{width:100%;height:34px;min-height:34px;padding:2px 0;border-radius:9px;font-weight:650}
+#pathlab-root .station .intro-dots button[aria-current=step],#pathlab-root .station .slide-tabs button[aria-current=step],#pathlab-root .station .primer-chapters button[aria-current=step]{background:var(--pc-soft);color:var(--pc-focus);border-color:var(--pc-focus);box-shadow:inset 0 -2px var(--pc-focus)}
+#pathlab-root .station .intro-step{align-items:start}
+#pathlab-root .station .intro-text .slide-points{margin-block:10px}
+#pathlab-root .station .intro-text .slide-points li{line-height:1.65}
+#pathlab-root .station .intro-map{align-self:center}
+#pathlab-root .station .intro-step .tile-grid{width:min(100%,510px);margin-inline:auto}
+#pathlab-root .station .slide-nav{margin-top:15px}
+#pathlab-root .station .nav-match li{border-color:var(--pc-rule)}
+.nx-odometer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:11px 14px;margin:10px 0;font-size:13px;border-radius:10px;background:var(--pc-soft);color:var(--pc-focus)}
+.nx-odometer>div{width:100%;height:9px;overflow:hidden;display:flex;gap:2px;border-radius:5px}
+.nx-odometer i:first-child{background:#167e63;flex:32}.nx-odometer i+i{flex:51;background:#e8ad54}
+#view-pictures.nx-read-image .slide-text>:is(.slide-label,.slide-points,.sticky-note){display:none}
+#pathlab-root .station .slide .journey-check,#pathlab-root .station .graph-task{border-radius:12px}
+#pathlab-root .station .journey-check:focus-within{outline:2px solid var(--pc-rule);outline-offset:4px}
+.nx-video-bar,.nx-graph-back{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-block:9px}
+.nx-video-bar label{font-size:13px;color:var(--pc-label)}.nx-video-bar select{width:auto;min-width:74px;min-height:34px;padding:5px 7px;border-radius:7px;color:var(--pc-ink);background:var(--pc-paper);border:1px solid var(--pc-rule)}
+#pathlab-root .video-chapters button[aria-current=time]{color:var(--pc-focus);background:var(--pc-soft);border-color:var(--pc-rule);box-shadow:inset 3px 0 var(--pc-focus)}
+#pathlab-root .video-chapters button[aria-current=time] time{color:var(--pc-focus)}
+#pathlab-root .nx-graph-back{float:right;margin:0 0 12px 8px}
+#pathlab-root .graph-layout{clear:both}
+#pathlab-root .primer-test .primer-question:has(input:checked){border-color:var(--pc-rule);border-left:3px solid var(--pc-focus)}
+#pathlab-root .primer-test .primer-question legend{font-size:15px;line-height:1.65}
+#pathlab-root .primer-test .primer-question label:focus-within{outline:2px solid var(--pc-accent);outline-offset:2px}
+#pathlab-root .tile.nx-reachable{box-shadow:inset 0 0 0 2px var(--pc-focus);outline-offset:2px}
+#pathlab-root .tile.nx-reachable:hover{box-shadow:inset 0 0 0 4px var(--pc-focus)}
+#pathlab-root .nx-distance,#pathlab-root .nx-baseline{font-size:14px;line-height:1.68;background:var(--pc-soft);color:var(--pc-focus);padding:11px 14px;border-radius:10px;margin-block:10px}
+#pathlab-root .nx-baseline>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+#pathlab-root .nx-run-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 15px;padding:0}
+#pathlab-root .nx-run-steps li{background:var(--pc-paper);border-radius:6px;line-height:1.5;color:var(--pc-label);text-align:center;font-size:13px;padding:6px 4px;border-bottom:3px solid var(--pc-rule)}
+#pathlab-root .nx-run-steps li[aria-current=step]{background:var(--pc-soft);color:var(--pc-focus);border-color:var(--pc-focus);font-weight:750}
+#pathlab-root #playground-help{font-size:13px;line-height:1.65}
+#pathlab-root #pl-coach .pl-coach-top,#pathlab-root #pl-review-entry{border-color:var(--pc-rule)}
+.nx-topic-link{display:inline-block;margin:0 0 9px}
+#pl-coach .pl-steps{gap:7px}#pl-coach .pl-steps [aria-current=step]{box-shadow:inset 0 -3px var(--pc-focus)}
+#pl-coach .pl-step-meter{height:5px;border-radius:5px;background:var(--pc-rule);overflow:hidden;margin-top:7px}
+#pl-coach .pl-step-meter i{display:block;height:100%;background:var(--pc-focus);transition:width .25s ease}
+.nx-baseline[hidden],.nx-odometer[hidden],.nx-baseline [hidden]{display:none!important}
+@media(min-width:1024px){#pathlab-root #view-home .intro--journey{margin-top:38px;padding-block:24px;border-top:1px solid var(--pc-rule)}#pathlab-root .station-pager{margin-top:24px;border-color:var(--pc-rule)}#pathlab-root .station-head+.naiwa{margin-top:0}}
+@media(max-width:1050px){#pathlab-root .route .route-list{grid-template-columns:repeat(2,minmax(0,1fr))} .nx-guide{max-width:215px;gap:6px}}
+@media(max-width:800px){#pathlab-root .station-head{display:block}#pathlab-root .nx-guide{max-width:none;justify-content:flex-start;margin-top:10px}.nx-graph-back{float:none}}
+@media(max-width:540px){#pathlab-root .route .route-list{grid-template-columns:1fr}#pathlab-root .station .intro-dots{gap:3px}#pathlab-root .station .intro-dots button{font-size:12px;padding:0}}
+@media(prefers-reduced-motion:reduce){#pl-coach .pl-step-meter i,#pathlab-root .route .route-card{transition:none}}
+
+#nx-home:has(#nx-studio:not([hidden])) .nx-band-nav [data-nx=studio]{display:none}
+#pathlab-root .station-head .nx-guide :focus-visible{outline-offset:3px}
+#pathlab-root .station .intro-text .stat-row dd{font-variant-numeric:tabular-nums}
 </style>
 <!-- E037:STYLE:END -->
 </head>
@@ -3109,6 +3188,275 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   root.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('.brand'); if (b && e.pointerType !== 'touch' && !b.contains(e.relatedTarget)) animateMark(); });
   root.addEventListener('focusin', e => { if (e.target.closest && e.target.closest('.brand')) animateMark(); });
 
+
+  /* 八站课程：只使用页面已展示的内容，不读取内部答案或课程存档。 */
+  const guide = {
+    intro:['先看清地图，再学 A*','先找起点和终点，再分清“走过的路”和“检查过的格子”。'],
+    life:['从导航到小镇寻路','把导航里的三个距离分清，再换一个目的地，看看搜索量怎么变。'],
+    pictures:['用四张图讲清一次搜索','看图找线索，再试着用自己的话解释。可以收起讲解，先独立读图。'],
+    video:['从格子走到带权路线图','这次每条边有自己的长度。已走代价要累加边长，不能只数经过了几条边。'],
+    primer:['先测一次，再练最难的一步','先保留未经提示的判断。学完再用同一类题检查，区分偶然答对和真正会算。'],
+    game:['奶娃送奶大冒险','画路线、比总分、设计迷宫。亮边只提示能走的相邻格，不代表它就是最优选择。'],
+    lab:['校园配送任务工作台','先预测，后回放。解释时引用你已经看到的候选、步数或事件。'],
+    playground:['自由实验室','只改一格，再跑一次。用相同的起点和终点，比较最短路和两种算法的搜索量。']
+  };
+  const setCopy=(node,text)=>{if(node && node.textContent!==text)node.textContent=text;};
+  function goToPart(node){
+    if(!node)return;
+    if(!node.matches('button,input,select,textarea,a[href],[tabindex]'))node.tabIndex=-1;
+    node.focus({preventScroll:true});
+    node.scrollIntoView({behavior:motion.matches?'instant':'smooth',block:'center'});
+  }
+  function amendText(scope,selector,changes){
+    for(const item of scope.querySelectorAll(selector)){
+      const iter=document.createTreeWalker(item,NodeFilter.SHOW_TEXT);
+      for(let n=iter.nextNode();n;n=iter.nextNode()){
+        let v=n.data;
+        for(const [a,b] of changes)if(v.includes(a))v=v.replace(a,b);
+        if(n.data!==v)n.data=v;
+      }
+    }
+  }
+  const guideButton=(name,title)=>`<button type="button" class="nx-tool" data-study="${name}">${title}</button>`;
+  let paperHidden=false,compareBase=null;
+  const labActions={
+    briefing:['准备预测','查看任务','.launch-state'],prediction:['等待你的预测','去选候选格','#prediction-panel'],
+    paused:['已暂停','定位回放','.playback-controls'],running:['正在回放','查看地图','.map-panel'],
+    reflection:['到达复盘','查看已揭示结果','.run-summary']
+  };
+
+  // 第 8 页旧结果把 A* 展开数与 BFS 选中数放在了一起。只在回放已完成后重算同口径数据。
+  function alignIntroCounts(view){
+    const page=view.querySelector('[data-testid=intro-step-8]');
+    const stats=page?.querySelector('.stat-row');
+    if(!stats || stats.dataset.checked)return;
+    const grid=page.querySelector('[data-testid=intro-grid]');
+    const width=Number(grid.style.getPropertyValue('--tile-columns'));
+    const pos=kind=>grid.querySelector('.tile--'+kind).dataset.tile.split(',').map(Number);
+    const s=pos('start'), g=pos('goal'), rows=[];
+    for(const cell of grid.querySelectorAll('[data-tile]')){
+      const [x,y]=cell.dataset.tile.split(',').map(Number);
+      if(x===0)rows[y]='';rows[y]+=cell.classList.contains('tile--wall')?'#':'.';
+    }
+    if(!width || rows.some(r=>r.length!==width))return;
+    const astar=runAstar(rows,s,g), bfs=runBfs(rows,s,g);
+    if(!astar.found||!bfs.found||astar.path.length!==bfs.path.length)return;
+    const labels=stats.querySelectorAll('dt'), fields=stats.querySelectorAll('dd');
+    if(fields.length!==3)return;
+    const a=astar.expanded.length,b=bfs.expanded.length;
+    setCopy(labels[1],'A* 展开');setCopy(labels[2],'BFS 展开');
+    // Update individual text nodes only; React still owns the surrounding result and replay controls.
+    fields[1].firstChild.data=String(a);fields[2].firstChild.data=String(b);
+    const message=page.querySelector('p.is-right');
+    if(message?.childNodes.length===5){
+      const words=[`两种方法都走 ${astar.path.length-1} 步。A* 展开 `,String(a),' 格，BFS 展开 ',String(b),' 格。选中终点就停止，不再检查它的邻居，所以两边都不把终点算作展开。'];
+      words.forEach((t,j)=>{message.childNodes[j].data=t;});
+    }
+    stats.dataset.checked='expanded';
+  }
+  function lessonHeader(view,id){
+    const head=view.querySelector('.station-head');
+    if(!head)return;
+    let route=head.querySelector('.nx-guide');
+    if(!route){
+      setCopy(head.querySelector('h1'),guide[id][0]);
+      setCopy(head.querySelector('p:last-child'),guide[id][1]);
+      route=el('div',{class:'nx-guide'},`<span></span>${guideButton('focus','定位练习')}`);head.append(route);
+    }
+    const q=selector=>view.querySelector(selector);
+    let label,action,target;
+    if(id==='intro'){
+      const tab=q('.intro-dots [aria-current=step]'), index=Number(tab?.textContent)||1;
+      label=`第 ${index} / 9 页 · ${index<4?'看图认路':index<6?'观察搜索':index<8?'理解代价':'对比与总结'}`;
+      target=q('.intro-step');action='看本页例题';
+      if(index===8)alignIntroCounts(view);
+      amendText(view,'.intro-text h2,.intro-text p.is-right,.naiwa-line',[
+        ['笨办法——一圈一圈地试','BFS：从起点一圈圈向外找'],['聪明的办法——每个格子问两个问题','A*：给候选格提两个问题'],
+        ['A* 更聪明：','换成 A*：'],['这个办法确实能找到最短路线（8 步），但为此试了','最短路线是 8 步。BFS 一共选中'],
+        ['个格子，几乎把整张地图都试了一遍。','个格子，包括终点。选中终点后就停止，不再展开它。'],
+        ['看 A* 自己走完全程','从搜索顺序到最终路线'],['一格一格地走到 G','依次检查候选格，直到选中 G']]);
+      amendText(view,'.intro-lead', [['，而且算得很快。','。这里每步代价相同；如果路被完全堵住，就没有可行路线。'],['给 A* 一张地图、一个','在这张能走通的地图上，给 A* 一个']]);
+    }else if(id==='life'){
+      const right=view.querySelectorAll('.nav-match .chip.is-right').length;
+      label=`导航配对 ${right} / 3`;action=right===3?'去小镇选终点':'去配对';target=q(right===3?'[data-testid=walker]':'[data-testid=nav-match]');
+      const phone=q('.nav-phone');
+      if(phone){
+        let bar=q('.nx-odometer');if(!bar){bar=el('div',{class:'nx-odometer'},'<div><i></i><i></i></div><span>已行驶 3.2 公里</span><span>预计还剩 5.1 公里</span>');phone.after(bar);}
+        if(bar.hidden!==(right!==3))bar.hidden=right!==3;
+      }
+      amendText(view,'.walker-side .journey-aside,.naiwa-line,[data-testid=nav-match] .journey-tip',[
+        ['目的地越远、路越弯，A* 省下的力气越明显。','同样远的两个目的地，墙的位置会让搜索量不同吗？'],
+        ['这两件事背后，常常就是 A*。','这里用 A* 模拟这种寻路；真实导航还要考虑路况等因素。'],
+        ['A* 每次都挑 f 最小的格子往前走。','A* 从待查清单中挑合计最小的格子检查；检查顺序不是行走路线。'],
+        ['只“动脑筋”处理了','展开了'],['要是一圈圈地瞎试（BFS），得处理','逐层搜索（BFS）展开了']]);
+    }else if(id==='pictures'){
+      const pos=[...view.querySelectorAll('.slide-tabs button')].findIndex(b=>b.hasAttribute('aria-current'))+1;
+      label=`图 ${pos} / 4`;action=paperHidden?'展开讲解':'只看图，先自测';
+      view.classList.toggle('nx-read-image',paperHidden);
+      if(route.querySelector('button').getAttribute('aria-pressed')!==String(paperHidden))route.querySelector('button').setAttribute('aria-pressed',String(paperHidden));
+      amendText(view,'.slide-points', [['的格子往前走。','的格子检查，不是控制角色走一步。']]);
+    }else if(id==='video'){
+      const video=q('video');label='视频与例题可来回切换';action='暂停并试算';target=q('[data-testid=graph-lab]');
+      if(video && !q('.nx-video-bar')){
+        const tools=el('div',{class:'nx-video-bar'},`${guideButton('rewind','回看 10 秒')}<label>播放速度 <select aria-label="视频播放速度">${[.75,1,1.25,1.5].map(v=>`<option value="${v}" ${v===1?'selected':''}>${v}×</option>`).join('')}</select></label>${guideButton('graph','暂停并试算 ↓')}`);
+        video.after(tools);
+        tools.querySelector('select').addEventListener('change',e=>{video.playbackRate=Number(e.target.value);});
+        video.addEventListener('ratechange',()=>{tools.querySelector('select').value=String(video.playbackRate);});
+        const chapters=[...view.querySelectorAll('.video-chapters button')];
+        const marks=chapters.map(b=>{const [m,s]=b.querySelector('time').textContent.split(':').map(Number);return m*60+s;});
+        const follow=()=>{let index=marks.findLastIndex(t=>t<=video.currentTime);for(const [i,btn] of chapters.entries()){
+          if(i===index)btn.setAttribute('aria-current','time');else btn.removeAttribute('aria-current');
+        }};
+        video.addEventListener('timeupdate',follow);follow();
+        const graph=q('[data-testid=graph-lab]');graph?.prepend(el('div',{class:'nx-graph-back'},guideButton('back-video','↑ 回到视频原位')));
+      }
+    }else if(id==='primer'){
+      amendText(view,'.primer-chapters button,.primer-text h3,.primer-text>p,.primer-explain',[
+        ['笨办法：一圈圈试','BFS 逐层查找'],['BFS 一定能找到最短路线，但它','这张图每步代价相同且有路可走，所以 BFS 能找到最短路线。它'],
+        ['不知道终点在哪边','按离起点的步数逐层查找'],['h 小的离终点更近，先选它','h 更小表示估计剩余代价更低，本课先选它'],['更小，离终点更近。','更小，估计剩余步数更少。']]);
+      const questions=[...view.querySelectorAll('.primer-test .primer-question')];
+      const missing=questions.filter(item=>!item.querySelector('input:checked'));
+      if(questions.length){
+        label=`本组已答 ${questions.length-missing.length} / ${questions.length}`;action=missing.length?'定位未答题':'去交卷区';
+        target=missing[0]?.querySelector('input')||q('[data-testid^="primer-finish-"]');
+      }else{
+        label=q('.primer-chapters [aria-current=step]')?.textContent.replace(/^\d+/,'')||'学完再测';action='定位当前练习';target=q('.primer-text');
+      }
+    }else if(id==='game'){
+      const grid=q('[data-testid=draw-grid]'),tip=q('.game-side .game-meta');
+      target=q('.game-stage,.certificate');action='定位当前关卡';label=q('.level-tabs [aria-current=step] strong')?.textContent||'按关卡逐步解锁';
+      if(grid){
+        const atHead=grid.querySelector('.is-head'), clear=!!q('[data-testid=draw-result]');
+        if(atHead){
+          const [x,y]=atHead.dataset.tile.split(',').map(Number);
+          const neighbors=NEI(x,y).map(p=>p.join(','));
+          for(const cell of grid.querySelectorAll('button[data-tile]'))cell.classList.toggle('nx-reachable',!clear && !cell.classList.contains('tile--wall') && neighbors.includes(cell.dataset.tile));
+          const end=grid.querySelector('.tile--goal').dataset.tile.split(',').map(Number);
+          const g=Number(q('[data-testid=draw-steps]').textContent),h=manhattan([x,y],end);
+          if(!q('.nx-distance') && tip)tip.after(el('p',{class:'nx-distance'}));
+          setCopy(q('.nx-distance'),clear?'到达终点。比较自己走的步数和最短步数。':`当前路线已走 ${g} 步，忽略墙还差 ${h} 步。合起来估计 ${g+h} 步。`);
+        }
+      }
+      amendText(view,'.naiwa-line',[['离 G 直线还差','不计墙，横竖走到 G 还差']]);
+    }else if(id==='lab'){
+      const state=q('.mission-content')?.dataset.state;
+      const task=labActions[state] || ['检查已知事实','回到任务','.mission-content'];
+      [label,action]=task;target=q(task[2]);
+      const mission=q('.mission-content');
+      if(mission){
+        let progress=q('.nx-run-steps');
+        if(!progress){progress=el('ol',{class:'nx-run-steps','aria-label':'本关操作阶段'},['读任务','先预测','看回放','用证据解释'].map(t=>`<li>${t}</li>`).join(''));mission.querySelector('.mission-heading')?.after(progress);}
+        const phase={briefing:0,prediction:1,running:2,paused:2,reflection:3}[state];
+        [...progress.children].forEach((li,j)=>{if(j===phase)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+      }
+    }else{
+      const count=view.querySelectorAll('[data-play-cell][data-kind=wall]').length;
+      label=`9 × 7 · ${count} 格墙`;action='定位实验区';target=q('.playground-layout');
+      renderBaseline(view);
+    }
+    setCopy(route.children[0],label);setCopy(route.children[1],action);
+    route.children[1].onclick=()=>{
+      if(id==='pictures'){paperHidden=!paperHidden;lessonHeader(view,id);goToPart(q('.slide'));return;}
+      if(id==='video')q('video')?.pause();
+      if(target)goToPart(target);
+    };
+  }
+
+  // 自由实验只对照已提交、已展示的结果；变图时不预运行，也不推断正确选项。
+  function readDisplayedRun(view){
+    const get=id=>[...view.querySelectorAll(`[data-testid="playground-result-${id}"] dd`)].map(n=>n.textContent.trim());
+    const bfs=get('bfs'), astar=get('astar');if(bfs.length!==3||astar.length!==3)return null;
+    return {map:[...view.querySelectorAll('[data-play-cell]')].map(t=>t.dataset.kind),path:astar[0],bfs:bfs[1],astar:astar[1]};
+  }
+  function renderBaseline(view){
+    const host=view.querySelector('.playground-console');if(!host)return;
+    let panel=host.querySelector('.nx-baseline');
+    if(!panel){panel=el('div',{class:'nx-baseline'},`<p></p><div>${guideButton('pin','固定本轮作对照')}${guideButton('unpin','取消对照')}</div>`);host.append(panel);}
+    const now=readDisplayedRun(view), pin=panel.querySelector('[data-study=pin]');
+    const concealed=!compareBase && !now; if(panel.hidden!==concealed)panel.hidden=concealed;if(pin.hidden!==!now)pin.hidden=!now;
+    const unpin=panel.querySelector('[data-study=unpin]'); if(unpin.hidden!==!compareBase)unpin.hidden=!compareBase;
+    setCopy(pin,compareBase?'改用本轮作对照':'固定本轮作对照');
+    let txt='固定这次结果，再改一格重新预测，可对照路线和展开数。';
+    if(compareBase){
+      const a=compareBase;
+      if(!now)txt=`已固定：路线 ${a.path}${a.path==='不可达'?'':' 步'}，BFS 展开 ${a.bfs} 格，A* 展开 ${a.astar} 格。重新提交后再对照。`;
+      else{
+        const edits=a.map.filter((v,i)=>v!==now.map[i]).length;
+        const endpoints=['start','goal'].every(k=>a.map.indexOf(k)===now.map.indexOf(k));
+        const reason=!endpoints?'起终点有变化，不能只归因于墙':!edits?'地图相同':edits===1?'只改了 1 格墙':`改了 ${edits} 格墙`;
+        txt=`${reason}。对照 → 本轮：路线（步）${a.path} → ${now.path}；BFS 展开 ${a.bfs} → ${now.bfs} 格；A* 展开 ${a.astar} → ${now.astar} 格。`;
+      }
+    }
+    setCopy(panel.querySelector('p'),txt);
+  }
+  root.addEventListener('click',ev=>{
+    const btn=ev.target.closest('[data-study]');if(!btn)return;
+    const view=btn.closest('.station');if(!view)return;
+    const video=view.querySelector('video');
+    switch(btn.dataset.study){
+      case 'rewind':if(video?.readyState)video.currentTime=Math.max(0,video.currentTime-10);break;
+      case 'graph':video?.pause();goToPart(view.querySelector('[data-testid=graph-lab]'));break;
+      case 'back-video':goToPart(video);break;
+      case 'pin':compareBase=readDisplayedRun(view);renderBaseline(view);break;
+      case 'unpin':compareBase=null;renderBaseline(view); break;
+    }
+  });
+  function tuneTools(){
+    const count=document.getElementById('pl-progress-count');
+    if(count){
+      let bar=count.parentNode.querySelector('.pl-step-meter');
+      if(!bar){bar=el('div',{class:'pl-step-meter','aria-hidden':'true'},'<i></i>');count.parentNode.append(bar);}
+      const width=(Number(count.textContent)||0)*20+'%';if(bar.firstChild.style.width!==width)bar.firstChild.style.width=width;
+    }
+    const panel=document.getElementById('pl-review-learn-panel');
+    if(panel && !panel.querySelector('.nx-topic-link')){
+      const picker=el('button',{type:'button',class:'nx-topic-link'});
+      const select=document.getElementById('pl-review-topic');
+      const subject=()=>{
+        const id=location.hash.slice(1);
+        if(!id || id==='home')return !studio.hidden || st.stage===2?'walls':st.stage===3?'compare':st.stage===0?'start':'costs';
+        return ({intro:'start',life:'costs',pictures:'costs',video:'costs',primer:'costs',game:'walls',lab:'compare',playground:'compare'})[id]||'start';
+      };
+      function update(){
+        const name=Array.from(select.options).find(o=>o.value===subject())?.textContent;
+        setCopy(picker,'用当前主题提问：'+name);picker.hidden=select.value===subject();
+      }
+      picker.onclick=()=>{select.value=subject();select.dispatchEvent(new Event('change',{bubbles:true}));update();select.focus();};
+      select.addEventListener('change',update);
+      panel.closest('dialog')?.addEventListener('toggle',update);
+      document.addEventListener('click',event=>{if(event.target.closest('#pl-open-review,#pl-review-entry,#pl-review-learn'))update();});
+      panel.prepend(picker);update();
+    }
+  }
+  function tuneCourse(){
+    const view=root.querySelector('.station:not([hidden])');if(!view)return;
+    const id=view.id.slice(5);
+    if(guide[id])lessonHeader(view,id);
+    if(id==='home'){
+      amendText(view,'.route-card span:not(.route-number)',[['自己画地图，比较笨办法（BFS）与 A* 谁试的格子更少。','自己画地图，改变一格墙，用 BFS 和 A* 的真实结果做对照。']]);
+      const end=view.querySelector('.home-extra');
+      if(end && !end.querySelector('.nx-return')){
+        const back=el('button',{type:'button',class:'nx-return nx-tool'},'回到一格之差 ↑');
+        back.onclick=()=>{scrollTo(home);$('#nx-title').tabIndex=-1;$('#nx-title').focus({preventScroll:true});};end.append(back);
+      }
+    }
+    const next=document.getElementById('pl-go-next');
+    if(next){
+      if(id==='playground'){
+        if(!next.dataset.last){next.dataset.last='yes';next.setAttribute('aria-label','回到八站课程目录');setCopy(next,'课程目录 ↑');}
+      }else if(next.dataset.last){delete next.dataset.last;next.setAttribute('aria-label','继续学习：进入下一站原课程');setCopy(next,'继续学习 ↗');}
+    }
+  }
+  root.addEventListener('click',e=>{
+    if(!e.target.closest('#pl-go-next[data-last]'))return;
+    e.stopPropagation();e.preventDefault();location.hash='home';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>home.querySelector('[data-nx=course]')?.click()));
+  },true);
+  window.addEventListener('hashchange',()=>{
+    if(location.hash!=='#video')root.querySelector('#view-video video')?.pause();
+    schedule();
+  });
+
   /* ---------- mounting: keep one instance (state survives station switches) ---------- */
   let queued = false;
   function attach() {
@@ -3123,11 +3471,14 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       b.addEventListener('click', () => { if (location.hash && location.hash !== '#home') location.hash = 'home'; requestAnimationFrame(() => requestAnimationFrame(() => { attach(); scrollTo(home); (studio.hidden ? $('#nx-stage-title') : $('#nx-studio-title')).focus({ preventScroll: true }); })); });
       toolbar.insertBefore(b, toolbar.firstChild);
     }
+    tuneCourse();
+    tuneTools();
     const foot = root.querySelector('.site-footer');
     if (foot && !foot.querySelector('.nx-foot')) foot.append(el('span', { class: 'nx-foot' }, DATA.version));
   }
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; attach(); }); } };
-  new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+  root.addEventListener('change',schedule);
+  new MutationObserver(schedule).observe(root, {childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-kind','data-state','aria-pressed']});
   new MutationObserver(() => { for (const t of [tracks.race, tracks.intro]) for (const k of algos) t[k].base = null; updateRace(); if (intro.open) drawIntro(introStep); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) { stopRace(); updateRace(); } });
   motion.addEventListener('change', () => { stopRace(); updateRace(); if (motion.matches && intro.open) { stopIntro(); drawIntro(maxStep(races.courtyard)); I('nx-intro-close').textContent = '返回页面'; } });

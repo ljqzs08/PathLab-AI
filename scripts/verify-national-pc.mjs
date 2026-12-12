@@ -144,6 +144,8 @@ try{
     await act('shortcut');for(const i of [0,1]){await click(`[data-door="${i}"]`);await choose('distance','减少');await choose('work','增加');await act('check-door');}
     await act('go-transfer');assert.equal(await p.locator('.nx-stages li.done').count(),1);
     await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
+    await click('#pl-open-coach');await l('#pl-coach').waitFor();await l('#pl-coach .pl-step-meter').waitFor();
+    await click('[data-pl-stage="1"]');assert.equal(await attr('[data-pl-stage="1"]','aria-current'),'step');
     await act('course');await p.waitForTimeout(850);await box('#route-title');
     await act('race');await p.waitForTimeout(800);await box('#nx-race-play');await sameWidth();
     await p.selectOption('#nx-race-guess','astar');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*299.*70.*23/);
@@ -156,12 +158,86 @@ try{
     await click('#pl-theme-toggle');assert.ok(await p.evaluate(()=>!document.body.classList.contains('light-theme')));
     for(const id of ['intro','life','pictures','video','primer','game','lab','playground','home']){
       await click(`.station-nav a[href="#${id}"]`);await l('#view-'+id).waitFor();
+      if(id==='home')continue;
+      const view='#view-'+id;
+      await l(view+' .nx-guide').waitFor();await sameWidth();
+      assert.equal(await p.locator(view+' .nx-guide').count(),1);
+      if(id==='intro'){
+        assert.doesNotMatch(await text('.intro-lead'),/而且算得很快/);
+        await click('[data-testid=intro-next]');await l('[data-testid=intro-step-2]').waitFor();
+        await p.waitForFunction(()=>document.querySelector('#view-intro .nx-guide').innerText.includes('2 / 9'));
+        await click('#view-intro .tile--start');await click('#view-intro .tile--goal');assert.ok(await l('[data-testid=intro-next]').isEnabled());
+        if(width===1440){
+          const next=()=>click('[data-testid=intro-next]');
+          await next();await click('.intro-step .choice:nth-child(2)');await next();await click('[data-testid=intro-wave]');await next();
+          await click('.intro-text .choice:nth-child(2)');await p.locator('.intro-text .choice:nth-child(2)').last().click();await next();
+          await p.fill('.intro-step input','8');await click('.intro-step [type=submit]');await next();await click('.intro-text .chip');await next();
+          for(let i=0;i<2;i++){
+            await click('[data-testid=intro-walk]');await l('.intro-step .stat-row[data-checked=expanded]').waitFor();
+            assert.deepEqual(await p.locator('.intro-step .stat-row dd').allTextContents(),['8 步','8 格','29 格']);
+            assert.match(await text('.intro-step .is-right'),/BFS 展开 29 格/);
+          }
+          await next();await l('[data-testid=intro-finish]').waitFor();
+        }
+      }else if(id==='life'){
+        assert.ok(await l('.nx-odometer').isHidden());
+        for(let n=1;n<=3;n++)await click(`ul.nav-match>li:nth-child(${n}) button:nth-child(${n})`);
+        await l('.nx-odometer').waitFor();assert.match(await text('.nx-guide:visible'),/3 \/ 3/);
+        await click('#view-life .nx-guide button');assert.equal(await p.evaluate(()=>document.activeElement.dataset.testid),'walker');
+      }else if(id==='pictures'){
+        await click('#view-pictures .nx-guide button');assert.ok(await l('.slide-text .slide-points').isHidden());
+        assert.ok(await l('.slide-text .choice-list').isVisible());await click('.slide-text .choice-list button:nth-child(3)');
+        await click('[data-testid=slide-next]');await l('[data-testid=slide-principle]').waitFor();
+        await click('#view-pictures .nx-guide button');assert.ok(await l('.slide-text .slide-points').isVisible());
+      }else if(id==='video'){
+        const v=l('#view-video video');await p.waitForFunction(()=>document.querySelector('#view-video video')?.readyState>=1,null,{timeout:7000});
+        await p.selectOption('[aria-label="视频播放速度"]','1.25');assert.equal(await v.evaluate(e=>e.playbackRate),1.25);
+        await click('.video-chapters li:nth-child(3) button');await p.waitForFunction(()=>document.querySelector('#view-video video').currentTime>54,{},{timeout:5500});
+        await click('[data-study=graph]');assert.ok(await v.evaluate(e=>e.paused));
+        const anchor=await v.evaluate(e=>e.currentTime);await click('[data-study=back-video]');await click('[data-study=rewind]');
+        assert.ok(Math.abs(await v.evaluate(e=>e.currentTime)-anchor+10)<1);
+        await click('[data-testid=graph-pick] .chip');await l('[data-testid=graph-fill]').waitFor();
+      }else if(id==='primer'){
+        await click('#view-primer .nx-guide button');assert.equal(await p.evaluate(()=>document.activeElement.type),'radio');
+        await p.keyboard.press('Space');await p.waitForFunction(()=>document.querySelector('#view-primer .nx-guide').innerText.includes('1 / 5'));
+        assert.equal(await p.locator('.primer-test .is-answer').count(),0);
+        if(width===1440){
+          await p.locator('.primer-chapters button').last().click();await l('.primer-text h3').waitFor();
+          assert.match(await text('.primer-text'),/BFS 处理的格子\s*29\s*A\* 处理的格子\s*8/);
+        }
+      }else if(id==='game'){
+        assert.ok(await p.locator('.tile.nx-reachable').count()>0);assert.equal(await p.locator('.tile--wall.nx-reachable').count(),0);
+        await click('.tile.nx-reachable');await p.waitForFunction(()=>document.querySelector('.nx-distance').innerText.includes('已走 1 步'));
+        await click('.game-actions button');assert.equal(await text('[data-testid=draw-steps]'),'0');
+      }else if(id==='lab'){
+        await l('.nx-run-steps').waitFor();assert.equal(await text('.nx-run-steps [aria-current]'),'读任务');
+        assert.equal(await p.locator('[data-testid=run-summary]').count(),0);
+        await click('.launch-state button');await l('#prediction-panel').waitFor();
+        await p.waitForFunction(()=>document.querySelector('.nx-run-steps [aria-current]')?.innerText==='先预测');assert.ok(await l('[data-testid=submit-prediction]').isDisabled());
+      }else if(id==='playground'){
+        const submit=async()=>{await p.selectOption('[aria-label="扩展数量预测"]','astar');await click('.playground-console .action-primary');await l('[data-study=pin]').waitFor()};
+        assert.ok(await l('.nx-baseline').isHidden());await submit();await click('[data-study=pin]');
+        await click('.playground-cell[data-kind=road]');await p.waitForFunction(()=>document.querySelector('.nx-baseline p').innerText.includes('重新提交后'));
+        assert.equal(await p.locator('[data-testid=playground-results]').count(),0);
+        await submit();assert.match(await text('.nx-baseline p'),/只改了 1 格墙/);await click('[data-study=unpin]');
+        await click('#pl-open-review');await click('.nx-topic-link');assert.equal(await l('#pl-review-topic').inputValue(),'compare');
+        assert.match(await l('#pl-review-preview').inputValue(),/BFS/);await click('#pl-review-close');
+        await click('#pl-go-next');await l('#route-title').waitFor();await p.waitForTimeout(850);await box('#route-title');
+      }
     }
     await l('.nx-summary').waitFor();assert.equal(await p.locator('#nx-home').count(),1);
     assert.equal(await p.locator('dialog[open]').count(),0,'returning home should not start another intro');
     if(width===1366){
       await p.goto(pathToFileURL(file).href+'#video');await p.reload();await l('#view-video').waitFor();
       assert.equal(await p.locator('dialog[open]').count(),0,'direct station links must not be interrupted');
+    }
+    if(width===1440){
+      await p.waitForTimeout(500);
+      const edits=await p.evaluate(async()=>{
+        let n=0;const observer=new MutationObserver(list=>n+=list.length);
+        observer.observe(document.getElementById('pathlab-root'),{subtree:true,childList:true,characterData:true});
+        await new Promise(r=>setTimeout(r,250));observer.disconnect();return n;
+      });assert.ok(edits<4,`unexpected idle DOM churn: ${edits}`);
     }
     assert.deepEqual(errors,[]);await p.close();console.log(`PASS: ${width} interaction, doors, quizzes, isolation, race and eight stations`);
   }
