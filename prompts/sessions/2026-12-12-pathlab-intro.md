@@ -2,8 +2,8 @@
 
 - Session ID: `01a2692e-02b9-7d91-96bf-3aaa6e23577e`
 - Source file: `rollout-2026-12-12T15-35-52-01a2692e-02b9-7d91-96bf-3aaa6e23577e.jsonl` (read-only)
-- Captured at: 2026-12-12T17:25:31.3758324+08:00
-- Visible messages captured: 2
+- Captured at: 2026-12-12T18:12:53.0100964+08:00
+- Visible messages captured: 3
 - Final assistant answer captured: False
 - Incomplete source tail skipped: False
 - Internal handoff source lines excluded:
@@ -22,3 +22,9 @@ Source line: 505; Timestamp: 2026-12-12T09:23:37.360Z; Text SHA256: `4deda2b1e46
 Source line: 510; Timestamp: 2026-12-12T09:24:14.099Z; Text SHA256: `ceecae5062fb58c414254c3e968806cdbc7c58845faf709352d5be0fb83076c2`
 
 我会把开场改成打开网页就播放、随时能跳过的短动画，让最后一帧接到第一道题。再沿着首屏、双门实验、独立挑战和八站课程走一遍，补齐操作和反馈中断开的地方。
+
+## 3. assistant / commentary
+
+Source line: 628; Timestamp: 2026-12-12T09:55:46.069Z; Text SHA256: `3df928d86cdd6a1a83813650d83a7b3eb054aa76eb820758ec3ed32535011639`
+
+开场已经接到第一题：两条候选路线亮起后，网格会落回操作区，不提前给答案。原来的竞速短片也保留了。接下来我会加一个能亲手验证的收尾挑战：让学生自己找出一堵墙，拆掉后路线更短，A* 却要多查几格。

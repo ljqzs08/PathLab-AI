@@ -1805,6 +1805,41 @@ html:has(#nx-opening[open]){overflow:hidden}
 @keyframes nx-branch{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes nx-rise{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:760px) and (orientation:portrait){.nx-film-stage{display:flex;flex-direction:column;gap:5vh}.nx-film-map{--size:min(54vw,33vh)}.nx-film-copy{width:90vw;text-align:center}.nx-film-copy small{justify-content:center}.nx-film-copy small:before{display:none}#nx-opening h2{font-size:min(14vw,8vh)}#nx-opening p{font-size:16px}.nx-film-footer{font-size:12px;gap:10px}.nx-film-logo{font-size:17px}#nx-opening kbd{display:none}}
+
+/* 反例工坊：保留上一步输入，切换视图不触碰课程存档。 */
+#nx-studio{scroll-margin-top:70px}
+#nx-home .nx-studio-bar{padding:8px 24px;border-bottom:1px solid var(--nx-line);display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--nx-brand);font-weight:700}
+#nx-home .nx-studio-bar button{padding:5px 12px;min-height:32px;font-size:13px}
+#nx-studio .nx-board-wrap{gap:11px}
+#nx-studio .nx-board-head{margin:0}
+#nx-hunt-board{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);width:min(100%,clamp(295px,41vh,430px));aspect-ratio:1;margin:auto}
+#nx-home #nx-hunt-board .nx-cell{font:700 16px/1 Consolas,monospace;min-width:0;min-height:0;margin:2px;padding:0;border-radius:6px}
+#nx-home #nx-hunt-board button.nx-cell{cursor:pointer;z-index:3;outline-offset:0;border:1px dashed #9dcaba;color:#b1e5d6}
+#nx-home #nx-hunt-board button:is(:hover,:focus-visible,.nx-target){color:#ffdf9e;border:2px solid #ffcf86;background:#594325}
+#nx-home #nx-hunt-board button.nx-break{color:#382c12;background:#ffda95;border:2px solid #ffcf86;font:700 14px system-ui}
+#nx-home #nx-hunt-board .nx-cell.path{background:#346654}
+#nx-home #nx-hunt-board .nx-cell.visited{color:#c2e9d9;background:#285649}
+.nx-hunt-caption{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;color:#d1e9e0;font-size:13px}
+.nx-hunt-caption span:nth-child(2){color:#a1f9ce}
+.nx-hunt-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px}
+.nx-hunt-stats>div{display:grid;gap:3px;padding:10px 16px;border-radius:12px;background:var(--nx-board);border:1px solid var(--nx-line);font-size:13px;color:var(--nx-muted)}
+.nx-hunt-stats strong{font-size:clamp(17px,1.65vw,24px);line-height:1.5;color:var(--nx-ink);font-variant-numeric:tabular-nums}
+.nx-hunt-stats strong small{font-weight:400;color:var(--nx-muted)}
+.nx-hunt-stats em{color:var(--nx-blue);font-style:normal}
+#nx-studio .nx-history{display:flex;gap:3px;flex-wrap:wrap}
+#nx-home .nx-history button{background:none;color:var(--nx-brand);border:1px solid var(--nx-line);border-radius:7px;cursor:pointer;min-height:30px;margin:0}
+#nx-home .nx-history button:is(:hover,[aria-pressed=true]){background:var(--nx-tint);border-color:var(--nx-control)}
+#nx-studio .nx-cardfoot{padding-block:9px;min-height:48px}
+#nx-studio .nx-verified{margin-top:12px}
+#nx-home .nx-advice{color:var(--nx-brand)}
+#nx-home .nx-transport [data-nx=play-pair]{background:#b9f0d5;border-color:#b9f0d5;color:#103b2f}
+#nx-home .nx-transport button:hover{border-color:#eeffef}
+#nx-home .nx-transport{flex-wrap:wrap}
+#nx-home .nx-band-nav [data-nx=studio]{background:var(--nx-amber-bg);border-color:transparent;color:var(--nx-amber)}
+#nx-home .nx-band-nav [data-nx=studio]:hover{border-color:var(--nx-amber)}
+#route-title{scroll-margin-top:12px}
+@media(max-width:1200px){#nx-home .nx-band-nav{gap:6px}#nx-home .nx-band-nav button{padding-inline:7px;font-size:13px}}
+@media(max-width:650px){#nx-hunt-board{width:min(100%,310px)}.nx-hunt-stats>div{padding:8px}.nx-hunt-stats strong{font-size:15px}#nx-home .nx-studio-bar{padding-inline:13px}}
 </style>
 <!-- E037:STYLE:END -->
 </head>
@@ -2292,7 +2327,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
 })();
 
 </script>
-<script id="pl-national-data" type="application/json">{"version":"一格之差 · PC 版 · 2026-12-12","cases":{"main":{"title":"校园配送图 · 门已关闭","rows":["...##","..#..",".#...","...#.","....."],"s":[4,1],"g":[0,1],"sel":4,"labels":{"A":[4,2],"B":[2,3]},"gate":[2,1],"expect":{"answer":"A","A":[1,5],"B":[4,4],"seen":4,"closedPath":8,"openPath":4,"hStart":4}},"guided":{"title":"反例图 · 换一个理由试试","rows":["...#.",".#...","..##.","..#..","#...."],"s":[4,1],"g":[0,0],"sel":5,"labels":{"A":[1,0],"B":[4,2]},"expect":{"answer":"A","A":[4,1],"B":[1,6],"seen":5}},"transfer":{"title":"新配送图 · 首次判断","rows":[".#.#.","...#.",".#...",".##..","....."],"s":[0,3],"g":[4,0],"sel":5,"labels":{"A":[0,4],"B":[2,1]},"expect":{"answer":"B","A":[1,8],"B":[4,3],"seen":5}},"north":{"title":"北区图书馆","rows":["...#.",".###.",".....","##...","...#."],"s":[0,1],"g":[4,2],"sel":3,"labels":{"A":[0,0],"B":[2,2]},"expect":{"answer":"B","A":[1,6],"B":[3,2],"seen":3}},"south":{"title":"南区运动场","rows":["...##","#.#..","..#..","...#.","....."],"s":[0,4],"g":[4,1],"sel":8,"labels":{"A":[2,4],"B":[1,0]},"expect":{"answer":"A","A":[2,5],"B":[5,4],"seen":8}}},"race":{"courtyard":{"title":"教学楼绕行","rows":["....................",".........#..........",".........#..........",".........#..#####...",".........#..........","....................",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#....#.....","....####.#....#.....",".........#....#.....",".........#....#.....",".........#....#.....",".........#..........","...................."],"s":[2,9],"g":[17,9],"expect":{"bfs":299,"astar":70,"path":23}},"corridor":{"title":"单通道","rows":["####################","####################","####################","####################","####################","##................##","##.##############.##","##.##############.##","##.##############.##","##.##############.##","####################","####################","####################","####################","####################","####################","####################","####################","####################","####################"],"s":[2,9],"g":[17,9],"expect":{"bfs":23,"astar":23,"path":23}}}}</script>
+<script id="pl-national-data" type="application/json">{"version":"一格之差 · PC 版 · 2026-12-12","cases":{"main":{"title":"校园配送图 · 门已关闭","rows":["...##","..#..",".#...","...#.","....."],"s":[4,1],"g":[0,1],"sel":4,"labels":{"A":[4,2],"B":[2,3]},"gate":[2,1],"expect":{"answer":"A","A":[1,5],"B":[4,4],"seen":4,"closedPath":8,"openPath":4,"hStart":4}},"guided":{"title":"反例图 · 换一个理由试试","rows":["...#.",".#...","..##.","..#..","#...."],"s":[4,1],"g":[0,0],"sel":5,"labels":{"A":[1,0],"B":[4,2]},"expect":{"answer":"A","A":[4,1],"B":[1,6],"seen":5}},"transfer":{"title":"新配送图 · 首次判断","rows":[".#.#.","...#.",".#...",".##..","....."],"s":[0,3],"g":[4,0],"sel":5,"labels":{"A":[0,4],"B":[2,1]},"expect":{"answer":"B","A":[1,8],"B":[4,3],"seen":5}},"north":{"title":"北区图书馆","rows":["...#.",".###.",".....","##...","...#."],"s":[0,1],"g":[4,2],"sel":3,"labels":{"A":[0,0],"B":[2,2]},"expect":{"answer":"B","A":[1,6],"B":[3,2],"seen":3}},"south":{"title":"南区运动场","rows":["...##","#.#..","..#..","...#.","....."],"s":[0,4],"g":[4,1],"sel":8,"labels":{"A":[2,4],"B":[1,0]},"expect":{"answer":"A","A":[2,5],"B":[5,4],"seen":8}}},"race":{"courtyard":{"title":"教学楼绕行","rows":["....................",".........#..........",".........#..........",".........#..#####...",".........#..........","....................",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#....#.....","....####.#....#.....",".........#....#.....",".........#....#.....",".........#....#.....",".........#..........","...................."],"s":[2,9],"g":[17,9],"expect":{"bfs":299,"astar":70,"path":23}},"corridor":{"title":"单通道","rows":["####################","####################","####################","####################","####################","##................##","##.##############.##","##.##############.##","##.##############.##","##.##############.##","####################","####################","####################","####################","####################","####################","####################","####################","####################","####################"],"s":[2,9],"g":[17,9],"expect":{"bfs":23,"astar":23,"path":23}}},"studio":{"title":"校园西区","rows":["......#",".....#.","..#....",".##..##","..#...#",".#...#.","#..#..."],"s":[0,5],"g":[6,1]}}</script>
 <script id="pl-national-script">
 /* PC learning lab (2026-12-12). Independent of the React bundle: no network, no storage writes,
    no changes to original lessons, grades, saves or schema. Search rules derived from
@@ -2409,9 +2444,9 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   <div class="nx-band">
     <h1 id="nx-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24H16V8H27" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="5" cy="24" r="4" fill="currentColor"/><circle cx="27" cy="8" r="4" fill="#df8e29"/></svg>一格之差 <span>A* 路径实验室</span></h1>
     <nav class="nx-band-nav" aria-label="快速体验">
-      ${quiet('shortcut','双门实验')}${quiet('race','20 × 20 竞速')}
+      ${quiet('shortcut','双门实验')}${quiet('studio','造个反例')}${quiet('race','20 × 20 竞速')}
       <button type="button" class="nx-link" data-nx="intro-replay">重播开场</button>
-      <button type="button" class="nx-link" data-nx="course">完整课程 ↓</button>
+      <button type="button" class="nx-link" data-nx="course">八站课程 ↓</button>
     </nav>
   </div>
   <article class="nx-card" id="nx-challenge" aria-labelledby="nx-stage-title">
@@ -2437,7 +2472,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     <p class="nx-sr" id="nx-status" role="status" aria-live="polite"></p>
     <details class="nx-round" id="nx-round"><summary>查看本轮数据与重跑</summary><div id="nx-round-body"></div></details>
     <div class="nx-cardfoot"><span>本地计算 · 本次练习不写入八站成绩</span><div>${quiet('restart','从头重练（保留首答）')}${quiet('new-user','下一位同学')}</div></div>
-    <div id="nx-confirm" hidden><span>清空这堂小课的首答和练习记录？不影响八站存档。</span>${quiet('cancel-clear','取消')}${primary('confirm-clear','清空并开始')}</div>
+    <div id="nx-confirm" hidden><span>清空小课首答、反例和竞速记录？不影响八站存档。</span>${quiet('cancel-clear','取消')}${primary('confirm-clear','清空并开始')}</div>
   </article>`;
   const $ = s => home.querySelector(s);
   const board = $('#nx-board'), control = $('#nx-control'), status = $('#nx-status');
@@ -2529,11 +2564,15 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   function summaryCard() {
     const fmt=(r,again=false)=>r.hint?(r.passed?'提示后正确':'提示后仍需练习'):r.passed?(again?'重练正确':'独立正确'):r.error.length?'合计需复核':r.valid?'选格需复核':'理由需复核';
     const complete=st.quiz===1, steps=complete ? ['north','south'] : ['north'];
-    const next=st.results.some(r=>!r.passed||r.hint)?['primer','去互动入门课']:['lab','去任务工作台'];
+    const needMath=st.results.some(r=>r.error.length), needRule=st.results.some(r=>!r.valid);
+    const needsReview=st.results.some(r=>!r.passed||r.hint);
+    const advice=needMath?'先复核加法：把实线和虚线的步数分别读出，再相加。':needRule?'再对一次两段色带：只看已走或只看剩余，都可能选错。':needsReview?'试着不看提示，先算两格的合计，再选更小的那格。':'你已经判断了两张新图。试试自己造一个反例，看看路线变短时，搜索量能不能增加。';
+    const next=needMath?['video','看例题演算']:needRule?['pictures','看图解']:needsReview?['primer','去互动入门课']:['lab','去任务工作台'];
     return `<div class="nx-summary"><h3>${st.practice?'重练记录':'挑战记录'}${complete?`　首答独立正确 ${steps.filter(k=>first[k].passed&&!first[k].hint).length} / 2`:''}</h3>
       ${steps.map((key,i)=>`<p>第 ${i+1} 题 · ${fmt(st.results[i],st.results[i]!==first[key])}${st.practice?'　原首答：'+fmt(first[key]):''}</p>`).join('')}
+      ${complete?`<p class="nx-advice">${advice}</p>`:''}
       <details><summary>查看最初的选择与计算</summary><p>${first.main?`预测：${first.main.pick} · ${reasonText(first.main.reason)}`:'从双门实验进入，未做初始预测。'}</p>${steps.map((key,i)=>{const r=first[key];return `<p>第 ${i+1} 题：A=${r.sums.A}，B=${r.sums.B}；选 ${r.pick} · ${reasonText(r.reason)} · ${fmt(r)}</p>`}).join('')}</details></div>
-      <div class="nx-actions">${complete?`<button type="button" class="nx-primary" data-nx="goto" data-hash="${next[0]}">${next[1]} →</button>${quiet('practice','重练两题')}`:primary('next-quiz','下一题 →')}</div>`;
+      <div class="nx-actions">${complete?`${needsReview?'':primary('studio','造个反例 →')}<button type="button" class="${needsReview?'nx-primary':'nx-ghost'}" data-nx="goto" data-hash="${next[0]}">${next[1]}</button>${quiet('practice','重练两题')}`:primary('next-quiz','下一题 →')}</div>`;
   }
   /* 双门：每次从原图开一格，不叠加开门结果。坐标在内部按 [列,行] 从零起算。 */
   const doors=[[3,1],[1,2]], names=['①','②'];
@@ -2557,11 +2596,30 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   }
   const compare=(a,b)=>a===b?'不变':a>b?'减少':'增加';
   const experimentTitle = e => `最短路 ${e.changed.path.length-1} 步 · 展开 ${e.changed.expanded.length} 格`;
+
+  let twinTimer=0;
+  function stopTwin(){
+    clearInterval(twinTimer);twinTimer=0;
+    const btn=$('[data-nx="play-pair"]');
+    if(btn)btn.textContent='继续播放';
+  }
+  function playTwin(){
+    if(twinTimer){stopTwin();return;}
+    const e=st.experiments[st.door], btn=$('[data-nx="play-pair"]');
+    if(e.k===e.limit || btn.textContent==='从头播放')paintFrame(0);
+    if(motion.matches){paintFrame(e.k<e.diff?e.diff:e.limit);return;}
+    btn.textContent='暂停';
+    twinTimer=setInterval(()=>{
+      if(!home.isConnected || document.hidden){stopTwin();return;}
+      paintFrame(e.k+1);
+      if(e.k===e.diff || e.k===e.limit){stopTwin();btn.textContent=e.k===e.limit?'从头播放':'继续播放';}
+    },440);
+  }
   function renderTwin() {
     const e=st.experiments[st.door], other=1-st.door, both=!!(e && st.experiments[other]);
     const box=$('#nx-twin');
     const tabs=`<div class="nx-door-tabs">${names.map((name,i)=>`<button type="button" data-door="${i}" aria-pressed="${i===st.door}">门 ${name}　${coord(doors[i])}${st.experiments[i]?' ✓':''}</button>`).join('')}</div>`;
-    box.innerHTML=tabs+(e?`<div id="nx-pair"></div><div class="nx-scrub"><button type="button" data-tick="-1" aria-label="后退一格">−</button><input id="nx-scrub" type="range" min="0" max="${e.limit}" value="${e.k}" aria-label="同步展开回放"><button type="button" data-tick="1" aria-label="前进一格">＋</button><output id="nx-pos"></output></div><div class="nx-transport">${quiet('split','首次分歧')}${quiet('finish','看最终路线')}</div><p id="nx-frame" aria-live="polite"></p>`:
+    box.innerHTML=tabs+(e?`<div id="nx-pair"></div><div class="nx-scrub"><button type="button" data-tick="-1" aria-label="后退一格">−</button><input id="nx-scrub" type="range" min="0" max="${e.limit}" value="${e.k}" aria-label="同步展开回放"><button type="button" data-tick="1" aria-label="前进一格">＋</button><output id="nx-pos"></output></div><div class="nx-transport">${motion.matches?'':quiet('play-pair','从头播放')}${quiet('split','首次分歧')}${quiet('finish','看最终路线')}</div><p id="nx-frame" aria-live="polite"></p>`:
       `<div class="nx-dual-base">${miniMap(DATA.cases.transfer.rows,null,0,true)}</div><p>点门 ① 或 ②，另一扇保持关闭。S 起点 · G 终点</p>`);
     if (!e) {
       const q=runAstar(DATA.cases.transfer.rows,DATA.cases.transfer.s,DATA.cases.transfer.g);
@@ -2620,7 +2678,89 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     const text=evidence();
     $('#nx-round-body').innerHTML=text?`<p>${text}</p><div class="nx-actions">${quiet('rerun',st.stage===2 && !st.gateTried?'只重跑关门状态':'重跑本轮')}<span id="nx-rerun-out" role="status"></span></div>`:'先完成当前判断，再看本轮数据。';
   }
+
+  /* 反例工坊 · 每个实验都是从同一张七乘七原图独立拆一格。 */
+  const studio=el('article',{id:'nx-studio',class:'nx-card','aria-labelledby':'nx-studio-title'});
+  studio.hidden=true;home.append(studio);
+  const field=DATA.studio, original=runAstar(field.rows,field.s,field.g);
+  const trials=new Map();
+  let selectedWall=null, showingBase=false, revealHint=false;
+  function testWall(pos) {
+    const [x,y]=pos, rows=field.rows.slice();
+    if(rows[y]?.[x]!=='#') return;
+    rows[y]=rows[y].slice(0,x)+'.'+rows[y].slice(x+1);
+    const a=runAstar(rows,field.s,field.g), b=runBfs(rows,field.s,field.g);
+    const shorter=a.path.length<original.path.length, more=a.expanded.length>original.expanded.length;
+    const diff=a.expanded.findIndex((q,k)=>!same(q,original.expanded[k]))+1;
+    const verified=b.found && a.found && b.path.length===a.path.length;
+    trials.set(pos.join(','),{pos,a,shorter,more,diff,verified,win:shorter && more && verified});
+  }
+  function studioBoard(current){
+    const preview=current && !showingBase, run=preview?current.a:original;
+    const cells=field.rows.flatMap((row,y)=>[...row].map((ch,x)=>{
+      const p=[x,y], start=same(field.s,p), goal=same(field.g,p), chosen=same(p,selectedWall);
+      const visited=run.expanded.some(n=>same(p,n)), onPath=run.path.some(n=>same(p,n));
+      const point=start?'S':goal?'G':visited && !onPath?'•':'';
+      if(ch==='#'){
+        const tested=trials.get(p.join(',')), open=chosen && preview;
+        const cls=open?'nx-break':chosen?'wall nx-target':'wall';
+        const tag=open?'通':chosen?'◎':tested?.win?'✓':tested?'·':'＋';
+        return `<button type="button" class="nx-cell ${cls}" data-wall="${p}" aria-pressed="${chosen}" aria-label="${coord(p)}，${open?'已拆除':'墙'}${tested?(tested.win?'，符合挑战':'，已试过'):''}"><span>${tag}</span></button>`;
+      }
+      return `<span aria-hidden="true" class="nx-cell ${start?'start':goal?'goal':onPath?'path':visited?'visited':''}"><span>${point}</span></span>`;
+    })).join('');
+    return `<div id="nx-hunt-board" role="group" aria-label="七乘七地图，起点在 ${coord(field.s)}，终点在 ${coord(field.g)}，点击墙格选择">${cells}<svg class="nx-route" aria-hidden="true" viewBox="0 0 700 700">${lineFor(run.path,'nx-past')}</svg></div>`;
+  }
+  function showStudio(focus='title'){
+    const result=selectedWall && trials.get(selectedWall.join(','));
+    const passCount=[...trials.values()].filter(e=>e.win).length;
+    const compareStat=(label,unit,base,after,ok)=>`<div><span>${label}</span><strong>${base}${result?` <small>→</small> <em>${after}</em>`:''} ${unit}</strong><span>${result?(ok?'✓ 符合':'未满足'):label==='最短路线'?'目标：变短':'目标：变多'}</span></div>`;
+    let message='每次都从原图开始。先点一块带 ＋ 的墙，再验证你的想法。';
+    if(selectedWall) message=`选中 ${coord(selectedWall)}。拆掉这堵墙能同时满足两个目标吗？`;
+    if(result){
+      const {a,shorter,more,diff,win,verified}=result;
+      const delta=a.expanded.length-original.expanded.length;
+      const why=!verified?'两种算法的路线长度没有对上，本次不计为成功。':win?`路线省了 ${original.path.length-a.path.length} 步，A* 却多查了 ${delta} 格。`:shorter?'路线变短了，但搜索量没有增加。试试更靠近起点的墙。':more?'搜索量确实增加了，但最短路线没变。找一堵能缩短绕路的墙。':'这次没让路线变短。试试哪里能让两段路直接连起来。';
+      message=`<b>${win?'反例成立！':verified?'再试一格':'暂不能判定'}</b>${why}`;
+      if(diff && win)message+=` 第 ${diff} 次展开时，原图查 ${coord(original.expanded[diff-1])}，新图先查你打开的格子。`;
+    }
+    const viewLabel=result && !showingBase?'拆墙后':'原图';
+    studio.innerHTML=`<div class="nx-studio-bar"><span>进阶实验　/　反例工坊</span>${quiet('back-lesson','← 返回原练习')}</div>
+      <div class="nx-body">
+        <div class="nx-copy"><h2 id="nx-studio-title" tabindex="-1">只拆一格墙，能让 A* 多查几格吗？</h2><p>找一条更短的路，同时让 A* 检查更多格子。起点、终点不变。这里的展开格数指算法检查过邻居的格子数，不含终点。</p></div>
+        <div class="nx-board-wrap">
+          <div class="nx-board-head"><b>${field.title} · ${viewLabel}</b><span class="nx-meta">7 × 7　${selectedWall?coord(selectedWall):'选择一格墙'}</span></div>
+          ${studioBoard(result)}
+          <div class="nx-hunt-caption"><span>＋ 可拆的墙</span><span>━ 最短路</span><span>• 另外查过的格子</span></div>
+        </div>
+        <div class="nx-control">
+          <div class="nx-hunt-stats">${compareStat('最短路线','步',original.path.length-1,result?.a.path.length-1,result?.shorter)}${compareStat('展开格数','格',original.expanded.length,result?.a.expanded.length,result?.more)}</div>
+          <div id="nx-hunt-answer" role="status" class="nx-answer ${result&&!result.win?'try':''}">${message}</div>
+          <div class="nx-actions">
+            ${result?quiet('original',showingBase?'看拆墙后':'对照原图'):`<button type="button" class="nx-primary" data-nx="verify-wall" ${selectedWall?'':'disabled'}>拆开验证 →</button>`}
+            ${result?.win?'<button type="button" class="nx-primary" data-nx="goto" data-hash="playground">去自由实验室 →</button>':quiet('wall-hint',revealHint?'收起提示':'给我一点提示')}
+            ${selectedWall?quiet('choose-again','再选一格'):''}
+          </div>
+          ${revealHint && !result?.win?'<p class="nx-fine nx-tip">先看靠近起点的墙。新通道可能更短，但算法在找到它之前，已经检查过另一条路上的格子。</p>':''}
+          ${result?.verified?`<p class="nx-fine nx-verified">BFS 复核：最短路线也是 ${result.a.path.length-1} 步。${showingBase?'当前地图展示原图。':''}</p>`:''}
+        </div>
+      </div>
+      <div class="nx-cardfoot"><span>已试 ${trials.size} 格 · 找到 ${passCount} 个反例</span><div class="nx-history" aria-label="回看已验证的格子">${[...trials.values()].map(t=>`<button type="button" data-history="${t.pos}" aria-label="回看 ${coord(t.pos)}" aria-pressed="${same(t.pos,selectedWall)}">${t.win?'✓ ':''}${t.pos[1]+1} 行 ${t.pos[0]+1} 列</button>`).join('')}</div></div>`;
+    const node=focus==='title'?$('#nx-studio-title'):studio.querySelector(focus);
+    node?.focus({preventScroll:true});
+    if(focus==='title' && (studio.getBoundingClientRect().top<58 || studio.getBoundingClientRect().top>220))studio.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function toggleStudio(open){
+    stopTwin();stopRace();updateRace();
+    studio.hidden=!open;$('#nx-challenge').hidden=open;
+    $('[data-nx="studio"]').textContent=open?'返回小课':'造个反例';
+    if(open)showStudio();
+    else {$('#nx-stage-title').focus({preventScroll:true});scrollTo(home);}
+  }
+  function clearStudio(){trials.clear();selectedWall=null;showingBase=false;revealHint=false;studio.replaceChildren();}
+
   function render(focus) {
+    stopTwin();
     const twin=st.stage===3, key=currentKey();
     $('#nx-confirm').hidden=true;
     $('.nx-board-wrap').hidden=twin; $('#nx-twin').hidden=!twin;
@@ -2688,6 +2828,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   }
   function restart(clear) {
     if(clear){
+      clearStudio();
       for(const key of Object.keys(first)) delete first[key];
       R('nx-race-guess').value='';goTo(0);
     }
@@ -2699,11 +2840,15 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   home.addEventListener('input',e=>{
     const t=e.target;
     if(t.dataset.sum){const s=t.value.replace(/[^0-9]/g,'').slice(0,2); t.value=s;st.sums[t.dataset.sum]=s;syncForm();}
-    if(t.id==='nx-scrub')paintFrame(Number(t.value));
+    if(t.id==='nx-scrub'){stopTwin();paintFrame(Number(t.value));}
   });
   home.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b || b.disabled)return;
     const d=b.dataset;
+    if(d.wall || d.history){
+      selectedWall=(d.wall||d.history).split(',').map(Number); showingBase=false;
+      showStudio(`[data-wall="${selectedWall}"]`);return;
+    }
     if(d.pick){
       st.pick=d.pick;
       for(const t of home.querySelectorAll('[data-pick]')){
@@ -2723,8 +2868,14 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       if(st.door===Number(d.door))return;
       st.door=Number(d.door);st.distance=st.work='';render('nx-stage-title');return;
     }
-    if(d.tick){paintFrame(st.experiments[st.door].k+Number(d.tick));return;}
+    if(d.tick){stopTwin();paintFrame(st.experiments[st.door].k+Number(d.tick));return;}
     switch(d.nx){
+      case 'studio':toggleStudio(studio.hidden);break;
+      case 'back-lesson':toggleStudio(false);break;
+      case 'verify-wall':if(selectedWall){testWall(selectedWall);showingBase=false;showStudio('[data-nx="original"]');}break;
+      case 'wall-hint':revealHint=!revealHint;showStudio('[data-nx="wall-hint"]');break;
+      case 'choose-again':selectedWall=null;showingBase=false;showStudio('[data-wall]');break;
+      case 'original':showingBase=!showingBase;showStudio('[data-nx="original"]');break;
       case 'main-submit': if(!ready())return;first.main??=judge('main');st.stage=1;render('nx-stage-title');break;
       case 'guided': st.guided=true;changeStage(1);break;
       case 'guided-submit': if(!ready())return;st.submitted=true;render('nx-stage-title');break;
@@ -2733,6 +2884,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       case 'gate-toggle':toggleGate(b.id);break;
       case 'go-twin':if(st.gateTried)changeStage(3);break;
       case 'shortcut':
+        if(!studio.hidden)toggleStudio(false);
         if(suspended){st=suspended;suspended=null;render('nx-stage-title');}
         else if(st.stage!==3){suspended=st;st=blank();st.direct=true;changeStage(3);}
         else scrollTo($('#nx-challenge'));
@@ -2742,8 +2894,9 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
         const r=runDoor(st.door);st.experiments[st.door]={...r,k:r.diff,guess:[st.distance,st.work]}; render('nx-stage-title');break;
       }
       case 'redo-door':st.experiments[st.door]=null;st.distance=st.work='';render('nx-stage-title');break;
-      case 'split':paintFrame(st.experiments[st.door].diff);break;
-      case 'finish':paintFrame(st.experiments[st.door].limit);break;
+      case 'play-pair':playTwin();break;
+      case 'split':stopTwin();paintFrame(st.experiments[st.door].diff);break;
+      case 'finish':stopTwin();paintFrame(st.experiments[st.door].limit);break;
       case 'go-transfer':if(st.experiments[0]&&st.experiments[1]){if(suspended?.stage===4){st=suspended;suspended=null;render('nx-stage-title');}else enterQuiz();};break;
       case 'hint':st.hint=true;render('nx-stage-title');break;
       case 'transfer-submit':{
@@ -2758,8 +2911,8 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       case 'confirm-clear':if(!$('#nx-confirm').hidden)restart(true);break;
       case 'rerun':{const text=evidence();if(text)setText('nx-rerun-out','已重新计算 · '+text);break;}
       case 'goto':location.hash=d.hash;break;
-      case 'race':scrollTo(race);race.querySelector('h2').focus({preventScroll:true});break;
-      case 'course':{const h=root.querySelector('#view-home .intro');if(h){scrollTo(h);h.querySelector('h1')?.setAttribute('tabindex','-1');h.querySelector('h1')?.focus({preventScroll:true});}break;}
+      case 'race':stopTwin();scrollTo(race);race.querySelector('h2').focus({preventScroll:true});break;
+      case 'course':{stopTwin();const h=root.querySelector('#route-title');if(h){h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(h);}break;}
       case 'intro-replay':startFilm(b);break;
     }
   });
@@ -2928,14 +3081,14 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   function startFilm(from){
     if(film.open||typeof film.showModal!=='function'||document.querySelector('dialog[open]'))return;
     if(!from && (motion.matches||document.hidden||!home.isConnected))return;
-    stopRace();updateRace();opener=from||null;
+    stopTwin();stopRace();updateRace();opener=from||null;
     filmMap.style.removeProperty('--dock');
     filmSkip.innerHTML=motion.matches?'返回练习':'跳过开场 <kbd>Esc</kbd>';
     film.showModal();filmSkip.focus({preventScroll:true});
     if(motion.matches)return;
     openingTimer=setTimeout(()=>{
       const fromRect=filmMap.getBoundingClientRect(), dest=board.getBoundingClientRect();
-      if(st.stage===0 && !st.pick && dest.width && dest.top>=0 && dest.bottom<=innerHeight){
+      if(studio.hidden && st.stage===0 && !st.pick && dest.width && dest.top>=0 && dest.bottom<=innerHeight){
         filmMap.style.setProperty('--dock',`translate(${dest.left-fromRect.left}px,${dest.top-fromRect.top}px) scale(${dest.width/fromRect.width})`);
       }
       film.classList.add('exit'); openingTimer=setTimeout(closeFilm,530);
@@ -2944,8 +3097,8 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   filmSkip.addEventListener('click',closeFilm);
   film.addEventListener('cancel',e=>{e.preventDefault();closeFilm()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)closeFilm()});
-  motion.addEventListener('change',()=>{if(motion.matches)closeFilm()});
-  window.addEventListener('hashchange',closeFilm);
+  motion.addEventListener('change',()=>{stopTwin();if(motion.matches)closeFilm(); if(st.stage===3)render();});
+  window.addEventListener('hashchange',()=>{stopTwin();closeFilm();});
 
   /* ---------- animated logo (UI-02): one 1.1 s pass, never loops ---------- */
   function animateMark() {
@@ -2967,7 +3120,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     const toolbar = root.querySelector('.pl-toolbar');
     if (toolbar && !toolbar.querySelector('#nx-open')) {
       const b = el('button', { type: 'button', id: 'nx-open', class: 'nx-open' }, '<span aria-hidden="true">◆</span>一格之差');
-      b.addEventListener('click', () => { if (location.hash && location.hash !== '#home') location.hash = 'home'; requestAnimationFrame(() => requestAnimationFrame(() => { attach(); scrollTo(home); (home.querySelector('#nx-pick-A') || $('#nx-stage-title')).focus({ preventScroll: true }); })); });
+      b.addEventListener('click', () => { if (location.hash && location.hash !== '#home') location.hash = 'home'; requestAnimationFrame(() => requestAnimationFrame(() => { attach(); scrollTo(home); (studio.hidden ? $('#nx-stage-title') : $('#nx-studio-title')).focus({ preventScroll: true }); })); });
       toolbar.insertBefore(b, toolbar.firstChild);
     }
     const foot = root.querySelector('.site-footer');

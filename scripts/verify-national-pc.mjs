@@ -24,7 +24,16 @@ for(const id of Object.keys(DATA.cases)){
   for(const p of m.c){assert.equal(m.routes[p.id].length-1,p.g);assert.deepEqual(m.routes[p.id].at(-1),p.xy);}
 }
 const xy=({x,y})=>[x,y];
-const grids=[...Object.values(DATA.cases),...Object.values(DATA.race)];
+const grids=[...Object.values(DATA.cases),...Object.values(DATA.race),DATA.studio];
+const wins=[];
+for(const [y,row] of DATA.studio.rows.entries()) for(const [x,ch] of [...row].entries()){
+  if(ch!=='#') continue;
+  const rows=DATA.studio.rows.slice();rows[y]=row.slice(0,x)+'.'+row.slice(x+1);
+  grids.push({...DATA.studio,rows});
+  const a=inline.runAstar(rows,DATA.studio.s,DATA.studio.g);
+  if(a.path.length-1<12 && a.expanded.length>16) wins.push([x,y]);
+}
+assert.deepEqual(wins,[[2,4],[1,5]]);
 for(const [m,x,y] of [[DATA.cases.main,2,1],[DATA.cases.transfer,3,1],[DATA.cases.transfer,1,2]]){
   const rows=m.rows.slice();rows[y]=rows[y].slice(0,x)+'.'+rows[y].slice(x+1);grids.push({...m,rows});
 }
@@ -48,7 +57,7 @@ for(const {rows,s,g} of grids){
     }
   }
 }
-console.log('PASS: baseline hash, protected bytes, 8 engine checks, 11 paired BFS/A* maps and A* decision frames');
+console.log('PASS: baseline hash, protected bytes, 8 engine checks, 25 paired BFS/A* maps (all 13 single walls) and A* decision frames');
 const work=mkdtempSync(resolve('.nx-pc-'));
 process.env.TEMP=process.env.TMP=process.env.TMPDIR=work;
 const {chromium}=createRequire(new URL('../PathLab-AI/package.json',import.meta.url))('playwright');
@@ -84,6 +93,15 @@ try{
     console.log(`${width}x${height}: submit y=${r.y.toFixed(1)} bottom=${(r.y+r.height).toFixed(1)}`);
     if(width===1920){await p.close();continue;}
     const oldStore=await memory();
+    await act('studio');await box('#nx-hunt-board');assert.equal(await p.locator('[data-wall]').count(),13);
+    assert.ok(await l('[data-nx=verify-wall]').isDisabled());
+    await click('[data-wall="5,1"]');await act('verify-wall');assert.match(await text('#nx-hunt-answer'),/没有增加/);
+    await act('wall-hint');assert.match(await text('#nx-studio .nx-tip'),/起点/);
+    await click('[data-wall="1,5"]');await act('verify-wall');assert.match(await text('#nx-hunt-answer'),/反例成立/);
+    assert.match(await text('#nx-hunt-answer'),/多查了 4 格/);assert.match(await text('#nx-studio .nx-verified'),/10 步/);
+    await act('original');assert.equal(await p.locator('.nx-break').count(),0);await act('original');assert.equal(await p.locator('.nx-break').count(),1);
+    await click('[data-history="5,1"]');assert.match(await text('#nx-hunt-answer'),/没有增加/);
+    await act('back-lesson');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
     await act('shortcut');await act('shortcut');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
     await click('#nx-board [data-pick=B]');await choose('reason','h');await click('#nx-submit');
     assert.match(await text('.nx-answer'),/先查 A/);await click('[data-trace=A]');assert.match(await text('#nx-trace-note'),/已走 1/);
@@ -99,6 +117,12 @@ try{
       await choose('distance','减少');await choose('work',i?'增加':'减少');await act('check-door');
       assert.match(await text('#nx-frame'),/第 8 次/);assert.match(await text('.nx-answer'),/两个预测都对/);
       assert.ok((await text('.nx-comparison')).includes(`7 步 · 展开 ${i?12:9} 格`));
+      if(width===1366 && i===1){
+        await act('play-pair');await p.waitForFunction(()=>document.querySelector('[data-nx=play-pair]').textContent==='继续播放',null,{timeout:6000});
+        assert.match(await text('#nx-pos'),/^8 /);
+        await act('play-pair');await p.waitForFunction(()=>document.querySelector('[data-nx=play-pair]').textContent==='从头播放',null,{timeout:3400});
+        assert.equal(await p.locator('#nx-pair svg').count(),2);
+      }
       await click('.nx-decision summary');assert.match(await text('.nx-decision'),/ = 7/);
       await l('#nx-scrub').press('Home');assert.match(await text('#nx-pos'),/^0 /);await act('finish');
       assert.equal(await p.locator('#nx-pair svg').count(),2);await act('split');assert.match(await text('#nx-pos'),/^8 /);await sameWidth();
@@ -115,10 +139,12 @@ try{
     assert.match(await text('.nx-summary'),/首答独立正确 0 \/ 2/);assert.match(await text('.nx-summary'),/重练正确/);
     await act('new-user');await act('cancel-clear');assert.ok(await l('.nx-summary').isVisible());
     await act('new-user');await act('confirm-clear');assert.equal(await attr('#nx-challenge','data-stage'),'0');
+    await act('studio');assert.equal(await p.locator('[data-history]').count(),0);await act('back-lesson');
     assert.equal(await memory(),oldStore,'lab must not write course saves');
     await act('shortcut');for(const i of [0,1]){await click(`[data-door="${i}"]`);await choose('distance','减少');await choose('work','增加');await act('check-door');}
     await act('go-transfer');assert.equal(await p.locator('.nx-stages li.done').count(),1);
     await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
+    await act('course');await p.waitForTimeout(850);await box('#route-title');
     await act('race');await p.waitForTimeout(800);await box('#nx-race-play');await sameWidth();
     await p.selectOption('#nx-race-guess','astar');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*299.*70.*23/);
     await p.selectOption('#nx-race-map','corridor');await p.selectOption('#nx-race-guess','tie');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*并列.*23/);
