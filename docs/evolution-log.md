@@ -651,3 +651,8 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 
 - E046 提交 3afc9ee，上一轮 pc-only-review 快照补齐末答复。本轮 prompts/sessions/2026-12-12-n1-national-review.{md,jsonl} 共 3 条，末答复待落盘，附件非快照原图。评审见 output/report/PathLab-N1-国赛冲刺评审-20261212.md。
 - AI 读取官方赛道及公告接口、四个对标原站；Playwright Edge 离线 1366×768 完成主线，重现开门前重跑泄题。Node 取内联引擎 selfCheck 6 项通过，逐墙对照并复算 transfer 双门。未改作品，未做全量回归或真人验证。C01/C02/C03 沿用共享证据，U01 不变；本轮不是人工纠错链。仅本地文档提交，哈希以 git log 为准。
+
+## E048 · 2026-12-12 国赛 PC 体验优化：原件基线与失败复现
+
+- 上轮 E047 文档提交 `2073901`。本轮以真实纳入日期保存既有 `国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html` 及 `output/backups/PathLab-N1-1208-before-PC-20261212.html`，SHA-256 同为 `6a8e9efe8a101fc4f647d5853c7c49ec689cef359ec028414fe354f6b0e2327f`；非 12 月 8 日开发历史。Claude 交接仅作上下文，未据其批量整理其他文件。
+- 依据 `prompts/sessions/2026-12-12-national-pc-lab.{md,jsonl}` 的实际优化请求。补齐 E047 末答复和 claude-handoff-context 末答复；本轮末答复待落盘。AI 在 Windows Edge 离线 1366×768 复现：跳过开场后提交按钮顶部 y=833.0625；锁定猜测未开门，重跑输出「关 8 步 / 开 4 步 / 起点估计 4→4」。这是 AI 复现，不冒充独立用户报 Bug。此步只保留基线，尚未修复。
