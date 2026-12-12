@@ -1,26 +1,13 @@
 # 项目执行规则
 
-适用范围：本目录及其子目录。Git 仓库根目录与证据目录为本目录；应用位于 PathLab-AI/ 子目录，不另建嵌套仓库。当前阶段 6：独立 BFS/A*、二叉堆、私有门控会话、Canvas/DOM、单因素实验、本地规则反馈与引用解释报告均已接入；已增加版本化本机存档、JSON 备份/预览/确认与安全恢复。两版 PowerShell 类型/lint/102 项测试、生产构建、四视口 176 项 Edge 检查通过；已将误做的 HTML 入口替换为 PathLab-AI/PathLab AI.html 完整离线单文件（共享现有组件/算法/样式），四视口离线 188 项通过，可单独复制，无需 localhost。不是人工或真机验收，详见 docs/verification-standalone-html.md。远程 DeepSeek 于 E017 接入可选服务端适配（默认关闭，未真实联调）；自由地图于 E015 接入独立练习区，正式交付仍缺证据/访问/材料；当前状态见 docs/progress-status.md。阶段规格以 docs/ 与 PathLab-AI/contracts/、fixtures/ 为准。
+本目录是 Git 仓库和证据根目录，应用位于 `PathLab-AI/`，不另建嵌套仓库。以下自主执行约定只适用于用户本次明确的任务与版本；历史计划、交接建议和过去的发布授权不代表本次授权。
 
-最新 E014 增量：地图候选可直接点选/键盘选择，与候选卡同步但不越过显式提交；有限动效与减少动态适配已接入。最终离线 204/204、HTTP 192/192（均含 16 项专项）通过；中文内部摘要导出过滤修复，两版 PowerShell 各 19 项通过。当前产物/Prompt/清理限制见 docs/verification-motion-interaction.md；E014 最终答复已于 E015 补齐。
+## 按任务查阅
 
-历史 E015：独立 9×7 自由编辑、端点保护、撤销、固定预设、先预测再双算法对比与搜索回放。实验区不改四关/存档，仅页面内存。类型/lint/108 Node、生产构建、离线 224/224、HTTP 212/212 通过（AI Edge，非人工/真机）。规格见 docs/playground-spec.md，最终验证/Prompt/提交见 docs/verification-playground.md 与演进索引；远程 AI 仍可选且未接入。
-
-最新 E016：核心链与真实用户 HTML 纠正索引、白名单体验包和人工验收模板已准备；两版 PowerShell 包工具各 11 项、解压包四视口离线专项 32/32 通过。11 份快照 44 条原文及 9 个历史提交已核对。不是公开发布或真机验收，最终答复/中止轮范围及清理限制见 docs/verification-review-readiness.md。
-
-最新 E017：可选 DeepSeek 证据复盘接口与 UI、双端 schema/引用校验、独立口令/主动同意、进程级限流/取消/超时/本地回退已实现。完整 HTML 仍纯本地；不发送自由文本、不修改评分和存档。未使用真实密钥或发起付费调用。配置见 docs/deepseek-setup.md，验证及边界见 docs/verification-deepseek.md。E016 最终答复已补齐。
-
-最新 E018：无需密钥的 DeepSeek 网页辅助复盘，使用已揭示本地事实，方向/风格选择、条件对照门控、预览/复制/手动回退与固定官方外链；HTTP/离线 HTML 同步。API 保留在进阶折叠区，私有配置不改，不发送/读取外部聊天，不计入评分或存档。有限动效与移动/键盘支持，无新增依赖。两版 PowerShell 类型/lint/155 Node、生产构建、HTTP 260/260、离线 272/272 通过（AI 自动化，非人工/真机）。操作和实际验证见 docs/web-review-guide.md、docs/verification-web-review.md。
-
-最新 E019（2026-10-21）：已核对官方赛道公开规则并完成提交材料审计，见 docs/submission-audit-2026-10-21.md。GitHub/Gitee 均获官网允许，项目仍用已选 GitHub；当前无可核验远程/评审访问，未找到视频/PDF，完整 Prompt 与源码计时复现仍需收尾。官网未强制接模型 API/公网部署/固定真机次数，不采用内部逐链各新报一 Bug 的额外口径。E018 最终答复已补齐；本轮未改源码或重跑功能检查。
-
-最新 E020（2026-10-25）：已按授权上传至 Public ljqzs08/PathLab-AI；材料 1c10e32 经无凭证 clone 确认 34 次完整历史与匿名访问，证据归档后正常推送，不改写历史；具体快照见 docs/evidence/github-publication-20261025.json，不把仓库当网站部署或正式参赛提交。独立源码检出安装 44.611 秒，计时至 L01 闭环 342.113 秒（不含提前本地 clone/公网下载/环境安装），类型/lint/155 Node、生产构建、HTTP 260/260、修复后离线 272/272 均 AI 自动化通过。6455c84 修复 Windows 换行的 HTML 字节复现差异；README/复现声明/Prompt 索引已补齐，细节见 docs/verification-github-publication.md。保留三链人工修复材料、视频/PDF、正式提交与真机验收的真实边界，不改写既有历史。
-
-最新 E021（2026-10-25）：已将 Prompt 证据整理为 prompts/submission/README.md 与 C01/C02/C03/U01/S02 阅读导引；补提取真实起始方案轮和原粘贴附件，9 份完成轮/38 条去重可见消息/10 个历史提交可白名单直接打包至 D 盘 delivery。包工具双 PowerShell 各 9 项通过，提取工具各 19 项；作者侧来源审计 16 份/61 条与 11 个祖先提交通过，选编 9 轮完整可见范围核对通过。三模块共享开发轮不伪装为三次用户报错，U01 明确区分真实用户纠正与 AI 自测。E020 最终答复已补齐；本轮整理最终答复待真实落盘，不混入完成轮选编。未改源码、未重跑功能，不把本地新材料当成已上传。详见 docs/verification-prompt-evidence.md。
-
-最新 E022（2026-10-25）：9ca1ffc/ae91aa4 已正常推送至既有 Public 仓库；匿名 fetch 核对 37 次主材料历史、25 个文件 blob 一致。Prompt ZIP 与校验文件已发布为 prompt-evidence-20261025 Release，匿名下载哈希与本地一致。E021 整理轮真实续答另附补充，上传授权轮已完整提取；本轮末答复真实落盘后再补，不计入核心选编。未改变 C01/C02/C03 实现或共享原文边界，未重跑应用功能，详见 docs/verification-prompt-upload.md。
-
-最新 E023（2026-10-25）：24 页技术文档 PDF 本地制作完成，未上传。基线 e438363；意图控制、架构图与可复现性用真实源码 / Prompt / 历史日志论证。24 页渲染及 AI 视觉复核、字体 / 文本 / 边界 / 来源核对通过，不冒充本轮产品回归。正文 docs/technical-report.md，构建 scripts/build-technical-report.py，验证 docs/verification-technical-report.md；正式产物在 output/pdf/。用户随后要求七项作品介绍与完整 HTML 截图，下一文档里程碑继续；获奖按用户确认“未获奖”，公开托管与正式发表分开。
+- 判断进度时，核对实际文件、`git status`、`git log` 和 `docs/evolution-log.md` 中相关条目。`docs/progress-status.md` 区分各版及其验收边界；历史测试数字不是当前验证结果。
+- 接续国赛 PC 端时，先看本地 `HANDOFF.md`（如有，记录截至 E047），再核对 E047 及后续演进与候选文件。区分 N1 原版、N1 改进版、既有正式版和方案稿，不按旧待办重复实施。
+- 改工程时只查相关规格：`docs/`、`PathLab-AI/contracts/`、`PathLab-AI/fixtures/`。做分站交互测试时先进入目标站点；不把访问或练习次数当成掌握程度。
+- 整理参赛材料时，以 `00-正式参赛入口.md` 核对正式版本，评审包与完整归档分开。保留原始证据，不为刷新日期改写历史；发布前核对赛事要求、素材授权与隐私。
 
 ## 工作区与真实性
 
@@ -70,67 +57,3 @@
 - 初始化和本地提交不等于公开发布。创建/推送远程仓库、改 Public 或增加访问权限须先取得用户明确确认；未实际验证不能声称评审可访问。
 - 每轮最终只报告：完成结果、验证结果、剩余风险；在其中简短列出 Prompt 路径、提交哈希或未提交原因、三条链的真实状态。
 - 用户于 2026-10-17 最新授权自主持续推进、发现问题自行优化，不再为常规阶段切换逐一确认。仍须按阶段实现、验证、留证与细粒度提交；不能跨过失败验收。外发/公开发布/账号权限/重要数据删除仍先确认，不承诺无期限后台执行或评审结果。
-
-最新 E024（2026-10-25）：作品介绍 PDF 已完成本地视觉收尾：15 页 A4、9 张离线 HTML 实际截图、4 张联系表均由 AI 渲染/查看；校验记录已将 visualInspection 改为带范围和边界的真实对象。新增 docs/verification-project-introduction.md，保留本轮真实 Prompt 快照（含续答），并明确未完成人工/真机验收、视频、正式赛事提交、DeepSeek 真实付费联调和三条核心链完整人工引导材料。未上传本轮新文档。
-最新 E025（2026-10-25）：已按官网/WPS预指导表在 D 盘 delivery 整理非视频材料：7.70MB ZIP（425条目/424内容文件）、15页介绍PDF、24页技术PDF、离线HTML、384源码文件、公开e438363完整38历史、原已公开9轮/38原文Prompt包与9正式截图。GitHub已上传，本轮只匿名核对、不重复push、不填表/提交。ZIP/源码/新仓库恢复/PDF结构/截图/12链接/10工具单测/双PS Prompt重验通过；解压HTML四模拟视口L01（6步/22扩展）与两入口布局AI检查通过，非全套回归/人工/真机。预指导截止2026-10-31 15:00:00，视频亦必填，不能承诺先交后补；后续另交正式省赛。E024真正final另附补件，旧误抓内部交接不当final、不在公开包基线内。本轮末答复待落盘；两临时验收目录清理被工具策略拒绝、尚留D盘，见 docs/verification-submission-handoff.md 与 submission-cleanup证据。三链/U01真实性边界不变。
-
-最新 E026（2026-10-25）：现有参赛材料目录与 ZIP 根目录新增 GitHub作品仓库地址.txt，两个 HTML 顶部可直接进入具体仓库（作者主页另列）；同步构建脚本与包校验。新版 426 条目/425内容、7,697,227字节，421原条目不变，PDF/源码/HTML/bundle/Prompt/9正式截图不改。SHA/CRC/11项工具单测/两入口双宽度导航与AI看图通过；匿名API只读确认Public，无再次上传/push/提交。E025真实final已补，本轮final待落盘，三链/U01边界不变。4张新检查图精确删除被工具策略拒绝仍留D盘，不绕过；验证见 docs/verification-submission-github-links.md。E025本地提交687c58b；旧ZIP保留delivery/.history，当前发件路径不变。
-
-最新 E027（2026-10-25）：作者提供的 10 张 Prompt 原始 JPEG 已原文件名 / 原字节纳入现有完整材料 ZIP，并新增静态照片索引、范围说明、尺寸 / SHA256 清单与两入口导航。新版 9,411,246 字节、439 条目 / 438 内容，SHA256 ae55c7320027cf7b7cd2450ec1441ff60cc771f195c433758e87416d7bc02010；旧 E026 版保留 D 盘 history。421 原条目 / 418 受保护条目不变，原 PDF / 源码 / HTML / bundle / 冻结 9轮38条 Prompt / 9正式图未改。14 单测、全包 SHA / CRC / 解压一致、双宽度图库十图加载 / 导航 / 键盘 / 原尺寸与 2 帧内存 AI 视觉检查通过；不称产品回归、人工或真机。E026 真正 final 已补；照片暂停轮与继续轮分别留证，本轮末答复待真实落盘。仅本地、不 push / 上传 / 代交；三链 / U01 边界不变，旧拒绝清理残留不绕过。见 docs/verification-prompt-photos.md。
-
-最新 E028（2026-10-25）：已准备 docs/video-recording-guide.md（7:00 分镜 / 口播 / 两段新拟 Prompt / D 盘录屏建议）；计划现场隔离复现 C01 BFS 路径与确定性子集 2:40，剪后实质协同建议 ≥2:20，U01 另作真实历史回顾，不把网页辅助复盘当开发协同、不制造 Bug。既有 BFS 11/11 实测通过；未生成复现代码 / 视频、未安装软件 / 改交付包 / push。文档静态检查与保护 SHA 核对见 docs/verification-video-recording-guide.md。E027 真实 final 源1032另附，本轮1039/1042留证、末答复待落盘；内部交接排除，三链 / 冻结9轮38条边界不变。
-
-最新 E029（2026-10-26）：已将 E028 录制指导转换为 output/docx/PathLab-AI-演示视频录制指导.docx，7 页可编辑 Word（分镜 / 口播 / 两段新拟 Prompt / D 盘设置 / 十项检查），复用脚本为 scripts/build-video-recording-guide-word.py。原文非标题内容与 4 代码块保留、真实 Microsoft Word 分页 / 导出及 7 页 AI 看图、保护 SHA 与 3 条真实消息哈希核对通过；不是产品 / 人工 / 真机或视频验收。E028 真正 final 源1270另附，本轮1277/1280留证、final待落盘；原 Markdown / ZIP / PDF / HTML 与冻结9轮38条不改，不生成复现代码或视频，不上传 / push。临时 QA 目录15文件清理被工具策略拒绝仍留D盘，不绕过。详见 docs/verification-video-recording-guide-word.md；三链 / U01 边界不变，E028本地提交ce11fb1。
-最新 E031（2026-11-10）：首次评审 68 分，评语“看完还是没学会 A*”。新增首页「A* 零基础入门」6 章（真实 runAstar/runBfs 事件驱动、先猜后看、动手算 g/h/f、逐轮决胜解释、出关小测）与关卡数字化错误解释；两轮 AI 模拟零基础走查（非真人）问题已修。Node 160/160、离线四视口 280/280（Linux Chrome for Testing headless，非 Edge）。真人新手测试仍需作者完成。交付 delivery/PathLab-AI-参赛文件-v2，旧包保留。版本 v2.0.0。详见 docs/verification-astar-primer.md。
-最新 E032（2026-11-11）：作者授权后将 v2.0.0 正常推送至 Public ljqzs08/PathLab-AI，并发布 v2.0.0 标签与 Release（附 v2 离线 HTML）；不改写历史。交付包 v2 说明同步为已推送。核验见 docs/evidence/github-v2-publication-20261111.json。
-最新 E034（2026-11-11）：v3.0.0 本地版：入门改为学前测 → 5 章 → 学后测与掌握度报告；新增 A* 思考过程逐条浮现、淘汰格变灰、按决胜规则归类误区（`src/domain/learning/mastery.ts`）。Node 165/165、离线四视口 284/284（Linux Chrome Headless Shell，非 Edge）。交付包 `delivery/PathLab-AI-参赛文件-v3` 由 `scripts/build-delivery-v3.py` 生成（源码用 git archive 导出，bundle 取真实 HEAD）。按作者要求未 push。详见 docs/verification-v3-mastery.md。
-最新 E035（2026-11-14）：v4.0.0 本地版：网站改为点击式 7 站（生活里的 A* / 图解 / 视频课 / 互动入门课 / 闯关游戏 / 任务工作台 / 自由实验）+ 奶娃向导；作者素材放 `PathLab-AI/public/media/` 并由构建脚本内嵌单文件（视频已由 HEVC 转 H.264）。Node 171/171、离线四视口 308/308（Linux Chrome Headless Shell，非 Edge）。浏览器测试须先进入对应站点（`at('lab')` 等）。素材授权待作者确认；未 push。详见 docs/verification-v4-journey.md。
-最新 E036（2026-11-14）：用户指出 g/h/f 未定义就被使用。首页先解释 A*；新增第 1 站「认识 A*」（9 页，一页一个概念）、常驻名词小词典、右下角可拖动的奶娃桌宠（按站点分级提示）。共 8 站。离线四视口 316/316。原则：任何术语先用白话定义并练习，之后才能使用。
-
-最新 E037（2026-11-15）：仅作者指定的根目录 `PathLab_AI_v4_optimized_final.html` 增量优化，保留八站/媒体/奶娃/原评分与存档；新增五步零基础练习舱、真实引擎回放、换题自测/首答/错因/导出、可选独立阶段记忆、明暗主题与可跳过欢迎。六处教学文案纠错，不把访问/练过称掌握。原字节备份在 output/backups，Next 源码/旧包未同步。Windows Edge 157 headless 离线四视口原回归316/316、新专项389/389、原Node171/171、保护性21/21、双PS Prompt工具各22/22通过；非真人/真机验收。`5ddf101`备份、`8519c4d`留证过滤修复、`39e51b2`功能/验证；不push。真实Prompt已在E038补齐末答复，共8条、finalCaptured=true；旧E036 final不伪补。两本轮缓存目录精确清理被策略拒绝（含22张临时图），未绕过；详见 docs/verification-ui-beginner.md。三链/U01边界不变。
-最新 E038（2026-11-15）：修复指定独立 HTML 的辅助复盘入口过深：首页卡片+跨站按钮，随时学习提问/完成任务后的原预览逐字证据、复制/回退/固定官方网页/离线 API 真实边界。仅增强指定 HTML，不改 Next tracked 源码/旧包，无新增依赖、不自动发送、不收前端密钥。Windows Edge 157 headless 四模拟视口新专项312/312、原UI389/389、原回归316/316、原Node171/171、保护21/21；8最终图AI查看。首轮312/316外链初始DOM失败真实留存，修后全通过，不放宽断言。剪贴板/外链为受控模拟，非真人/真机/真实DeepSeek登录发送或付费联调。E037真正final已补；E038快照原4条、当时末答复待落盘；E039已从真实记录补为5条、finalCaptured=true。三处本轮缓存精确清理被策略执行前拒绝，80文件/20PNG仍在D盘，未绕过；旧拒绝目录不动。功能/证据本地提交8c1e6c9；后续文档归档记录真实哈希。未push/上传/正式代交，三链/U01边界不变。详见 docs/verification-web-review-entry.md。
-
-最新 E039（2026-11-15，材料准备里程碑）：按作者纠正建立完整最新版文件夹，不是补丁；v3全部622个路径映射到新版572个唯一原字节文件，旧源码/文档/HTML/视频/原ZIP/manifest均保留。以指定HTML的7bd7f222…c917a为主件，不改Next或作品；新增七张Prompt图、三视频原件及三H264兼容版、11张正式截图、12页介绍/16页技术PDF与可编辑Word和源稿。Edge157离线四模拟宽度专项124/124，视频原件/兼容版全片解码、输出元数据、文档28页Word/Poppler/AI看图、字体/嵌图核验、10项合成工具自测通过；非历史全量重跑/人工/真机。源码导出、bundle恢复与最终ZIP由后续真实回执收尾，见docs/verification-latest-submission.md和latest-evidence-guide.md。E038真实final已补，本轮final待落盘；不push/上传/代交，三链/U01边界不变。
-
-
-最新 E039 收尾（2026-11-15）：完整最新版在 `delivery/PathLab-AI-参赛文件-最新版-20261115`，v3全部622路径/572唯一原件均已迁入，旧ZIP也保留。主HTML仍为7bd7f222…c917a；12/16页PDF与可编辑Word、七张新Prompt原图、三视频原件/三H264、11正式截图、当前源码与完整历史齐备。真实源码基线a3389d14e849fef03046ea36562d6bfa89e131af，630文件/73历史逐blob一致、bundle独立恢复；先ci后增强--check实际通过（最初缺PostCSS前提遗漏已修正文档）。最终ZIP 1032692646字节、1328条目/1327内容文件，SHA256 99e644fc01f21836a6004ed2828e498510aea4e76e6adcce988456becbcdf991，CRC/每项SHA/迁移/源码/入口/外层副本独立复核通过；Edge离线124/124与ZIP抽取播放23/23，非历史全量回归/真人/真机。首次两处额外测试工具假设错误及修正如实留证，不改产品。本轮临时D盘.cache/submission-latest-20261115的精确清理被执行前策略拒绝，24116文件/111图、893614791字节仍留，不在交付目录内、未绕过；正式证据保留。后续收尾归档不伪装已在A的bundle内；本轮final待真实落盘，不push/上传/代交，三链/U01人类材料边界不变。
-
-### E040 正式提交版准备 2026-11-15
-
-经用户确认，完整归档与v3不动，另建delivery/PathLab-AI-正式参赛文件-20261115；只设一个当前HTML入口，保留当前文档、源码与必要真实开发证据，不重复旧ZIP/旧演示/视频原件。介绍12页、技术16页由真实Word导出，28页Poppler与AI视觉核对、字体/文本边界/内嵌图字节通过；8项工具测试通过。产品HTML/Next源码未修改。真实Prompt见prompts/sessions/2026-11-15-formal-submission-packet与取舍咨询submission-history-scope；上轮末答复已补。本阶段准备提交后冻结源码与bundle，最终包/浏览器/不改旧目录核验尚待实际执行，见docs/formal-submission-verification.md。不是全产品回归、人工/真机、外部模型联调或条款符合性验收，不push。C01/C02/C03共享开发原文与U01真实纠正边界不变。
-
-### E040 正式提交版完成 2026-11-15
-
-经作者确认采用“正式提交版＋完整归档版”分离，不将全部历史成品重复塞入评审包。正式目录为`delivery/PathLab-AI-正式参赛文件-20261115`，从`00-打开最新参赛材料.html`进入；只选定当前HTML、12页介绍与16页技术PDF及可编辑Word、源码、真实Prompt/纠正证据、七张原始拍屏、11张正式截图和三份H264视频。完整归档版1342文件、v3的622文件均逐路径/大小/SHA核对不变；原件和旧版本仍在归档母版。
-
-源码冻结基线A为`955df39c5db78bf07614486018d6b52b6ea07b69`：653个文件逐Git blob一致，完整main bundle独立clone核对75次历史。后续验收/文档收尾单独提交B，不反写A、bundle或伪造提交时序。A内浏览器工具为先前101项；实际109项最终工具另置正式包`09-核验与边界/本轮验收工具`。
-
-最终ZIP为131747543字节（约131.75 MB）、775条目/774清单内容文件，SHA256 `64fbca276df0b35e7e8d10d11d426a2627b440c1ba07d1aa8496acf235207d25`；独立清单/SHA/CRC/来源/旧包不变核验5084项通过，包外`最终校验回执.json`与根目录证据回执一致，避免自哈希循环。相对完整归档ZIP1032692646字节减少约87.24%。产品HTML仍为`7bd7f222529701b1912be5f30f4ea097d8f2205521e6e900d829cd97c03c917a`，Next源码未改。
-
-Windows Edge157.0.4341.46 headless离线四模拟宽度1440/768/390/320的正式解压包专项109/109通过，包含八站、五步练习、引擎回放、L01 BFS真实反思/F1引用与三视频短时解码；HTML/文档/媒体和已测初包原件一致。28页经真实Word导出、Poppler渲染及AI查看七张联系表，字体/文本边界/嵌图字节通过；8项工具单测通过。不是历史全量产品回归、真人/真机、完整视频主观审看或教学效果实测，不相加历史测试数字。
-
-清理仅对本轮新临时目录`.cache/formal-submission-20261115`尝试一次精确原生PowerShell删除，进程启动前被工具策略拒绝；1493文件/154张临时或解压副本图/240383334字节仍留D盘，未重试或换方式绕过，不在交付包内。旧被拒目录不动，真实证据不删。
-
-Prompt见`prompts/sessions/2026-11-15-formal-submission-packet.{md,jsonl}`，当前3条实际可见原文/角色/阶段/文本SHA已与只读源逐条核对，真实末答复须落盘后下一轮补；完整迁移7条与取舍咨询2条的末答复已核对补齐。C01/C02/C03真实实现、共享原文与Git证据保留，不冒充三次独立人类报Bug；U01真实纠正不变，v5建议和预期分数不是已实现成果。未push、上传、代交或改权限。视频当前243.1秒/960×544，两段聊天回看不等于实时开发协同；作者仍须核对赛事最新条款、素材授权/隐私和真人学习验收。
-
-可复用：`scripts/build-formal-submission.py`分阶段冻结与白名单选材，`scripts/verify-formal-submission-artifacts.py`独立核对；先区分评审入口和归档证据，旧成品仅在必要对照时选入，不把保留历史等同重复提交全部版本。完整说明见`docs/formal-submission-verification.md`与`docs/evidence/formal-submission-final-20261115.json`。收尾提交B哈希在真实git log与最终答复中给出，不产生哈希自引用。
-
-## E041：指定正式参赛文件已发布到 GitHub（2026-11-15）
-
-作者明确选定 `delivery/PathLab-AI-正式参赛文件-20261115`；本轮发布该原ZIP及原SHA/最终回执，不上传完整归档或v3，不修改作品、旧目录和原包。先将原有14个领先提交从远端102902c正常fast-forward至568eac8，保持全部真实历史。新Release `formal-submission-20261115`固定标签于包内冻结源码A `955df39c5db78bf07614486018d6b52b6ea07b69`（653文件/75历史），后续发布核验记录不倒填入A/bundle。
-
-公开地址：https://github.com/ljqzs08/PathLab-AI/releases/tag/formal-submission-20261115 。GitHub自动改写中文附件名后，仅更名本轮资产的下载元数据为清晰英文名，资产ID/大小/digest与本地原件不变。无凭证全量下载核对三个附件字节；正式ZIP131747543字节、775条目/774内容，SHA256 `64fbca276df0b35e7e8d10d11d426a2627b440c1ba07d1aa8496acf235207d25`，全CRC/每项SHA通过。仓库仍Public、Release为latest；旧v2/v3/Prompt标签不改。发布前195个待推送历史blob的凭证模式扫描无所列命中，9项只读合成工具检查通过，不冒充安全审计或产品回归。
-
-README新增唯一正式材料下载入口并纠正当前HTML指向，不将工程版旧生成物冒充指定增强主件。上轮E040真实末答复补为4条/finalCaptured=true；本轮请求与目录澄清分别留证于 `prompts/sessions/2026-11-15-formal-submission-github`、`formal-submission-github-scope`，当前末答复仍需落盘后补。C01/C02/C03共享原文和U01真实纠正边界不变，不因发布补造人类报Bug/学习效果/真机/模型联调或条款验收。
-
-核验工具首次仓库API尾斜杠404和资产名集合失败均真实记录后修正，不修改产品、不放宽包字节断言。新匿名下载缓存仅一次精确PowerShell清理被工具进程前拒绝，3文件/132512208字节留D盘；不重试、不绕过，旧拒绝目录不动。见 `docs/verification-formal-github-publication.md`、`docs/evidence/github-formal-publication-20261115.json`。本轮发布记录随后形成本地正常提交并推送，不产生哈希自引用；不是网站部署或赛事平台正式提交。
-
-E041发布记录真实提交为 `0a9d1673fb3b7254f9799cadd6d50fc61d5ef4c4`，已正常推送；其19个修改文件的公开Git blob/README、三附件、latest与旧标签经匿名API收尾核对。额外Release说明原始文本比较的CRLF差异已明确仅归一文案行尾后核对，不涉及ZIP或源码字节；见 `docs/evidence/github-formal-closeout-20261115.json`。此回执后置，不反写已有包或哈希时序。
-
-## E042：GitHub 单一正式入口与历史标识整理（2026-11-15，已发布）
-
-作者确认采用“单一当前正式入口＋可追溯历史”。导航提交 `bd2a63e3a5e65ee2a8a04a6be7ae63fa938d8d99` 已正常推送 main；README、根入口、截图各目录说明、工程指南、版本历史与 Prompt 索引已同步。仓库 About/主页/topics 与四个 Release 说明已发布；正式包继续 Latest，v2/v3 标为历史版本，早期 Prompt 标为历史证据，旧说明正文保留。
-
-匿名核对导航提交311/311通过：33个文件 Git blob、README原字节、About、四个Release及附件身份、Latest和四个原标签对象一致，权限未改；9项合成工具检查通过。真实首轮API配额403与随后本地缺原标签的失败回执保留；配额恢复后仅fetch两个既有原标签（不创建/改写远程），完整重验通过。正式ZIP仍为131747543字节、SHA256 `64fbca276df0b35e7e8d10d11d426a2627b440c1ba07d1aa8496acf235207d25`；作品HTML/Next源码/旧附件不改，不重压、不重新下载完整附件、不重跑产品或真人/真机验收。已登录Edge只读刷新观察到新首页、目录用途和About，不将其冒充匿名访问证据。
-
-E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内部交接已排除，末答复仍待实际落盘后补。C01/C02/C03共享原文与U01边界不变；GitHub发布不是网站部署或赛事代交。用户原图作为证据保留，无新增下载/检查图缓存，旧被拒清理目录不动。偏好与流程：只推荐当前版，不删演进；复用 `docs/github-navigation.json` 与 `scripts/verify-github-navigation.py`，不为刷新日期修改原证据。发布后的真实验收回执与说明另作收尾提交，不反写冻结源码/原包。详见 `docs/verification-github-navigation.md`、`docs/evidence/github-navigation-public-20261115.json`。
