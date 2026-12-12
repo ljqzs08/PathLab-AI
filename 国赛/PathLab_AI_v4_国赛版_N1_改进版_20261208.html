@@ -1591,6 +1591,152 @@ body.light-theme .pl-toolbar .nx-open{background:#174d40;color:#f8fbf8}
 @media(max-width:480px){.pl-toolbar .nx-open{grid-column:1/-1}}
 @media(max-width:360px){.nx-option{font-size:.8rem;padding:6px;gap:6px}.nx-options{gap:6px}}
 @media(prefers-reduced-motion:reduce){.nx-scope *,.brand-mark,.brand-mark *{animation:none!important;transition:none!important}.brand-mark::after{display:none}}
+/* PC workbench: a single shared map and one decision at a time. */
+body.light-theme:has(#nx-home){background:#f3f5ef;--background:#f3f5ef}
+@media(min-width:901px){
+  body:has(#nx-home) .standalone-notice{padding:3px 10px;min-height:0;font-size:12px}
+  body:has(#nx-home) .site-header{padding-block:10px!important;min-height:0;gap:18px}
+  body:has(#nx-home) .station-nav{padding-block:5px}
+  body:has(#nx-home) .station-nav a{min-height:35px;font-size:13px;padding-block:5px}
+  body:has(#nx-home) .brand-mark{width:42px;height:42px}
+}
+#nx-home{--nx-brand:#126653;--nx-brand-hover:#104a3d;--nx-tint:#e1f2e9;--nx-blue:#1f5ec3;--nx-ink:#112e2a;--nx-surface:#fff;--nx-entry:#fff;--nx-line:#d8e1db;--nx-control:#97aba4;--nx-bar-g:#137d67;--nx-bar-h:#ebaf58;--nx-mono:Consolas,monospace;font-family:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif}
+body:not(.light-theme) #nx-home{--nx-ink:#edf9f4;--nx-brand:#96ebcd;--nx-brand-hover:#c3fae5;--nx-tint:#234438;--nx-control:#658477;--nx-surface:#162b25;--nx-entry:#1d352e;--nx-line:#39574d;--nx-blue:#abcdff;--nx-bar-g:#69cfb1;--nx-bar-h:#dbac6f}
+#nx-home .nx-band{display:flex;align-items:center;justify-content:space-between;padding:16px 0 13px;flex-wrap:wrap;gap:10px}
+#nx-home .nx-band h1{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2vw,31px);font-weight:800;margin:0;letter-spacing:.01em}
+#nx-home .nx-band svg{width:30px;color:var(--nx-brand)}
+#nx-home .nx-band h1 span{padding-left:14px;border-left:1px solid var(--nx-control);letter-spacing:.06em;font-size:14px;font-weight:550;color:var(--nx-muted)}
+#nx-home .nx-band-nav{border:0;padding:0;gap:14px}
+#nx-home .nx-band-nav button{font-size:14px;min-height:34px;padding:5px 10px;line-height:1.4;text-decoration:none;border-color:var(--nx-line);font-weight:600}
+#nx-home .nx-band-nav .nx-ghost:first-child{background:var(--nx-tint);border-color:var(--nx-control)}
+#nx-home .nx-band-nav button:hover{color:var(--nx-ink);text-decoration:underline}
+#nx-home .nx-card{border-radius:20px;box-shadow:0 12px 38px #172b2410}
+#nx-home .nx-stages{grid-template-columns:repeat(5,minmax(0,1fr));padding:0 22px;gap:0;border-bottom:1px solid var(--nx-line)}
+#nx-home .nx-stages li{position:relative;justify-content:center;gap:10px;min-height:46px;font-size:14px}
+#nx-home .nx-stages li:before{display:none}
+#nx-home .nx-stages li span{font:700 13px var(--nx-mono);opacity:.8}
+#nx-home .nx-stages li[aria-current]{box-shadow:inset 0 -3px var(--nx-brand);background:linear-gradient(transparent,var(--nx-tint))}
+#nx-home .nx-stages li.done span{color:var(--nx-brand)}
+#nx-home .nx-stages li.done span:after{content:' ✓'}
+#nx-home .nx-body{grid-template-areas:'board copy' 'board control';grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:auto 1fr;gap:16px clamp(26px,3.5vw,58px);padding:22px clamp(26px,3vw,48px) 22px 22px;align-items:start}
+#nx-home .nx-copy{align-self:end;padding-top:10px}
+#nx-home .nx-copy h2{font-size:clamp(24px,2.25vw,36px);line-height:1.28;margin:2px 0 10px;letter-spacing:-.025em}
+#nx-home .nx-copy p{font-size:15px;line-height:1.8;max-width:40em}
+#nx-home .nx-board-wrap,#nx-twin{--nx-ink:#e2f2ea;--nx-muted:#c6dcd2;--nx-line:#48695f;--nx-brand:#aff5d6;--nx-blue:#a4ccff;--nx-blue-bg:#245797;--nx-amber-bg:#513d23;--nx-amber:#ffd888;--nx-entry:#163d36;--nx-control:#7daba2;--nx-cell:#224a42;--nx-cell-line:#386157;--nx-wall-a:#102d29;--nx-wall-b:#1b3e37;--nx-wall-line:#4a675e;--nx-visited:#427966;--nx-visited-line:#669e86;--nx-stop:#a0ebc9;--nx-stop-line:#c5f8e2;--nx-route:#a9fadd;--nx-path:#2b644f;--nx-focus:#fae491;grid-area:board;color:var(--nx-ink);align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:16px 20px;border-radius:15px;border:0;background:radial-gradient(circle at center,#26594b55,transparent 75%),radial-gradient(#86afa124 1px,transparent 1px) 0 0/15px 15px,#11352f}
+#nx-home .nx-board-head{align-items:center;justify-content:space-between;min-height:20px;margin-bottom:10px;line-height:1.3}
+#nx-home .nx-board-head b{font-size:14px;color:#dcf1e7}
+#nx-home .nx-board-inner,.nx-dual-base{width:min(100%,clamp(275px,36.8vh,350px));margin:auto;max-width:370px}
+#nx-home .nx-board{gap:0}
+#nx-home .nx-cell{margin:2px;border-radius:8px;font:700 clamp(15px,1.3vw,21px) var(--nx-mono);padding:0}
+#nx-home .nx-cell:is(.start,.goal),#nx-home .nx-key-stop{color:#12382d}
+#nx-home .nx-cell.goal,#nx-home .nx-cell.goal>span{background:#ffe1a1;border-color:#ebc680;color:#51350c}
+#nx-home .nx-cell.cand{background:#e7f2ff;color:#163c70;border:2px solid #8dbbff;grid-template-rows:1fr auto;gap:1px;align-content:center;line-height:1.1;padding:3px 0 5px}
+#nx-home .nx-cell.cand>small{font:700 12px var(--nx-mono)}
+#nx-home .nx-cell.user{background:#286ad1;color:white;border-color:#c8e0ff;box-shadow:0 0 0 2px #418dff}
+#nx-home .nx-cell.truth{outline:2px dashed #ffc368;outline-offset:1px}
+#nx-home .nx-cell.gate[aria-pressed=true]{color:#312a17;background:#ffdc8b;border-color:#ffdf9a}
+#nx-home .nx-cell:is(.start,.goal)>span{padding:2px 4px}
+#nx-home button.nx-cell:hover{transform:translateY(-2px);filter:brightness(1.12)}
+#nx-home .nx-route{overflow:visible;z-index:1}
+.nx-past{stroke:#a1f9ce}.nx-future{stroke:#ffc96f;stroke-dasharray:11 14}
+#nx-home .nx-legend{justify-content:center;gap:6px 14px;font-size:12px;margin-top:10px}
+#nx-trace-note{text-align:center;font-size:13px;color:#b6f9d9;margin-top:7px}#nx-trace-note span:last-child{color:#ffd48c}
+#nx-home .nx-option{padding:11px 14px;gap:0 12px;min-height:72px;display:grid;grid-template-columns:38px 1fr;grid-template-rows:1fr 1fr;border-color:var(--nx-line);font-size:14px;line-height:1.45}
+#nx-home .nx-option b{grid-row:span 2;width:38px;height:38px;font:700 22px var(--nx-mono);background:var(--nx-blue-bg);color:var(--nx-blue);border-radius:10px}
+#nx-home .nx-option[aria-pressed=true] b{background:var(--nx-blue);color:var(--nx-pressed-ink)}
+#nx-home .nx-option strong{font:700 16px var(--nx-mono)}
+#nx-home .nx-options{gap:12px;margin:0}
+#nx-home .nx-label{margin:14px 0 7px;line-height:1.5;font-size:14px;font-weight:700}
+.nx-choices,.nx-sums,.nx-door-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.nx-choices:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+#nx-home .nx-choices button,#nx-home .nx-door-tabs button,#nx-home .nx-costrow,#nx-home .nx-scrub button{border:1px solid var(--nx-line);color:var(--nx-ink);border-radius:9px;background:var(--nx-entry);min-height:40px;padding:7px 12px;cursor:pointer;font-size:14px;line-height:1.45;text-align:left}
+#nx-home .nx-choices button::before{content:'';display:inline-block;vertical-align:-1px;border-radius:50%;border:1px solid var(--nx-control);width:12px;height:12px;margin-right:9px}
+#nx-home .nx-choices button[aria-pressed=true]::before{background:var(--nx-blue);box-shadow:inset 0 0 0 3px var(--nx-entry);border-color:var(--nx-blue)}
+#nx-home :is(.nx-option,.nx-choices button,.nx-door-tabs button,.nx-costrow):hover{border-color:var(--nx-brand)}
+#nx-home :is(.nx-option,.nx-choices button,.nx-costrow)[aria-pressed=true]{color:var(--nx-blue);border-color:var(--nx-blue);background:var(--nx-blue-bg);box-shadow:inset 0 0 0 1px var(--nx-blue)}
+#nx-home .nx-actions{margin-top:16px;gap:12px}
+#nx-home .nx-primary{min-width:155px;font-size:15px;font-weight:700;gap:13px}
+#nx-home .nx-primary:disabled{color:var(--nx-primary-ink);background:var(--nx-brand);border-color:var(--nx-brand);opacity:.65}
+#nx-home .nx-ghost{font-size:14px}
+#nx-home .nx-tip{margin-top:8px;color:var(--nx-amber)}
+#nx-home .nx-sums{margin-top:12px}
+#nx-home .nx-sums label{display:flex;gap:8px;align-items:center;font-size:14px}
+#nx-home .nx-sums input{width:64px;border:1px solid var(--nx-control);border-radius:7px;text-align:center;font:700 17px var(--nx-mono);background:var(--nx-entry);color:var(--nx-ink);padding:8px}
+#nx-home .nx-summary{margin-top:8px;padding:8px 12px;font-size:13px;line-height:1.5}
+#nx-home .nx-summary h3{font-size:15px}
+#nx-home summary{cursor:pointer}
+#nx-home .nx-round summary::after{content:'＋';margin-left:auto}#nx-home .nx-round[open] summary::after{content:'−'}
+#nx-home .nx-cardfoot button{min-height:32px;padding:4px 9px;border:none;font-size:13px;margin-left:5px}
+#nx-confirm{padding:6px 20px 12px;display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap;font-size:14px}
+#nx-twin{text-align:center;gap:10px;font-size:13px}
+#nx-home .nx-door-tabs button{text-align:center;min-height:36px;font-size:13px}
+#nx-home .nx-door-tabs button[aria-pressed=true]{background:#b9f0d5;color:#103b2f;border-color:#b9f0d5;font-weight:700}
+#nx-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto;width:100%;max-width:520px}
+#nx-pair b{display:block;margin-bottom:5px}
+#nx-pair .nx-cell{font:700 14px var(--nx-mono);border-radius:5px}
+#nx-pair .nx-cell.nx-opened{border:2px dashed #ffc365}
+#nx-pair .nx-cell.nx-now{background:#ffd889;color:#312808;outline:2px solid #f7b743}
+#nx-pair .nx-cell>span{position:relative;z-index:2;text-shadow:0 1px 2px #163a32}
+#nx-pair .nx-cell:is(.nx-now,.start,.goal)>span{text-shadow:none}
+#nx-pair .nx-past{stroke-width:5;opacity:.75}
+#nx-home .nx-scrub,.nx-transport{display:flex;gap:10px;align-items:center;justify-content:center}
+#nx-scrub{width:100%;min-width:30px;accent-color:#acf4d4;cursor:pointer}
+#nx-pos{white-space:nowrap;font:700 14px var(--nx-mono)}
+#nx-home .nx-scrub button,#nx-home .nx-transport button{min-height:30px;line-height:1.2;padding:6px 10px;background:#214a42;color:#e2f2ea;border-color:#6b9284}
+#nx-frame{text-align:left;min-height:3.3em;color:#e0f7ed}
+.nx-comparison{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:14px 0;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.nx-selected{color:var(--nx-blue)}
+@media(min-width:901px) and (max-height:800px){
+ #nx-home .nx-band{padding:10px 0}#nx-home .nx-stages li{min-height:40px}
+ #nx-home .nx-body{padding-block:16px;gap:10px 38px}#nx-home .nx-copy{padding-top:2px}
+ #nx-home .nx-copy h2{margin-bottom:6px}#nx-home .nx-copy p{line-height:1.6}
+ #nx-home .nx-actions{margin-top:12px}#nx-home .nx-label{margin-top:11px}
+ #nx-home .nx-board-wrap,#nx-twin{padding:12px 16px}
+ #nx-home .nx-board-inner,.nx-dual-base{width:min(100%,clamp(250px,35vh,282px))}
+}
+@media(max-width:900px){#nx-home .nx-body{gap:12px;padding:14px;grid-template-columns:minmax(0,1fr);grid-template-areas:'copy' 'board' 'control'}#nx-home .nx-stages{padding:0 6px}#nx-home .nx-stages li{gap:3px;font-size:12px}#nx-home .nx-band-nav{gap:4px}#nx-home .nx-choices button{padding:6px;font-size:13px}#nx-home .nx-option{padding:7px;gap:4px;grid-template-columns:30px 1fr;font-size:12px}#nx-home .nx-option b{width:28px;height:28px}#nx-home .nx-board-wrap,#nx-twin{padding:10px}}
+@media(max-width:500px){#nx-home .nx-stages li span{display:none}#nx-home .nx-band-nav button{padding:4px;font-size:12px}#nx-home .nx-choices button::before{margin-right:4px;width:8px;height:8px}#nx-home .nx-cell{margin:1px}#nx-home .nx-door-tabs button{padding:5px}#nx-home .nx-cell.cand{padding-bottom:2px}#nx-home .nx-cell.cand>small{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){#nx-home .nx-board-wrap,#nx-home .nx-control,#nx-home .nx-cell,#nx-home button{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}#nx-home .nx-route{animation:nx-in .2s ease both}}
+#nx-home .nx-decision{border-block:1px solid var(--nx-line);padding:7px 0;margin:0 0 10px;color:var(--nx-brand);font-size:14px}
+#nx-home .nx-decision p{color:var(--nx-muted);font-size:13px;padding:5px 0}
+#nx-home .nx-decision div{display:flex;justify-content:space-between;max-width:310px;font-size:13px}
+#nx-home .nx-decision b{font-family:var(--nx-mono)}
+#nx-race .nx-predict{display:grid;gap:5px;font-size:14px;font-weight:700;margin-block:8px}
+@media(min-width:901px){
+  #nx-race{scroll-margin-top:4px}
+  #nx-race .nx-show{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);grid-template-areas:'maps tools' 'maps predict' 'maps player' 'maps result' 'maps detail' 'legend detail';column-gap:clamp(18px,2.5vw,36px);row-gap:8px;align-items:center;padding:20px}
+  #nx-race .nx-tracks{grid-area:maps;align-self:center;width:100%;margin:auto}
+  #nx-race .nx-show-tools{grid-area:tools;display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin:0}
+  #nx-race .nx-field{min-width:0}
+  #nx-race .nx-predict{grid-area:predict}
+  #nx-race .nx-show-legend{grid-area:legend;justify-content:center}
+  #nx-race .nx-player{grid-area:player}
+  #nx-race .nx-result{grid-area:result}
+  #nx-race .nx-fine{grid-area:detail}
+  #nx-race .nx-section-head h2{font-size:clamp(22px,2vw,32px)}
+  #nx-race .nx-section-head{margin-bottom:12px;align-items:center}
+  #nx-race .nx-player button{padding:6px 11px;min-height:38px;font-size:14px}
+  #nx-race .nx-tracks[data-view=both]{max-width:min(840px,99vh)}
+}
+@media(min-width:901px) and (max-width:1200px){
+  body:has(#nx-home) .station-nav a{padding-inline:7px;font-size:12px;gap:4px}
+  body:has(#nx-home) .station-nav ol{gap:3px}
+  #nx-race .nx-track figcaption small{display:none}
+  #nx-race .nx-show{column-gap:18px}
+}
+@media(min-width:901px) and (max-height:660px){
+ #nx-home .nx-board-inner,.nx-dual-base{width:min(100%,235px)}
+ #nx-home .nx-body{padding-block:12px}#nx-home .nx-options .nx-option{min-height:58px;padding-block:6px}
+ #nx-home .nx-band{padding:6px 0}#nx-home .nx-choices button{min-height:35px;padding-block:5px}
+ #nx-home .nx-cell.cand{padding-bottom:3px}
+ #nx-home .nx-cell.cand>small{font-size:11px}
+ #nx-home .nx-legend{gap:4px 10px}
+}
+
+#nx-home .nx-key-goal{background:#ffe1a1;border-color:#ebc680;color:#51350c}
+#nx-home .nx-cell.cand:not(button){cursor:default}
+#nx-home .nx-cell:focus-visible{outline:3px solid #ffe289;outline-offset:2px}
+#nx-home .nx-scrub button:disabled{opacity:.55}
 </style>
 <!-- E037:STYLE:END -->
 </head>
@@ -2078,10 +2224,10 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
 })();
 
 </script>
-<script id="pl-national-data" type="application/json">{"version":"v4 国赛增强层 N1 · 2026-12-07","cases":{"main":{"title":"校园配送图 · 门已关闭","rows":["...##","..#..",".#...","...#.","....."],"s":[4,1],"g":[0,1],"sel":4,"labels":{"A":[4,2],"B":[2,3]},"gate":[2,1],"expect":{"answer":"A","A":[1,5],"B":[4,4],"seen":4,"closedPath":8,"openPath":4,"hStart":4}},"guided":{"title":"反例图 · 换一个理由试试","rows":["...#.",".#...","..##.","..#..","#...."],"s":[4,1],"g":[0,0],"sel":5,"labels":{"A":[1,0],"B":[4,2]},"expect":{"answer":"A","A":[4,1],"B":[1,6],"seen":5}},"transfer":{"title":"新配送图 · 首次判断","rows":[".#.#.","...#.",".#...",".##..","....."],"s":[0,3],"g":[4,0],"sel":5,"labels":{"A":[0,4],"B":[2,1]},"expect":{"answer":"B","A":[1,8],"B":[4,3],"seen":5}}},"race":{"courtyard":{"title":"教学楼绕行 · 有差异","rows":["....................",".........#..........",".........#..........",".........#..#####...",".........#..........","....................",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#....#.....","....####.#....#.....",".........#....#.....",".........#....#.....",".........#....#.....",".........#..........","...................."],"s":[2,9],"g":[17,9],"expect":{"bfs":299,"astar":70,"path":23}},"corridor":{"title":"单通道 · 可并列","rows":["####################","####################","####################","####################","####################","##................##","##.##############.##","##.##############.##","##.##############.##","##.##############.##","####################","####################","####################","####################","####################","####################","####################","####################","####################","####################"],"s":[2,9],"g":[17,9],"expect":{"bfs":23,"astar":23,"path":23}}}}</script>
+<script id="pl-national-data" type="application/json">{"version":"一格之差 · PC 版 · 2026-12-12","cases":{"main":{"title":"校园配送图 · 门已关闭","rows":["...##","..#..",".#...","...#.","....."],"s":[4,1],"g":[0,1],"sel":4,"labels":{"A":[4,2],"B":[2,3]},"gate":[2,1],"expect":{"answer":"A","A":[1,5],"B":[4,4],"seen":4,"closedPath":8,"openPath":4,"hStart":4}},"guided":{"title":"反例图 · 换一个理由试试","rows":["...#.",".#...","..##.","..#..","#...."],"s":[4,1],"g":[0,0],"sel":5,"labels":{"A":[1,0],"B":[4,2]},"expect":{"answer":"A","A":[4,1],"B":[1,6],"seen":5}},"transfer":{"title":"新配送图 · 首次判断","rows":[".#.#.","...#.",".#...",".##..","....."],"s":[0,3],"g":[4,0],"sel":5,"labels":{"A":[0,4],"B":[2,1]},"expect":{"answer":"B","A":[1,8],"B":[4,3],"seen":5}},"north":{"title":"北区图书馆","rows":["...#.",".###.",".....","##...","...#."],"s":[0,1],"g":[4,2],"sel":3,"labels":{"A":[0,0],"B":[2,2]},"expect":{"answer":"B","A":[1,6],"B":[3,2],"seen":3}},"south":{"title":"南区运动场","rows":["...##","#.#..","..#..","...#.","....."],"s":[0,4],"g":[4,1],"sel":8,"labels":{"A":[2,4],"B":[1,0]},"expect":{"answer":"A","A":[2,5],"B":[5,4],"seen":8}}},"race":{"courtyard":{"title":"教学楼绕行","rows":["....................",".........#..........",".........#..........",".........#..#####...",".........#..........","....................",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#..........",".........#....#.....","....####.#....#.....",".........#....#.....",".........#....#.....",".........#....#.....",".........#..........","...................."],"s":[2,9],"g":[17,9],"expect":{"bfs":299,"astar":70,"path":23}},"corridor":{"title":"单通道","rows":["####################","####################","####################","####################","####################","##................##","##.##############.##","##.##############.##","##.##############.##","##.##############.##","####################","####################","####################","####################","####################","####################","####################","####################","####################","####################"],"s":[2,9],"g":[17,9],"expect":{"bfs":23,"astar":23,"path":23}}}}</script>
 <script id="pl-national-script">
-/* N1 national-track layer (2026-12-07). Independent of the React bundle: no network, no storage writes,
-   no changes to original lessons, grades, saves or schema. Engine is a line-for-line port of
+/* PC learning lab (2026-12-12). Independent of the React bundle: no network, no storage writes,
+   no changes to original lessons, grades, saves or schema. Search rules derived from
    PathLab-AI/src/domain/algorithms/{astar,bfs}.ts (neighbour order up/right/down/left; A* ties: f, h, entry order). */
 (() => {
   'use strict';
@@ -2096,7 +2242,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   const walk = (rows, x, y) => y >= 0 && x >= 0 && y < rows.length && x < rows[0].length && rows[y][x] === '.';
   const cmp = (a, b) => a.f - b.f || a.h - b.h || a.seq - b.seq;
   function trace(known, k) { const out = []; let c = known.get(k); while (c) { out.push([c.x, c.y]); c = c.parent ? known.get(c.parent) : null; } return out.reverse(); }
-  function runAstar(rows, s, g) {
+  function runAstar(rows, s, g, captureAt = -1) {
     const known = new Map(), open = new Map(), closed = new Set(), heap = [], frames = [], expanded = [];
     let seq = 0;
     const push = (x, y, parent, gv) => { const h = Math.abs(x - g[0]) + Math.abs(y - g[1]); const e = { x, y, parent, g: gv, h, f: gv + h, seq: seq++ }; known.set(x + ',' + y, e); open.set(x + ',' + y, e); heap.push(e); };
@@ -2106,6 +2252,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       if (open.get(k) !== cur) continue;
       const frontier = [...open.values()].sort(cmp).map(e => ({ xy: [e.x, e.y], g: e.g, h: e.h, f: e.f }));
       frames.push({ frontier, pick: [cur.x, cur.y], expanded: expanded.slice() });
+      if(expanded.length===captureAt) for(const p of frontier) p.route=trace(known,p.xy.join(','));
       open.delete(k);
       if (cur.x === g[0] && cur.y === g[1]) return { found: true, path: trace(known, k), expanded, frames };
       closed.add(k); expanded.push([cur.x, cur.y]);
@@ -2140,13 +2287,13 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   const el = (tag, attrs, html) => { const n = document.createElement(tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (html !== undefined) n.innerHTML = html; return n; };
 
   function buildCase(id) {
-    const c = DATA.cases[id], run = runAstar(c.rows, c.s, c.g), frame = run.frames[c.sel];
+    const c = DATA.cases[id], run = runAstar(c.rows, c.s, c.g, c.sel), frame = run.frames[c.sel];
     const cands = Object.entries(c.labels).map(([lab, xy]) => {
       const n = frame && frame.frontier.find(e => same(e.xy, xy));
       return n ? { id: lab, xy, g: n.g, h: n.h } : { id: lab, xy, g: NaN, h: NaN };
     });
     const answer = frame ? Object.keys(c.labels).find(l => same(c.labels[l], frame.pick)) || '?' : '?';
-    return { id, title: c.title, rows: c.rows, s: c.s, g: c.g, gate: c.gate, seen: frame ? frame.expanded : [], c: cands, answer, frontier: frame ? frame.frontier.length : 0, path: run.path };
+    return { id, routes:Object.fromEntries(Object.entries(c.labels).map(([l,xy])=>[l,frame?.frontier.find(n=>same(n.xy,xy))?.route])), title: c.title, rows: c.rows, s: c.s, g: c.g, gate: c.gate, seen: frame ? frame.expanded : [], c: cands, answer, frontier: frame ? frame.frontier.length : 0, path: run.path };
   }
   function gateRun(open) {
     const c = DATA.cases.main, rows = c.rows.map((r, y) => y === c.gate[1] ? r.slice(0, c.gate[0]) + (open ? '.' : '#') + r.slice(c.gate[0] + 1) : r);
@@ -2179,68 +2326,76 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     return rows;
   }
 
-  /* ---------- challenge (EDU-01/02/03, PROOF-01) ---------- */
-  const reasons = [['g', '只比较已走步数'], ['sum', '比较两段相加的合计'], ['h', '只比较估计还要几步'], ['unsure', '我还不确定']];
-  const hypotheses = [['route', '只有实际最短路会变'], ['both', '两个数都会变'], ['estimate', '只有估计还要几步会变'], ['unsure', '我还不确定']];
-  const reasonText = v => (reasons.find(r => r[0] === v) || ['', '未选'])[1];
-  const cases = { main: buildCase('main'), guided: buildCase('guided'), transfer: buildCase('transfer') };
-  const gate = { closed: gateRun(false), open: gateRun(true) };
-  const first = { main: null, transfer: null };
-  const blank = () => ({ stage: 0, pick: '', reason: '', learned: null, guided: false, submitted: false, gateGuess: '', gateReady: false, gateOpen: false, gateTried: false, transferDone: false, practice: false, last: null });
-  let st = blank(), rerunCount = 0;
-
-  const home = el('section', { id: 'nx-home', class: 'nx nx-scope', 'aria-labelledby': 'nx-title' });
+  /* 一格之差 · 仅本页内存。答题、揭晓、证据重跑共用同一份判定。 */
+  const cases = Object.fromEntries(Object.keys(DATA.cases).map(id => [id, buildCase(id)]));
+  const reasons = [['g','已经走得少'],['h','看起来离终点近'],['sum','两段相加更少'],['unsure','还不确定']];
+  const reasonText = v => reasons.find(([id]) => id === v)?.[1] || '未选';
+  const hypotheses = [['route','只有最短路线变'],['both','两者都变'],['estimate','只有起点估计变'],['neither','两者都不变']];
+  const first = {};
+  const blank = () => ({stage:0, pick:'', reason:'', guided:false, submitted:false, gateGuess:'', gateReady:false, gateOpen:false, gateTried:false, quiz:0, sums:{}, results:[], hint:false, practice:false, door:0, experiments:[], distance:'', work:'', direct:false});
+  let st = blank(), suspended = null;
+  const primary = (a, l) => `<button class="nx-primary" type="button" data-nx="${a}">${l}</button>`;
+  const quiet = (a, l) => `<button class="nx-ghost" type="button" data-nx="${a}">${l}</button>`;
+  const home = el('section', {id:'nx-home', class:'nx nx-scope', 'aria-labelledby':'nx-title'});
   home.innerHTML = `
   <div class="nx-band">
-    <div class="nx-band-copy">
-      <p class="nx-over">方向 05 · 国赛版 · 一格之差</p>
-      <h1 id="nx-title">先做一个选择，<span>再检验选择的理由。</span></h1>
-      <p class="nx-lede">A*（读作 A 星）用来找最短路线。这里只有一堂 90 秒小课：先猜、找理由、亲手改一格，最后在陌生地图上独立判断。不计时，随时可退出。</p>
-    </div>
-    <nav class="nx-band-nav" aria-label="国赛版快捷入口">
-      <button type="button" class="nx-primary" data-nx="start">开始 90 秒挑战 ↓</button>
-      <button type="button" class="nx-ghost" data-nx="race">大地图竞速</button>
-      <button type="button" class="nx-link" data-nx="intro-replay">重看 3 秒开场</button>
-      <button type="button" class="nx-link" data-nx="course">完整课程（8 站）↓</button>
-      <p class="nx-version">离线可用 · <span>${DATA.version}</span></p>
+    <h1 id="nx-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 24H16V8H27" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="5" cy="24" r="4" fill="currentColor"/><circle cx="27" cy="8" r="4" fill="#df8e29"/></svg>一格之差 <span>A* 路径实验室</span></h1>
+    <nav class="nx-band-nav" aria-label="快速体验">
+      ${quiet('shortcut','双门实验')}${quiet('race','20 × 20 竞速')}
+      <button type="button" class="nx-link" data-nx="intro-replay">播放开场</button>
+      <button type="button" class="nx-link" data-nx="course">完整课程 ↓</button>
     </nav>
   </div>
   <article class="nx-card" id="nx-challenge" aria-labelledby="nx-stage-title">
-    <div class="nx-cardbar"><b>路径实验室 / 校园配送</b><span>独立小课 · 不计入原课程成绩，不写存档</span></div>
-    <ol class="nx-stages" aria-label="挑战四步"><li>01 先猜</li><li>02 找理由</li><li>03 改一格</li><li>04 换图</li></ol>
+    <ol class="nx-stages" aria-label="学习进度">${['做预测','找理由','改一格','双门实验','独立挑战'].map((x,i)=>`<li><span>0${i+1}</span>${x}</li>`).join('')}</ol>
     <div class="nx-body">
       <div class="nx-copy"><span class="nx-step" id="nx-step"></span><h2 id="nx-stage-title" tabindex="-1"></h2><p id="nx-desc"></p></div>
       <div class="nx-board-wrap">
         <div class="nx-board-head"><b id="nx-board-title"></b><span class="nx-meta" id="nx-board-meta"></span></div>
         <div class="nx-drop" id="nx-drop" hidden></div>
         <div class="nx-board-inner"><div class="nx-board" id="nx-board" role="group"></div></div>
-        <ul class="nx-legend" aria-label="地图图例">
-          <li><i class="nx-key nx-key-stop">S</i>起点</li><li><i class="nx-key nx-key-stop">G</i>终点</li>
-          <li data-legend="seen"><i class="nx-key"></i>已检查</li><li><i class="nx-key nx-key-wall"></i>障碍</li>
-          <li data-legend="pick" hidden><i class="nx-key nx-key-pick"></i>我的选择（实线）</li>
-          <li data-legend="engine" hidden><i class="nx-key nx-key-engine"></i>引擎选择（虚线）</li>
+        <ul class="nx-legend" aria-label="图例">
+          <li><i class="nx-key nx-key-stop">S</i>起点</li><li><i class="nx-key nx-key-stop nx-key-goal">G</i>终点</li>
+          <li data-legend="seen"><i class="nx-key"></i>已检查</li><li><i class="nx-key nx-key-wall"></i>墙</li>
+          <li data-legend="pick" hidden><i class="nx-key nx-key-pick"></i>我选</li>
+          <li data-legend="engine" hidden><i class="nx-key nx-key-engine"></i>先查</li>
           <li data-legend="path" hidden><i class="nx-key nx-key-path"></i>最短路线</li>
         </ul>
+        <div id="nx-trace-note" hidden></div>
       </div>
+      <div id="nx-twin" hidden></div>
       <div class="nx-control" id="nx-control"></div>
     </div>
     <p class="nx-sr" id="nx-status" role="status" aria-live="polite"></p>
-    <details class="nx-round" id="nx-round"><summary>复现本轮：地图、候选、引擎选择与重跑</summary><div id="nx-round-body"></div></details>
-    <div class="nx-cardfoot"><span>候选、估计和路线均由页面内确定性引擎实时计算（与源码 runAstar / runBfs 规则一致）；不调用在线模型。</span><button type="button" class="nx-link" data-nx="restart">从头体验</button></div>
+    <details class="nx-round" id="nx-round"><summary>查看本轮数据与重跑</summary><div id="nx-round-body"></div></details>
+    <div class="nx-cardfoot"><span>本地计算 · 本次练习不写入八站成绩</span><div>${quiet('restart','从头重练（保留首答）')}${quiet('new-user','下一位同学')}</div></div>
+    <div id="nx-confirm" hidden><span>清空这堂小课的首答和练习记录？不影响八站存档。</span>${quiet('cancel-clear','取消')}${primary('confirm-clear','清空并开始')}</div>
   </article>`;
   const $ = s => home.querySelector(s);
   const board = $('#nx-board'), control = $('#nx-control'), status = $('#nx-status');
-  const setText = (id, t) => { $('#' + id).textContent = t; };
-
+  const setText = (id,t) => { $('#'+id).textContent = t; };
+  const quizKey = () => ['north','south'][st.quiz];
+  const currentKey = () => st.stage===4 ? quizKey() : st.stage===1 && st.guided ? 'guided' : 'main';
+  const choices = (key,opts,label) => `<div class="nx-choices" role="group" aria-label="${label}">${opts.map(([id,text])=>`<button type="button" data-choice="${key}" data-value="${id}" aria-pressed="${st[key]===id}">${text}</button>`).join('')}</div>`;
+  const lineFor = (points,kind) => `<polyline class="${kind}" points="${points.map(([x,y])=>`${50+x*100},${50+y*100}`).join(' ')}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  function traceChoice(id) {
+    const spot = cases[currentKey()], candidate = spot.c.find(x=>x.id===id);
+    if(!candidate) return;
+    const {xy,g,h}=candidate, past=spot.routes[id], future=[xy,[spot.g[0],xy[1]],spot.g];
+    board.querySelector('svg')?.remove();
+    board.insertAdjacentHTML('beforeend',`<svg aria-hidden="true" class="nx-route" viewBox="0 0 500 500">${lineFor(past,'nx-past')}${lineFor(future,'nx-future')}</svg>`);
+    const note=$('#nx-trace-note'); note.hidden=false;
+    note.innerHTML=`<b>${id}</b>　<span>实线：已走 ${g} 步</span>　<span>虚线：估计 ${h} 步（忽略墙）</span>`;
+  }
   function mark(key, feedback = false, gateMode = false) {
     const spot = cases[key], showRoute = gateMode && st.gateReady, drop = $('#nx-drop');
     drop.hidden = !gateMode; drop.classList.remove('over');
-    if (gateMode) { drop.dataset.state = st.gateReady && !st.gateOpen ? 'ready' : 'note'; drop.textContent = !st.gateReady ? '先锁定猜测，再打开门' : st.gateOpen ? '门已打开 · 对照最短路' : '桌面可把「门」格拖到这里；也可点门格或下方按钮'; }
+    if (gateMode) { drop.dataset.state = st.gateReady && !st.gateOpen ? 'ready' : 'note'; drop.textContent = !st.gateReady ? '先锁定猜测，再打开门' : st.gateOpen ? '门已打开 · 对照最短路' : '把门拖到这里，或直接点击门格'; }
     home.querySelector('[data-legend="seen"]').hidden = gateMode;
     home.querySelector('[data-legend="pick"]').hidden = gateMode || !st.pick;
     home.querySelector('[data-legend="engine"]').hidden = !feedback;
     home.querySelector('[data-legend="path"]').hidden = !showRoute;
-    const path = showRoute ? (st.gateOpen ? gate.open.path : gate.closed.path) : [];
+    const path = showRoute ? (st.gateOpen ? gateRun(true).path : gateRun(false).path) : [];
     const next = gateMode ? [] : spot.c, canPick = !gateMode && !feedback;
     const cells = spot.rows.flatMap((row, y) => [...row].map((ch, x) => {
       const xy = [x, y], cand = next.find(n => same(n.xy, xy)), isGate = gateMode && same(spot.gate, xy);
@@ -2255,8 +2410,8 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
         if (st.pick === cand.id) k += ' user';
         if (feedback && spot.answer === cand.id) k += ' truth';
         const label = '候选 ' + cand.id + '，' + at(xy) + '，已走 ' + cand.g + ' 步，估计还要 ' + cand.h + ' 步' + (feedback ? (spot.answer === cand.id ? '，引擎选择' : '') + (st.pick === cand.id ? '，我的选择' : '') : '');
-        if (canPick) return '<button type="button" class="' + k + '" data-pick="' + cand.id + '" aria-label="' + label + '" aria-pressed="' + (st.pick === cand.id) + '"><span>' + inner + '</span><small style=\"position:absolute;bottom:3px;font-size:0.6em;color:var(--nx-muted);line-height:1;\">' + cand.g + '+' + cand.h + '</small></button>';
-        return '<span class="' + k + '" role="img" aria-label="' + label + '"><span>' + inner + '</span></span>';
+        if (canPick) return '<button type="button" class="' + k + '" data-pick="' + cand.id + '" aria-label="' + label + '" aria-pressed="' + (st.pick === cand.id) + '"><span>' + inner + '</span><small>' + cand.g + '+' + cand.h + '</small></button>';
+        return '<span class="' + k + '" role="img" aria-label="' + label + '"><span>' + inner + '</span><small>' + cand.g + '+' + cand.h + '</small></span>';
       }
       if (isGate) {
         if (st.gateReady) return '<button type="button" id="nx-gate" class="nx-cell gate' + (st.gateOpen ? '' : ' closed') + '" data-nx="gate-toggle"' + (st.gateOpen ? '' : ' draggable="true"') + ' aria-label="门，' + (st.gateOpen ? '已打开；按下关闭' : '已关闭；按下打开') + '" aria-pressed="' + st.gateOpen + '"><span>门</span></button>';
@@ -2268,158 +2423,277 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     board.innerHTML = cells + line;
     board.setAttribute('aria-label', '5 乘 5 配送地图，起点在' + at(spot.s) + '，终点在' + at(spot.g) + (gateMode ? '；门在' + at(spot.gate) : ''));
     setText('nx-board-title', gateMode ? (st.gateOpen ? '同一张配送图 · 门已打开' : '同一张配送图 · 门已关闭') : spot.title);
-    setText('nx-board-meta', gateMode ? '5 × 5 / 只改变一格' : feedback ? '5 × 5 / 本轮结果' : '5 × 5 / 决策前一刻');
+    setText('nx-board-meta', gateMode ? '5 × 5 / 只改变一格' : feedback ? '5 × 5 / 本轮结果' : '5 × 5 · 待查 2 格');
   }
-  function form(key, action) {
-    return '<div class="nx-options" role="group" aria-label="选择候选格">' + cases[key].c.map(p => '<button class="nx-option" type="button" id="nx-pick-' + p.id + '" data-pick="' + p.id + '" aria-pressed="' + (st.pick === p.id) + '"><b>' + p.id + '</b><span>已走 ' + p.g + ' 步<br>估计还要 ' + p.h + ' 步</span></button>').join('') + '</div>'
-      + '<label class="nx-label" for="nx-reason">你用的理由是？</label><select id="nx-reason"><option value="">请选择一个理由</option>' + reasons.map(([v, t]) => '<option value="' + v + '"' + (st.reason === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>'
-      + '<div class="nx-actions"><button class="nx-primary" id="nx-submit" type="button" data-nx="' + action + '"' + (st.pick && st.reason ? '' : ' disabled') + '>提交判断</button><span class="nx-fine" id="nx-submit-why">' + (st.pick && st.reason ? '提交后揭晓引擎选择。' : '先选一格，再选理由，才能提交。') + '</span></div>';
+  function ready() {
+    return !!(st.pick && st.reason && (st.stage!==4 || ['A','B'].every(k=>/^\d{1,2}$/.test(st.sums[k] || ''))));
   }
-  function bars(spot) {
-    const max = Math.max(...spot.c.map(sum));
-    return '<div class="nx-costs" aria-label="用同一刻度对照两段步数">' + spot.c.map(p => '<div class="nx-costrow"><b>' + p.id + '</b><span>已走 ' + p.g + ' + 估计 ' + p.h + ' = <b>' + sum(p) + '</b> 步' + (p.id === spot.answer ? ' · 引擎先查' : '') + (p.id === st.pick ? ' · 我的选择' : '') + '</span><div class="nx-band-bar" aria-hidden="true"><i style="width:' + p.g / max * 100 + '%"></i><i style="width:' + p.h / max * 100 + '%"></i></div></div>').join('') + '<p class="nx-fine">深色段＝已走，浅色段＝估计还要；同一把尺，长度越短越先检查。</p></div>';
+  function syncForm() {
+    const submit=$('#nx-submit'); if(!submit)return;
+    submit.disabled=!ready();
+    setText('nx-submit-why',!st.pick?'请在地图或选项中选一格':!st.reason?'再选一个理由':!ready()?'请填写两个合计（整数）':'提交后查看对照');
   }
-  function judge(key, pick, reason) {
-    const spot = cases[key], correct = spot.answer === pick, valid = reason === 'sum';
-    return { correct, valid, pick, reason };
+  function form(key,action) {
+    const quiz=st.stage===4;
+    return `<div class="nx-options" role="group" aria-label="选择候选格">${cases[key].c.map(p=>`<button class="nx-option" type="button" id="nx-pick-${p.id}" data-pick="${p.id}" aria-pressed="${st.pick===p.id}"><b>${p.id}</b><span>已走 <strong>${p.g}</strong> 步</span><span>估计还要 <strong>${p.h}</strong> 步</span></button>`).join('')}</div>
+      ${quiz?`<div class="nx-sums">${['A','B'].map(id=>`<label>${id} 合计 <input id="nx-sum-${id}" data-sum="${id}" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="？" value="${st.sums[id] || ''}"> 步</label>`).join('')}</div>`:''}
+      <p class="nx-label">你依据什么做选择？</p>${choices('reason',reasons,'判断理由')}
+      <div class="nx-actions"><button class="nx-primary" id="nx-submit" type="button" data-nx="${action}" disabled>提交判断 <span aria-hidden="true">→</span></button><span class="nx-fine" id="nx-submit-why"></span>${quiz && !st.hint?quiet('hint','需要提示'):''}</div>
+      ${quiz && st.hint?'<p class="nx-fine nx-tip">将已走和估计相加，优先查合计小的。使用提示后，本题标为辅助练习。</p>':''}`;
   }
-  function answer(key, pick, reason) {
-    const spot = cases[key], actual = spot.c.find(n => n.id === spot.answer), other = spot.c.find(n => n.id !== spot.answer);
-    const { correct, valid } = judge(key, pick, reason);
-    let heading, body;
-    if (correct && valid) { heading = '选对了，理由也成立。'; body = '应比较两段之和：' + sum(actual) + ' 小于 ' + sum(other) + '。'; }
-    else if (correct) {
-      heading = reason === 'unsure' ? '选对了，还需要核对理由。' : '选对了，但理由不够。';
-      if (reason === 'g' || reason === 'h') {
-        const q = reason === 'g' ? '已走步数' : '估计还要的步数';
-        body = actual[reason] < other[reason] ? '只比' + q + '，这次碰巧选对；换一张图就可能选错。' : '你选的格在「' + q + '」上并不更少。要把两段相加再比。';
-      } else body = '先把两个量相加，再选合计最小的待查格。';
-    } else {
-      heading = '你的选择和引擎不一样。';
-      const p_actual = spot.c.find(c => c.id === spot.answer);
-      const p_user = spot.c.find(c => c.id === pick);
-      if (valid) {
-        body = '比较规则没问题，再核对一下两次加法。';
-      } else {
-        // Show specific number comparison
-        if (pick !== spot.answer) {
-          body = '你选 ' + pick + '（已走 ' + p_user.g + '，估计 ' + p_user.h + '，合计 ' + sum(p_user) + '）；引擎选 ' + spot.answer + '（已走 ' + p_actual.g + '，估计 ' + p_actual.h + '，合计 ' + sum(p_actual) + '）。把「已走」与「估计还要」相加再比大小。';
-        } else {
-          body = '不要只看其中一段。把「已走」与「估计还要」分别加起来再比。';
-        }
-      }
+  function judge(key) {
+    const spot=cases[key], isQuiz=st.stage===4;
+    const error=isQuiz ? spot.c.filter(p=>Number(st.sums[p.id])!==sum(p)) : [];
+    const valid=st.reason==='sum', correct=st.pick===spot.answer, passed=valid && correct && !error.length;
+    return {pick:st.pick,reason:st.reason,sums:{...st.sums},valid,correct,passed,hint:st.hint,error};
+  }
+  function answer(key) {
+    const spot=cases[key], result=judge(key), actual=spot.c.find(p=>p.id===spot.answer), other=spot.c.find(p=>p.id!==spot.answer);
+    let heading=`先查 ${actual.id}：${sum(actual)} 比 ${sum(other)} 小。`, body='';
+    if(result.error.length) body=result.error.map(p=>`${p.id} 你填了 ${st.sums[p.id]}，实际是 ${p.g} + ${p.h} = ${sum(p)}。`).join('');
+    else if(result.passed) body='你选对了，也用对了比较规则。';
+    else if(result.valid) body=`你选了 ${st.pick}。规则选对了，但选格与合计大小不一致。再对照两条色带。`;
+    else if(st.reason==='unsure') body='把每格的已走步数和估计步数相加，再比哪一格的合计更小。';
+    else body=`你选了 ${st.pick}。${result.correct?'这次碰巧选对。':''}只看${st.reason==='h'?'剩下的估计，会漏掉已经走过的路':'已走的路，会漏掉剩下的估计'}。`;
+    return `<div class="nx-answer${result.passed?'':' try'}"><b>${heading}</b>${body}</div>
+      <div class="nx-costs">${spot.c.map(p=>`<button type="button" data-trace="${p.id}" class="nx-costrow" aria-pressed="${p.id===st.pick}"><b>${p.id}</b><span>已走 ${p.g} ＋ 估计 ${p.h} ＝ <b>${sum(p)}</b>${p.id===spot.answer?'　· 先查':''}${p.id===st.pick?'　· 我选':''}</span><span class="nx-band-bar" aria-hidden="true"><i style="width:${100*p.g/Math.max(...spot.c.map(sum))}%"></i><i style="width:${100*p.h/Math.max(...spot.c.map(sum))}%"></i></span></button>`).join('')}</div>`;
+  }
+  function summaryCard() {
+    const fmt=(r,again=false)=>r.hint?(r.passed?'提示后正确':'提示后仍需练习'):r.passed?(again?'重练正确':'独立正确'):r.error.length?'合计需复核':r.valid?'选格需复核':'理由需复核';
+    const complete=st.quiz===1, steps=complete ? ['north','south'] : ['north'];
+    const next=st.results.some(r=>!r.passed||r.hint)?['primer','去互动入门课']:['lab','去任务工作台'];
+    return `<div class="nx-summary"><h3>${st.practice?'重练记录':'挑战记录'}${complete?`　首答独立正确 ${steps.filter(k=>first[k].passed&&!first[k].hint).length} / 2`:''}</h3>
+      ${steps.map((key,i)=>`<p>第 ${i+1} 题 · ${fmt(st.results[i],st.results[i]!==first[key])}${st.practice?'　原首答：'+fmt(first[key]):''}</p>`).join('')}
+      <details><summary>查看最初的选择与计算</summary><p>${first.main?`预测：${first.main.pick} · ${reasonText(first.main.reason)}`:'从双门实验进入，未做初始预测。'}</p>${steps.map((key,i)=>{const r=first[key];return `<p>第 ${i+1} 题：A=${r.sums.A}，B=${r.sums.B}；选 ${r.pick} · ${reasonText(r.reason)} · ${fmt(r)}</p>`}).join('')}</details></div>
+      <div class="nx-actions">${complete?`<button type="button" class="nx-primary" data-nx="goto" data-hash="${next[0]}">${next[1]} →</button>${quiet('practice','重练两题')}`:primary('next-quiz','下一题 →')}</div>`;
+  }
+  /* 双门：每次从原图开一格，不叠加开门结果。坐标在内部按 [列,行] 从零起算。 */
+  const doors=[[3,1],[1,2]], names=['①','②'];
+  const coord=([x,y])=>`${y+1} 行 ${x+1} 列`;
+  function runDoor(id) {
+    const m=DATA.cases.transfer, rows=m.rows.slice(), [x,y]=doors[id];
+    rows[y]=rows[y].slice(0,x)+'.'+rows[y].slice(x+1);
+    const base=runAstar(m.rows,m.s,m.g), changed=runAstar(rows,m.s,m.g);
+    const diff=changed.expanded.findIndex((p,i)=>!same(p,base.expanded[i]))+1;
+    return {base,changed,rows,diff,limit:Math.max(base.expanded.length,changed.expanded.length)};
+  }
+  function miniMap(rows,run,k,interactive=false) {
+    const m=DATA.cases.transfer, expanded=run?.expanded.slice(0,k)||[], end=run && k>=run.expanded.length;
+    const cells=rows.flatMap((r,y)=>[...r].map((c,x)=>{
+      const xy=[x,y], door=doors.findIndex(q=>same(q,xy)), turn=expanded.findIndex(q=>same(q,xy));
+      if(interactive && door>=0) return `<button class="nx-cell gate" type="button" data-door="${door}" aria-pressed="${door===st.door}" aria-label="选择门 ${door+1}，${coord(xy)}">${names[door]}</button>`;
+      const label=same(xy,m.s)?'S':same(xy,m.g)?'G':turn>=0?turn+1:door>=0?names[door]:'';
+      return `<span class="nx-cell ${c==='#'?'wall':turn>=0?'visited':''}${label==='S'?' start':label==='G'?' goal':''}${door>=0 && c!== '#'?' nx-opened':''}${turn>=0 && turn===k-1?' nx-now':''}"><span>${label}</span></span>`;
+    })).join('');
+    return `<div class="nx-board">${cells}${end?`<svg class="nx-route" aria-hidden="true" viewBox="0 0 500 500">${lineFor(run.path,'nx-past')}</svg>`:''}</div>`;
+  }
+  const compare=(a,b)=>a===b?'不变':a>b?'减少':'增加';
+  const experimentTitle = e => `最短路 ${e.changed.path.length-1} 步 · 展开 ${e.changed.expanded.length} 格`;
+  function renderTwin() {
+    const e=st.experiments[st.door], other=1-st.door, both=!!(e && st.experiments[other]);
+    const box=$('#nx-twin');
+    const tabs=`<div class="nx-door-tabs">${names.map((name,i)=>`<button type="button" data-door="${i}" aria-pressed="${i===st.door}">门 ${name}　${coord(doors[i])}${st.experiments[i]?' ✓':''}</button>`).join('')}</div>`;
+    box.innerHTML=tabs+(e?`<div id="nx-pair"></div><div class="nx-scrub"><button type="button" data-tick="-1" aria-label="后退一格">−</button><input id="nx-scrub" type="range" min="0" max="${e.limit}" value="${e.k}" aria-label="同步展开回放"><button type="button" data-tick="1" aria-label="前进一格">＋</button><output id="nx-pos"></output></div><div class="nx-transport">${quiet('split','首次分歧')}${quiet('finish','看最终路线')}</div><p id="nx-frame" aria-live="polite"></p>`:
+      `<div class="nx-dual-base">${miniMap(DATA.cases.transfer.rows,null,0,true)}</div><p>点门 ① 或 ②，另一扇保持关闭。S 起点 · G 终点</p>`);
+    if (!e) {
+      const q=runAstar(DATA.cases.transfer.rows,DATA.cases.transfer.s,DATA.cases.transfer.g);
+      return `<div class="nx-answer">原图 · 最短 ${q.path.length-1} 步，A* 展开 ${q.expanded.length} 格。</div>
+        ${[['distance','路线步数'],['work','展开格数']].map(([key,label])=>`<p class="nx-label">只开门 ${names[st.door]}，${label}会怎样？</p>${choices(key,[['减少','减少'],['不变','不变'],['增加','增加']],label)}`).join('')}
+        <div class="nx-actions"><button type="button" id="nx-check-door" class="nx-primary" data-nx="check-door" ${st.distance&&st.work?'':'disabled'}>锁定预测，打开门 ${names[st.door]}</button></div>`;
     }
-    return '<div class="nx-answer' + (correct && valid ? '' : ' try') + '"><b>' + heading + '</b>你选 ' + pick + '（理由：' + reasonText(reason) + '），引擎实际先检查 ' + spot.answer + '。' + body + '</div>' + bars(spot);
+    paintFrame(e.k);
+    const actual=[compare(e.base.path.length,e.changed.path.length),compare(e.base.expanded.length,e.changed.expanded.length)];
+    const hit=actual.every((x,i)=>x===e.guess[i]);
+    return `<div class="nx-answer${hit?'':' try'}"><b>${hit?'两个预测都对了。':'对照你的预测：路线'+e.guess[0]+'，展开'+e.guess[1]+'。'}</b>实际：路线${actual[0]}，展开${actual[1]}。</div>
+      <div class="nx-comparison"><span>原图</span><b>最短路 ${e.base.path.length-1} 步 · 展开 ${e.base.expanded.length} 格</b>${names.map((n,i)=>st.experiments[i]?`<span>门 ${n}</span><b class="${st.door===i?'nx-selected':''}">${experimentTitle(st.experiments[i])}</b>`:'').join('')}</div>
+      <details class="nx-decision"><summary>第 ${e.diff} 次，为什么先检查这扇门？</summary><p>已走 ＋ 估计，从小到大排。并列时先比估计，再比进入顺序。</p>${e.changed.frames[e.diff-1].frontier.map((p,i)=>`<div><span>${i===0?"先查 · ":""}${coord(p.xy)}</span><b>${p.g} + ${p.h} = ${p.f}</b></div>`).join("")}</details><p class="nx-fine">${both?'两条路都只走 7 步。第 8 次查到门后，门 ① 只需再查 1 格，门 ② 还要查 4 格。展开量不等于用时。':'再从原图开另一扇门，看看路线和搜索量会不会一起变。'}</p>
+      <div class="nx-actions">${both?primary('go-transfer',suspended?.stage===4?'继续原挑战 →':'换图独立挑战 →'):`<button class="nx-primary" type="button" data-door="${other}">换开门 ${names[other]} →</button>`}${quiet('redo-door','重试此门')}</div>`;
   }
-  function transferSummary() {
-    const f = first.transfer; if (!f) return '';
-    let verdict, next, go;
-    if (f.correct && f.valid) { verdict = '在这道新题使用了规则：选择与理由都成立。'; next = '下一步：去「任务工作台」在四关里继续先预测、再看回放。'; go = ['lab', '去任务工作台 →']; }
-    else if (f.correct) { verdict = '这道新题选对了，但理由不是比较合计。'; next = '下一步该练：把「已走＋估计还要」相加再比较 —— 看「图解 A*」。'; go = ['pictures', '去图解 A* →']; }
-    else if (f.valid) { verdict = '比较规则对了，但读数或加法出错。'; next = '下一步该练：逐格写出 已走＋估计，再比大小 —— 在「互动入门课」做几题。'; go = ['primer', '去互动入门课 →']; }
-    else { verdict = '这道新题还没用上规则。'; next = '下一步该练：先在「认识 A*」弄懂已走、估计还要和合计，再回来重练（重练不覆盖首答）。'; go = ['intro', '去认识 A* →']; }
-    return '<section class="nx-summary" aria-label="首答结论"><h3>首答结论</h3><p><b>' + verdict + '</b></p><p>' + next + '</p><p class="nx-fine">首答：选 ' + f.pick + ' · 理由「' + reasonText(f.reason) + '」。只说明本题首答，不代表长期掌握；之后重练不会覆盖它。' + (first.main ? '第一题首答：选 ' + first.main.pick + ' · 理由「' + reasonText(first.main.reason) + '」。' : '') + '</p><div class="nx-actions"><button class="nx-primary" type="button" data-nx="goto" data-hash="' + go[0] + '">' + go[1] + '</button></div></section>';
+  function paintFrame(k) {
+    const e=st.experiments[st.door]; e.k=Math.max(0,Math.min(e.limit,k));
+    $('#nx-pair').innerHTML=[e.base,e.changed].map((q,i)=>`<div><b>${i?'开门 '+names[st.door]:'原图'} · ${Math.min(q.expanded.length,e.k)} 格</b>${miniMap(i?e.rows:DATA.cases.transfer.rows,q,e.k)}</div>`).join('');
+    $('#nx-scrub').value=e.k; $('#nx-pos').value=`${e.k} / ${e.limit}`;
+    $('[data-tick="-1"]').disabled=!e.k; $('[data-tick="1"]').disabled=e.k===e.limit;
+    const k0=e.k-1, frame=e.changed.frames[k0], previous=e.base.frames[k0];
+    let text='拖动滑块同步回放，格中数字是展开顺序。';
+    if (e.k===e.diff) {
+      const [p,q]=frame.frontier;
+      text=`第 ${e.diff} 次出现分歧：原图查 ${coord(previous.pick)}，改图查门 ${names[st.door]}。${p.g}+${p.h}=${p.f}，小于 ${q.g}+${q.h}=${q.f}。`;
+    } else if(e.k===e.limit) text='实线是最终路线。格内数字表示检查顺序，不是行走步数。';
+    else if(e.k) text=`第 ${e.k} 次展开：原图${e.k<=e.base.expanded.length?'查 '+coord(previous.pick):'已结束'}，改图${e.k<=e.changed.expanded.length?'查 '+coord(frame.pick):'已结束'}。`;
+    setText('nx-frame',text);
   }
-  const primary = (a, l) => '<button class="nx-primary" type="button" data-nx="' + a + '">' + l + '</button>';
-  const quiet = (a, l) => '<button class="nx-ghost" type="button" data-nx="' + a + '">' + l + '</button>';
-
+  function gatePanel() {
+    if(!st.gateReady) return `<p class="nx-label">开门前，先猜哪个量会变：</p>${choices('gateGuess',hypotheses,'开门预测')}<div class="nx-actions"><button class="nx-primary" id="nx-lock" type="button" data-nx="lock-gate" ${st.gateGuess?'':'disabled'}>锁定猜测</button></div>`;
+    const closed=gateRun(false), g=st.gateOpen?gateRun(true):closed;
+    return `<div class="nx-readouts"><div>起点估计<b>${g.h} 步</b>只看横竖距离</div><div class="changed">当前最短路<b>${g.len} 步</b>${st.gateOpen?'比关门少走 '+(closed.len-g.len)+' 步':'门关 · 需要绕行'}</div></div>
+      <p class="nx-fine">${st.gateTried?(st.gateGuess==='route'?'猜对了。':'只有最短路变了。')+'墙影响实际走法，但不会改变起点和终点的横竖距离。':'点击地图上的门、把它拖到虚线框，或用下面的按钮。'}</p>
+      <div class="nx-actions"><button id="nx-gate-btn" class="${st.gateTried?'nx-ghost':'nx-primary'}" type="button" data-nx="gate-toggle">${st.gateOpen?'关门对照':'打开这扇门'}</button>${st.gateTried?primary('go-twin','试试双门实验 →'):''}</div>`;
+  }
+  // 只计算当前已解锁的事实；重跑与显示共用此入口，不调用全题 selfCheck。
+  function evidence() {
+    if(st.stage===2 && st.gateReady){
+      const c=gateRun(false);
+      let text=`关门：最短路 ${c.len} 步，起点估计 ${c.h} 步。`;
+      if(st.gateTried){ const o=gateRun(true); text+=` 开门：最短路 ${o.len} 步，起点估计 ${o.h} 步。`; }
+      return text;
+    }
+    if(st.stage===3 && st.experiments[st.door]){
+      const r=runDoor(st.door);
+      return `只开门 ${names[st.door]}，${experimentTitle(r)}；第 ${r.diff} 次展开与原图不同。`;
+    }
+    if((st.stage===1 && (!st.guided || st.submitted)) || (st.stage===4 && st.submitted)){
+      const s=buildCase(currentKey());
+      return `已展开 ${s.seen.length} 格，待查 ${s.frontier} 格。${s.c.map(p=>`${p.id}：${p.g}+${p.h}=${sum(p)}`).join('；')}。先查 ${s.answer}。同分先比剩余估计，再按进入顺序。`;
+    }
+    return '';
+  }
   function roundPanel() {
-    const body = $('#nx-round-body'); let key = null;
-    if (st.stage === 1 && (!st.guided || st.submitted)) key = st.guided ? 'guided' : 'main';
-    if (st.stage === 3 && st.transferDone) key = 'transfer';
-    let html;
-    if (st.stage === 2 && st.gateReady && st.gateTried) {
-      html = '<dl class="nx-facts"><div><dt>地图</dt><dd>' + cases.main.title.replace('门已关闭', '开门实验') + ' · 5×5</dd></div><div><dt>改变</dt><dd>只改' + at(cases.main.gate) + '（门）；起点、终点不变</dd></div><div><dt>关门</dt><dd>最短路 ' + gate.closed.len + ' 步 · 起点估计 ' + gate.closed.h + ' 步</dd></div><div><dt>开门</dt><dd>最短路 ' + gate.open.len + ' 步 · 起点估计 ' + gate.open.h + ' 步</dd></div>';
-    } else if (st.stage === 2 && st.gateReady && !st.gateTried) {
-      html = '<dl class="nx-facts"><div><dt>阶段</dt><dd>已锁定猜测，准备打开门</dd></div><div><dt>当前状态</dt><dd>关门基线：最短路 ' + gate.closed.len + ' 步，起点估计 ' + gate.closed.h + ' 步</dd></div><div><dt>下一步</dt><dd>点或拖动「门」格打开；打开后会显示对比。</dd></div></dl>';
-    } else if (key) {
-      const k = cases[key];
-      html = '<dl class="nx-facts"><div><dt>地图</dt><dd>' + k.title + ' · 5×5 · 起点' + at(k.s) + ' → 终点' + at(k.g) + '</dd></div><div><dt>决策前</dt><dd>已展开 ' + k.seen.length + ' 格；待查格 ' + k.frontier + ' 个</dd></div><div><dt>候选</dt><dd>' + k.c.map(p => p.id + '：已走 ' + p.g + ' + 估计 ' + p.h + ' = ' + sum(p)).join('；') + '</dd></div><div><dt>引擎选择</dt><dd>' + k.answer + '（合计最小；并列时先比估计、再比进入顺序）</dd></div>';
-    } else { body.innerHTML = '<p class="nx-fine">提交判断后才显示本轮引擎数据，提前显示会剧透答案。</p>'; return; }
-    html += '<div><dt>版本</dt><dd>' + DATA.version + '</dd></div></dl><div class="nx-actions"><button type="button" class="nx-ghost" data-nx="rerun">重跑引擎核验本轮</button><span class="nx-fine" id="nx-rerun-out" role="status">' + (rerunCount ? '已重跑 ' + rerunCount + ' 次' : '尚未重跑') + '</span></div>';
-    body.innerHTML = html;
+    const text=evidence();
+    $('#nx-round-body').innerHTML=text?`<p>${text}</p><div class="nx-actions">${quiet('rerun',st.stage===2 && !st.gateTried?'只重跑关门状态':'重跑本轮')}<span id="nx-rerun-out" role="status"></span></div>`:'先完成当前判断，再看本轮数据。';
   }
-  function rerun() {
-    rerunCount++;
-    const out = $('#nx-rerun-out'), checks = selfCheck();
-    const pick = st.stage === 2 ? checks.find(c => c.name.startsWith('开门')) : checks.find(c => c.name.startsWith(cases[st.stage === 3 ? 'transfer' : st.guided ? 'guided' : 'main'].title));
-    out.innerHTML = pick.ok ? '第 ' + rerunCount + ' 次重跑：与冻结期望一致 ✓（' + pick.actual + '）' : '<b>不一致</b>：期望 ' + pick.expect + '；实际 ' + pick.actual;
-  }
-
   function render(focus) {
-    [...$('.nx-stages').children].forEach((e, i) => { e.classList.toggle('done', i < st.stage); if (i === st.stage) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); });
-    let markup = '', title = '', desc = '', step = '';
-    if (st.stage === 0) {
-      title = 'A* 会先检查哪个格子？'; desc = '这一轮只有两个待查格。看「已走几步」和「估计还要几步」，选一格，再说明理由。'; step = '01 / 04 · 先做预测';
-      mark('main'); markup = form('main', 'main-submit');
-    } else if (st.stage === 1) {
-      if (!st.guided) {
-        const { pick, reason } = st.learned; st.pick = pick;
-        title = pick === cases.main.answer ? '选对了，理由也对吗？' : '引擎为什么选了另一格？'; desc = '把两个格子的数字放到同一把尺上。A* 会先检查「已走＋估计还要」最少的那个。'; step = '02 / 04 · 对照理由';
-        mark('main', true);
-        const counter = reason === 'g' || reason === 'unsure';
-        markup = answer('main', pick, reason) + '<div class="nx-actions">' + (counter ? primary('guided', '用新图检验这个理由') + quiet('go-gate', '去开门实验') : primary('go-gate', '去开门实验') + quiet('guided', '再看一个反例')) + '</div>';
-      } else {
-        title = '这次已走更少，还是它吗？'; desc = '换一张图：一个格子已经走得少，另一个格子估计剩得少。再判断一次。'; step = '02 / 04 · 检验理由';
-        mark('guided', st.submitted);
-        markup = st.submitted ? answer('guided', st.pick, st.reason) + '<div class="nx-actions">' + primary('go-gate', '去开门实验') + '</div>' : form('guided', 'guided-submit');
-      }
-    } else if (st.stage === 2) {
-      title = '开一扇门，什么会变？'; desc = '回到第一张图，只改变中间那扇门；起点、终点和其他格子都不动。'; step = '03 / 04 · 改一个条件';
-      mark('main', false, true);
-      if (!st.gateReady) {
-        markup = '<label class="nx-label" for="nx-gate-guess">开门前，先猜一猜：</label><select id="nx-gate-guess"><option value="">猜哪个量会变</option>' + hypotheses.map(([v, t]) => '<option value="' + v + '"' + (v === st.gateGuess ? ' selected' : '') + '>' + t + '</option>').join('') + '</select><div class="nx-actions"><button class="nx-primary" id="nx-lock" type="button" data-nx="lock-gate"' + (st.gateGuess ? '' : ' disabled') + '>锁定猜测</button><span class="nx-fine">锁定后才能开门。</span></div>';
-      } else {
-        const g = st.gateOpen ? gate.open : gate.closed;
-        markup = '<div class="nx-readouts"><div>起点估计还要<b>' + g.h + ' 步</b>' + (st.gateTried ? '开门前后都不变' : '只看横竖距离') + '</div><div class="' + (st.gateOpen ? 'changed' : '') + '">当前最短路<b>' + g.len + ' 步</b>' + (st.gateOpen ? '门开 · 少走 ' + (gate.closed.len - gate.open.len) + ' 步' : '门关 · 需要绕行') + '</div></div>'
-          + '<p class="nx-fine">' + (st.gateOpen ? (st.gateGuess === 'route' ? '你的猜测符合结果。' : '对照一下：只有实际路线变了。') + '估计只看起点到终点的横竖距离，不看墙。' : st.gateTried ? '关门后恢复原路线，估计仍是 ' + g.h + ' 步。' : '点门格、按下方按钮，或在桌面把门格拖到上方虚线框。') + '</p>'
-          + '<div class="nx-actions"><button id="nx-gate-btn" class="' + (st.gateTried ? 'nx-ghost' : 'nx-primary') + '" type="button" data-nx="gate-toggle">' + (st.gateOpen ? '关门对照' : '打开这扇门') + '</button>' + (st.gateTried ? primary('go-transfer', '换一张图 →') : '') + '</div>';
-      }
-    } else {
-      title = st.transferDone ? (st.practice ? '这是重练结果' : '收到这道新题的首答') : st.practice ? '重练一次（不覆盖首答）' : '不看提示，再做一次';
-      desc = st.transferDone ? '首答只说明这一题，不代表已经掌握整个算法。' : '这张图换了起点、终点和墙形。先独立选格和理由，提交前不会给提示。';
-      step = '04 / 04 · 陌生图首答';
-      mark('transfer', st.transferDone);
-      markup = st.transferDone ? answer('transfer', st.pick, st.reason) + transferSummary() + '<div class="nx-actions">' + quiet('practice', '再练一次（不覆盖首答）') + quiet('restart', '从头体验') + '</div>' : form('transfer', 'transfer-submit');
+    const twin=st.stage===3, key=currentKey();
+    $('#nx-confirm').hidden=true;
+    $('.nx-board-wrap').hidden=twin; $('#nx-twin').hidden=!twin;
+    if(!twin)$('#nx-twin').replaceChildren();
+    $('#nx-trace-note').hidden=true;
+    $('#nx-challenge').dataset.stage=st.stage;
+    $('[data-nx="shortcut"]').textContent=suspended?'返回原练习':'双门实验';
+    [...$('.nx-stages').children].forEach((e,i)=>{
+      e.classList.toggle('done',i<st.stage && (!st.direct || i===3));
+      if(i===st.stage)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');
+    });
+    let title, desc, markup, step='';
+    if(st.stage===0){
+      title='离终点更近，就先查它吗？';
+      desc='A*（读作 A 星）用来找最短路。每次只能上下左右走一格。目前只有 A、B 两个待查格，你猜它会先检查哪一个？';
+      mark('main'); markup=form('main','main-submit');
+    }else if(st.stage===1){
+      const done=!st.guided || st.submitted;
+      title=done?'把两段路放在一起比':'换一张图，再试试你的理由';
+      desc=done?'从起点到候选格的已知步数是 g，忽略墙、横竖走到终点的估计步数是 h。A* 先查合计 f = g + h 最小的格子。点击色带对照路线。':'这次，一个格子已走得少，另一个离终点近。你先查哪一个？';
+      mark(key,done);
+      if(done){
+        const guide=!st.guided && !judge(key).passed;
+        markup=answer(key)+`<div class="nx-actions">${guide?primary('guided','换图检验理由')+quiet('go-gate','去开门实验'):primary('go-gate','去开门实验 →')+(!st.guided?quiet('guided','再看一个反例'):'')}</div>`;
+      }else markup=form(key,'guided-submit');
+    }else if(st.stage===2){
+      title='开一扇门，什么会变？';
+      desc='回到第一张图，只移动一格墙。对照两件事：从起点估计还要几步，实际最短路又要走几步？';
+      mark('main',false,true); markup=gatePanel();
+    }else if(twin){
+      title='路更短，查的格子就更少吗？';
+      desc='每次只开一扇门。算法选中一个格子，检查它的邻居，叫做一次「展开」。展开格数衡量搜索量，不是走了几步。';
+      markup=renderTwin();
+
+    }else{
+      step=`${first[key]&&!st.submitted?'重练':'独立挑战'}　${st.quiz+1} / 2`;
+      title=st.submitted? (st.quiz?'两次判断，结果如何？':'对照第一题的计算'):'换张地图，你会先查哪一格？';
+      desc=st.submitted?'点击色带看路线。结果只说明本次答题表现。':'选格、填写两个合计，再说明理由。提交后才显示结果。';
+      mark(key,st.submitted);
+      markup=st.submitted?answer(key)+summaryCard():form(key,'transfer-submit');
     }
-    setText('nx-stage-title', title); setText('nx-desc', desc); setText('nx-step', step); control.innerHTML = markup;
-    roundPanel();
-    if (focus) { const t = home.querySelector('#' + focus); if (t) t.focus({ preventScroll: focus !== 'nx-stage-title' }); }
-    if (focus === 'nx-stage-title') { const r = home.querySelector('.nx-answer b'); status.textContent = r ? r.textContent : title; }
-  }
-  function changeStage(s) { st.stage = s; st.pick = ''; st.reason = ''; st.submitted = false; render('nx-stage-title'); }
-  function toggleGate(focus) {
-    if (st.stage !== 2 || !st.gateReady) return;
-    st.gateOpen = !st.gateOpen; if (st.gateOpen) st.gateTried = true;
-    render(focus === 'nx-gate' ? 'nx-gate' : 'nx-gate-btn');
-    const g = st.gateOpen ? gate.open : gate.closed;
-    status.textContent = (st.gateOpen ? '门已打开' : '门已关闭') + '，最短路线 ' + g.len + ' 步，起点估计仍是 ' + g.h + ' 步。';
-  }
-  home.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || b.disabled) return;
-    if (b.dataset.pick) { st.pick = b.dataset.pick; render(b.id || 'nx-pick-' + b.dataset.pick); return; }
-    switch (b.dataset.nx) {
-      case 'main-submit': if (st.stage || !st.pick || !st.reason) return; st.learned = { pick: st.pick, reason: st.reason }; if (!first.main) first.main = judge('main', st.pick, st.reason); changeStage(1); break;
-      case 'guided': st.guided = true; changeStage(1); break;
-      case 'guided-submit': if (st.stage !== 1 || !st.pick || !st.reason) return; st.submitted = true; render('nx-stage-title'); break;
-      case 'go-gate': changeStage(2); break;
-      case 'lock-gate': if (st.gateGuess) { st.gateReady = true; render('nx-gate-btn'); status.textContent = '猜测已锁定。门格现在可以点按、拖动或用按钮打开。'; } break;
-      case 'gate-toggle': toggleGate(b.id); break;
-      case 'go-transfer': if (st.gateTried) changeStage(3); break;
-      case 'transfer-submit': if (st.stage !== 3 || !st.pick || !st.reason) return; if (!first.transfer) first.transfer = judge('transfer', st.pick, st.reason); st.transferDone = true; render('nx-stage-title'); break;
-      case 'practice': st.practice = true; st.transferDone = false; st.pick = ''; st.reason = ''; render('nx-stage-title'); break;
-      case 'restart': st = blank(); render('nx-stage-title'); break;
-      case 'rerun': rerun(); break;
-      case 'goto': location.hash = b.dataset.hash; break;
-      case 'start': scrollTo($('#nx-challenge')); setTimeout(() => (home.querySelector('#nx-pick-A') || $('#nx-stage-title')).focus({ preventScroll: true }), motion.matches ? 0 : 350); break;
-      case 'race': scrollTo(race); setTimeout(() => race.querySelector('h2').focus({ preventScroll: true }), motion.matches ? 0 : 350); break;
-      case 'course': { const h = root.querySelector('#view-home .intro'); if (h) { scrollTo(h); h.querySelector('h1')?.setAttribute('tabindex', '-1'); setTimeout(() => h.querySelector('h1')?.focus({ preventScroll: true }), motion.matches ? 0 : 350); } break; }
-      case 'intro-replay': openIntro('manual', b); break;
+    setText('nx-step',step); $('#nx-step').hidden=!step;
+    setText('nx-stage-title',title); setText('nx-desc',desc); control.innerHTML=markup;
+    syncForm(); roundPanel();
+    if(!twin && st.pick)traceChoice(st.pick);
+    if(focus){
+      const target=$('#'+focus); target?.focus({preventScroll:true});
+      if(focus==='nx-stage-title') {
+        const r=$('#nx-challenge').getBoundingClientRect();
+        if(r.top<60 || r.top>210 || control.getBoundingClientRect().bottom>innerHeight-10)$('#nx-challenge').scrollIntoView({block:'start',behavior:'instant'});
+        status.textContent=$('.nx-answer b')?.textContent || title;
+      }
     }
+  }
+  function changeStage(n){
+    Object.assign(st,{stage:n,pick:'',reason:'',submitted:false,sums:{},hint:false});
+    $('#nx-round').open=false;render('nx-stage-title');
+  }
+  function toggleGate(focus){
+    if(st.stage!==2 || !st.gateReady)return;
+    st.gateOpen=!st.gateOpen;st.gateTried ||= st.gateOpen;
+    render(focus==='nx-gate'?'nx-gate':'nx-gate-btn');
+    const g=gateRun(st.gateOpen);
+    status.textContent=`门已${st.gateOpen?'打开':'关闭'}，最短路 ${g.len} 步，起点估计 ${g.h} 步。`;
+  }
+  function restart(clear) {
+    if(clear){
+      for(const key of Object.keys(first)) delete first[key];
+      R('nx-race-guess').value='';goTo(0);
+    }
+    st=blank(); suspended=null; changeStage(0);
+  }
+  function enterQuiz() {
+    suspended=null;st.quiz=0;st.results=[];st.practice=!!first.north; changeStage(4);
+  }
+  home.addEventListener('input',e=>{
+    const t=e.target;
+    if(t.dataset.sum){const s=t.value.replace(/[^0-9]/g,'').slice(0,2); t.value=s;st.sums[t.dataset.sum]=s;syncForm();}
+    if(t.id==='nx-scrub')paintFrame(Number(t.value));
   });
-  home.addEventListener('change', e => {
-    if (e.target.id === 'nx-reason') { st.reason = e.target.value; const s = $('#nx-submit'); s.disabled = !st.pick || !st.reason; $('#nx-submit-why').textContent = s.disabled ? '先选一格，再选理由，才能提交。' : '提交后揭晓引擎选择。'; }
-    if (e.target.id === 'nx-gate-guess') { st.gateGuess = e.target.value; $('#nx-lock').disabled = !st.gateGuess; }
+  home.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b || b.disabled)return;
+    const d=b.dataset;
+    if(d.pick){
+      st.pick=d.pick;
+      for(const t of home.querySelectorAll('[data-pick]')){
+        t.setAttribute('aria-pressed',t.dataset.pick===st.pick);
+        if(t.classList.contains('nx-cell'))t.classList.toggle('user',t.dataset.pick===st.pick);
+      }
+      $('[data-legend="pick"]').hidden=false;traceChoice(st.pick);syncForm();return;
+    }
+    if(d.trace){ for(const t of home.querySelectorAll('[data-trace]'))t.setAttribute('aria-pressed',t===b);traceChoice(d.trace);return; }
+    if(d.choice){
+      st[d.choice]=d.value;
+      for(const t of home.querySelectorAll(`[data-choice="${d.choice}"]`))t.setAttribute('aria-pressed',t===b);
+      syncForm(); if($('#nx-lock'))$('#nx-lock').disabled=!st.gateGuess;
+      if($('#nx-check-door'))$('#nx-check-door').disabled=!(st.distance && st.work);return;
+    }
+    if(d.door!==undefined){
+      if(st.door===Number(d.door))return;
+      st.door=Number(d.door);st.distance=st.work='';render('nx-stage-title');return;
+    }
+    if(d.tick){paintFrame(st.experiments[st.door].k+Number(d.tick));return;}
+    switch(d.nx){
+      case 'main-submit': if(!ready())return;first.main??=judge('main');st.stage=1;render('nx-stage-title');break;
+      case 'guided': st.guided=true;changeStage(1);break;
+      case 'guided-submit': if(!ready())return;st.submitted=true;render('nx-stage-title');break;
+      case 'go-gate': changeStage(2);break;
+      case 'lock-gate': if(st.gateGuess){st.gateReady=true;render('nx-gate-btn');status.textContent='已锁定预测，可以开门。';} break;
+      case 'gate-toggle':toggleGate(b.id);break;
+      case 'go-twin':if(st.gateTried)changeStage(3);break;
+      case 'shortcut':
+        if(suspended){st=suspended;suspended=null;render('nx-stage-title');}
+        else if(st.stage!==3){suspended=st;st=blank();st.direct=true;changeStage(3);}
+        else scrollTo($('#nx-challenge'));
+        break;
+      case 'check-door':{
+        if(!st.distance||!st.work)return;
+        const r=runDoor(st.door);st.experiments[st.door]={...r,k:r.diff,guess:[st.distance,st.work]}; render('nx-stage-title');break;
+      }
+      case 'redo-door':st.experiments[st.door]=null;st.distance=st.work='';render('nx-stage-title');break;
+      case 'split':paintFrame(st.experiments[st.door].diff);break;
+      case 'finish':paintFrame(st.experiments[st.door].limit);break;
+      case 'go-transfer':if(st.experiments[0]&&st.experiments[1]){if(suspended?.stage===4){st=suspended;suspended=null;render('nx-stage-title');}else enterQuiz();};break;
+      case 'hint':st.hint=true;render('nx-stage-title');break;
+      case 'transfer-submit':{
+        if(!ready()||st.submitted)return;
+        const key=quizKey(),r=judge(key);first[key]??=r;st.results[st.quiz]=r;st.submitted=true;render('nx-stage-title');break;
+      }
+      case 'next-quiz':st.quiz=1;changeStage(4);break;
+      case 'practice':enterQuiz();break;
+      case 'restart':restart(false);break;
+      case 'new-user':$('#nx-confirm').hidden=false;$('[data-nx="cancel-clear"]').focus();break;
+      case 'cancel-clear':$('#nx-confirm').hidden=true;$('[data-nx="new-user"]').focus();break;
+      case 'confirm-clear':if(!$('#nx-confirm').hidden)restart(true);break;
+      case 'rerun':{const text=evidence();if(text)setText('nx-rerun-out','已重新计算 · '+text);break;}
+      case 'goto':location.hash=d.hash;break;
+      case 'race':scrollTo(race);race.querySelector('h2').focus({preventScroll:true});break;
+      case 'course':{const h=root.querySelector('#view-home .intro');if(h){scrollTo(h);h.querySelector('h1')?.setAttribute('tabindex','-1');h.querySelector('h1')?.focus({preventScroll:true});}break;}
+      case 'intro-replay':openIntro(b);break;
+    }
   });
   home.addEventListener('dragstart', e => { if (e.target.id === 'nx-gate' && st.gateReady && !st.gateOpen) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'pathlab-gate'); } });
   home.addEventListener('dragover', e => { const d = e.target.closest('#nx-drop'); if (d && st.gateReady && !st.gateOpen) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; d.classList.add('over'); } });
@@ -2431,13 +2705,14 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   const races = { courtyard: raceRun('courtyard'), corridor: raceRun('corridor') };
   const race = el('section', { id: 'nx-race', class: 'nx nx-scope nx-section', 'aria-labelledby': 'nx-race-title' });
   race.innerHTML = `
-  <div class="nx-section-head"><div><p class="nx-over">国赛展示 · 20 × 20</p><h2 id="nx-race-title" tabindex="-1">大地图竞速：同一把尺比较搜索量</h2></div>
-  <p>同一张校园地图、同一起点终点和墙。每一轮，还在搜索的一边展开一个格子。先比<strong>展开多少格</strong>，再看<strong>最终路线几步</strong>；不比较真实运行时间。</p></div>
+  <div class="nx-section-head"><div><p class="nx-over">搜索实验 · 20 × 20</p><h2 id="nx-race-title" tabindex="-1">BFS 和 A*，谁检查的格子更少？</h2></div>
+  <p>BFS 从起点一圈圈往外找，A* 会参考剩余距离。两边每轮各展开一格，比较搜索量和路线步数，不比实际用时。</p></div>
   <div class="nx-show">
     <div class="nx-show-tools">
       <label class="nx-field">选择地图<select id="nx-race-map">${Object.values(races).map(r => '<option value="' + r.id + '">' + r.title + '</option>').join('')}</select></label>
       <label class="nx-field">视图<select id="nx-race-view"><option value="both">并排查看</option><option value="bfs">放大 BFS</option><option value="astar">放大 A*</option></select></label>
     </div>
+    <div class="nx-predict"><label for="nx-race-guess">先猜一猜：谁展开更少？</label><select id="nx-race-guess"><option value="">选填，或直接播放</option><option value="bfs">BFS</option><option value="astar">A*</option><option value="tie">两边一样多</option></select></div>
     <div class="nx-tracks" id="nx-tracks" data-view="both">
       <figure class="nx-track bfs"><figcaption>BFS <small>广度优先搜索</small><span class="nx-track-data" id="nx-race-bfs-data"></span></figcaption><canvas id="nx-race-bfs" width="480" height="480" role="img"></canvas></figure>
       <figure class="nx-track astar"><figcaption>A* <small>按估计引导搜索</small><span class="nx-track-data" id="nx-race-astar-data"></span></figcaption><canvas id="nx-race-astar" width="480" height="480" role="img"></canvas></figure>
@@ -2462,8 +2737,8 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   algos.forEach(k => { tracks.race[k] = { canvas: R('nx-race-' + k), label: R('nx-race-' + k + '-data'), base: null }; tracks.intro[k] = { canvas: I('nx-intro-' + k), label: I('nx-intro-' + k + '-data'), base: null }; });
   const maxStep = m => Math.max(m.bfs.exp.length, m.astar.exp.length);
   const reached = (r, s) => s >= r.exp.length, count = (r, s) => Math.min(r.exp.length, s);
-  let cur = races.courtyard, step = motion.matches ? maxStep(cur) : 0, raf = 0, playing = false;
-  let introRaf = 0, introStep = 0, introOpener = null, introOpened = false;
+  let cur = races.courtyard, step = 0, raf = 0, playing = false;
+  let introRaf = 0, introStep = 0, introOpener = null;
   const theme = () => document.body.classList.contains('light-theme') ? 'light' : 'dark';
   function makeBase(t, m) {
     const cs = getComputedStyle(race), c = n => cs.getPropertyValue(n).trim();
@@ -2507,7 +2782,9 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     R('nx-race-pos').value = step + ' / ' + end;
     const play = R('nx-race-play'); play.textContent = motion.matches ? '看最终结果' : playing ? '暂停对照' : done ? '再播一次' : '播放对照';
     play.disabled = motion.matches && done; R('nx-race-prev').disabled = !step; R('nx-race-next').disabled = done; R('nx-race-reset').disabled = !step && !playing;
-    const txt = done ? summary(cur) : step === 0 ? '两种算法从相同起点出发：看看这张图需要各展开多少格。' : reached(cur.astar, step) || reached(cur.bfs, step) ? '先到的一边已冻结；另一边仍按相同轮次继续搜索。' : '同一展开刻度。着色是算法检查过的区域，不是人走过的路线。';
+    const guess=R('nx-race-guess'); guess.disabled=!!step || playing;
+    const winner=cur.bfs.exp.length===cur.astar.exp.length?'tie':cur.bfs.exp.length<cur.astar.exp.length?'bfs':'astar';
+    const txt = done ? (guess.value?(guess.value===winner?'预测正确。':'和预测不同。'):'')+summary(cur) : step === 0 ? '两种算法从相同起点出发：看看这张图需要各展开多少格。' : reached(cur.astar, step) || reached(cur.bfs, step) ? '先到的一边已冻结；另一边仍按相同轮次继续搜索。' : '同一展开刻度。着色是算法检查过的区域，不是人走过的路线。';
     const res = R('nx-race-result'); if (res.textContent !== txt) res.textContent = txt;
     if (notify) R('nx-race-live').textContent = done ? txt : '第 ' + step + ' 轮。BFS 展开 ' + count(cur.bfs, step) + ' 格，A* 展开 ' + count(cur.astar, step) + ' 格。';
   }
@@ -2524,7 +2801,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   R('nx-race-play').addEventListener('click', playRace);
   R('nx-race-prev').addEventListener('click', () => goTo(step - 1)); R('nx-race-next').addEventListener('click', () => goTo(step + 1)); R('nx-race-reset').addEventListener('click', () => goTo(0));
   R('nx-race-seek').addEventListener('input', e => goTo(Number(e.target.value)));
-  R('nx-race-map').addEventListener('change', e => { cur = races[e.target.value]; goTo(motion.matches ? maxStep(cur) : 0); });
+  R('nx-race-map').addEventListener('change', e => { cur = races[e.target.value]; R('nx-race-guess').value=''; goTo(0); });
   R('nx-race-view').addEventListener('change', e => { R('nx-tracks').dataset.view = e.target.value; });
 
   function drawIntro(k) {
@@ -2533,10 +2810,9 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     const t = k === maxStep(m) ? summary(m) : '用同一刻度，比较两种算法已经展开多少格。'; const s = I('nx-intro-summary'); if (s.textContent !== t) s.textContent = t;
   }
   function stopIntro() { if (introRaf) cancelAnimationFrame(introRaf); introRaf = 0; }
-  function openIntro(source, opener) {
+  function openIntro(opener) {
     if (typeof intro.showModal !== 'function' || intro.open) return;
-    if (source === 'auto' && (introOpened || motion.matches || document.hidden)) { animateMark(); return; }
-    introOpened = true; introOpener = opener || null; stopRace();
+    introOpener = opener || null; stopRace();
     I('nx-intro-close').textContent = motion.matches ? '返回页面' : '跳过开场';
     intro.showModal(); I('nx-intro-close').focus({ preventScroll: true });
     const end = maxStep(races.courtyard);
@@ -2548,7 +2824,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   I('nx-intro-close').addEventListener('click', () => intro.close());
   intro.addEventListener('close', () => {
     stopIntro();
-    const back = introOpener && introOpener.isConnected ? introOpener : home.querySelector('[data-nx="start"]');
+    const back = introOpener && introOpener.isConnected ? introOpener : home.querySelector('[data-nx="intro-replay"]');
     if (back && back.isConnected) back.focus({ preventScroll: true });
     introOpener = null; animateMark();
   });
@@ -2572,7 +2848,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     }
     const toolbar = root.querySelector('.pl-toolbar');
     if (toolbar && !toolbar.querySelector('#nx-open')) {
-      const b = el('button', { type: 'button', id: 'nx-open', class: 'nx-open' }, '<span aria-hidden="true">◆</span>90 秒挑战');
+      const b = el('button', { type: 'button', id: 'nx-open', class: 'nx-open' }, '<span aria-hidden="true">◆</span>一格之差');
       b.addEventListener('click', () => { if (location.hash && location.hash !== '#home') location.hash = 'home'; requestAnimationFrame(() => requestAnimationFrame(() => { attach(); scrollTo(home); (home.querySelector('#nx-pick-A') || $('#nx-stage-title')).focus({ preventScroll: true }); })); });
       toolbar.insertBefore(b, toolbar.firstChild);
     }
@@ -2588,7 +2864,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
 
   document.body.append(intro);
   attach(); render(); updateRace();
-  if (location.hash === '' || location.hash === '#home') requestAnimationFrame(() => openIntro('auto')); else animateMark();
+  animateMark();
 })();
 </script>
 <!-- E037:SCRIPT:END -->

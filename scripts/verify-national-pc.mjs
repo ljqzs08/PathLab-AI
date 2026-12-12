@@ -1,0 +1,126 @@
+// Run from D:\竞赛: node --experimental-strip-types scripts/verify-national-pc.mjs
+import { readFileSync, mkdtempSync, rmdirSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { runAstar } from '../PathLab-AI/src/domain/algorithms/astar.ts';
+import { runBfs } from '../PathLab-AI/src/domain/algorithms/bfs.ts';
+
+const file = resolve('国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html');
+const before = readFileSync('output/backups/PathLab-N1-1208-before-PC-20261212.html','utf8');
+const html = readFileSync(file,'utf8');
+assert.equal(createHash('sha256').update(before).digest('hex'),'6a8e9efe8a101fc4f647d5853c7c49ec689cef359ec028414fe354f6b0e2327f');
+const protectedParts = s => s.replace(/<(script|style) id="pl-national-(?:style|script|data)"[^>]*>[\s\S]*?<\/\1>/g,'');
+assert.ok(protectedParts(before)===protectedParts(html),'changes outside the three national blocks');
+const DATA = JSON.parse(html.split('id="pl-national-data" type="application/json">')[1].split('</script>')[0]);
+const src = html.split('<script id="pl-national-script">')[1].split('</script>')[0];
+const inline = Function('DATA',src.slice(src.indexOf('const NEI'),src.indexOf('/* 一格之差'))+';return {runBfs,runAstar,selfCheck,buildCase}') (DATA);
+const checks=inline.selfCheck();assert.equal(checks.length,8);
+for(const check of checks)assert.ok(check.ok,JSON.stringify(check));
+for(const id of Object.keys(DATA.cases)){
+  const m=inline.buildCase(id);assert.equal(m.frontier,2);
+  for(const p of m.c){assert.equal(m.routes[p.id].length-1,p.g);assert.deepEqual(m.routes[p.id].at(-1),p.xy);}
+}
+const xy=({x,y})=>[x,y];
+const grids=[...Object.values(DATA.cases),...Object.values(DATA.race)];
+for(const [m,x,y] of [[DATA.cases.main,2,1],[DATA.cases.transfer,3,1],[DATA.cases.transfer,1,2]]){
+  const rows=m.rows.slice();rows[y]=rows[y].slice(0,x)+'.'+rows[y].slice(x+1);grids.push({...m,rows});
+}
+grids.push({rows:['...','###','...'],s:[0,0],g:[2,2]});
+for(const {rows,s,g} of grids){
+  const input={grid:{width:rows[0].length,height:rows.length,rows},start:{x:s[0],y:s[1]},goal:{x:g[0],y:g[1]}};
+  for(const fn of [runAstar,runBfs]){
+    const actual=inline[fn.name](rows,s,g),ref=fn(input);
+    assert.deepEqual(actual.path,ref.path.map(xy));
+    assert.deepEqual(actual.expanded,ref.events.filter(t=>t.type==='node_expanded').map(t=>xy(t.payload.node)));
+    if(fn===runAstar){
+      let frame=0,frontier;
+      for(const event of ref.events){
+        if(event.type==='frontier_snapshot')frontier=event.payload.nodes;
+        if(event.type==='node_selected'){
+          const f=actual.frames[frame++];assert.deepEqual(f.pick,xy(event.payload.node));
+          assert.deepEqual(f.frontier,frontier.map(({node,g,h,f})=>({xy:xy(node),g,h,f})));
+        }
+      }
+      assert.equal(actual.frames.length,frame);
+    }
+  }
+}
+console.log('PASS: baseline hash, protected bytes, 8 engine checks, 11 paired BFS/A* maps and A* decision frames');
+const work=mkdtempSync(resolve('.nx-pc-'));
+process.env.TEMP=process.env.TMP=process.env.TMPDIR=work;
+const {chromium}=createRequire(new URL('../PathLab-AI/package.json',import.meta.url))('playwright');
+const browser=await chromium.launch({channel:'msedge',args:['--disable-background-networking']});
+try{
+  for(const [width,height] of [[1366,768],[1440,960],[1093,614],[1920,1080]]){
+    const errors=[];
+    const p=await browser.newPage({offline:true,viewport:{width,height},reducedMotion:width===1440?'reduce':'no-preference'});
+    p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('unexpected network request')});
+    p.setDefaultTimeout(3500);
+    const l=s=>p.locator(s).first(), click=s=>l(s).click(), act=k=>click(`[data-nx="${k}"]`), choose=(k,v)=>click(`[data-choice="${k}"][data-value="${v}"]`);
+    const text=s=>l(s).innerText(), attr=(s,a)=>l(s).getAttribute(a);
+    const box=async s=>{const r=await l(s).boundingBox();assert.ok(r && r.y>=0 && r.y+r.height<=height,`${width} ${s}: ${JSON.stringify(r)}`);return r;};
+    const sameWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    const memory=()=>p.evaluate(()=>JSON.stringify(localStorage));
+    await p.goto(pathToFileURL(file).href);await l('#nx-submit').waitFor();await p.waitForTimeout(320);
+    assert.equal(await p.locator('dialog[open]').count(),0);await sameWidth();
+    const r=await box('#nx-submit');await box('#nx-board');assert.ok(await l('#nx-submit').isDisabled());
+    await click('#nx-pick-A');await choose('reason','sum');await box('#nx-submit');
+    console.log(`${width}x${height}: submit y=${r.y.toFixed(1)} bottom=${(r.y+r.height).toFixed(1)}`);
+    if(width===1920){await p.close();continue;}
+    const oldStore=await memory();
+    await act('shortcut');await act('shortcut');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
+    await click('#nx-board [data-pick=B]');await choose('reason','h');await click('#nx-submit');
+    assert.match(await text('.nx-answer'),/先查 A/);await click('[data-trace=A]');assert.match(await text('#nx-trace-note'),/已走 1/);
+    await act('guided');await click('#nx-pick-A');await choose('reason','sum');await click('#nx-submit');
+    await act('go-gate');await click('#nx-round summary');assert.equal(await p.locator('[data-nx=rerun]').count(),0);
+    await choose('gateGuess','both');await act('lock-gate');await act('rerun');
+    const blind=await text('#nx-round-body');assert.match(blind,/重.*关门.*8 步/);assert.doesNotMatch(blind,/开门|开 4|4→4|少走/);
+    if(width===1366)await l('#nx-gate').dragTo(l('#nx-drop'));else await l('#nx-gate').press('Enter');
+    assert.equal(await attr('#nx-gate','aria-pressed'),'true');await act('rerun');assert.match(await text('#nx-rerun-out'),/开门.*4 步/);
+    await act('gate-toggle');assert.match(await text('.nx-readouts'),/8 步/);await act('go-twin');
+    for(const i of [1,0]){
+      await click(`[data-door="${i}"]`);assert.ok(await l('#nx-check-door').isDisabled());
+      await choose('distance','减少');await choose('work',i?'增加':'减少');await act('check-door');
+      assert.match(await text('#nx-frame'),/第 8 次/);assert.match(await text('.nx-answer'),/两个预测都对/);
+      assert.ok((await text('.nx-comparison')).includes(`7 步 · 展开 ${i?12:9} 格`));
+      await click('.nx-decision summary');assert.match(await text('.nx-decision'),/ = 7/);
+      await l('#nx-scrub').press('Home');assert.match(await text('#nx-pos'),/^0 /);await act('finish');
+      assert.equal(await p.locator('#nx-pair svg').count(),2);await act('split');assert.match(await text('#nx-pos'),/^8 /);await sameWidth();
+    }
+    await act('go-transfer');
+    async function submitQuiz(pick,a,b,hint=false){
+      await click('#nx-pick-'+pick);await choose('reason','sum');assert.ok(await l('#nx-submit').isDisabled());
+      await p.fill('#nx-sum-A',a);assert.ok(await l('#nx-submit').isDisabled());await p.fill('#nx-sum-B',b);
+      if(hint)await act('hint');await click('#nx-submit');
+    }
+    await submitQuiz('B','8','5');assert.match(await text('.nx-answer'),/你填了 8/);await act('next-quiz');
+    await submitQuiz('A','7','9',true);assert.match(await text('.nx-summary'),/首答独立正确 0 \/ 2/);
+    await act('practice');await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');
+    assert.match(await text('.nx-summary'),/首答独立正确 0 \/ 2/);assert.match(await text('.nx-summary'),/重练正确/);
+    await act('new-user');await act('cancel-clear');assert.ok(await l('.nx-summary').isVisible());
+    await act('new-user');await act('confirm-clear');assert.equal(await attr('#nx-challenge','data-stage'),'0');
+    assert.equal(await memory(),oldStore,'lab must not write course saves');
+    await act('shortcut');for(const i of [0,1]){await click(`[data-door="${i}"]`);await choose('distance','减少');await choose('work','增加');await act('check-door');}
+    await act('go-transfer');assert.equal(await p.locator('.nx-stages li.done').count(),1);
+    await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
+    await act('race');await p.waitForTimeout(800);await box('#nx-race-play');await sameWidth();
+    await p.selectOption('#nx-race-guess','astar');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*299.*70.*23/);
+    await p.selectOption('#nx-race-map','corridor');await p.selectOption('#nx-race-guess','tie');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*并列.*23/);
+    await act('intro-replay');await l('#nx-intro[open]').waitFor();await click('#nx-intro-close');
+    await click('#pl-theme-toggle');assert.ok(await p.evaluate(()=>!document.body.classList.contains('light-theme')));
+    for(const id of ['intro','life','pictures','video','primer','game','lab','playground','home']){
+      await click(`.station-nav a[href="#${id}"]`);await l('#view-'+id).waitFor();
+    }
+    await l('.nx-summary').waitFor();assert.equal(await p.locator('#nx-home').count(),1);
+    assert.deepEqual(errors,[]);await p.close();console.log(`PASS: ${width} interaction, doors, quizzes, isolation, race and eight stations`);
+  }
+  console.log('Edge '+browser.version());
+} finally {
+  await browser.close();
+  // Edge on this host leaves an otherwise empty temporary directory with a diagnostics log.
+  rmSync(resolve(work,'cv_debug.log'),{force:true});
+  rmdirSync(work);
+}
