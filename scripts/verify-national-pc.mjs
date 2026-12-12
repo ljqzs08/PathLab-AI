@@ -61,7 +61,7 @@ console.log('PASS: baseline hash, protected bytes, 8 engine checks, 25 paired BF
 const work=mkdtempSync(resolve('.nx-pc-'));
 process.env.TEMP=process.env.TMP=process.env.TMPDIR=work;
 const {chromium}=createRequire(new URL('../PathLab-AI/package.json',import.meta.url))('playwright');
-const browser=await chromium.launch({channel:'msedge',args:['--disable-background-networking']});
+const browser=await chromium.launch({channel:'msedge',downloadsPath:work,args:['--disable-background-networking']});
 try{
   for(const [width,height] of [[1366,768],[1440,960],[1093,614],[1920,1080]]){
     const errors=[];
@@ -93,13 +93,33 @@ try{
     console.log(`${width}x${height}: submit y=${r.y.toFixed(1)} bottom=${(r.y+r.height).toFixed(1)}`);
     if(width===1920){await p.close();continue;}
     const oldStore=await memory();
+    const card=op=>click(`#nx-post [data-card="${op}"]`);
+    const openPost=async source=>{
+      await click(`[data-post=${source}]`);await l('#nx-post[open]').waitFor();
+      await box('#nx-post .np-paper');await box('#nx-post [data-card=reveal]');
+      assert.equal(await attr('#nx-post','data-phase'),'ask');assert.equal(await p.locator('#nx-post .np-ink').count(),0);
+    };
+    assert.equal(await p.locator('[data-post=quiz],[data-post=studio]').count(),0);
     await act('studio');await box('#nx-hunt-board');assert.equal(await p.locator('[data-wall]').count(),13);
     assert.ok(await l('[data-nx=verify-wall]').isDisabled());
     await click('[data-wall="5,1"]');await act('verify-wall');assert.match(await text('#nx-hunt-answer'),/没有增加/);
     await act('wall-hint');assert.match(await text('#nx-studio .nx-tip'),/起点/);
     await click('[data-wall="1,5"]');await act('verify-wall');assert.match(await text('#nx-hunt-answer'),/反例成立/);
     assert.match(await text('#nx-hunt-answer'),/多查了 4 格/);assert.match(await text('#nx-studio .nx-verified'),/10 步/);
-    await act('original');assert.equal(await p.locator('.nx-break').count(),0);await act('original');assert.equal(await p.locator('.nx-break').count(),1);
+    await openPost('studio');await click('#nx-post [data-cell="1,5"]');
+    assert.match(await text('.np-response'),/路线的第 1 步/);await card('none');assert.match(await text('.np-response'),/还有亮点/);
+    await card('peek');assert.equal(await p.locator('#nx-post .np-ink').count(),1);
+    await click('#nx-post [data-cell="0,4"]');assert.match(await text('.np-scene'),/第 2 次展开/);
+    assert.equal(await p.locator('#nx-post [data-cell]').count(),10);
+    await click('#nx-post [data-cell="0,3"]');assert.match(await text('.np-scene'),/第 3 次展开/);
+    if(width===1366){
+      const got=p.waitForEvent('download');await card('save');const png=await got;
+      const bytes=readFileSync(await png.path());assert.equal(bytes.subarray(1,4).toString(),'PNG');
+      assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[2120,1000]);await png.delete();
+    }
+    await card('switch');assert.match(await text('.np-scene'),/BFS/);await card('reveal');await card('retry');await p.keyboard.press('Escape');
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.post),'studio');
+    await act('original');assert.equal(await p.locator('[data-post=studio]').count(),0);assert.equal(await p.locator('.nx-break').count(),0);await act('original');assert.equal(await p.locator('.nx-break').count(),1);
     await click('[data-history="5,1"]');assert.match(await text('#nx-hunt-answer'),/没有增加/);
     await act('back-lesson');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
     await act('shortcut');await act('shortcut');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
@@ -133,8 +153,10 @@ try{
       await p.fill('#nx-sum-A',a);assert.ok(await l('#nx-submit').isDisabled());await p.fill('#nx-sum-B',b);
       if(hint)await act('hint');await click('#nx-submit');
     }
-    await submitQuiz('B','8','5');assert.match(await text('.nx-answer'),/你填了 8/);await act('next-quiz');
+    await submitQuiz('B','8','5');assert.equal(await p.locator('[data-post=quiz]').count(),0);assert.match(await text('.nx-answer'),/你填了 8/);await act('next-quiz');
     await submitQuiz('A','7','9',true);assert.match(await text('.nx-summary'),/首答独立正确 0 \/ 2/);
+    await openPost('quiz');await click('#nx-post [data-cell="0,3"]');assert.match(await text('.np-scene'),/有 6 格被检查过/);
+    await card('close');assert.match(await text('.nx-summary'),/首答独立正确 0 \/ 2/);
     await act('practice');await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');
     assert.match(await text('.nx-summary'),/首答独立正确 0 \/ 2/);assert.match(await text('.nx-summary'),/重练正确/);
     await act('new-user');await act('cancel-clear');assert.ok(await l('.nx-summary').isVisible());
@@ -146,6 +168,11 @@ try{
     await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
     await click('#pl-open-coach');await l('#pl-coach').waitFor();await l('#pl-coach .pl-step-meter').waitFor();
     await click('[data-pl-stage="1"]');assert.equal(await attr('[data-pl-stage="1"]','aria-current'),'step');
+    if(width===1440){
+      await click('[data-pl-stage="4"]');assert.equal(await p.locator('[data-post=coach]').count(),0);
+      for(let i=0;i<4;i++)await click(`#pl-quiz-form [name="pl-q-${i}"]`);
+      await click('#pl-quiz-form [type=submit]');await openPost('coach');await card('reveal');assert.match(await text('.np-scene'),/绕墙例题/);await card('close');
+    }
     await act('course');await p.waitForTimeout(850);await box('#route-title');
     await act('race');await p.waitForTimeout(800);await box('#nx-race-play');await sameWidth();
     await p.selectOption('#nx-race-guess','astar');await l('#nx-race-seek').press('End');assert.match(await text('#nx-race-result'),/预测正确.*299.*70.*23/);
@@ -204,6 +231,11 @@ try{
         if(width===1440){
           await p.locator('.primer-chapters button').last().click();await l('.primer-text h3').waitFor();
           assert.match(await text('.primer-text'),/BFS 处理的格子\s*29\s*A\* 处理的格子\s*8/);
+          const items=p.locator('.primer-test .primer-question');assert.equal(await items.count(),5);
+          for(const item of await items.all())await item.locator('input').first().check();
+          await click('[data-testid^="primer-finish-"]');await openPost('primer');await card('none');
+          assert.match(await text('.np-scene'),/没多查一格/);await card('switch');await card('reveal');
+          assert.match(await text('.np-scene'),/有 21 格被检查过/);await card('close');
         }
       }else if(id==='game'){
         assert.ok(await p.locator('.tile.nx-reachable').count()>0);assert.equal(await p.locator('.tile--wall.nx-reachable').count(),0);
@@ -216,10 +248,19 @@ try{
         await p.waitForFunction(()=>document.querySelector('.nx-run-steps [aria-current]')?.innerText==='先预测');assert.ok(await l('[data-testid=submit-prediction]').isDisabled());
       }else if(id==='playground'){
         const submit=async()=>{await p.selectOption('[aria-label="扩展数量预测"]','astar');await click('.playground-console .action-primary');await l('[data-study=pin]').waitFor()};
-        assert.ok(await l('.nx-baseline').isHidden());await submit();await click('[data-study=pin]');
+        assert.ok(await l('.nx-baseline').isHidden());await submit();
+        await openPost('free');await card('reveal');assert.match(await text('.np-scene'),/有 15 格被检查过/);await card('close');
+        await click('[data-study=pin]');
         await click('.playground-cell[data-kind=road]');await p.waitForFunction(()=>document.querySelector('.nx-baseline p').innerText.includes('重新提交后'));
-        assert.equal(await p.locator('[data-testid=playground-results]').count(),0);
+        assert.equal(await p.locator('[data-testid=playground-results]').count(),0);assert.ok(await l('[data-post=free]').isHidden());
         await submit();assert.match(await text('.nx-baseline p'),/只改了 1 格墙/);await click('[data-study=unpin]');
+        if(width===1366){
+          await click('.playground-presets button:first-child');await submit();await openPost('free');await card('none');
+          assert.match(await text('.np-scene'),/没多查一格/);await card('close');
+          await click('[data-play-cell="0,1"]');await click('[data-play-cell="1,0"]');await submit();await openPost('free');
+          await card('zero');assert.match(await text('.np-response'),/不同位置/);await card('blocked');
+          assert.match(await text('.np-scene'),/不可达/);assert.equal(await p.locator('#nx-post .np-ink').count(),0);await card('close');
+        }
         await click('#pl-open-review');await click('.nx-topic-link');assert.equal(await l('#pl-review-topic').inputValue(),'compare');
         assert.match(await l('#pl-review-preview').inputValue(),/BFS/);await click('#pl-review-close');
         await click('#pl-go-next');await l('#route-title').waitFor();await p.waitForTimeout(850);await box('#route-title');
@@ -239,7 +280,7 @@ try{
         await new Promise(r=>setTimeout(r,250));observer.disconnect();return n;
       });assert.ok(edits<4,`unexpected idle DOM churn: ${edits}`);
     }
-    assert.deepEqual(errors,[]);await p.close();console.log(`PASS: ${width} interaction, doors, quizzes, isolation, race and eight stations`);
+    assert.deepEqual(errors,[]);await p.close();console.log(`PASS: ${width} interaction, doors, quizzes, isolation, race, stations and finale`);
   }
   console.log('Edge '+browser.version());
 } finally {

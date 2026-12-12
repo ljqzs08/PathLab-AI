@@ -1919,6 +1919,53 @@ body:not(.light-theme){--pc-paper:#172b28;--pc-ink:#f2fcf7;--pc-soft:#203e36;--p
 #nx-home:has(#nx-studio:not([hidden])) .nx-band-nav [data-nx=studio]{display:none}
 #pathlab-root .station-head .nx-guide :focus-visible{outline-offset:3px}
 #pathlab-root .station .intro-text .stat-row dd{font-variant-numeric:tabular-nums}
+
+/* 一格之差 · 终章。从手中的地图做一张真实的实验明信片。 */
+#pathlab-root button.nx-post-link,#pl-coach button.nx-post-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;line-height:1.4;cursor:pointer;padding:8px 14px;border-radius:10px;background:#164c3e;color:#fff9e7;border:1px solid #317967;font-size:14px;font-weight:700;box-shadow:0 3px 8px #173d3010}
+#pathlab-root .nx-post-link svg,#pl-coach .nx-post-link svg{color:#ffda91;flex:none}
+#pathlab-root button.nx-post-link:hover,#pl-coach button.nx-post-link:hover{background:#0e3b32;border-color:#a2d9b7}
+#pathlab-root .nx-post-link[hidden]{display:none!important}
+#pl-coach .pl-report>.nx-post-link,#pathlab-root .primer-report>.nx-post-link{margin-top:12px}
+#pathlab-root .nx-baseline>div{align-items:center}
+#pathlab-root .nx-post-link:focus-visible,#pl-coach .nx-post-link:focus-visible{outline:3px solid var(--pc-accent);outline-offset:3px}
+html:has(#nx-post[open]){overflow:hidden}
+#nx-post{position:fixed;inset:0;width:min(1080px,94vw,calc((100dvh - 146px)*2.12));min-width:min(94vw,740px);height:max-content;max-height:96dvh;margin:auto;padding:0;border:none;overflow:auto;background:transparent;color:#fff9eb;font:15px/1.6 'Microsoft YaHei UI','Microsoft YaHei',system-ui,sans-serif;box-shadow:none;color-scheme:dark;overscroll-behavior:contain}
+#nx-post::backdrop{background:radial-gradient(ellipse at 35% 32%,#184f44ef 0,#061d1bf7 88%);backdrop-filter:blur(6px)}
+#nx-post *{box-sizing:border-box}#nx-post [hidden]{display:none!important}
+#nx-post button{font:inherit;border-radius:10px;color:inherit;cursor:pointer;line-height:1.4;padding:9px 14px;border:1px solid #92bfada3;background:#133d35;min-height:41px}
+#nx-post button:focus-visible{outline:3px solid #ffd580;outline-offset:3px}
+#nx-post .np-toolbar,#nx-post .np-tail,#nx-post .np-controls,#nx-post .np-choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#nx-post .np-toolbar,#nx-post .np-tail{justify-content:space-between;padding:10px 3px}
+#nx-post .np-toolbar{font-weight:650;letter-spacing:.08em}
+#nx-post .np-toolbar button{border-color:transparent;font-weight:500;font-size:14px;background:transparent}
+#nx-post .np-toolbar button:hover,#nx-post .np-controls button:not(.np-save):hover{background:#295749}
+#nx-post .np-paper{position:relative;isolation:isolate;width:100%;aspect-ratio:1060/500;background:#fff9e9;overflow:hidden;border-radius:17px;container-type:inline-size}
+#nx-post .np-scene,#nx-post .np-scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nx-post .np-scene button{position:absolute;padding:0;background:transparent;min-height:0;min-width:0;border:0;border-radius:13%}
+#nx-post .np-scene button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 3px #ffdc8a;background:#ffc76736;outline:0}
+#nx-post .np-scene button[data-miss=true]:after{content:'路';position:absolute;right:6%;bottom:1%;color:#e3f9db;font:700 13px system-ui}
+#nx-post .np-letter{position:absolute;inset:0 0 0 50%;padding:4.4% 4.3%;color:#153e36;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#nx-post .np-tag{color:#28705c;font-size:clamp(14px,1.62cqw,18px);line-height:1.4;letter-spacing:.1em;font-weight:700}
+#nx-post .np-letter h2{color:#10372f;font-size:clamp(24px,3.52cqw,40px);line-height:1.22;margin:1.65cqw 0 1.48cqw;outline:0;font-weight:800;letter-spacing:-.015em}
+#nx-post .np-letter p{font-size:clamp(14px,1.78cqw,20px);line-height:1.78;color:#36574b;margin:0 0 2cqw}
+#nx-post .np-letter strong{color:#11573d}
+#nx-post .np-choices button{background:#1b604c;color:#fff;padding:10px 16px;font-weight:650;border-color:#1b604c;font-size:clamp(13px,1.48cqw,16px)}
+#nx-post .np-choices button.np-text{background:none;color:#1b604c;border-color:#608272}
+#nx-post .np-choices button:hover{background:#104234;color:#fff}#nx-post .np-choices button:focus-visible{outline-color:#2c6d59}
+#nx-post .np-response{border-top:1px dashed #a1b09a;padding-top:1.35cqw;margin-top:2cqw;width:100%;font-size:clamp(13px,1.45cqw,16px);min-height:5.8cqw;line-height:1.65;color:#496352}
+#nx-post .np-status{font-size:14px;color:#c1e6d4}
+#nx-post .np-controls button{font-size:14px}#nx-post .np-controls .np-save{background:#ffdc91;border-color:#ffdc91;color:#243b2c;font-weight:750}#nx-post .np-save:hover{background:#ffe8b8}
+#nx-post .np-seal{transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference){
+ #nx-post[open] .np-paper{animation:np-arrive .32s cubic-bezier(.18,.8,.25,1) both}
+ #nx-post[data-phase=done] .np-ink{stroke-dasharray:1;animation:np-trace 1.05s ease-in-out both}
+ #nx-post[data-phase=done] .np-seal{animation:np-mark .38s .82s cubic-bezier(.32,1.44,.51,1) backwards}
+}
+@keyframes np-arrive{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@keyframes np-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes np-mark{from{opacity:0;transform:rotate(-12deg) scale(1.6)}to{opacity:1;transform:rotate(0) scale(1)}}
+@media(max-width:850px){#nx-post .np-controls button,#nx-post .np-choices button{min-height:34px;padding:6px 9px}#nx-post .np-status{font-size:12px}#nx-post .np-tail{gap:5px}}
+@media(max-width:700px){#nx-post{min-width:0;width:96vw}#nx-post .np-paper{display:flex;aspect-ratio:auto;flex-direction:column}#nx-post .np-scene{position:relative;aspect-ratio:1060/500;flex:none}#nx-post .np-letter{position:static;display:block;padding:15px}#nx-post .np-letter p{margin:9px 0}#nx-post .np-response{min-height:45px}#nx-post .np-toolbar{font-size:13px}}
 </style>
 <!-- E037:STYLE:END -->
 </head>
@@ -2651,7 +2698,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       ${steps.map((key,i)=>`<p>第 ${i+1} 题 · ${fmt(st.results[i],st.results[i]!==first[key])}${st.practice?'　原首答：'+fmt(first[key]):''}</p>`).join('')}
       ${complete?`<p class="nx-advice">${advice}</p>`:''}
       <details><summary>查看最初的选择与计算</summary><p>${first.main?`预测：${first.main.pick} · ${reasonText(first.main.reason)}`:'从双门实验进入，未做初始预测。'}</p>${steps.map((key,i)=>{const r=first[key];return `<p>第 ${i+1} 题：A=${r.sums.A}，B=${r.sums.B}；选 ${r.pick} · ${reasonText(r.reason)} · ${fmt(r)}</p>`}).join('')}</details></div>
-      <div class="nx-actions">${complete?`${needsReview?'':primary('studio','造个反例 →')}<button type="button" class="${needsReview?'nx-primary':'nx-ghost'}" data-nx="goto" data-hash="${next[0]}">${next[1]}</button>${quiet('practice','重练两题')}`:primary('next-quiz','下一题 →')}</div>`;
+      <div class="nx-actions">${complete?`${endLink('quiz')}${needsReview?'':quiet('studio','造个反例')}<button type="button" class="${needsReview?'nx-primary':'nx-ghost'}" data-nx="goto" data-hash="${next[0]}">${next[1]}</button>${quiet('practice','重练两题')}`:primary('next-quiz','下一题 →')}</div>`;
   }
   /* 双门：每次从原图开一格，不叠加开门结果。坐标在内部按 [列,行] 从零起算。 */
   const doors=[[3,1],[1,2]], names=['①','②'];
@@ -2817,6 +2864,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
           <div id="nx-hunt-answer" role="status" class="nx-answer ${result&&!result.win?'try':''}">${message}</div>
           <div class="nx-actions">
             ${result?quiet('original',showingBase?'看拆墙后':'对照原图'):`<button type="button" class="nx-primary" data-nx="verify-wall" ${selectedWall?'':'disabled'}>拆开验证 →</button>`}
+            ${result?.verified&&!showingBase?endLink('studio'):''}
             ${result?.win?'<button type="button" class="nx-primary" data-nx="goto" data-hash="playground">去自由实验室 →</button>':quiet('wall-hint',revealHint?'收起提示':'给我一点提示')}
             ${selectedWall?quiet('choose-again','再选一格'):''}
           </div>
@@ -3371,8 +3419,9 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   function renderBaseline(view){
     const host=view.querySelector('.playground-console');if(!host)return;
     let panel=host.querySelector('.nx-baseline');
-    if(!panel){panel=el('div',{class:'nx-baseline'},`<p></p><div>${guideButton('pin','固定本轮作对照')}${guideButton('unpin','取消对照')}</div>`);host.append(panel);}
+    if(!panel){panel=el('div',{class:'nx-baseline'},`<p></p><div>${endLink('free')}${guideButton('pin','固定本轮作对照')}${guideButton('unpin','取消对照')}</div>`);host.append(panel);}
     const now=readDisplayedRun(view), pin=panel.querySelector('[data-study=pin]');
+    const finish=panel.querySelector('[data-post=free]');if(finish.hidden!==!now)finish.hidden=!now;
     const concealed=!compareBase && !now; if(panel.hidden!==concealed)panel.hidden=concealed;if(pin.hidden!==!now)pin.hidden=!now;
     const unpin=panel.querySelector('[data-study=unpin]'); if(unpin.hidden!==!compareBase)unpin.hidden=!compareBase;
     setCopy(pin,compareBase?'改用本轮作对照':'固定本轮作对照');
@@ -3401,7 +3450,16 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
       case 'unpin':compareBase=null;renderBaseline(view); break;
     }
   });
+  function offerPostcard(){
+    const report=document.querySelector('#pl-coach .pl-report');
+    if(report && !report.querySelector('[data-post]'))report.insertAdjacentHTML('beforeend',endLink('coach'));
+    const finalTest=root.querySelector('[data-testid=primer-report]');
+    if(finalTest && !finalTest.querySelector('[data-post]'))finalTest.insertAdjacentHTML('beforeend',endLink('primer'));
+  }
+  // The practice cabin may temporarily live in its own dialog outside the course root.
+  document.addEventListener('submit',e=>{if(e.target.id==='pl-quiz-form')queueMicrotask(offerPostcard);});
   function tuneTools(){
+    offerPostcard();
     const count=document.getElementById('pl-progress-count');
     if(count){
       let bar=count.parentNode.querySelector('.pl-step-meter');
@@ -3455,6 +3513,217 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
   window.addEventListener('hashchange',()=>{
     if(location.hash!=='#video')root.querySelector('#view-video video')?.pause();
     schedule();
+  });
+
+
+  /* 终章：互动地图明信片。地图由已揭示的实验或已完成的例题提供，既不写成绩也不读取用户笔记。 */
+  function endLink(source){
+    return `<button type="button" class="nx-post-link" data-post="${source}"><svg width="21" height="18" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1.5" y="2" width="21" height="16" rx="3"/><path d="m2 4 10 7 10-7M2 16l7-7m6 0 7 7"/></svg>终章 · 最后一格<span aria-hidden="true">→</span></button>`;
+  }
+  const post=el('dialog',{id:'nx-post','aria-labelledby':'nx-post-title'});
+  post.innerHTML=`<div class="np-toolbar"><span id="nx-post-title">PathLab AI　/　最后一格</span><button type="button" data-card="close" aria-label="关闭终章，返回原实验">返回实验　×</button></div>
+    <div class="np-paper"><div class="np-scene"></div><section class="np-letter"></section></div>
+    <div class="np-tail"><span class="np-status" role="status"></span><div class="np-controls"></div></div>`;
+  document.body.append(post);
+  const postQ=s=>post.querySelector(s);
+  let letter=null, returnLink=null;
+  function finishedMap(source){
+    if(source==='quiz' && st.stage===4 && st.quiz===1 && st.submitted && st.results.length===2){
+      const {rows,s,g}=cases.south;return {rows,s,g,title:'独立挑战 · 南区运动场'};
+    }
+    if(source==='studio' && !studio.hidden && !showingBase && selectedWall){
+      const trial=trials.get(selectedWall.join(','));if(!trial?.verified)return;
+      const [x,y]=trial.pos,rows=field.rows.slice();
+      rows[y]=rows[y].slice(0,x)+'.'+rows[y].slice(x+1);
+      return {rows,s:field.s,g:field.g,title:`反例工坊 · 拆开 ${coord(trial.pos)}`};
+    }
+    if(source==='coach' && document.querySelector('#pl-coach .pl-report')){
+      const m=JSON.parse(document.getElementById('pl-coach-data').textContent).input;
+      return {rows:m.grid.rows,s:[m.start.x,m.start.y],g:[m.goal.x,m.goal.y],title:'练习舱 · 绕墙例题'};
+    }
+    if(source==='primer' && root.querySelector('[data-testid=primer-report]')){
+      const grid=root.querySelector('#view-primer .primer-grid');if(!grid)return;
+      const rows=[];
+      for(const tile of grid.querySelectorAll('[data-primer-cell]')){
+        const [x,y]=tile.dataset.primerCell.split(',').map(Number);
+        if(!x)rows[y]='';rows[y]+=tile.classList.contains('primer-cell--wall')?'#':'.';
+      }
+      const pos=kind=>grid.querySelector('.primer-cell--'+kind).dataset.primerCell.split(',').map(Number);
+      return {rows,s:pos('start'),g:pos('goal'),title:'互动入门课 · 配送地图'};
+    }
+    if(source!=='free')return;
+    const view=root.querySelector('#view-playground:not([hidden])');if(!view)return;
+    const result=readDisplayedRun(view);if(!result || result.map.length!==63)return;
+    const rows=Array.from({length:7},(_,y)=>result.map.slice(y*9,y*9+9).map(k=>k==='wall'?'#':'.').join(''));
+    const point=kind=>{const i=result.map.indexOf(kind);return [i%9,Math.floor(i/9)];};
+    return {rows,s:point('start'),g:point('goal'),title:'自由实验 · 我的地图',result};
+  }
+  function prepareLetter(map,alg){
+    const {rows,s,g}=map;
+    const run=(alg==='A*'?runAstar:runBfs)(rows,s,g);
+    if(map.result && (String(run.expanded.length)!==map.result[alg==='A*'?'astar':'bfs'] || (run.found?String(run.path.length-1):'不可达')!==map.result.path))return null;
+    const pathIds=new Set(run.path.map(p=>p.join(',')));
+    const off=run.found?run.expanded.filter(p=>!pathIds.has(p.join(','))):[];
+    return {map,alg,run,pathIds,off,done:false,picked:null,peek:false,helped:false};
+  }
+  function finalWords(info){
+    const {run,alg,picked,off}=info;
+    if(!run.found)return ['无路，不等于零步。',`${alg} 展开了 ${run.expanded.length} 格，仍没有到达终点。`,'没有可走的路线，就没有可填写的路长。'];
+    if(!off.length)return ['这次，没多查一格。','每个展开过的格子，都在这条最短路上。','换一张地图，两个数字还会相同吗？'];
+    const n=run.expanded.findIndex(p=>same(p,picked))+1;
+    return ['查过，却没走过。',`星标：第 ${coord(picked)}，第 ${n} 次展开。`,`有 ${off.length} 格被检查过，却不在这条最短路上。`];
+  }
+  // The on-screen scene and locally saved postcard use the same vector geometry and text.
+  function printScene(info){
+    const {map,alg,run,done,off,picked,peek,pathIds}=info;
+    const cols=map.rows[0].length,rows=map.rows.length,unit=Math.min(450/cols,332/rows);
+    const ox=263-cols*unit/2,oy=244-rows*unit/2;
+    const center=([x,y])=>[ox+(x+.5)*unit,oy+(y+.5)*unit];
+    const searched=new Set(run.expanded.map(p=>p.join(',')));
+    const show=done||peek, pathVisible=show&&run.found;
+    const blocks=[],marks=[],targets=[];
+    const txt=(x,y,t,size,fill='#113c35',weight=500,extra='')=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${extra}>${t}</text>`;
+    const star=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r/14})" d="M0 -15 Q1 -2 14 0 Q1 2 0 15 Q-1 2 -14 0 Q-1 -2 0 -15" fill="#ffdb87" stroke="#ffdb87" stroke-width="1.7"/>`;
+    const arc=Array.from({length:10},(_,i)=>`<path transform="translate(${i*7} ${i*10})" d="M-116 225 Q-25 238 14 340 T178 443 T411 432 T610 387"/>`).join('');
+    map.rows.forEach((row,y)=>[...row].forEach((ch,x)=>{
+      const p=[x,y], key=p.join(','), [cx,cy]=center(p),size=unit-4;
+      const used=searched.has(key),end=same(p,map.g),start=same(p,map.s),win=done&&same(p,picked);
+      const fill=win?'#735428':ch==='#'?'url(#np-hatch)':start?'#a6efd0':end?'#ffdb95':used?show&&!pathIds.has(key)?'#32504d':'#357a69':'#1b453e';
+      blocks.push(`<rect x="${cx-size/2}" y="${cy-size/2}" width="${size}" height="${size}" rx="${unit*.13}" fill="${fill}" stroke="${win?'#ffdb87':used?'#5a9481':'#3a6158'}" stroke-width="${win?2.6:1}"/>`);
+      if(start||end)marks.push(txt(cx,cy+unit*.12,start?'S':'G',unit*.37,'#113c35',800,'text-anchor="middle"'));
+      else if(win)marks.push(star(cx,cy,unit*.24));
+      else if(used)marks.push(`<circle cx="${cx}" cy="${cy}" r="${pathVisible&&pathIds.has(key)?3.5:unit*.092}" fill="${show&&!pathIds.has(key)?'#e0c183':'#adf5d0'}"/>`);
+      if(run.found && used && !start && (!done || !pathIds.has(key)))targets.push(`<button type="button" data-cell="${key}" aria-label="${coord(p)}，${done?'把星标移到这里':'已展开'}" style="left:${100*(cx-size/2)/1060}%;top:${100*(cy-size/2)/500}%;width:${100*size/1060}%;height:${100*size/500}%"></button>`);
+    }));
+    const route=pathVisible?`<polyline class="np-ink" points="${run.path.map(p=>center(p).join(',')).join(' ')}" pathLength="1" stroke="#b9ffda" stroke-width="${Math.min(unit*.12,7)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+    const points=run.found?`路线 ${run.path.length-1} 步`:'终点不可达';
+    let prose='';
+    if(done){
+      const [title,l1,l2]=finalWords(info);
+      const mark=run.found?'路线已显影':'未找到路';
+      prose=`${txt(574,69,'一格之差   /   实验明信片',17,'#27735d',700)}
+        <g transform="translate(965 88) rotate(12)"><g class="np-seal"><circle r="55" stroke="#ac522d" stroke-width="2.5" fill="none"/><circle r="49" stroke="#ac522d" stroke-width="1.4" stroke-dasharray="2 3" fill="none"/><path d="M-43 -12H43 M-43 13H43" fill="none" stroke="#ac522d" stroke-width="1.3"/>${txt(0,-22,'PATHLAB',11,'#a74f2c',800,'text-anchor="middle" letter-spacing="1.4"')}${txt(0,6,mark,15,'#a74f2c',800,'text-anchor="middle"')}${txt(0,33,alg,15,'#a74f2c',750,'text-anchor="middle"')}</g></g>
+        ${txt(574,170,title,39,'#143d35',800)}${txt(575,222,l1,19)}${txt(575,256,l2,19)}
+        <path d="M575 292H1017M575 396H1017" stroke="#a2b4a4" stroke-width="1.5" stroke-dasharray="4 5"/>
+        ${txt(575,329,'算法展开',15,'#536f64',650)}${txt(575,371,run.expanded.length+' 格',30,'#136351',750)}
+        ${txt(734,329,'最短路线',15,'#536f64',650)}${txt(734,371,run.found?(run.path.length-1)+' 步':'不可达',30,'#136351',750)}
+        ${txt(896,329,'路线外的展开',15,'#536f64',650)}${txt(896,371,run.found?off.length+' 格':'不适用',28,'#136351',750)}
+        ${txt(575,450,run.found?'一条线是走法，点亮的格子是寻找它的过程。':'先打通一条路，再谈它有多长。',17,'#3e6054',550)}`;
+    }
+    const legend=done?run.found?'实线 · 最短路　 /　 '+(off.length?'金色 · 路线外的展开':'起点计入展开，终点不计'):'亮点 · 已搜索的区域　 /　 斜纹 · 墙':run.found?'亮点 · 已展开　　斜纹 · 墙　　S 起点　G 终点':'亮点 · 已展开　　S 起点　G 终点';
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" width="2120" height="1000" font-family="Microsoft YaHei UI, Microsoft YaHei, system-ui, sans-serif" role="img" aria-label="${map.title}，${alg} 展开 ${run.expanded.length} 格，${done?points:'寻找最终路线'}">
+      <defs><pattern id="np-hatch" patternUnits="userSpaceOnUse" width="9" height="9"><rect width="9" height="9" fill="#102f2a"/><path d="M-2 2L2 -2 M0 9L9 0 M7 11L11 7" stroke="#2a5347" stroke-width="3"/></pattern><linearGradient id="np-bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#092b29"/><stop offset="1" stop-color="#174d40"/></linearGradient><clipPath id="np-edge"><rect width="528" height="500"/></clipPath></defs>
+      <rect width="1060" height="500" fill="#fff9e9"/><rect width="528" height="500" fill="url(#np-bg)"/>
+      <g clip-path="url(#np-edge)" stroke="#93d8b5" stroke-opacity=".16" stroke-width="1.1" fill="none">${arc}<g transform="translate(525 490) rotate(180)">${arc}</g></g>
+      <path d="M528 0V500" stroke="#fff9e9" stroke-width="11" stroke-linecap="round" stroke-dasharray=".1 18"/>
+      ${txt(33,44,alg+'   /   '+map.title,17,'#d4f6e3',650)}${txt(490,43,cols+' × '+rows,16,'#aad8c5',650,'text-anchor="end"')}
+      ${blocks.join('')}${route}${marks.join('')}
+      ${txt(263,462,legend,16,'#d4f3e4',550,'text-anchor="middle"')}${prose}</svg>`;
+    return {svg,targets:targets.join('')};
+  }
+
+
+  const mailButton=(action,label,kind='')=>`<button type="button" class="${kind}" data-card="${action}">${label}</button>`;
+  function showPaper(){
+    const {svg,targets}=printScene(letter);
+    postQ('.np-scene').innerHTML=svg+targets;
+  }
+  function askLast(){
+    const {run,alg}=letter;
+    post.dataset.phase='ask';showPaper();
+    const pane=postQ('.np-letter');pane.hidden=false;
+    pane.innerHTML=`<div class="np-tag">✦　地图显影室</div>
+      <h2 tabindex="-1">${run.found?'查过，就走过吗？':'没找到路，记几步？'}</h2>
+      <p>${alg} 展开了 <strong>${run.expanded.length} 格</strong>。${run.found?'请在图中找一颗亮点：它被检查过，却不在本次最短路上。点它盖上星标。':'起点和终点不同，但墙挡住了所有通路。请为这次实验选一个准确的路线记录。'}</p>
+      <div class="np-choices">${run.found?mailButton('none','没有这样的格子')+mailButton('peek','看一眼路线','np-text'):mailButton('blocked','不可达')+mailButton('zero','0 步')}</div>
+      <div class="np-response" role="status">${run.found?'最短路线可能不止一条。拿不准？点“看一眼路线”再找。':'展开格数记录搜索工作量，不是行走步数。'}</div>`;
+    postQ('.np-status').textContent='找出答案，点亮你的实验明信片。';
+    postQ('.np-controls').innerHTML=mailButton('reveal','直接看解析 →');
+    postQ('h2').focus({preventScroll:true});
+  }
+  function develop(point,explain=false){
+    const {run,off,alg,helped}=letter;
+    letter.picked=point || off[0] || null;letter.done=true;
+    post.dataset.phase='done';postQ('.np-letter').hidden=true;showPaper();
+    const [title,detail,why]=finalWords(letter);
+    postQ('.np-status').textContent=(explain?'已揭晓。':helped?'对照后找到了。':'判断正确。')+(off.length>1?'点其他金色格可以移动星标。':'本次实验不计分。');
+    postQ('.np-scene svg').setAttribute('aria-label',`${title}${detail}${why} ${alg} 展开 ${run.expanded.length} 格。${run.found?'最短路线 '+(run.path.length-1)+' 步。':''}`);
+    postQ('.np-controls').innerHTML=mailButton('retry','再试一次')+mailButton('switch',`换 ${alg==='A*'?'BFS':'A*'} 再猜`)+mailButton('save','保存明信片 ↓','np-save');
+    postQ('[data-card=save]').focus({preventScroll:true});
+  }
+  function openLast(link){
+    if(post.open || !link.isConnected || link.hidden)return;
+    const map=finishedMap(link.dataset.post);if(!map)return;
+    letter=prepareLetter(map,'A*');if(!letter)return;
+    if(link.dataset.post==='free'){
+      const pause=root.querySelector('#view-playground .playground-controls button');
+      if(pause?.textContent.includes('暂停'))pause.click();
+    }
+    returnLink=link; stopTwin(); stopRace();updateRace();
+    post.showModal();askLast();
+  }
+  function closeLast(){
+    if(!post.open)return;
+    post.close();postQ('.np-scene').replaceChildren();postQ('.np-controls').replaceChildren();postQ('.np-letter').replaceChildren();
+    if(returnLink?.isConnected)returnLink.focus({preventScroll:true});
+    letter=null;returnLink=null;
+  }
+  // Explicit local export only. The SVG contains just static shapes, engine counts and course labels.
+  async function savePostcard(){
+    if(!letter?.done)return;
+    const source=letter,save=postQ('[data-card=save]');save.disabled=true;
+    try{
+      const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(printScene(source).svg);
+      await img.decode();if(source!==letter)return;
+      const c=document.createElement('canvas');c.width=2120;c.height=1000;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const a=document.createElement('a');a.download=`PathLab-最后一格-${source.alg==='A*'?'Astar':'BFS'}.png`;
+      a.href=c.toDataURL('image/png');a.click();
+      postQ('.np-status').textContent='已请求保存 PNG · 仅包含这张地图和实验数据。';
+    }catch{
+      if(source===letter)postQ('.np-status').textContent='当前浏览器无法生成 PNG。明信片仍可查看。';
+    }finally{save.disabled=false;}
+  }
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('[data-post]');if(link)openLast(link);
+  });
+  post.addEventListener('cancel',e=>{e.preventDefault();closeLast();});
+  window.addEventListener('hashchange',closeLast);
+  post.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||!letter)return;
+    const {run,pathIds,off,map,alg}=letter, note=postQ('.np-response');
+    if(b.dataset.cell && letter.done){
+      const point=b.dataset.cell.split(',').map(Number);
+      if(letter.off.some(p=>same(p,point))){
+        letter.picked=point;post.dataset.phase='marked';showPaper();
+        postQ(`[data-cell="${b.dataset.cell}"]`).focus({preventScroll:true});
+        postQ('.np-status').textContent=`星标已移到 ${coord(point)}。现在可以保存新卡片。`;
+      }
+      return;
+    }
+    if(b.dataset.cell && !letter.done){
+      const pos=b.dataset.cell.split(',').map(Number);
+      if(!pathIds.has(b.dataset.cell)){develop(pos);return;}
+      letter.helped=true;b.dataset.miss='true';b.setAttribute('aria-label',coord(pos)+'，属于本次路线');
+      const n=run.path.findIndex(t=>same(t,pos));
+      note.textContent=`${coord(pos)} 是这条路线的第 ${n} 步。再看别的亮点，或判断所有亮点都在路上。`;
+      return;
+    }
+    switch(b.dataset.card){
+      case 'close':closeLast();break;
+      case 'peek':letter.peek=!letter.peek;letter.helped=true;showPaper();
+        b.textContent=letter.peek?'收起路线':'看一眼路线';b.setAttribute('aria-pressed',String(letter.peek));
+        note.textContent=letter.peek?'实线是本次最短路，看看有没有落在实线之外的亮点。':'路线已隐藏。回想一下哪些格子没有连在线上。';break;
+      case 'none':if(!off.length)develop();else{letter.helped=true;note.textContent='还有亮点在路外。可以先看一眼路线，再点路外的亮点。';}break;
+      case 'blocked':develop();break;
+      case 'zero':letter.helped=true;note.textContent='0 步意味着起点就是终点。这张图的 S 和 G 在不同位置，再试一下。';break;
+      case 'reveal':develop(null,true);break;
+      case 'switch':case 'retry':{
+        const next=prepareLetter(map,b.dataset.card==='retry'?alg:alg==='A*'?'BFS':'A*');
+        if(next){letter=next;askLast();}else postQ('.np-status').textContent='本次数据不一致，请回实验重新运行。';break;
+      }
+      case 'save':savePostcard();break;
+    }
   });
 
   /* ---------- mounting: keep one instance (state survives station switches) ---------- */

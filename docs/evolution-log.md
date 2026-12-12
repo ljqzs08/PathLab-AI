@@ -683,3 +683,11 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - AI 在 Edge 中逐页复现数字差异：第一站第 8 页原表用 BFS 选中数 30（含终点）和 A* 展开数 8 比较；第五站同图 BFS 展开 29、A* 展开 8。现于第 8 页结果已展示时按可见地图重算，均按展开计；选中终点后停止不展开。重播两次与第五站对照通过。纠正把估计当实际距离及把展开顺序当行走顺序的说法。
 - 验证：`node --experimental-strip-types scripts/verify-national-pc.mjs`（AI，Node 24.19.0、Windows Edge 159.0.4402.55，离线）。通过 8 项内联自检、25 图工程双算法路径和展开顺序及 A* 候选帧、三段外字节一致。1366×768、1440×960（减少动态）、1093×614 的片头/反例/两题/竞速/八站专项通过，包括视频真实短时播放和跳转、练习舱、手动复盘主题、不提前显示实验结果、无页面脚本报错及未见 HTTP 请求；1920×1080 只检首屏选择及跳过。初学 9 页和第 5 站结果口径专项在 1440 测试。AI 查看临时页面截图，相关会话临时目录自动移除，不操作旧缓存。不是全量历史回归、全片审看、真人学习效果或赛事验收。
 - 最终文件 SHA-256 `5abef82fb55602b293feb6f1026b9cb9ec781b10985df1ee5fb220ea37e8ee7f`。修改仅适用此离线单文件，不能把原 Next 构建当作国赛复现；保留 E049 备份。未推送、代交或改权限；本地提交以 Git 日志为准。
+
+## E053 · 2026-12-12 最后一格：以自己的路线完成教学实验
+
+- 上轮 `a3085bb`。原件逐字节备份 `output/backups/PathLab-N1-E052-before-finale-20261212.html`（SHA-256 `5abef82fb55602b293feb6f1026b9cb9ec781b10985df1ee5fb220ea37e8ee7f`）。目标 `国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html` 新 SHA-256 `a17d5c753cca71befef116a80ffedd7bd1c7f37f54710faf6478e7ecedcda267`。只改国赛脚本和样式，不更换八站的原有评分、存档、视频、React 或其他交付版本。
+- 设计参考（本轮从原作者公开站点只读核对）：[Nicky Case · The Evolution of Trust](https://ncase.me/trust/words.html) 的自由实验后回到一个核心问题；[Parable of the Polygons](https://ncase.me/polygons/) 以沙盒引向简短总结；[Red Blob Games · Introduction to A*](https://www.redblobgames.com/pathfinding/a-star/introduction.html) 的搜索过程与路线对照；[Bret Victor · Explorable Explanations](https://worrydream.com/ExplorableExplanations/) 的可操作解释。以本项目原始地图和算法事件原创实现，不包含这些站点的代码、图片或在线依赖。
+- 终章只在独立挑战、反例工坊、自由实验、练习舱自测或互动入门课学后报告有结果时开放，不自动弹出。自由实验读取已提交的格子和结果并核对；改图后需重新提交，关闭返回原操作。查找展开集合中不属于本次最终路线的格，支持提示、无额外格、不可达分支、切换 BFS/A*、移动星标及主动保存 2120×1000 PNG；不记录分数、账号或笔记。地图的展开序号、路线和标记均来自页面引擎，不以分数替代教学效果。
+- AI 验证：Node 24.19.0 执行 `node --experimental-strip-types scripts/verify-national-pc.mjs`，Windows Edge 159.0.4402.55 离线。1366×768、1440×960（减少动态）、1093×614 交互专项，1920×1080 首屏与跳过；保留 8 项内联核对、25 图工程引擎对照、旧八站主操作、受保护区字节和存档隔离检查。新增五个入口、提示/误选、移动星标、换算法、重试/退出、改图后隐藏、无额外格和封死起点的不可达、实际 PNG 文件头与尺寸等检查。查看了反例地图、终章题面、揭晓、自由实验和 PNG 样张，本轮检查目录自动移除，旧目录未动。不是全量历史回归或真人验收。
+- `prompts/sessions/2026-12-12-pathlab-finale.{md,jsonl}` 本轮 3 条可见原文，末答复待落盘；前轮 pathlab-scope 已补齐。C01 复用真实引擎、C02 轨迹显影、C03 用格子证据复盘；同轮演进不是三次独立用户报错，U01 不变。本地提交，未推送、发布或代交。
