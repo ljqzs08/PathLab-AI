@@ -1559,7 +1559,13 @@ span.nx-cell.gate{cursor:default}
 /* header entry + footer stamp */
 .pl-toolbar .nx-open{background:var(--mint,#174d40);border-color:transparent;color:var(--background,#0b1118);font-weight:800}
 body.light-theme .pl-toolbar .nx-open{background:#174d40;color:#f8fbf8}
-.nx-foot{font:.74rem Consolas,ui-monospace,monospace;opacity:.85}
+/* 国赛版只保留课程署名。初次绘制和从分站返回都不显示开发清单。 */
+#pathlab-root #development-status,#pathlab-root .site-footer>span+span{display:none}
+#pathlab-root .site-footer{font-size:13px;line-height:1.7;letter-spacing:.02em;align-items:flex-start}
+#pathlab-root .site-footer>span:first-child>svg{width:23px;height:23px;vertical-align:middle;margin:-2px 9px 0 0;color:var(--mint)}
+#pathlab-root .site-footer>span:first-child>span{color:var(--mint);margin-inline:9px}
+@media(min-width:1800px){#pathlab-root .site-footer{max-width:1500px}}
+@media(max-width:480px){#pathlab-root .site-footer{font-size:12px}#pathlab-root .site-footer>span:first-child>span{margin-inline:5px}}
 /* logo: ripple contracts into the route, once (~1.1 s) */
 .brand-mark{position:relative}
 .brand-mark svg path{stroke-dasharray:76;stroke-dashoffset:0}
@@ -4096,8 +4102,8 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
     }
     tuneCourse();
     tuneTools();
-    const foot = root.querySelector('.site-footer');
-    if (foot && !foot.querySelector('.nx-foot')) foot.append(el('span', { class: 'nx-foot' }, DATA.version));
+    const signature = root.querySelector('.site-footer > span:first-child');
+    if (signature && !signature.querySelector('svg')) signature.prepend($('#nx-title svg').cloneNode(true));
   }
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; attach(); }); } };
   root.addEventListener('change',schedule);

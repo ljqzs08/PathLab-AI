@@ -107,6 +107,13 @@ try{
     const box=async s=>{const r=await l(s).boundingBox();assert.ok(r && r.y>=0 && r.y+r.height<=height,`${width} ${s}: ${JSON.stringify(r)}`);return r;};
     const sameWidth=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     const memory=()=>p.evaluate(()=>JSON.stringify(localStorage));
+    async function checkFooter(){
+      const footer=l('.site-footer');
+      assert.equal(await p.locator('#development-status:visible,.nx-foot').count(),0);
+      assert.equal((await footer.innerText()).replace(/\s/g,''),'PathLabAI/让每一步，都有理由。');
+      assert.equal(await footer.locator('svg[aria-hidden="true"]').count(),1);
+      assert.ok(await footer.evaluate(e=>e.scrollWidth<=e.clientWidth));
+    }
     await p.goto(pathToFileURL(file).href);await l('#nx-submit').waitFor();await p.waitForTimeout(320);
     if(width===1440){
       assert.equal(await p.locator('dialog[open]').count(),0,'no auto motion when reduced');
@@ -122,6 +129,7 @@ try{
       else await click('#nx-film-skip');
     }
     assert.equal(await p.locator('dialog[open]').count(),0);await sameWidth();
+    await checkFooter();
     const r=await box('#nx-submit');await box('#nx-board');assert.ok(await l('#nx-submit').isDisabled());
     // Roll back only the four already-executed checks. The original prediction must survive.
     const points=path=>path.map(([x,y])=>`${50+100*x},${50+100*y}`).join(' ');
@@ -298,6 +306,7 @@ try{
     await click('#pl-theme-toggle');assert.ok(await p.evaluate(()=>!document.body.classList.contains('light-theme')));
     for(const id of ['intro','life','pictures','video','primer','game','lab','playground','home']){
       await click(`.station-nav a[href="#${id}"]`);await l('#view-'+id).waitFor();
+      await checkFooter();
       if(id==='home')continue;
       const view='#view-'+id;
       await l(view+' .nx-guide').waitFor();await sameWidth();
