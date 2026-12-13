@@ -89,7 +89,37 @@ try{
     }
     assert.equal(await p.locator('dialog[open]').count(),0);await sameWidth();
     const r=await box('#nx-submit');await box('#nx-board');assert.ok(await l('#nx-submit').isDisabled());
+    // Roll back only the four already-executed checks. The original prediction must survive.
+    const beforeWalk=await memory();
+    const noAnswer=async()=>{
+      assert.equal(await p.locator('#nx-challenge :is([data-via],.nx-answer,.nx-costrow,[data-nx=rerun])').count(),0);
+      assert.doesNotMatch(await text('#nx-challenge'),/先查 A：|1\s*\+\s*5|开门后|4→4/);
+    };
+    await noAnswer();await box('#nx-roll');await l('#nx-roll').press('Enter');await noAnswer();
+    await box('#nx-rewind .nx-board');await box('[data-nx=rewind-next]');
+    assert.equal(await attr('#nx-rewind','data-frame'),'0');
+    for(const [i,label] of ['是墙','边缘','能走','能走'].entries()){
+      await click(`[data-dir="${i}"]`);assert.ok((await text('#nx-observe')).includes(label));
+      assert.equal(await p.locator('#nx-rewind polyline').count(),i<2?0:1);
+    }
+    const firstMap=DATA.cases.main, main=inline.runAstar(firstMap.rows,firstMap.s,firstMap.g);
+    for(let k=1;k<=firstMap.sel;k++){
+      await act('rewind-next');await noAnswer();
+      const positions=sel=>p.locator('#nx-rewind .nx-cell.'+sel).evaluateAll(els=>els.map(e=>e.dataset.spot).sort());
+      assert.deepEqual(await positions('waiting'),main.frames[k].frontier.map(n=>String(n.xy)).sort());
+      assert.deepEqual(await positions('recent'),[String(main.expanded[k-1])]);
+      if(k===3){
+        assert.match(await text('#nx-observe'),/1 步/);await click('#nx-rewind [data-look=B]');
+        assert.match(await text('#nx-observe'),/3 步/);assert.equal(await attr('#nx-rewind polyline','points'),'450,150 350,150 350,250 450,250');
+      }
+    }
+    await click('#nx-rewind .nx-cell[data-look=A]');assert.match(await text('#nx-observe'),/1 步/);
+    await click('[data-beat="1"]');assert.equal(await attr('#nx-rewind','data-frame'),'1');await act('rewind-end');
+    assert.ok(await l('#nx-submit').isDisabled());assert.equal(await memory(),beforeWalk);await sameWidth();
     await click('#nx-pick-A');await choose('reason','sum');await box('#nx-submit');
+    await act('rewind');await click('[data-beat="4"]');await act('rewind-end');
+    assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');assert.ok(await l('#nx-submit').isEnabled());
+    assert.match(await text('#nx-trace-note'),/横 4 ＋ 竖 1 ＝ 5/);assert.equal(await memory(),beforeWalk);
     console.log(`${width}x${height}: submit y=${r.y.toFixed(1)} bottom=${(r.y+r.height).toFixed(1)}`);
     if(width===1920){await p.close();continue;}
     const oldStore=await memory();
@@ -125,6 +155,13 @@ try{
     await act('shortcut');await act('shortcut');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
     await click('#nx-board [data-pick=B]');await choose('reason','h');await click('#nx-submit');
     assert.match(await text('.nx-answer'),/先查 A/);await click('[data-trace=A]');assert.match(await text('#nx-trace-note'),/已走 1/);
+    const points=path=>path.map(([x,y])=>`${50+100*x},${50+100*y}`).join(' ');
+    await click(`[data-via=${width===1366?'yes':'no'}]`);
+    assert.equal(await attr('#nx-board polyline','points'),points(main.path));assert.match(await text('#nx-trace-note'),/先查 A.*B/);
+    await click('[data-via=bfs]');assert.match(await text('#nx-trace-note'),/经过 A 和 B/);
+    assert.equal(await attr('#nx-board polyline','points'),points(inline.runBfs(firstMap.rows,firstMap.s,firstMap.g).path));
+    await click('[data-via=astar]');await click('[data-via=back]');assert.equal(await p.locator('#nx-board polyline').count(),2);
+    assert.equal(await attr('[data-trace=B]','aria-pressed'),'true');
     await act('guided');await click('#nx-pick-A');await choose('reason','sum');await click('#nx-submit');
     await act('go-gate');await click('#nx-round summary');assert.equal(await p.locator('[data-nx=rerun]').count(),0);
     await choose('gateGuess','both');await act('lock-gate');await act('rerun');
