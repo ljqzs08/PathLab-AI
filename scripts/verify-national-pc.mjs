@@ -16,7 +16,7 @@ const protectedParts = s => s.replace(/<(script|style) id="pl-national-(?:style|
 assert.ok(protectedParts(before)===protectedParts(html),'changes outside the three national blocks');
 const DATA = JSON.parse(html.split('id="pl-national-data" type="application/json">')[1].split('</script>')[0]);
 const src = html.split('<script id="pl-national-script">')[1].split('</script>')[0];
-const inline = Function('DATA',src.slice(src.indexOf('const NEI'),src.indexOf('/* 一格之差'))+';return {runBfs,runAstar,selfCheck,buildCase}') (DATA);
+const inline = Function('DATA',src.slice(src.indexOf('const NEI'),src.indexOf('/* 一格之差'))+';return {runBfs,runAstar,selfCheck,buildCase,lensRun}') (DATA);
 const checks=inline.selfCheck();assert.equal(checks.length,8);
 for(const check of checks)assert.ok(check.ok,JSON.stringify(check));
 for(const id of Object.keys(DATA.cases)){
@@ -25,6 +25,40 @@ for(const id of Object.keys(DATA.cases)){
 }
 const xy=({x,y})=>[x,y];
 const grids=[...Object.values(DATA.cases),...Object.values(DATA.race),DATA.studio];
+// Check both route graphs against the domain engines. The 2x mode is a separate demonstration.
+const studies=[inline.lensRun(false),inline.lensRun(true)];
+for(const [opened,{rows,runs,split}] of studies.entries()){
+  const {s,g,gate}=DATA.lens;
+  grids.push({rows,s,g});
+  assert.deepEqual(rows.flatMap((r,y)=>[...r].flatMap((c,x)=>DATA.lens.rows[y][x]===c?[]:[[x,y]])),opened?[gate]:[]);
+  assert.equal(split,opened?-1:7);
+  assert.deepEqual(runs.map(r=>[r.path.length-1,r.expanded.length]),opened?[[8,32],[8,8],[8,8]]:[[10,37],[10,21],[12,14]]);
+  const [bfs,normal,heavy]=runs,k=studies[0].split;
+  assert.deepEqual(heavy.expanded.slice(0,k),normal.expanded.slice(0,k));
+  assert.deepEqual(heavy.frames[k].pick,opened?gate:[4,4]);assert.deepEqual(normal.frames[k].pick,opened?gate:[0,4]);
+  if(opened)assert.deepEqual(normal.path,heavy.path);
+  const validPath=(path,to)=>{
+    assert.deepEqual(path[0],s);assert.deepEqual(path.at(-1),to);
+    for(const [i,[x,y]] of path.entries()){
+      assert.equal(rows[y][x],'.');if(i)assert.equal(Math.abs(x-path[i-1][0])+Math.abs(y-path[i-1][1]),1);
+    }
+  };
+  validPath(heavy.path,g);assert.ok(heavy.path.length>=bfs.path.length);
+  for(const f of heavy.frames){
+    assert.deepEqual(f.pick,f.frontier[0].xy);
+    for(const [i,n] of f.frontier.entries()){
+      assert.equal(n.h,Math.abs(n.xy[0]-g[0])+Math.abs(n.xy[1]-g[1]));assert.equal(n.f,n.g+2*n.h);
+      if(i)assert.ok(f.frontier[i-1].f<n.f||f.frontier[i-1].f===n.f&&f.frontier[i-1].h<=n.h);
+    }
+  }
+  const captured=inline.runAstar(rows,s,g,k).frames[k];
+  assert.equal(captured.frontier.length,5+opened);
+  for(const n of captured.frontier){
+    validPath(n.route,n.xy);assert.equal(n.route.length-1,n.g);
+    const same=heavy.frames[k].frontier.find(e=>String(e.xy)===String(n.xy));
+    assert.deepEqual([same.g,same.h],[n.g,n.h]);
+  }
+}
 const wins=[];
 for(const [y,row] of DATA.studio.rows.entries()) for(const [x,ch] of [...row].entries()){
   if(ch!=='#') continue;
@@ -57,7 +91,7 @@ for(const {rows,s,g} of grids){
     }
   }
 }
-console.log('PASS: baseline hash, protected bytes, 8 engine checks, 25 paired BFS/A* maps (all 13 single walls) and A* decision frames');
+console.log('PASS: baseline hash, protected bytes, 8 engine checks, 27 paired BFS/A* maps (all 13 single walls), decision frames and both 2x examples');
 const work=mkdtempSync(resolve('.nx-pc-'));
 process.env.TEMP=process.env.TMP=process.env.TMPDIR=work;
 const {chromium}=createRequire(new URL('../PathLab-AI/package.json',import.meta.url))('playwright');
@@ -90,6 +124,7 @@ try{
     assert.equal(await p.locator('dialog[open]').count(),0);await sameWidth();
     const r=await box('#nx-submit');await box('#nx-board');assert.ok(await l('#nx-submit').isDisabled());
     // Roll back only the four already-executed checks. The original prediction must survive.
+    const points=path=>path.map(([x,y])=>`${50+100*x},${50+100*y}`).join(' ');
     const beforeWalk=await memory();
     const noAnswer=async()=>{
       assert.equal(await p.locator('#nx-challenge :is([data-via],.nx-answer,.nx-costrow,[data-nx=rerun])').count(),0);
@@ -122,6 +157,46 @@ try{
     assert.match(await text('#nx-trace-note'),/横 4 ＋ 竖 1 ＝ 5/);assert.equal(await memory(),beforeWalk);
     console.log(`${width}x${height}: submit y=${r.y.toFixed(1)} bottom=${(r.y+r.height).toFixed(1)}`);
     if(width===1920){await p.close();continue;}
+    const lensAction=name=>click(`[data-lens="${name}"]`),gear=i=>click(`[data-weight="${i}"]`);
+    const lensResult=async(open,i)=>{
+      const result=studies[+open].runs[i];
+      assert.equal(await attr(`[data-weight="${i}"]`,'aria-pressed'),'true');
+      assert.deepEqual(await p.locator('#nl-readings strong').allTextContents(),[String(result.path.length-1),String(result.expanded.length)]);
+      assert.equal(await attr('#nl-grid polyline','points'),points(result.path));await box('#nl-grid');await box('[data-lens=split]');
+    };
+    await act('lens');await l('#nx-lens[open]').waitFor();await lensResult(false,1);
+    await gear(0);await lensResult(false,0);await gear(2);await lensResult(false,2);
+    assert.match(await text('#nl-finding'),/少查 7 格，多走 2 步/);await lensAction('split');
+    for(const open of [false,true]){
+      if(open)await l('[data-lens=door]').press('Enter');
+      assert.match(await text('#nl-title'),/第 8 次/);await box('[data-lens=split]');
+      assert.equal(await attr('[data-lens=gate]','aria-pressed'),String(open));
+      assert.equal(await p.locator('#nl-grid svg').count(),0);
+      const trs=p.locator('#nl-scores tbody tr');assert.equal(await trs.count(),open?6:5);
+      const {rows,runs}=studies[+open],k=studies[0].split;
+      const candidates=inline.runAstar(rows,DATA.lens.s,DATA.lens.g,k).frames[k].frontier;
+      for(const row of await trs.all()){
+        const probe=row.locator('button'),key=await probe.getAttribute('data-probe');
+        const n=candidates.find(n=>String(n.xy)===key);
+        assert.deepEqual((await row.locator('td').allTextContents()).map(s=>parseInt(s,10)),[n.g,n.h,n.f,n.g+2*n.h]);
+        for(const i of [1,2])assert.equal((await row.locator('td').nth(i+1).innerText()).includes('先查'),String(runs[i].frames[k].pick)===key);
+        await probe.click();assert.equal(await attr('#nl-grid .nx-past','points'),points(n.route));
+        assert.equal(await attr('#nl-grid .nx-future','points'),points([n.xy,[6,n.xy[1]],DATA.lens.g]));
+      }
+      await click('#nl-grid [data-probe="4,4"]');assert.match(await text('#nl-key'),/实线 g = 7.*横 2.*竖 1 = 3/);
+      assert.equal(await attr('#nl-scores [data-probe="4,4"]','aria-pressed'),'true');
+    }
+    await lensAction('split');await lensResult(true,2);await gear(1);await lensResult(true,1);await gear(0);await lensResult(true,0);
+    await lensAction('gate');await lensResult(false,0);await click('#nl-proof summary');
+    // Native details dispatches toggle after the click; wait for its scroll, never force it in the test.
+    await p.waitForFunction(()=>{
+      const end=document.querySelector('#nl-proof>p').getBoundingClientRect();
+      return end.height>0&&end.bottom<=document.querySelector('#nx-lens').getBoundingClientRect().bottom+1;
+    });
+    await box('#nl-proof>p');await box('[data-lens=close]');
+    await sameWidth();await p.keyboard.press('Escape');await l('#nx-lens').waitFor({state:'hidden'});
+    assert.equal(await p.evaluate(()=>document.activeElement.dataset.nx),'lens');
+    assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');assert.equal(await memory(),beforeWalk);
     const oldStore=await memory();
     const card=op=>click(`#nx-post [data-card="${op}"]`);
     const openPost=async source=>{
@@ -155,7 +230,6 @@ try{
     await act('shortcut');await act('shortcut');assert.equal(await attr('#nx-pick-A','aria-pressed'),'true');
     await click('#nx-board [data-pick=B]');await choose('reason','h');await click('#nx-submit');
     assert.match(await text('.nx-answer'),/先查 A/);await click('[data-trace=A]');assert.match(await text('#nx-trace-note'),/已走 1/);
-    const points=path=>path.map(([x,y])=>`${50+100*x},${50+100*y}`).join(' ');
     await click(`[data-via=${width===1366?'yes':'no'}]`);
     assert.equal(await attr('#nx-board polyline','points'),points(main.path));assert.match(await text('#nx-trace-note'),/先查 A.*B/);
     await click('[data-via=bfs]');assert.match(await text('#nx-trace-note'),/经过 A 和 B/);
@@ -203,6 +277,8 @@ try{
     await act('shortcut');for(const i of [0,1]){await click(`[data-door="${i}"]`);await choose('distance','减少');await choose('work','增加');await act('check-door');}
     await act('go-transfer');assert.equal(await p.locator('.nx-stages li.done').count(),1);
     await submitQuiz('B','7','5');await act('next-quiz');await submitQuiz('A','7','9');assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
+    await click('.nx-summary [data-nx=lens]');await lensResult(false,1);assert.equal(await attr('#nl-proof','open'),null);
+    await lensAction('close');assert.match(await text('.nx-summary'),/首答独立正确 2 \/ 2/);
     await click('#pl-open-coach');await l('#pl-coach').waitFor();await l('#pl-coach .pl-step-meter').waitFor();
     await click('[data-pl-stage="1"]');assert.equal(await attr('[data-pl-stage="1"]','aria-current'),'step');
     if(width===1440){
