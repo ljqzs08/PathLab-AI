@@ -4480,6 +4480,71 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 }
 @media(max-width:460px){.plj-ready button.plj-reward{padding:8px 10px;gap:7px}.plj-ready .plj-reward svg{width:38px}.plj-ready .plj-reward span{padding-left:8px}.plj-ready .plj-ticket-play{width:29px;margin:0 4px 0 1px}.plj-ready .plj-reward small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#plj-certificate [data-plj-action=fire]{display:none}}
+/* 一字一站。字形动，命中框不动；不在原课程的段落中逐字插节点。 */
+.plj-ready :is(.plj-letter,.plj-glyph),.plj-ready :is(.plj-letter,.plj-glyph) em{position:relative;display:inline-block;font-style:normal;vertical-align:baseline}
+.plj-ready :is(.plj-letter,.plj-glyph) em{pointer-events:none;transform-origin:center 78%}
+.plj-ready .plj-landing[data-plj-seen] .plj-copy h1>span{overflow:visible}
+.plj-ready .plj-eyebrow b{font-weight:600}
+.plj-ready .plj-copy h1 .plj-glyph{cursor:default;letter-spacing:0}
+@media(max-width:360px){.plj-ready #view-home .plj-copy h1{font-size:8vw}}
+.plj-ready #plj-start .plj-cta-copy{white-space:pre}
+.plj-confetti{position:fixed;inset:0;z-index:93;overflow:hidden;pointer-events:none;contain:strict}
+.plj-twinkle{position:absolute;width:12px;height:15px;clip-path:polygon(50% 0,64% 34%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 34%)}
+.plj-location{position:absolute;display:flex;align-items:center;gap:7px;z-index:3;padding:6px 13px 6px 7px;transform:translate(-50%,calc(-100% - 20px)) scale(.8);white-space:nowrap;border:1px solid #fff9c2be;background:#103c34;color:#fff8de;box-shadow:0 7px 18px #13402e38;border-radius:15px;font-size:clamp(12px,1.12vw,16px);line-height:1.4;opacity:0;pointer-events:none}
+.plj-location:before{content:'';position:absolute;top:100%;left:calc(50% - 6px);border:6px solid transparent;border-top:7px solid #103c34}
+.plj-location:after{content:'';position:absolute;left:50%;bottom:-21px;width:12px;height:12px;transform:translate(-50%,50%);background:#fff5b1;border:3px solid var(--plj-route-hue);border-radius:50%;box-shadow:0 0 0 6px #ffef9670,0 0 16px #fff9a6}
+.plj-location b{display:grid;place-items:center;width:1.65em;height:1.65em;border-radius:50%;background:#ffda75;color:#173b32;font-size:.95em}
+.plj-trace{stroke:#16796a;stroke-width:5px;stroke-dasharray:9 9;stroke-dashoffset:9;stroke-linejoin:round;stroke-linecap:round;opacity:0}
+@keyframes plj-letter-hop{0%{transform:none}35%{transform:translateY(-.21em) rotate(var(--plj-turn)) scale(1.12)}68%{transform:translateY(-.085em) rotate(0) scale(1.01)}100%{transform:translateY(-.135em) rotate(var(--plj-turn)) scale(1.08)}}
+@keyframes plj-tada{0%,100%{transform:none}27%{transform:translateY(-9px) rotate(-6deg)}57%{transform:translateY(-4px) rotate(4deg)}79%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes plj-light-up{0%,100%{opacity:.78;filter:none}45%{opacity:1;filter:drop-shadow(0 0 7px #ffa21f) brightness(1.35)}}
+@keyframes plj-blink{0%,100%{opacity:.45}50%{opacity:1;filter:brightness(1.2) drop-shadow(0 0 5px #ffc156)}}
+@keyframes plj-bloom{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes plj-hover-icon{0%,100%{transform:none}35%{transform:translateY(-3px) rotate(-13deg) scale(1.16)}75%{transform:translateY(1px) rotate(8deg)}}
+@keyframes plj-ink{0%{background-position:100% center}100%{background-position:0 center}}
+@keyframes plj-win{0%,100%{box-shadow:0 0 0 0 transparent}38%{box-shadow:0 0 0 4px #f9cc5e66,0 0 19px #f2c04a8a}}
+@keyframes plj-travel{from{stroke-dashoffset:9;opacity:.8}75%{opacity:1}to{stroke-dashoffset:0;opacity:0}}
+@keyframes plj-orbit{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+  .plj-ready .plj-letter em,.plj-ready .plj-glyph em{transition:color .16s,transform .24s var(--plj-ease-out),text-shadow .22s}
+  .plj-letter:hover em,.plj-ready .plj-glyph.plj-flying em{color:var(--plj-hue);text-shadow:0 3px 14px color-mix(in srgb,var(--plj-hue) 32%,transparent)}
+  .plj-ready:not(.light-theme) :is(.plj-letter:hover,.plj-glyph.plj-flying) em{color:color-mix(in srgb,var(--plj-hue) 63%,white)}
+  .plj-letter:hover em{transform:translateY(-.19em) rotate(-6deg) scale(1.17)}
+  .plj-ready .plj-glyph.plj-flying{z-index:1}.plj-glyph.plj-flying em{animation:plj-letter-hop .48s var(--plj-ease-out) both}
+  .plj-glyph:has(+.plj-flying) em,.plj-flying+.plj-glyph em{transform:translateY(-.07em) scale(1.025)}
+  .plj-flying:after{content:'';pointer-events:none;position:absolute;left:12%;right:12%;bottom:.01em;height:.07em;border-radius:100%;background:linear-gradient(90deg,transparent,var(--plj-hue),transparent);opacity:.7}
+  .plj-location{transition:opacity .18s,transform .3s var(--plj-ease-out),left .26s var(--plj-ease-out),top .26s var(--plj-ease-out)}
+  .plj-tracing .plj-location{opacity:1;transform:translate(-50%,calc(-100% - 20px)) scale(1)}
+  .plj-trace{transition:opacity .26s,stroke-dashoffset .45s var(--plj-ease-out),stroke .29s}
+  .plj-tracing .plj-trace{opacity:1;stroke:var(--plj-route-hue);filter:drop-shadow(0 0 4px #ffef77)}
+  .plj-charged:not(.plj-tracing) .plj-trace{animation:plj-travel 1.3s var(--plj-ease-std)}
+  .plj-island:is(.plj-tracing,.plj-charged) .plj-guide{animation:plj-tada .84s var(--plj-ease-std);transform-origin:50% 90%}
+  .plj-island:is(.plj-tracing,.plj-charged) svg>use[href="#plj-glint"]{animation:plj-blink 1.05s ease-in-out 2;transform-box:fill-box;transform-origin:center}
+  .plj-island:is(.plj-tracing,.plj-charged) svg>use[href="#plj-glint"]:nth-of-type(even){animation-delay:.2s}
+  .plj-overview i{position:relative;transition:transform .23s var(--plj-ease-out),box-shadow .25s}
+  .plj-ready .plj-overview .plj-scout{transform:translateY(-4px) rotate(-5deg);color:var(--plj-ink);background:var(--plj-tint);border-color:#d69c3c;box-shadow:0 6px 16px #df8e2938}
+  .plj-overview .plj-scout:after{content:'';position:absolute;inset:-2px;border-radius:inherit;border:2px solid #f2ad38;animation:plj-orbit .8s ease-out both}
+  .plj-ready .plj-icon:is(:hover,:focus-visible) svg,.plj-reward:hover .plj-ticket-play{animation:plj-hover-icon .53s var(--plj-ease-std)}
+  .plj-ready .plj-icon:is([data-plj-action=replay],[data-plj-action=theme]):hover svg{transition:transform .5s var(--plj-ease-out);animation:none;transform:rotate(-26deg) scale(1.13)}
+  .plj-route:not([hidden]) .plj-card,.plj-dialog[open] .plj-list a,.plj-review:not([hidden]) li,.plj-menu:not([hidden]) .plj-icon{animation:plj-bloom .38s calc(var(--plj-seq,0)*42ms) var(--plj-ease-out) backwards}
+  .plj-list a:nth-child(2),.plj-card:nth-child(2),.plj-review li:nth-child(2),.plj-menu button:nth-child(2){--plj-seq:1}
+  .plj-list a:nth-child(3),.plj-card:nth-child(3),.plj-review li:nth-child(3),.plj-menu button:nth-child(3){--plj-seq:2}
+  .plj-list a:nth-child(4),.plj-card:nth-child(4),.plj-menu button:nth-child(4){--plj-seq:3}
+  .plj-list a:nth-child(5),.plj-card:nth-child(5),.plj-menu button:nth-child(5){--plj-seq:4}
+  .plj-list a:nth-child(6),.plj-card:nth-child(6),.plj-menu button:nth-child(6){--plj-seq:5}
+  .plj-list a:nth-child(7),.plj-card:nth-child(7){--plj-seq:6}.plj-list a:nth-child(8),.plj-card:nth-child(8){--plj-seq:7}
+  .plj-ready .plj-card:hover b,.plj-ready .plj-list a:hover b{display:inline-block;animation:plj-hover-icon .45s var(--plj-ease-out)}
+  .plj-ready #pathlab-root :is(.station-head h1,.journey-card h2,.journey-card h3,.nx-section-head h2,#nx-stage-title,.primer-text h3):hover{background:linear-gradient(104deg,var(--plj-ink) 23%,#078e79 43%,#d97a0b 50%,#ad618f 58%,var(--plj-ink) 79%) 0 center/310% 100%;background-clip:text;color:transparent;animation:plj-ink 1.15s ease both}
+  .plj-ready :is(.plj-review li,.mission-card,.level-tabs button,.nx-band-nav button,.plj-list a,.plj-cta-copy,.plj-cert-controls .plj-link){transition:transform .22s var(--plj-ease-out),box-shadow .2s,background-color .2s}
+  .plj-ready :is(.plj-review li,.mission-card,.level-tabs button:enabled,.nx-band-nav button,.plj-cert-controls .plj-link):hover{transform:translateY(-3px);box-shadow:0 6px 18px #bd913020}
+  .plj-ready .plj-list a:hover{transform:translateX(4px)}
+  .plj-ready .plj-review .plj-says:hover img,.plj-ready #pathlab-root .naiwa:hover .naiwa-figure{animation:plj-tada .72s var(--plj-ease-out);transform-origin:50% 95%}
+  .plj-ready #pathlab-root :is(.choice,.chip,.tile,.playground-cell,.nx-cell,.nx-option,.video-chapters button):is(button:enabled,label):hover{box-shadow:inset 0 0 0 2px #e6a535a8,0 0 12px #f6b7404d}
+  .plj-ready #pathlab-root :is(.choice.is-right,.chip.is-right,.is-right:not(button),.nx-odometer:not([hidden]),.primer-report,[data-testid=playground-results]){animation:plj-win .7s ease-out}
+  .plj-ready #pathlab-root .plj-dock:has(.plj-primary:hover) .plj-tally,.plj-ready .plj-preview:hover b{animation:plj-light-up .76s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.plj-confetti,.plj-location,.plj-trace{display:none}}
+@media(forced-colors:active){.plj-ready #pathlab-root .station :is(h1,h2,h3):hover{color:CanvasText;background:none}}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4615,6 +4680,7 @@ function island(){
     <path d="M342 141L649 306L342 469L35 306Z" fill="#bca179"/>
     <path d="M342 124L649 290L342 455L35 290Z" fill="#dcca9e"/>
     ${floor}<polyline points="${route}" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/>${dots}
+    <polyline class="plj-trace" points="${route}" pathLength="9"/>
     <g class="plj-neon-road"><polyline points="${route}" stroke="url(#plj-charge)" stroke-width="15" style="filter:blur(5px)"/><polyline points="${route}" stroke="url(#plj-charge)" stroke-width="4.5" stroke-linejoin="round"/></g>${props}
     <g transform="translate(344 183) scale(.95)">
       <path d="M-57 -16L-7 11L58 -24V-72L-57 -68Z" fill="#fff2c6"/><path d="M-7 11L58 -24V-72L-7 -37Z" fill="#e1b16e"/>
@@ -4662,7 +4728,7 @@ function setup(){
   const copy='让每一步，都有理由。';
   const parts=['八个格子，','从猜一步到会算 A*。','每站 5–15 分钟，','一次只学一件事。'];
   const landing=make('section','plj-landing',`<div class="plj-glow" aria-hidden="true"></div><div class="plj-hero">
-    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span> A* 路径学习实验室</p>
+    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>A* 路径学习实验室</b></p>
       <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map((part,k)=>`<span aria-hidden="true">${[...part].map((c,i)=>`<i style="--plj-i:${k*5+i}">${c}</i>`).join('')}</span>`).join('')}</h1>
       <p class="plj-lead">${parts.map((s,i)=>`${i===2?'<br>':''}<span style="--plj-i:${i}">${s}</span>`).join('')}</p>
       ${rewardPeek()}
@@ -4762,7 +4828,9 @@ function progress(){
   setCounter($('#plj-where'),index<0?n:index+1,8,index<0?'已完成':'站',index<0?'':`<span class="plj-here">· ${names[index]}</span>`);
   $('.plj-resume').hidden=here===journey.current;
   $('.plj-resume').textContent=n===8?'证书':'继续 →';
-  $('#plj-start').textContent=n===8?'领取结业证书 →':!n&&!entry?'开始第 1 站 →':`继续 · 第 ${i+1} 站 · ${names[i]} →`;
+  const cta=make('span','plj-cta-copy');
+  cta.textContent=n===8?'领取结业证书 →':!n&&!entry?'开始第 1 站 →':`继续 · 第 ${i+1} 站 · ${names[i]} →`;
+  $('#plj-start').setAttribute('aria-label',cta.textContent);dressWords(cta);$('#plj-start').replaceChildren(cta);
   for(const node of $$('[data-plj-node],[data-plj-id]')){
     const id=node.dataset.pljNode||node.dataset.pljId, s=journey.stations[id].state;
     node.dataset.pljState=s;node.classList.toggle('plj-current',id===(index<0?journey.current:here));
@@ -4773,6 +4841,8 @@ function progress(){
   $('.plj-reward b').textContent=n===8?'你的专属结业证书已解锁':n?`再点亮 ${8-n} 站，领取专属结业证书`:'点亮八站，解锁专属结业证书';
   $('.plj-prize-note').textContent=n===8?'八格都已点亮。写上名字，把这段旅程珍藏起来。':'每学完一站，记得在奶娃复盘里点亮一格。集齐八格，领取你的插画证书，观看结业动画。';
   $('.plj-reward small').textContent=n===8?'查看证书，重温结业动画':'提前看证书和结业动画';
+  $('.plj-reward').setAttribute('aria-label',$('.plj-reward b').textContent+'。'+$('.plj-reward small').textContent);
+  for(const el of $$('.plj-reward b,.plj-reward small'))dressWords(el);
   refreshTheme();
 }
 // 原页面的分页有自己的解锁条件，复用按钮而不是修改 React 状态。
@@ -4807,7 +4877,7 @@ function recap(id){
     <h3>记住三件事</h3><ol>${three.map(x=>`<li>${x}</li>`).join('')}</ol>
     <p><b>最容易错的一点</b>${trap}</p><p><b>${i===7?'路线终点':'下一站预告'}</b>${next}</p>
     <div class="plj-end">${action('finish','','plj-primary')}${action('again','再讲一遍')}</div>`);
-  $('img',el).src=window.__PATHLAB_MEDIA__['naiwa.webp'];return el;
+  $('img',el).src=window.__PATHLAB_MEDIA__['naiwa.webp'];dressWords($('h2',el));return el;
 }
 let lesson,lessonObserver,watchTimer;
 function pageOf(l){return l.tabs.findIndex(t=>t.getAttribute('aria-current')==='step');}
@@ -5422,8 +5492,88 @@ function optics(){
   const film=$('#nx-opening');film.addEventListener('close',firstFlip,{once:true});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!film.open)firstFlip();}));
 }
+// 标题的八个汉字对应八站，标点只做停顿和抵达效果。悬停不读写学习状态。
+const hueList=['#e88626','#07897c','#d76053','#8860c1','#2789b5','#b76a16','#438a48','#d46684'];
+function dressWords(el){
+  // 只拆自有层的短文案，保留文本和空格；不重写课程、表单或 React 的文本节点。
+  for(const node of [...el.childNodes]){
+    if(node.nodeType!==Node.TEXT_NODE||!node.data.trim())continue;
+    const words=document.createDocumentFragment();
+    for(const [i,ch] of [...node.data].entries()){
+      if(/\s/.test(ch)){words.append(ch);continue;}
+      const glyph=make('i','plj-letter','<em></em>');glyph.firstChild.textContent=ch;
+      glyph.style.setProperty('--plj-hue',hueList[i%hueList.length]);words.append(glyph);
+    }
+    node.replaceWith(words);
+  }
+}
+function letterJourney(){
+  const top=$('.plj-copy h1'),glyphs=$$('i',top),island=$('.plj-island');
+  const points=$$('[data-plj-point]',island),nodes=$$('.plj-overview i');
+  const label=make('div','plj-location','<b></b><strong></strong>');island.append(label);
+  const line=$('.plj-trace',island);
+  const stops=[0,1,2,3,3,4,5,6,7,8];
+  const anchors=glyphs.filter((_,i)=>i!==4&&i!==9);
+  const colors=[0,1,2,3,0,4,5,6,7,0];
+  glyphs.forEach((g,i)=>{
+    g.classList.add('plj-glyph');g.style.setProperty('--plj-hue',hueList[colors[i]]);
+    g.style.setProperty('--plj-turn',i%2?'7deg':'-7deg');
+    g.replaceChildren(make('em','',g.textContent));
+  });
+  for(const el of $$('.plj-eyebrow b,.plj-lead>span,.plj-card strong,.plj-sectionhead h2'))dressWords(el);
+  let active,litNode,timer;
+  function leave(){
+    clearTimeout(timer);active?.classList.remove('plj-flying');litNode?.classList.remove('plj-scout');
+    active=null;litNode=null;island.classList.remove('plj-tracing');
+  }
+  function light(g){
+    if(motion.matches||document.hidden)return;
+    clearTimeout(timer);if(active===g)return;
+    active?.classList.remove('plj-flying');litNode?.classList.remove('plj-scout');
+    const i=glyphs.indexOf(g),k=stops[i],dot=points[k];
+    active=g;litNode=nodes[k];g.classList.add('plj-flying');litNode?.classList.add('plj-scout');
+    const x=dot?+dot.getAttribute('cx'):567,y=dot?+dot.getAttribute('cy'):256;
+    label.style.left=`${100*x/684}%`;label.style.top=`${100*y/518}%`;
+    $('b',label).textContent=dot?String(k+1):'G';$('strong',label).textContent=names[k]||'路线终点';
+    island.style.setProperty('--plj-route-hue',hueList[colors[i]]);
+    line.style.strokeDashoffset=String(8-k);island.classList.add('plj-tracing');
+    const r=g.getBoundingClientRect();shineAt(r.left+r.width*.62,r.top+r.height*.23,5);
+  }
+  for(const g of [...glyphs,...nodes]){
+    const target=anchors[nodes.indexOf(g)]||g;
+    g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')light(target);});
+    g.addEventListener('pointerleave',()=>{timer=setTimeout(leave,135);});
+    g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){light(target);timer=setTimeout(leave,950);}});
+    g.addEventListener('pointercancel',leave);
+  }
+  for(const event of ['scroll','hashchange','blur','resize'])addEventListener(event,leave,{passive:true});
+  motion.addEventListener('change',leave);
+  document.addEventListener('visibilitychange',leave);
+  // 短促的星点只在真实操作发生时生成，限制同时存在的数量，避开视频、输入、拖动与答题文字。
+  document.addEventListener('pointerdown',e=>{
+    if(e.button!==0||motion.matches)return;
+    const b=e.target.closest('button:not(:disabled),a.plj-card');
+    if(!b||b.closest('dialog,#nx-opening,.plj-copy h1,.slide-media,.map-grid,.playground-grid,.tile-grid,[data-testid=graph-lab]'))return;
+    if(b.matches('.plj-icon,.plj-primary,.plj-reward,.plj-card,.nx-primary,.action-primary,.pl-btn-primary'))shineAt(e.clientX,e.clientY,7);
+  },{passive:true});
+}
+function shineAt(x,y,count){
+  if(motion.matches||!Element.prototype.animate)return;
+  const layer=$('.plj-confetti');
+  while(layer.childElementCount>14-count)layer.firstChild.remove();
+  for(let n=0;n<count;n++){
+    const a=(n+Math.random()*.55)*Math.PI*2/count,dist=24+Math.random()*33;
+    const star=make('i','plj-twinkle');
+    star.style.cssText=`left:${x}px;top:${y}px;background:${['#ffbc3e','#ef7e5a','#39c5a2','#ffd76a'][n%4]}`;
+    layer.append(star);
+    const fx=star.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.25)'},{opacity:1,offset:.25},{opacity:0,transform:`translate(${Math.cos(a)*dist-5}px,${Math.sin(a)*dist-15}px) rotate(96deg) scale(.65)`}],{duration:480+Math.random()*210,easing:'cubic-bezier(.18,.75,.35,1)'});
+    fx.onfinish=fx.oncancel=()=>star.remove();
+  }
+}
 function start(){
   setup();guideMotion();optics();
+  const dust=make('div','plj-confetti');dust.setAttribute('aria-hidden','true');document.body.append(dust);
+  letterJourney();
   entry=Object.values(journey.stations).some(s=>s.step>1) || ids.slice(1).some(id=>journey.stations[id].state!=='todo') || !!$('.station-progress')?.textContent.match(/已到过\s*[1-8]/);
   function travel(){
     const id=at();toggleMenu(false);

@@ -59,6 +59,20 @@ async function effects() {
   assert.equal(await peek.count(),1,'Home reward must be a button');
   const record=()=>p.evaluate(()=>localStorage.getItem('pathlab.journey.v1'));
   const initial=await record();
+  const tree='.plj-island use[href="#plj-tree"]';
+  const trunk=await p.locator(tree).first().boundingBox();
+  const title=p.locator('.plj-glyph');assert.equal(await title.count(),10);
+  for(const [i,n] of [1,2,3,4,4,5,6,7,8,'G'].entries()){
+    const r=await title.nth(i).boundingBox();await p.mouse.move(r.x+r.width*.5,r.y+r.height*.5);
+    await p.waitForFunction(k=>document.querySelector('.plj-location b')?.textContent===String(k),n);
+    if(i===1){
+      await p.waitForTimeout(170);
+      const moved=await p.locator(tree).first().boundingBox();
+      assert.ok(Math.abs(trunk.y-moved.y)<1&&Math.abs(trunk.x-moved.x)<1,'trees stay planted while the route lights up');
+    }
+  }
+  await p.mouse.move(8,80);await p.waitForSelector('.plj-twinkle,.plj-flying,.plj-tracing,.plj-scout',{state:'detached'});
+  assert.equal(await record(),initial);
   await peek.focus();await p.keyboard.press('Enter');await p.waitForSelector('#plj-certificate[data-plj-sample] #plj-fireworks');
   assert.equal(await p.locator('#plj-student,[data-plj-action=png],[data-plj-action=print]').count(),0);
   assert.deepEqual(await p.locator('.plj-paper li').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el,'::before').content)),ids.map((_,i)=>`"${i+1}"`));
@@ -79,7 +93,7 @@ async function effects() {
   for(let j=0;j<2;j++)await p.click('#view-playground [data-plj-action=next]');
   await p.click('#view-playground [data-plj-action=finish]');await p.waitForSelector('#plj-locked[open]');
   assert.equal(await p.locator('#plj-locked a').count(),7);assert.equal(await p.locator('#plj-certificate').count(),0);
-  await p.close();console.log('Four optical effects, theme, skip and out-of-order lock OK');
+  await p.close();console.log('Ten glyphs, preview integrity, four optical effects, theme, skip and out-of-order lock OK');
 }
 async function course(){
   const p=await open(), one=s=>p.locator(s).first(), tap=s=>one(s).click();
@@ -89,6 +103,7 @@ async function course(){
     assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth,
       [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,5]);
   }
+  await p.locator('.plj-glyph').first().hover();assert.equal(await p.locator('.plj-flying,.plj-tracing,.plj-twinkle').count(),0);
   const before=await state();await tap('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
   assert.equal(await p.locator('#plj-fireworks').count(),0);await tap('#plj-certificate [data-plj-action=close]');
   assert.deepEqual(await state(),before);
