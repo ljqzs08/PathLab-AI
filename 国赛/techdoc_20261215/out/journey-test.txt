@@ -1,0 +1,17 @@
+N1 byte identity + selfCheck 8/8 {
+  answer: 'A',
+  A: [ 1, 5 ],
+  B: [ 4, 4 ],
+  seen: 4,
+  closedPath: 8,
+  openPath: 4,
+  hStart: 4
+} N2 sha256 c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad
+AI browser test: Edge 159.0.4402.55
+Home theme, five header widths, lens, keyboard, reduced motion, persistence and course sync OK
+No notice; all eight skips, resume, lock, restart and undo OK
+Ten glyphs, preview integrity, four optical effects, theme, skip and out-of-order lock OK
+Skip 6 → 7 → 8 → lock → finish 6 → issue OK ; resume, PNG, PDF, animation and restart OK
+Eight confirmations in order OK ; resume, PNG, PDF, animation and restart OK
+No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.
+exit 0 / 42.15 s
