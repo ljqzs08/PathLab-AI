@@ -4148,9 +4148,7 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 .plj-ready .plj-link:hover,.plj-ready .plj-dialog a:hover{color:var(--plj-warm);text-decoration:underline;text-underline-offset:5px}
 .plj-ready :is(.plj-dialog,.plj-landing,.plj-route,.plj-top,.plj-lab-head,.plj-review,.plj-dock,.plj-menu) :focus-visible{outline:2px solid var(--plj-gold)!important;outline-offset:4px}
 .plj-ready :is(.plj-link,.plj-card,.plj-primary):active{transform:scale(.98)}
-.plj-ready .plj-more{height:32px;width:36px;letter-spacing:.09em;border-radius:10px;background:var(--plj-paper);border:1px solid var(--plj-rule)}
 .plj-menu{position:absolute;top:100%;right:var(--plj-gutter);display:grid;min-width:165px;gap:2px;padding:9px 18px;border-radius:16px;border:1px solid var(--plj-rule);box-shadow:0 12px 36px #142d251a;background:var(--plj-paper)}
-.plj-menu .plj-link{justify-content:start}
 .plj-ready #pathlab-root .page-shell{width:100%;max-width:1440px;padding:0 4%;margin:auto;overflow:visible}
 .plj-ready #pathlab-root #view-home:not([hidden]){display:flex;flex-direction:column;gap:0;isolation:isolate;overflow:visible;margin:0;padding:0}
 .plj-ready #view-home:not(.plj-expanded)>:not(.plj-landing,.plj-route),.plj-ready .plj-expanded>.route{display:none!important}
@@ -4186,8 +4184,6 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 .plj-copy p.plj-lead{font-size:clamp(16px,1.28vw,20px);line-height:1.85;color:var(--plj-fade);margin:0}
 .plj-lead span{display:inline-block}
 .plj-links{margin-top:17px;gap:0;white-space:nowrap}
-.plj-links .plj-link{color:var(--plj-fade);font-weight:400;gap:0}
-.plj-links .plj-link:not(:last-child):after{content:"";width:1px;height:13px;background:var(--plj-rule);margin:0 16px}
 .plj-island{width:104%;position:relative;transform:translateX(-2%);pointer-events:none}
 .plj-island svg{display:block;width:100%;height:auto;overflow:visible}
 .plj-island .plj-guide{position:absolute;left:10.5%;top:28.3%;width:21.4%;height:auto;filter:drop-shadow(0 7px 7px #854d1b2e)}
@@ -4221,9 +4217,9 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 .plj-list a{display:flex;align-items:center;gap:18px;padding:12px 4px;border-bottom:1px solid var(--plj-rule);font-size:16px}
 .plj-list em{margin:0 0 0 auto}.plj-list+.plj-sectionhead{margin:22px 0 0;font-size:14px}
 .plj-toast{position:fixed;z-index:85;top:72px;left:50%;transform:translateX(-50%);background:#183d34;color:#fff6da;max-width:90vw;width:max-content;padding:12px 20px;font-size:14px;border-radius:15px;box-shadow:0 8px 30px #35270a29}
-@media(max-width:1040px){.plj-hero{grid-template-columns:45% 55%}.plj-ready .plj-grid{grid-template-columns:repeat(2,1fr)}.plj-ready .plj-links .plj-link:not(:last-child):after{margin:0 10px}.plj-ready .plj-links .plj-link{font-size:13px}.plj-ready .plj-copy{padding-left:0}.plj-mini{display:none}.plj-nav{gap:12px}}
+@media(max-width:1040px){.plj-hero{grid-template-columns:45% 55%}.plj-ready .plj-grid{grid-template-columns:repeat(2,1fr)}.plj-ready .plj-copy{padding-left:0}.plj-mini{display:none}.plj-nav{gap:12px}}
 @media(max-width:800px){
-  .plj-ready #pathlab-root .site-header{gap:12px;padding-inline:4%!important}.plj-ready:not(.plj-home) #pathlab-root .brand-wordmark,.plj-nav [data-plj-action=route]{display:none}
+  .plj-ready #pathlab-root .site-header{gap:12px;padding-inline:4%!important}.plj-ready:not(.plj-home) #pathlab-root .brand-wordmark{display:none}
   .plj-ready .plj-hero{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:12px}.plj-ready .plj-landing{padding:14px 0 42px;min-height:calc(100svh - 56px)}
   .plj-copy{display:contents}.plj-landing p.plj-eyebrow{order:0;justify-content:center;font-size:13px;margin:15px 0 0}
   .plj-ready #view-home .plj-copy h1{order:1;font-size:clamp(32px,7.8vw,54px);margin:0}.plj-copy h1 span{display:inline-block}
@@ -4232,6 +4228,79 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
   .plj-track:not(.plj-mini) [data-plj-node]{width:25px;height:25px;font-size:12px;flex-shrink:1;border-radius:6px}.plj-track :is(i,b):not(:last-child){margin-right:9px}.plj-track :is(i,b):not(:last-child):after{width:5px}
 }
 @media(max-width:570px){.plj-ready .plj-grid{grid-template-columns:1fr}.plj-ready .plj-card{padding:18px;gap:6px}.plj-ready .plj-card strong{font-size:18px}.plj-ready .plj-top{gap:4px}.plj-ready .plj-nav{gap:8px}.plj-ready .plj-nav .plj-link{font-size:13px}.plj-ready .plj-dialog{padding:20px}.plj-ready .plj-sectionhead{flex-wrap:wrap}.plj-ready #plj-where span{display:none}.plj-ready .plj-list a{font-size:15px}}
+.plj-ready .plj-icon{position:relative;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:13px;border:1px solid transparent;background:transparent;color:var(--plj-ink);cursor:pointer;transition:color .2s,background .2s,border-color .2s,transform .18s}
+.plj-ready .plj-icon svg{pointer-events:none;display:block;color:inherit;stroke:currentColor}
+.plj-ready .plj-nav,.plj-ready .plj-tools,.plj-ready .plj-links{gap:6px}
+.plj-ready .plj-icon:is(:hover,:focus-visible,[aria-expanded=true]){border-color:color-mix(in srgb,var(--plj-gold) 45%,transparent);color:var(--plj-warm);background:var(--plj-tint)}
+.plj-ready .plj-icon:active{transform:scale(.98)}
+.plj-ready .plj-links .plj-icon,.plj-ready .plj-tools .plj-icon{background:var(--plj-paper);border-color:var(--plj-rule);box-shadow:0 2px 2px #70542708}
+.plj-ready .plj-links .plj-icon:is(:hover,:focus-visible,[aria-expanded=true]),.plj-ready .plj-tools .plj-icon:is(:hover,:focus-visible){background:var(--plj-tint);border-color:var(--plj-gold)}
+.plj-ready .plj-links{gap:13px;justify-content:center;width:fit-content;min-width:212px}
+.plj-ready .plj-links .plj-icon{width:46px;height:44px;border-radius:15px}
+.plj-ready .plj-menu{grid-template-columns:repeat(3,42px);gap:6px;padding:12px;min-width:0}
+.plj-ready .plj-hint{position:fixed;z-index:1200;pointer-events:none;background:#163a31;color:#fff9e7;padding:6px 11px;border:1px solid #ffffff26;border-radius:9px;box-shadow:0 5px 12px #25362f20;font:400 13px/1.5 'Microsoft YaHei',sans-serif;white-space:nowrap}
+@media(max-width:620px){.plj-ready .plj-nav{gap:0}.plj-ready .plj-nav .plj-icon{width:35px}.plj-ready .plj-resume{display:none}.plj-ready .plj-nav .plj-icon svg{width:19px}}
+/* 非当前步只隐藏。原题目、原反馈与提交按钮留在同一个 DOM 子树。 */
+.plj-ready #pathlab-root .station:not(.station--home){overflow:visible;min-height:calc(100svh - 56px);padding-top:18px;scroll-padding-bottom:96px}
+.plj-ready #pathlab-root .station[data-plj-step]{display:flex;flex-direction:column;gap:16px}
+.plj-ready #pathlab-root .station[data-plj-step][hidden]{display:none!important}
+.plj-ready #pathlab-root [data-plj-step]>:not(.plj-dock,.plj-review){margin-block:0;min-width:0}
+.plj-ready #pathlab-root [data-plj-step] .station-head{padding-block:5px 8px;border:0}
+.plj-ready #pathlab-root [data-plj-step] .station-head h1{font-weight:700;letter-spacing:-.02em;font-size:clamp(23px,2.1vw,32px)}
+.plj-ready #pathlab-root [data-plj-step] .station-head>p:last-of-type{font-size:15px;line-height:1.6}
+.plj-ready #pathlab-root [data-plj-step] .station-head .nx-tool{border:none;background:none;text-decoration:underline;text-underline-offset:4px}
+.plj-ready #pathlab-root [data-plj-step] .naiwa-figure{max-height:78px;width:auto;filter:drop-shadow(0 5px 7px #854d1b1c)}
+.plj-ready #pathlab-root [data-plj-step] .naiwa-bubble{box-shadow:none}
+.plj-ready #pathlab-root [data-plj-step] :is(.station-pager,.intro-dots,.slide-tabs,.primer-chapters,.slide-nav,.primer-nav,[data-testid="intro-finish"]),
+.plj-ready #view-life:not([data-plj-step="1"])>:is(.naiwa,[data-testid="nav-match"]),
+.plj-ready #view-life:not([data-plj-step="2"])>[data-testid="walker"],
+.plj-ready #view-life:not([data-plj-step="3"])>.journey-card:not([data-testid]),
+.plj-ready #view-life:not([data-plj-step="1"]) .nx-guide,
+.plj-ready #view-pictures:not([data-plj-step="1"])>.naiwa,
+.plj-ready #view-video:not([data-plj-step="1"]) :is(.naiwa,.nx-guide,.journey-card:has(video)),
+.plj-ready #view-video:not([data-plj-step="2"])>[data-testid="graph-lab"],
+.plj-ready #view-game:not([data-plj-step="1"])>.naiwa,
+.plj-ready #view-game:not([data-plj-step="2"])>:is(.journey-card,.certificate),
+.plj-ready #view-game:not([data-plj-step="2"]) .nx-guide,
+.plj-ready #view-game[data-plj-step="3"]>.level-tabs,
+.plj-ready #view-lab:not([data-plj-step="2"]) :is(.nx-guide,#mission-content),
+.plj-ready #view-lab:not([data-plj-step="1"]) .mission-sidebar,
+.plj-ready #view-lab:not([data-plj-step="3"]) .progress-panel,
+.plj-ready #view-lab[data-plj-step="3"] #mission-workspace,
+.plj-ready #view-playground[data-plj-step="1"] .playground-console,
+.plj-ready #view-playground[data-plj-step="3"] :is(#free-playground,.nx-guide){display:none!important}
+.plj-ready #view-lab #mission-workspace,.plj-ready #view-playground[data-plj-step="1"] .playground-layout{grid-template-columns:minmax(0,1fr)}
+.plj-ready #view-lab .mission-sidebar{position:static;width:100%;max-width:960px;margin:auto}
+.plj-ready #view-game[data-plj-step="1"] .level-tabs{grid-template-columns:1fr;max-width:880px;width:100%;align-self:center}
+.plj-ready #view-playground[data-plj-step="1"] #free-playground{max-width:880px;width:100%;align-self:center}
+.plj-ready #view-primer .primer-head{display:none}
+.plj-ready #view-intro .intro-map .tile-grid{margin-inline:auto}
+.plj-ready #pathlab-root .plj-dock{position:sticky;bottom:0;z-index:20;width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:auto 0 0;padding:12px 2% calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--plj-bg) 95%,transparent);border-top:1px solid var(--plj-rule);backdrop-filter:blur(14px);color:var(--plj-ink)}
+.plj-dock button:first-child{justify-self:start}.plj-dock button:last-child{grid-column:3;justify-self:end}
+.plj-step{grid-column:2;text-align:center;font-size:14px;color:var(--plj-fade)}
+.plj-step b{color:var(--plj-ink);padding-left:15px;font-weight:600}
+.plj-ready .plj-dock .plj-primary{padding:9px 26px;border-radius:13px;min-height:44px}
+.plj-ready #pathlab-root .plj-review{width:min(910px,100%);margin:clamp(30px,7vh,96px) auto 16px;background:var(--plj-paper);color:var(--plj-ink);font-size:16px;border:1px solid var(--plj-rule);border-radius:28px;padding:clamp(22px,3vw,44px);line-height:1.65;scroll-margin-top:76px;outline:none;box-shadow:0 16px 48px #4a3a0d08}
+.plj-ready #pathlab-root :is(#view-video,#view-game,#view-playground) .plj-review{margin-top:5px}
+.plj-review header,.plj-says,.plj-end{display:flex;align-items:center;gap:22px}
+.plj-review header{justify-content:space-between;flex-wrap:wrap;gap:4px}
+.plj-review header h2{font-weight:700;font-size:clamp(21px,2vw,28px);margin:0;color:inherit;letter-spacing:-.02em}
+.plj-review small,.plj-review p{color:var(--plj-fade)}.plj-review .plj-says{margin:20px 0}
+.plj-review .plj-says img{width:76px;flex:none;height:auto}.plj-review .plj-bubble{flex:1;min-width:0;line-height:1.6}
+.plj-review h3{font-weight:600;font-size:17px;color:inherit;margin:0 0 10px}
+.plj-review ol{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px;padding:0;list-style:none;counter-reset:tip}
+.plj-review li{padding:14px 15px;background:var(--plj-bg);border-radius:13px;counter-increment:tip;font-size:15px}
+.plj-review li:before{content:'0' counter(tip);font:600 14px/1.6 Consolas,monospace;display:block;color:var(--plj-warm);margin-bottom:6px}
+.plj-review p{display:flex;gap:15px;font-size:15px;line-height:1.65;margin:10px 0}.plj-review p b{min-width:7em;color:var(--plj-ink);font-weight:600}
+.plj-end{margin-top:25px;flex-wrap:wrap}
+.plj-ready [data-plj-step] :is(input,textarea,button,select,[tabindex]):not(.plj-dock *){scroll-margin-block:82px 104px}
+@media(max-width:750px){
+  .plj-ready #pathlab-root .plj-dock{grid-template-columns:auto 1fr auto;gap:6px;padding-inline:0}.plj-dock .plj-step,.plj-dock button.plj-link{font-size:13px}.plj-dock .plj-step b{display:block;font-size:12px;line-height:1.4;padding:0}
+  .plj-ready #pathlab-root .plj-dock .plj-primary{padding:8px 14px;font-size:14px}
+  .plj-ready #pathlab-root .plj-review{padding:18px;border-radius:18px}.plj-review ol{grid-template-columns:1fr;gap:5px}.plj-review li{padding:8px 10px}.plj-review li:before{display:inline;margin-right:12px}
+  .plj-review p{display:block;font-size:14px}.plj-review p b{display:block;margin-bottom:4px}.plj-review .plj-says{gap:12px}.plj-review .plj-says img{width:52px}.plj-end{gap:8px}.plj-ready .plj-end .plj-primary{font-size:15px;padding:12px 14px}
+  .plj-ready #pathlab-root .station[data-plj-step]{gap:10px}.plj-ready #pathlab-root [data-plj-step] .station-head>p:last-of-type{font-size:14px}
+}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4282,6 +4351,41 @@ function save(){
   try {localStorage.setItem(storageKey,JSON.stringify(journey));}catch{} // 文件模式禁用存储时仍可完成本次学习。
 }
 save();
+const icons={
+  theme:'<path d="M20.9 13.2A9 9 0 1 1 10.8 3.1a7.4 7.4 0 0 0 10.1 10.1Z"/><path d="M17.8 3v5M15.3 5.5h5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  directory:'<path d="M9 5h12M9 12h12M9 19h12"/><path stroke-width="3" d="M3.5 5h.1m-.1 7h.1m-.1 7h.1"/>',
+  route:'<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6h10a3 3 0 0 1 0 6h-11a3 3 0 0 0 0 6h10"/>',
+  coach:'<path d="M14 4l6 6M4 20l4.6-1 12-12a2.1 2.1 0 0 0 0-3L20 3.4a2.1 2.1 0 0 0-3 0l-12 12Z"/><path d="M14 20h7"/>',
+  words:'<path d="M12 6C9 4 6 4 2 4.5v14C6 18 9 18 12 20c3-2 6-2 10-1.5v-14C18 4 15 4 12 6Zm0 0v14M5.5 9l3 .4m7 0 3-.4"/>',
+  review:'<path d="M8.5 19H6l-4 2 1.3-5A9 9 0 0 1 2 11.5C2 6.8 6.5 3 12 3s10 3.8 10 8.5c0 4-3.2 7.2-7.5 8"/><path d="M8 9h8m-8 5h5"/>',
+  advanced:'<path d="M8 3h8m-6 0v6L4 18a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3l-6-9V3M7.5 13.5c3.5 2.2 6-2 9 0"/>',
+  about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25" stroke-width="2.4"/>',
+  replay:'<path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/><path d="M11 9l4 3-4 3Z" fill="currentColor" stroke-width="1.2"/>',
+  award:'<path d="M8 14l-1 8 5-3 5 3-1-8"/><circle cx="12" cy="9" r="7"/><path d="M9.5 9l1.7 1.7 3.4-3.4"/>',
+  menu:'<path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.4"/>',
+  close:'<path d="M6 6l12 12M18 6 6 18"/>'
+};
+const iconSVG=key=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg>`;
+const icon=(key,name,attrs='')=>action(key,iconSVG(key),'plj-icon',`aria-label="${name}" ${attrs}`);
+function iconHints(){
+  const hint=make('div','plj-hint');hint.hidden=true;hint.setAttribute('aria-hidden','true');document.body.append(hint);
+  let owner;
+  const hide=()=>{hint.hidden=true;owner=null;};
+  function reveal(e){
+    const btn=e.target.closest('.plj-icon');
+    if(!btn||e.pointerType==='touch'||(e.type==='focusin'&&!btn.matches(':focus-visible')))return;
+    owner=btn;hint.textContent=btn.getAttribute('aria-label');
+    (btn.closest('dialog')||document.body).append(hint);hint.hidden=false;
+    const r=btn.getBoundingClientRect();
+    hint.style.left=Math.max(8,Math.min(innerWidth-hint.offsetWidth-8,r.left+(r.width-hint.offsetWidth)/2))+'px';
+    hint.style.top=(r.bottom+44<innerHeight?r.bottom+7:r.top-hint.offsetHeight-7)+'px';
+  }
+  for(const t of ['pointerover','focusin'])document.addEventListener(t,reveal);
+  for(const t of ['pointerout','focusout'])document.addEventListener(t,e=>{if(owner&&!owner.contains(e.relatedTarget))hide();});
+  for(const t of ['scroll','resize','click','close'])addEventListener(t,hide,true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+}
 // 等距格子小岛：八个路点与本人确认的站一一对应，不预演练习的答案。
 function island(){
   const points=[[2,6],[2,5],[3,5],[3,4],[3,3],[4,3],[4,2],[4,1],[5,1],[5,0]];
@@ -4307,7 +4411,7 @@ function island(){
     const [cx,cy]=xy([x,y]),[top,left,right]=palette;
     return `<g transform="translate(${cx},${cy-lift})"><path d="M-42 0v${lift+14}L0 ${lift+37}V22Z" fill="${left}"/><path d="M42 0v${lift+14}L0 ${lift+37}V22Z" fill="${right}"/><path d="${diamond}" fill="${top}" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/></g>`;
   }
-  const forest={'0,1':'fir','0,2':'tree','1,2':'fir','1,4':'tree','2,1':'tree','3,0':'fir','4,5':'fir','5,3':'tree','6,2':'fir','6,3':'tree','6,5':'fir'};
+  const forest={'0,2':'tree','1,4':'tree','2,1':'tree','3,0':'fir','4,5':'fir','5,3':'tree','6,2':'fir','6,3':'tree','6,5':'fir'};
   const grass=['0,3','1,1','2,0','3,1','5,4','5,5','6,1','6,6','4,6','1,5'];
   let floor='',props='';
   for(let y=0;y<7;y++)for(let x=0;x<7;x++){
@@ -4316,7 +4420,7 @@ function island(){
     const palette=i>=0?['url(#plj-sun)','#eda231','#dc8723']:wall?['#a2c8ae','#73a68c','#4f8776']:green?['#c6dfa5','#9cbd8c','#79a989']:['url(#plj-stone)','#e6d3aa','#c8b58d'];
     floor+=tile(x,y,i>=0?4:wall?23:0,palette);
     if(tree){
-      const scale=['0,1','6,5'].includes(key)?1.14:['4,5','5,3'].includes(key)?.48:['1,2','3,0','6,3'].includes(key)?.72:.94;
+      const scale=key==='6,5'?1.14:['4,5','5,3'].includes(key)?.48:['1,2','3,0','6,3'].includes(key)?.72:.94;
       props+=`<use href="#plj-${tree}" transform="translate(${cx} ${cy}) scale(${scale})"/>`;
     }else if(green&&!wall){
       props+=`<g transform="translate(${cx} ${cy})"><path d="M0 3l-8 -12M0 3l4 -16M0 3l10 -8" stroke="#72a874" stroke-width="3" stroke-linecap="round"/><circle r="4" cx="-8" cy="-10" fill="#fffbe4"/><circle r="3" cx="5" cy="-14" fill="#faaf38"/></g>`;
@@ -4330,7 +4434,7 @@ function island(){
     <path d="M342 141L649 306L342 469L35 306Z" fill="#bca179"/>
     <path d="M342 124L649 290L342 455L35 290Z" fill="#dcca9e"/>
     ${floor}<polyline points="${route}" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/>${dots}${props}
-    <g transform="translate(344 188)">
+    <g transform="translate(344 183) scale(.95)">
       <path d="M-57 -16L-7 11L58 -24V-72L-57 -68Z" fill="#fff2c6"/><path d="M-7 11L58 -24V-72L-7 -37Z" fill="#e1b16e"/>
       <path d="M-57 -16L-7 11V2L-57 -25Z" fill="#f1cf94"/><path d="M-40 -7v-20a9 9 0 0 1 17 0v29" fill="#24806c"/>
       <path d="M7 -10v-20l9 -5v20zm20 -10v-20l9 -5v20zm19 -11v-20l7 -4v20z" fill="#935f36"/>
@@ -4349,7 +4453,7 @@ function island(){
 }
 const at=()=>ids.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const pathHTML=(mini=false)=>`<span class="plj-track ${mini?'plj-mini':''}" aria-hidden="true"><b>S</b>${ids.map((id,i)=>`<i data-plj-node="${id}">${i+1}</i>`).join('')}<b>G</b></span>`;
-const controls=()=>`${action('coach','练习舱')}${action('theme','切换主题')}${action('review','辅助复盘')}${action('words','g / h / f 词典')}`;
+const controls=(theme=false)=>`${icon('coach','练习舱')}${theme?icon('theme','切换主题'):icon('about','关于本文件')}${icon('review','辅助复盘')}${icon('words','g / h / f 词典')}`;
 const focus=el=>el?.focus({preventScroll:true});
 function show(el){focus(el);el.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});}
 let entry, header, home, route, lab, menu, directory, toast, opener, toastTimer, remembered, requestedPanel='';
@@ -4369,10 +4473,10 @@ function box(id,label,html){
 function setup(){
   header=$('.site-header');home=$('#view-home');lab=$('#nx-home');
   const toolbar=make('div','plj-top',`<span class="plj-progress"><span id="plj-where"></span>${pathHTML(true)}</span>
-    <nav class="plj-nav" aria-label="路线与工具">${action('route','路线图')}${action('directory','<span aria-hidden="true">☰</span> 目录','plj-link','aria-haspopup="dialog"')}${action('resume','继续 →','plj-link plj-resume')}
-    ${action('menu','•••','plj-link plj-more','aria-expanded="false" aria-controls="plj-menu" aria-label="更多学习工具"')}</nav>`);
-  header.append(toolbar);
-  menu=make('div','plj-menu',`${controls()}${action('advanced','进阶实验室')}${action('award','结业证书')}`);menu.id='plj-menu';menu.hidden=true;header.append(menu);
+    <nav class="plj-nav" aria-label="路线与工具">${icon('route','路线图')}${icon('directory','八站目录','aria-haspopup="dialog"')}${icon('theme','切换主题')}${action('resume','继续 →','plj-link plj-resume')}
+    ${icon('menu','更多学习工具','aria-expanded="false" aria-controls="plj-menu"')}</nav>`);
+  header.append(toolbar);iconHints();
+  menu=make('div','plj-menu',`${controls()}${icon('advanced','进阶实验室')}${icon('award','结业证书')}`);menu.id='plj-menu';menu.hidden=true;header.append(menu);
   const copy='让每一步，都有理由。';
   const parts=['八个格子，','从猜一步到会算 A*。','每站 5–15 分钟，','一次只学一件事。'];
   const landing=make('section','plj-landing',`<div class="plj-glow" aria-hidden="true"></div><div class="plj-hero">
@@ -4380,7 +4484,7 @@ function setup(){
       <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map((part,k)=>`<span aria-hidden="true">${[...part].map((c,i)=>`<i style="--plj-i:${k*5+i}">${c}</i>`).join('')}</span>`).join('')}</h1>
       <p class="plj-lead">${parts.map((s,i)=>`${i===2?'<br>':''}<span style="--plj-i:${i}">${s}</span>`).join('')}</p>
       ${action('resume','','plj-primary','id="plj-start"')}<nav class="plj-links" aria-label="可选内容">
-      ${action('route','8 站路线','plj-link','aria-controls="plj-route" aria-expanded="false"')}${action('replay','重播开场')}${action('advanced','进阶实验室<span>（可选）</span>','plj-link','aria-controls="nx-home" aria-expanded="false"')}</nav>
+      ${icon('route','8 站路线','aria-controls="plj-route" aria-expanded="false"')}${icon('replay','重播开场')}${icon('advanced','进阶实验室（可选）','aria-controls="nx-home" aria-expanded="false"')}</nav>
     </div>${island()}</div>
     <div class="plj-overview" aria-hidden="true">${ids.map((id,i)=>`<span><i data-plj-node="${id}">${i+1}</i>${names[i]}</span>`).join('')}</div>`);
   $('.plj-guide',landing).src=window.__PATHLAB_MEDIA__['naiwa.webp'];
@@ -4388,18 +4492,18 @@ function setup(){
     ${pathHTML()}<div class="plj-grid">${ids.map((id,i)=>`<a class="plj-card" href="#${id}" data-plj-id="${id}"><span><b>0${i+1}</b><small>${minutes[i]} 分钟</small></span><strong>${names[i]}</strong><span>${goals[i]}</span><em></em></a>`).join('')}</div>${action('collapse','收起路线 ↑')}`);
   route.id='plj-route';route.hidden=true;home.append(landing,route);
   lab.classList.add('plj-lab');
-  const optional=make('div','plj-lab-head',`<div class="plj-sectionhead"><h2 tabindex="-1">进阶实验室</h2>${action('collapse','收起 ↑')}</div><div class="plj-tools">${controls()}${action('about','关于本文件')}</div>`);
+  const optional=make('div','plj-lab-head',`<div class="plj-sectionhead"><h2 tabindex="-1">进阶实验室</h2>${action('collapse','收起 ↑')}</div><div class="plj-tools">${controls(true)}${icon('about','关于本文件')}</div>`);
   lab.prepend(optional);
   const reset=$('#nx-challenge .nx-cardfoot>div');
   if(reset){const more=make('details','plj-reset','<summary aria-label="更多练习操作">•••</summary>');reset.before(more);more.append(reset);more.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false;});}
-  directory=box('plj-directory','plj-directory-title',`<div class="plj-sectionhead"><h2 id="plj-directory-title" tabindex="-1">八站目录</h2>${action('close','关闭 ×')}</div>
+  directory=box('plj-directory','plj-directory-title',`<div class="plj-sectionhead"><h2 id="plj-directory-title" tabindex="-1">八站目录</h2>${icon('close','关闭')}</div>
     <div class="plj-list">${ids.map((id,i)=>`<a href="#${id}" data-plj-id="${id}"><b>0${i+1}</b>${names[i]}<em></em></a>`).join('')}</div>
     <div class="plj-sectionhead"><a href="#home">返回首页</a>${action('award','结业证书','plj-link plj-award')}</div>`);
   toast=make('div','plj-toast');toast.hidden=true;toast.setAttribute('role','status');document.body.append(toast);
   const foot=$('.site-footer'),notice=$('.standalone-notice');if(notice)foot.after(notice);
   document.body.classList.add('plj-ready');
   document.addEventListener('click',handleAction);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggleMenu(false);focus($('.plj-more'));}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggleMenu(false);focus($('[data-plj-action=menu]'));}});
   const scrolled=()=>header.classList.toggle('plj-scrolled',scrollY>12);
   addEventListener('scroll',scrolled,{passive:true});scrolled();
   $('#nx-opening').addEventListener('close',()=>{if(at()==='home'){landing.classList.add('plj-live');focus(remembered||$('#plj-start'));remembered=null;}});
@@ -4407,7 +4511,7 @@ function setup(){
   directory.addEventListener('click',e=>{if(e.target.closest('a'))directory.close()});
   lab.addEventListener('click',e=>{if(e.target.closest('[data-nx="course"]')){e.stopImmediatePropagation();panel('route');}},true);
 }
-function toggleMenu(open){menu.hidden=!open;$('.plj-more').setAttribute('aria-expanded',String(open));}
+function toggleMenu(open){menu.hidden=!open;$('[data-plj-action=menu]').setAttribute('aria-expanded',String(open));}
 function panel(which,scroll=true){
   const advanced=which==='advanced';
   home.classList.toggle('plj-expanded',advanced);route.hidden=which!=='route';
@@ -4421,7 +4525,7 @@ function handleAction(e){
   const btn=e.target.closest('[data-plj-action]'), key=btn?.dataset.pljAction;
   if(!menu.hidden && key!=='menu')toggleMenu(false);
   if(!btn)return;
-  const from=menu.contains(btn)?$('.plj-more'):btn;
+  const from=menu.contains(btn)?$('[data-plj-action=menu]'):btn;
   if(key==='menu')return toggleMenu(menu.hidden);
   if(key==='directory')return openBox(directory,btn);
   if(key==='close')return btn.closest('dialog').close();
@@ -4449,7 +4553,12 @@ function handleAction(e){
     else if(key==='theme'){refreshTheme();focus(from);}
   }
 }
-function refreshTheme(){for(const btn of $$('[data-plj-action=theme]'))btn.textContent=document.body.classList.contains('light-theme')?'夜航模式':'晨光模式';}
+function refreshTheme(){
+  const light=document.body.classList.contains('light-theme');
+  for(const btn of $$('[data-plj-action=theme]')){
+    btn.setAttribute('aria-label',light?'切换到夜航模式':'切换到晨光模式');btn.innerHTML=iconSVG(light?'theme':'sun');
+  }
+}
 function progress(){
   const here=at(), index=ids.indexOf(here), n=8-pending().length, i=ids.indexOf(journey.current);
   document.body.classList.toggle('plj-home',here==='home');$('.brand').inert=here==='home';
@@ -4466,7 +4575,156 @@ function progress(){
   for(const node of $$('[data-plj-point]'))node.setAttribute('fill',journey.stations[ids[node.dataset.pljPoint]].state==='done'?'#176552':'#e99026');
   refreshTheme();
 }
+// 原页面的分页有自己的解锁条件，复用按钮而不是修改 React 状态。
+const paged={
+  intro:{tabs:'.intro-dots',bar:'.slide-nav',groups:[1,1,1,2,3,3,3,4,5]},
+  pictures:{tabs:'.slide-tabs',bar:'.slide-nav',groups:[1,2,3,4]},
+  primer:{tabs:'.primer-chapters',bar:'.primer-nav',groups:[1,2,2,3,3,4,5]}
+};
+// 每项是一组完整的原生学习控件；地图、输入、提交和回放不拆开。
+const groups={
+  intro:['.intro-lesson'],pictures:['.slide'],primer:['#astar-primer'],
+  life:['[data-testid="nav-match"]','[data-testid="walker"]','.journey-card:not([data-testid])'],
+  video:['.journey-card:has(video)','[data-testid="graph-lab"]','.plj-review'],
+  game:['.level-tabs','.journey-card,.certificate','.plj-review'],
+  lab:['.mission-sidebar','#mission-content','.progress-panel'],
+  playground:['.playground-layout','.playground-console','.plj-review']
+};
+const reviews={
+  intro:['A* 先查待选格里 f 最小的格子，不是每次都直奔终点。',['用 g 记已走的步数','用 h 估计还要走几步','把两者相加，得到 f'],'h 是估计值，绕墙时实际要走的路可能更长。','把 g、h、f 放进手机导航，看看它们各指什么。'],
+  life:['导航里的已行驶、预计剩余和预计全程，正好能帮你分清三个量。',['认出地图上的障碍','从 S 到 G 串起一条路线','用剩余距离估计 h'],'真实导航还考虑路况和时间，格子地图是简化模型。','用四张图，把输入、输出和公式串起来。'],
+  pictures:['四张图讲的是同一次搜索的四个侧面。',['标出地图、起点和终点','找出有路时的最短路线','用 f = g + h 比较候选格'],'输入是地图和起终点，最终路线是输出，别把两者倒过来。','看一段视频，再亲手把表格填一遍。'],
+  video:['边有长短时，已走代价要把经过的边长加起来。',['先从起点读表','沿边累加已知代价','比较待选点的 f 值'],'经过两条边，不代表代价就是 2。试着不看视频再算一行。','先测再学，比较练习前后的判断。'],
+  primer:['用前后测找到自己在哪一步改变了判断。',['先留下第一次选择','给候选格逐一打分','对照前后两次回答'],'碰巧答对一次，不代表能解释为什么先查这一格。','去闯关，把画路线、算分和造迷宫各练一次。'],
+  game:['画路线看步数，挑候选看合计，造迷宫看障碍怎样影响估计。',['画出一条最短路线','算出候选格的 f 值','试着用墙改变绕路距离'],'h 小不一定 f 小。挑候选时还要看已经付出的代价。','进入校园配送工作台，先做预测再找证据。'],
+  lab:['先把选择说清楚，再对着回放找到支持它的证据。',['看清本关的选择规则','先预测，再单步回放','引用已揭示的事件复盘'],'搜索展开了多少格，不等于最后的路线走了多少步。','自己画墙，在同一张图上比较 BFS 和 A*。'],
+  playground:['让两种算法在同一张图上找路，才能公平比较。',['画墙并确定 S 和 G','先预测，再运行两种算法','分开比较步数和展开数'],'A* 不一定展开得更少。只改一格，结果也可能变。','回看路线图，八站都确认后就可以领取结业证书。']
+};
+function recap(id){
+  const i=ids.indexOf(id),[one,three,trap,next]=reviews[id];
+  const el=make('section','plj-review',`<header><h2>奶娃的 30 秒复盘</h2><small>第 ${i+1} 站 · ${names[i]}</small></header>
+    <div class="plj-says"><img alt=""><div class="plj-bubble naiwa-bubble"><span class="plj-name naiwa-name">奶娃</span><div class="plj-line naiwa-line">${one}</div></div></div>
+    <h3>记住三件事</h3><ol>${three.map(x=>`<li>${x}</li>`).join('')}</ol>
+    <p><b>最容易错的一点</b>${trap}</p><p><b>${i===7?'路线终点':'下一站预告'}</b>${next}</p>
+    <div class="plj-end">${action('finish','','plj-primary')}${action('again','再讲一遍')}</div>`);
+  $('img',el).src=window.__PATHLAB_MEDIA__['naiwa.webp'];return el;
+}
+let lesson,lessonObserver,watchTimer;
+function pageOf(l){return l.tabs.findIndex(t=>t.getAttribute('aria-current')==='step');}
+function pageInfo(l){
+  const page=pageOf(l);
+  const count=PLJ_STEPS[l.id].length;
+  const n=page>=0?l.pager.groups[page]:l.step;
+  const next=l.pager?$(l.pager.bar+' .action-primary',l.view):null;
+  return {n,count,next,page,locked:n<count && !!next?.disabled};
+}
+function applyLesson(l,move=false){
+  if(!l||l!==lesson||!l.view.isConnected)return;
+  const {id,view,review,dock}=l;
+  if(l.pager)l.tabs=$$(l.pager.tabs+' button',view);
+  const {n,count,page,locked}=pageInfo(l);
+  const changed=l.rendered!==`${n}:${page}`;
+  l.step=n;l.rendered=`${n}:${page}`;
+  if(journey.stations[id].step!==n){journey.stations[id].step=n;save();}
+  if(view.dataset.pljStep!==String(n))view.dataset.pljStep=n;
+  const last=n===count;
+  if(id==='video'&&n!==1)$('video',view)?.pause();
+  if(id==='lab'&&n!==2&&$('#mission-content[data-state="running"]',view))$('[data-testid=play-pause]',view)?.click();
+  review.hidden=!last;
+  const seal=$('[data-plj-action=finish]',review);
+  const label=(id==='playground'||pending().every(k=>k===id))?'我学完了，领取结业证书 →':'我学完了，去下一站 →';
+  if(seal.textContent!==label)seal.textContent=label;
+  const prev=$('[data-plj-action=prev]',dock), forward=$('[data-plj-action=next]',dock);
+  prev.hidden=n===1 && page<=0;
+  const text=last?'查看复盘 ↓':locked?(id==='pictures'?'先回答本图问题':'先完成本页任务'):'下一步 →';
+  if(forward.textContent!==text)forward.textContent=text;
+  forward.classList.toggle('plj-link',last||locked);forward.classList.toggle('plj-primary',!last&&!locked);
+  if(changed){
+    const part=l.pager&&l.pager.groups.filter(v=>v===n).length>1?` · ${l.pager.groups.slice(0,page+1).filter(v=>v===n).length}/${l.pager.groups.filter(v=>v===n).length}`:'';
+    $('.plj-step',dock).innerHTML=`第 ${n} / ${count} 步 <b>${PLJ_STEPS[id][n-1]}${part}</b>`;
+    const target=$(groups[id][l.pager?0:n-1],view);
+    if(target){
+      if(target.querySelector('canvas')||target.matches('canvas'))dispatchEvent(new Event('resize'));
+      enterStep(target,`${n}-${page}`);
+    }
+  }
+  if(move){focus(view);window.scrollTo({top:0,behavior:'instant'});}
+}
+function turn(l,dir){
+  const {n,count,page,locked}=pageInfo(l);
+  if(dir>0&&n===count){show(l.review);return;}
+  if(dir>0&&locked){
+    const target=$('.intro-text .choice-list,.intro-text form,.intro-text .action-primary,.slide-text .choice-list',l.view)||$('.intro-step',l.view);
+    target?.scrollIntoView({block:'center',behavior:'instant'});
+    announce(l.id==='pictures'?'选一个答案，再看下一张图。':'按本页提示动手试一试，完成后就能继续。');return;
+  }
+  if(l.pager){
+    const control=$(l.pager.bar+(dir<0?' .action-quiet':' .action-primary'),l.view);
+    if(!control||control.disabled||page<0)return;
+    control.click();requestAnimationFrame(()=>applyLesson(l,true));
+  }else setStep(l,n+dir);
+}
+function setStep(l,n){
+  if(n<1||n>PLJ_STEPS[l.id].length)return;
+  if(l.pager){l.tabs[l.pager.groups.indexOf(n)]?.click();requestAnimationFrame(()=>applyLesson(l,true));}
+  else{l.step=n;applyLesson(l,true);}
+}
+function complete(l,btn){
+  if(l!==lesson||l.review.hidden ||l.step!==PLJ_STEPS[l.id].length)return;
+  const state=journey.stations[l.id],fresh=state.state!=='done';
+  if(fresh){
+    state.state='done';state.doneAt=now();save();progress();
+    announce(`第 ${ids.indexOf(l.id)+1} 格 · 已点亮 ✦　${8-pending().length} / 8`);
+  }
+  if(journey.current==='done'){award(btn);return;}
+  if(l.id==='playground'){award(btn);return;}
+  location.hash=journey.current;
+}
+function studyClick(e){
+  const l=lesson;if(!l||!l.view.contains(e.target))return;
+  const btn=e.target.closest('button');if(!btn)return;
+  switch(btn.dataset.pljAction){
+    case 'prev':turn(l,-1);return;
+    case 'next':turn(l,1);return;
+    case 'again':setStep(l,1);return;
+    case 'finish':complete(l,btn);return;
+  }
+  if(l.id==='video'&&btn.matches('[data-study="graph"],[data-study="back-video"],.nx-guide button')){
+    e.stopPropagation();setStep(l,btn.dataset.study==='back-video'?1:2);
+  }else if(l.id==='life'&&btn.matches('.nx-guide button')&&$$('.nav-match .chip.is-right',l.view).length===3){
+    e.stopPropagation();setStep(l,2);
+  }else if(l.id==='game'&&l.step!==2&&btn.matches('.level-tabs button'))setStep(l,2);
+}
+function mountLesson(id){
+  lessonObserver?.disconnect();clearTimeout(watchTimer);lesson=null;
+  if(id==='home')return;
+  const view=$('#view-'+id);
+  if(!view||view.hidden){watchTimer=setTimeout(()=>{if(at()===id)mountLesson(id);},60);return;}
+  let review=$('.plj-review',view),dock=$('.plj-dock',view);
+  if(!review){
+    review=recap(id);review.tabIndex=-1;
+    dock=make('nav','plj-dock',`${action('prev','← 上一步')}<span class="plj-step" aria-live="polite"></span>${action('next','下一步 →','plj-primary')}`);
+    dock.setAttribute('aria-label','本站步骤');view.append(review,dock);
+  }
+  const pager=paged[id];
+  const l=lesson={id,view,review,dock,pager,step:journey.stations[id].step,tabs:pager?$$(pager.tabs+' button',view):[]};
+  if(pager&&l.step>1&&pageOf(l)===0){
+    const tab=l.tabs[pager.groups.indexOf(l.step)];
+    if(tab&&!tab.disabled)tab.click();
+    else if(tab?.disabled)announce('本课的答题记录未保留，请从已解锁的页面继续。');
+  }
+  applyLesson(l);
+  lessonObserver=new MutationObserver(records=>{
+    if(watchTimer||!records.some(r=>!r.target.closest('.plj-review,.plj-dock')))return;
+    watchTimer=setTimeout(()=>{watchTimer=0;applyLesson(l);},90);
+  });
+  watchTimer=0;
+  lessonObserver.observe(view,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','aria-current','data-state','hidden']});
+  requestAnimationFrame(()=>{if(l===lesson)applyLesson(l,true);});
+}
+document.addEventListener('click',studyClick,true);
 function award(){announce('还差 '+pending().length+' 站：'+pending().map(id=>names[ids.indexOf(id)]).join('、'));}
+function enterStep(target,key){target.dataset.pljSeen=key;}
 function start(){
   setup();
   entry=Object.values(journey.stations).some(s=>s.step>1) || ids.slice(1).some(id=>journey.stations[id].state!=='todo') || !!$('.station-progress')?.textContent.match(/已到过\s*[1-8]/);
@@ -4478,7 +4736,7 @@ function start(){
       entry=true;
       if(journey.stations[id].state==='todo'){journey.stations[id].state='doing';save();}
     }
-    progress();panel(id==='home'?requestedPanel:'',false);
+    mountLesson(id);progress();panel(id==='home'?requestedPanel:'',false);
     if(id==='home'&&requestedPanel){const k=requestedPanel;requestAnimationFrame(()=>requestAnimationFrame(()=>panel(k)));}
     requestedPanel='';
   }
