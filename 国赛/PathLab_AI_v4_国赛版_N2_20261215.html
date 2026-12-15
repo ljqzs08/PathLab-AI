@@ -4307,21 +4307,37 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 #plj-fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .plj-stage{position:relative;z-index:1;width:min(820px,94vw,max(500px,calc((100dvh - 155px)*1.414)));margin:auto;container-type:inline-size}
 .plj-paper{position:relative;aspect-ratio:1024/724;width:100%;background:#fbf7ee;color:#1f2328;box-shadow:0 20px 54px #071d1945;overflow:hidden;text-align:center;border-radius:5px;font-size:2.05cqw;line-height:1.5;--plj-foil:#8d6026;--plj-serif:'Songti SC','SimSun',serif}
-.plj-frame{position:absolute;inset:2.15cqw;border:1.6px solid #c8a15a;outline:1px solid #c8a15a;outline-offset:-.85cqw;pointer-events:none}
-.plj-frame:before,.plj-frame:after{content:'✦';position:absolute;left:-.23cqw;top:-1.1cqw;color:var(--plj-foil);font-size:2.4cqw;text-shadow:94cqw 0 var(--plj-foil)}
-.plj-frame:after{top:auto;bottom:-1.1cqw}
-.plj-academy{padding-top:8cqw;color:var(--plj-foil);font-weight:600;letter-spacing:.1em;font-size:2cqw}
-#plj-heading{font:700 7.1cqw/1.25 var(--plj-serif);letter-spacing:.17em;text-indent:.17em;margin:3cqw 0 2.5cqw;color:inherit;outline:none}
-.plj-recipient{font:600 2.65cqw/1.45 var(--plj-serif);display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.plj-reward{display:flex;align-items:center;gap:11px;margin:18px 0 0;color:var(--plj-ink);text-align:left}
+.plj-reward svg{flex-shrink:0}.plj-reward span{display:grid;gap:3px}.plj-reward b{font-size:15px;font-weight:600;line-height:1.5}.plj-reward small,.plj-prize-note{color:var(--plj-fade);font-size:14px;line-height:1.6}
+.plj-ready .plj-reward+#plj-start{margin-top:24px}
+.plj-preview{height:124px;position:relative;border-radius:16px;overflow:hidden;isolation:isolate;background:#fff9df}
+.plj-preview img{position:absolute;z-index:-2;width:135%;max-width:none;right:0;bottom:-48%;pointer-events:none}
+.plj-preview:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff4cc 5%,#fff5d7f5 27%,#fff4cb00 68%)}
+.plj-preview b{display:block;position:absolute;top:50%;transform:translateY(-50%);left:5%;line-height:1.75;color:#163d35;font-size:clamp(14px,2vw,17px);letter-spacing:-.025em}
+#plj-locked p{margin:15px 0 7px;font-size:14px;color:var(--plj-fade);line-height:1.6}
+@media(max-width:800px){.plj-reward{order:3;margin:0 auto;gap:7px}.plj-reward svg{width:43px;height:39px}.plj-reward b{font-size:14px}.plj-reward small{font-size:13px}.plj-ready .plj-reward+#plj-start{margin-top:4px}.plj-preview img{width:148%;bottom:-39%}}
+@media(min-width:801px) and (max-height:800px){.plj-landing{padding-block:12px 32px}.plj-landing p.plj-eyebrow{margin-bottom:13px}.plj-copy p.plj-lead{font-size:16px}.plj-ready #view-home .plj-copy h1{margin-bottom:16px;font-size:clamp(54px,5.2vw,74px)}.plj-links{margin-top:14px}.plj-ready .plj-reward+#plj-start{margin-top:19px}}
+.plj-art,.plj-finish-trail{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:-1}
+.plj-finish-trail path{opacity:0;transform-box:fill-box;transform-origin:center}
+.plj-paper{isolation:isolate}
+.plj-academy,#plj-heading,.plj-recipient,.plj-paper p,.plj-paper ol{position:absolute;left:0;right:0;margin:0;text-align:center;color:#173f47}
+.plj-academy{top:5.9cqw;color:var(--plj-foil);font-weight:600;letter-spacing:.1em;font-size:1.95cqw}
+#plj-heading{font:700 7.05cqw/1.2 var(--plj-serif);letter-spacing:.17em;text-indent:.17em;top:9.7cqw;margin:0;outline:none}
+.plj-recipient{top:22.4cqw;font:600 2.65cqw/1.45 var(--plj-serif);display:flex;align-items:center;justify-content:center;gap:1.2cqw}
 #plj-student{font:inherit;line-height:1.3;border:0;border-bottom:1px solid #c8a15a;border-radius:0;padding:0 .3em;background:none;color:inherit;min-width:0;min-height:0;height:3.9cqw;text-align:center;box-shadow:none}
-#plj-student::placeholder{color:#1f2328;opacity:1}
-.plj-paper p{margin:2cqw 4cqw 3.7cqw;color:inherit;font-size:2.05cqw;line-height:1.55}
-.plj-paper ol{display:grid;list-style:none;grid-template-columns:repeat(4,1fr);gap:1.1cqw;margin:0 auto;width:75.5%;padding:0}
-.plj-paper li{display:flex;align-items:center;justify-content:center;gap:.8cqw;border:1px solid #ddc9a4;height:5cqw;font-size:1.8cqw;font-weight:500}
-.plj-paper li:before{content:'✓';color:var(--plj-foil);font-weight:700}
-.plj-stamp{position:absolute;bottom:6.5cqw;left:7.1cqw;width:11.6cqw;color:var(--plj-foil);font-family:var(--plj-serif)}
-.plj-motto,.plj-paper small{position:absolute;bottom:7.6cqw;color:var(--plj-foil);font-size:1.65cqw}
-.plj-motto{left:25%;width:50%}.plj-paper small{right:8cqw;font:1.6cqw/1.55 Consolas,monospace}
+#plj-student::placeholder{color:#173f47;opacity:1}
+.plj-paper p{top:27.55cqw;font-size:1.86cqw;line-height:1.55}
+.plj-paper ol{display:grid;top:32.2cqw;list-style:none;grid-template-columns:repeat(4,1fr);gap:.88cqw .98cqw;margin:0 auto;width:51.95%;padding:0}
+.plj-paper li{display:flex;align-items:center;justify-content:center;gap:.6cqw;border:1px solid #d7b466;height:4cqw;font-size:1.61cqw;font-weight:600;border-radius:1.12cqw;background:#fffef0d9;white-space:nowrap}
+.plj-paper li:before{content:'✓';display:inline-grid;place-items:center;width:1.77cqw;height:1.77cqw;color:white;font-size:1.3cqw;line-height:1;border-radius:50%;background:#327961}
+.plj-stamp{position:absolute;bottom:4.1cqw;left:4.95cqw;width:10.5cqw;color:var(--plj-foil);font-family:var(--plj-serif)}
+.plj-motto,.plj-paper small{position:absolute;bottom:4.25cqw;color:var(--plj-foil);font-size:1.65cqw}
+.plj-motto{left:25%;width:50%}.plj-paper small{right:7cqw;font:1.6cqw/1.55 Consolas,monospace}
+@keyframes plj-lantern{0%{opacity:0;transform:translateY(4px) scale(.98)}45%{opacity:1;transform:translateY(-3px) scale(1.02)}100%{opacity:0;transform:translateY(-12px)}}
+@media(prefers-reduced-motion:no-preference){
+  #plj-certificate[open] .plj-celebrating .plj-finish-trail path{animation:plj-lantern .85s calc(380ms + var(--plj-i)*210ms) var(--plj-ease-std) both}
+  #plj-certificate[open] .plj-celebrating .plj-stamp{animation:plj-sign .42s 2.05s var(--plj-ease-out) backwards}
+}
 .plj-cert-controls{display:flex;align-items:center;justify-content:center;gap:10px 28px;margin:22px auto 0;flex-wrap:wrap}
 #plj-certificate .plj-link{color:#fff7e6}.plj-private{margin:10px auto 0;text-align:center;color:#e4dfcc;font-size:13px}
 @media(max-width:560px){.plj-cert-controls{gap:6px 16px}.plj-cert-controls .plj-primary{width:100%}.plj-private{font-size:12px}.plj-paper li{border-width:.5px}}
@@ -4366,7 +4382,6 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
   .plj-ready .plj-roll b{animation:plj-count .6s ease-out backwards}
   .plj-ready .plj-dialog[open]:not(#plj-certificate){animation:plj-reveal var(--plj-dur-page) var(--plj-ease-out)}
   #plj-certificate[open] .plj-paper{animation:plj-paper-in .56s var(--plj-ease-out) backwards}
-  #plj-certificate[open] .plj-stamp{animation:plj-sign .36s .2s var(--plj-ease-out) backwards}
 }
 @media(prefers-reduced-motion:reduce){
   .plj-ready :is(.plj-landing,.plj-top,.plj-route,.plj-dialog,.plj-dock,.plj-review,.plj-tools,.plj-menu) *,.plj-ready .plj-icon,.plj-ready .plj-primary:before,.plj-ready .plj-card:after,.plj-ready .plj-paper:after{transition:none!important;animation:none!important}
@@ -4555,13 +4570,14 @@ function setup(){
     <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span> A* 路径学习实验室</p>
       <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map((part,k)=>`<span aria-hidden="true">${[...part].map((c,i)=>`<i style="--plj-i:${k*5+i}">${c}</i>`).join('')}</span>`).join('')}</h1>
       <p class="plj-lead">${parts.map((s,i)=>`${i===2?'<br>':''}<span style="--plj-i:${i}">${s}</span>`).join('')}</p>
+      ${rewardPeek()}
       ${action('resume','','plj-primary','id="plj-start"')}<nav class="plj-links" aria-label="可选内容">
       ${icon('route','8 站路线','aria-controls="plj-route" aria-expanded="false"')}${icon('replay','重播开场')}${icon('advanced','进阶实验室（可选）','aria-controls="nx-home" aria-expanded="false"')}</nav>
     </div>${island()}</div>
     <div class="plj-overview" aria-hidden="true">${ids.map((id,i)=>`<span><i data-plj-node="${id}">${i+1}</i>${names[i]}</span>`).join('')}</div>`);
   $('.plj-guide',landing).src=window.__PATHLAB_MEDIA__['naiwa.webp'];
   route=make('section','plj-route',`<div class="plj-sectionhead"><h2 tabindex="-1">你的 A* 路线</h2>${action('award','结业证书','plj-link plj-award')}</div>
-    ${pathHTML()}<div class="plj-grid">${ids.map((id,i)=>`<a class="plj-card" href="#${id}" data-plj-id="${id}"><span><b>0${i+1}</b><small>${minutes[i]} 分钟</small></span><strong>${names[i]}</strong><span>${goals[i]}</span><em></em></a>`).join('')}</div>${action('collapse','收起路线 ↑')}`);
+    <p class="plj-prize-note"></p>${pathHTML()}<div class="plj-grid">${ids.map((id,i)=>`<a class="plj-card" href="#${id}" data-plj-id="${id}"><span><b>0${i+1}</b><small>${minutes[i]} 分钟</small></span><strong>${names[i]}</strong><span>${goals[i]}</span><em></em></a>`).join('')}</div>${action('collapse','收起路线 ↑')}`);
   route.id='plj-route';route.hidden=true;home.append(landing,route);
   lab.classList.add('plj-lab');
   const optional=make('div','plj-lab-head',`<div class="plj-sectionhead"><h2 tabindex="-1">进阶实验室</h2>${action('collapse','收起 ↑')}</div><div class="plj-tools">${controls(true)}${icon('about','关于本文件')}</div>`);
@@ -4645,6 +4661,9 @@ function progress(){
   }
   for(const node of $$('.plj-award'))node.textContent=n===8?'领取结业证书 →':`结业证书 · 还差 ${8-n} 站`;
   for(const node of $$('[data-plj-point]'))node.setAttribute('fill',journey.stations[ids[node.dataset.pljPoint]].state==='done'?'#176552':'#e99026');
+  $('.plj-reward b').textContent=n===8?'你的专属结业证书已解锁':n?`再点亮 ${8-n} 站，领取专属结业证书`:'点亮八站，解锁专属结业证书';
+  $('.plj-prize-note').textContent=n===8?'八格都已点亮。写上名字，把这段旅程珍藏起来。':'每学完一站，记得在奶娃复盘里点亮一格。集齐八格，领取你的插画证书，观看结业动画。';
+  $('.plj-reward small').textContent=n===8?'写上你的名字，重温结业动画。':'奶娃还为你准备了一段结业动画。';
   refreshTheme();
 }
 // 原页面的分页有自己的解锁条件，复用按钮而不是修改 React 状态。
@@ -4796,6 +4815,197 @@ function mountLesson(id){
   requestAnimationFrame(()=>{if(l===lesson)applyLesson(l,true);});
 }
 document.addEventListener('click',studyClick,true);
+// 「向着晨光毕业」：用同一套 1024 × 724 坐标绘制页面、打印与 2 倍 PNG。
+// 远景到近景分层；固定种子的云、草叶和花瓣在导出时不漂移。插画内不写姓名。
+const journeyLights=[[225,570],[282,585],[349,602],[438,606],[530,594],[585,575],[641,559],[708,551]];
+let artURL;
+function morning(){
+  if(artURL)return artURL;
+  const sheet=document.createElement('canvas');sheet.width=2048;sheet.height=1448;
+  const c=sheet.getContext('2d');c.scale(2,2);c.lineJoin='round';c.lineCap='round';
+  let seed=621;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const choose=a=>a[Math.floor(rand()*a.length)];
+  function paint(p,f,s,w=1){if(f){c.fillStyle=f;c.fill(p);}if(s){c.lineWidth=w;c.strokeStyle=s;c.stroke(p);}}
+  const path=(d,...colors)=>paint(new Path2D(d),...colors);
+  function dot(x,y,rx,ry,f,s,w,angle=0){const p=new Path2D();p.ellipse(x,y,rx,ry,angle,0,2*Math.PI);paint(p,f,s,w);}
+  function grad(y,h,...colors){const g=c.createLinearGradient(0,y,0,h);colors.forEach((k,i)=>g.addColorStop(i/(colors.length-1),k));return g;}
+  function halo(x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');dot(x,y,r,r,g);}
+  function local(x,y,k,fn,angle=0){c.save();c.translate(x,y);c.scale(k,k);c.rotate(angle);fn();c.restore();}
+  function star(x,y,r,color='#fffde4'){local(x,y,r,()=>path('M0 -1Q.08 -.08 .8 0Q.08 .08 0 1Q-.08 .08 -.8 0Q-.08 -.08 0 -1',color));}
+  function cloud(x,y,k){
+    local(x,y,k,()=>{
+      const body='M-189 3Q-172 -13 -127 -14Q-120 -36 -94 -31Q-85 -48 -60 -43Q-51 -83 -11 -80C12 -81 28 -69 36 -51Q67 -58 75 -29Q99 -39 116 -17Q155 -17 183 -3C105 13 -98 16 -189 3';
+      path(body,grad(-76,12,'#fffff7','#fffef3','#d9f1f3'));
+      path('M-130 3Q-120 -8 -94 -6Q-86 -33 -60 -28Q-51 -49 -24 -50Q-46 -38 -40 -23Q-10 -27 -6 -10L44 -9L28 -2Z','#d5edf4');
+      path('M32 0Q46 -28 71 -17Q82 -16 88 -6L133 -3L57 3Z','#c7e7f0');
+      path('M-126 13Q-59 10 -44 16L-145 17ZM35 10L120 7L142 10Z','#ffffffbc');
+    });
+  }
+  // 青空、积云、远处的山脊和湖面。
+  c.fillStyle=grad(0,570,'#84cff3','#b8e8f9','#e9f8f8','#fff4c5','#f8c694');c.fillRect(0,0,1024,724);
+  halo(512,234,470,'#fffbd8');
+  cloud(159,167,1.28);cloud(905,211,1.34);cloud(897,87,.53);cloud(37,289,1.62);cloud(1010,322,1.66);
+  cloud(232,350,1.13);cloud(744,369,1.17);cloud(445,375,.8);
+  c.save();c.translate(510,206);c.scale(1.55,1);halo(0,0,328,'#fffdf1');halo(0,0,319,'#fffdf1');halo(0,0,297,'#fffdf1');c.restore();
+  for(let i=0;i<11;i++){
+    const x=rand()*1024;path(`M${x} 0l-92 339 130 -339Z`,'#feffff16');
+  }
+  path('M0 430L86 351L153 400L223 372L297 431L360 405L420 449L522 457L584 424L614 440L705 396L752 414L848 352L905 374L991 313L1024 325V600H0Z','#afced8');
+  path('M0 421L86 351L109 371L93 364L82 383L66 387L61 405ZM728 427L848 352L892 371L855 365L836 392L809 389L782 409Z','#f3faf2');
+  path('M0 425Q78 388 186 424T384 451Q452 428 519 468Q637 459 690 431T822 407L922 377L1024 391V550H0Z','#87b3be');
+  path('M0 460Q42 408 146 434T300 455Q361 428 475 490L508 510L687 471L834 419L996 380L1024 391V552H0Z','#6a9fab');
+  c.fillStyle=grad(482,602,'#fff2be','#8fdad8','#5aa6b7');c.fillRect(0,482,1024,122);
+  halo(496,454,212,'#fff4ad');dot(496,456,25,25,'#fffedf');
+  for(let i=0;i<135;i++){
+    const x=300+rand()*421,y=483+rand()*92;
+    dot(x,y,1+rand()*22,.3+rand(),Math.abs(x-500)<65?'#fff9d3bf':'#d0f6ee9c');
+  }
+  function pine(x,y,k,ink){local(x,y,k,()=>{path('M0 -42L-9 -20L-5 -22L-14 -8L-8 -10L-16 0H16L8 -10L13 -8L5 -22L9 -20Z',ink);path('M0 -38L-7 -22L-3 -23L-10 -10L0 -14Z','#ffffff3a');});}
+  for(let i=0;i<62;i++){
+    const x=rand()*1024;if(Math.abs(x-490)>142)pine(x,506-Math.abs(x-500)*.1,.22+rand()*.45,'#629fa1');
+  }
+  // 左侧校园的屋顶与钟楼，沿用起点小岛的建筑轮廓。
+  function house(x,y,k){local(x,y,k,()=>{
+    path('M-32 0V-32L-9 -55H30V0Z','#fff1ce','#ab875a',1);path('M-10 -46H30V0H-10Z','#f4c98d');
+    path('M-38 -31L-11 -61H28L39 -29H12L-11 -54L-32 -31Z','#b65b3a');path('M-11 -61H28L39 -32H11Z','#e98345');
+    path('M-10 -60H29M-5 -55H29',null,'#ffca7e',2);
+    for(const q of [-24,-4,14]){c.fillStyle='#54818a';c.fillRect(q,-21,7,12);c.fillStyle='#fff3c5';c.fillRect(q,-15,7,1);}
+  });}
+  for(let i=0;i<12;i++)house(35+rand()*283,468+rand()*27,.33+rand()*.38);
+  local(135,453,1,()=>{
+    path('M-20 0V-81H20V0Z','#fff1ce','#966e4a',1.1);path('M5 0V-81H21V0Z','#eac28c');
+    path('M-28 -78Q-12 -88 0 -130Q12 -88 28 -78Z','#337d83','#336a74',1.5);
+    path('M0 -130Q-4 -99 -19 -82L3 -84Z','#63b8ac');
+    path('M-25 -78H25M-23 -39H23',null,'#a36a46',4);path('M-25 -80H25M-23 -41H23',null,'#ffd78a',2);
+    dot(-3,-60,13,13,'#fffbea','#9c7141',2);path('M-3 -68V-60L4 -56',null,'#425754',2);
+    path('M0 -127V-154',null,'#8b6135',2);path('M1 -153Q19 -146 32 -151L22 -144L31 -138Q13 -135 1 -142Z','#f68753');
+    for(const q of [-14,-2,10])path(`M${q} -13v-13a3 3 0 0 1 6 0v13Z`,'#538190');
+  });
+  house(80,470,1.29);house(193,482,1.23);house(119,480,.78);house(269,494,.7);
+  path('M0 448C131 415 253 483 440 533L309 578H0ZM1024 389Q962 369 853 437L681 510L554 556H1024Z','#6fb18a');
+  path('M0 448C142 422 245 500 427 533Q216 533 0 496ZM1024 392Q897 408 788 488Q955 445 1024 458Z','#a7cf75');
+  for(let i=0;i<68;i++){
+    const x=rand()*1024;if(x<342||x>702)pine(x,537-Math.abs(x-480)*.105+rand()*18,.4+rand()*.9,choose(['#356e65','#50896b','#427b6f','#76aa71']));
+  }
+  // 层叠草坡与八个路灯。
+  path('M0 472Q145 455 350 540T758 496Q922 432 1024 458V724H0Z',grad(461,678,'#d6df76','#aace66','#3d9165','#286b56'));
+  path('M0 530Q130 475 342 563Q570 643 762 523Q932 447 1024 492V724H0Z',grad(506,672,'#e3e77f','#8ec763','#449765'));
+  path('M0 545Q205 510 349 597C466 667 742 520 874 525L1024 540V724H0Z',grad(531,692,'#bbd954','#77b84e','#357e53'));
+  for(let i=0;i<1600;i++){
+    const x=rand()*1024,y=475+rand()*185;
+    if(y<580-Math.min(110,Math.abs(x-475)*.205))continue;
+    const h=rand()*7;path(`M${x} ${y}l${rand()*6-3} ${-h}l4 ${h}Z`,choose(['#f6ef7866','#dbed7d80','#0d643e42','#fff8b847']));
+  }
+  path('M125 559Q226 548 304 579C461 627 519 579 615 557Q696 536 796 554C671 546 621 574 541 605C418 653 341 614 272 590Q210 568 125 566Z','#f6dc8c');
+  path('M136 559C263 552 313 621 440 606S628 535 765 556',null,'#fff6c5',4);
+  for(const [x,y] of journeyLights){halo(x,y,18,'#fff5cf');dot(x,y,7,7,'#fff6bc','#bc782e',1.3);dot(x,y,3.8,3.8,'#f6a435');}
+  // 终点旗。
+  local(956,475,1,()=>{
+    path('M0 86V-189',null,'#795339',6);path('M-1 82V-188',null,'#f6c773',2);dot(0,-190,7,7,'#ffd461','#97502b',2);
+    path('M-3 -179C-34 -170 -48 -203 -97 -184L-80 -153L-97 -126C-56 -141 -28 -113 -3 -121Z',grad(-190,-119,'#ffbc43','#f98738','#d9672c'),'#a8542c',2);
+    path('M-7 -171C-37 -166 -61 -194 -88 -181M-8 -129C-34 -122 -58 -147 -87 -134',null,'#ffda74',2);
+    c.fillStyle='#fffdd9';c.font='bold 35px Georgia';c.fillText('G',-64,-145);
+  });
+  // 奶娃戴学士帽，拿卷轴，向刚学完的同学挥手。
+  local(874,553,.885,()=>{
+    const edge='#804727',yellow=grad(-111,58,'#fff1a1','#ffdd59','#f8ab38');
+    dot(4,70,107,17,'#497b4059');
+    path('M-51 23C-83 34 -86 9 -117 23L-112 8L-129 -1C-96 -21 -74 8 -54 -24Z','#e76b43',edge,3);
+    path('M-68 12C-90 -1 -100 -6 -115 0',null,'#ffbb67',4);
+    path('M-49 39C-76 74 -41 82 -25 61L-18 49M20 47C21 75 60 79 56 56L52 32','#ffba43',edge,3.4);
+    path('M48 -43Q68 -48 78 -63C71 -84 79 -89 85 -80Q98 -108 104 -87L101 -77Q124 -90 118 -71Q124 -54 104 -43Q91 -8 53 0Z',yellow,edge,3.5);
+    path('M68 -16Q96 -36 101 -50L114 -60C110 -48 102 -47 100 -42Q85 -11 68 -16','#efa03b');
+    path('M-60 -80C-123 -213 79 -221 72 -91C71 -72 61 -58 63 -37C103 85 -93 94 -67 -25Q-57 -61 -60 -80Z',yellow,edge,3.6);
+    path('M-64 7C-56 67 61 54 68 -4C76 76 -70 78 -64 7','#e78f2a');
+    dot(3,15,39,33,'#fff0a7');
+    path('M-65 -41Q-7 -15 58 -56L65 -40Q-2 5 -69 -25Z','#f16e43',edge,2.8);
+    path('M-60 -34Q0 -11 56 -49',null,'#ffb957',3);
+    dot(-42,-25,10,10,'#ffcf55','#9a512b',2);star(-42,-25,7);
+    local(-4,-99,1,()=>{
+      dot(-51,18,12,6,'#ff9765a1');dot(47,18,12,6,'#ff9765a1');
+      for(const x of [-35,29]){
+        dot(x,1,15,19,'#fffad2','#754527',2.5);dot(x-1,1,12,16,'#392e29');dot(x-5,-5,5,6,'#fff');dot(x+3,7,2.6,2.6,'#fff6c4');
+        path(`M${x-10} -24q9 -6 17 -3`,null,'#a46429',2.8);
+      }
+      path('M-16 19Q-3 26 11 17Q4 44 -10 34Q-15 30 -16 19','#85432a','#703e25',2.7);
+      path('M-12 29Q-4 22 5 28Q-4 39 -12 29','#ff9479');
+      path('M-60 -17Q-57 -36 -35 -44',null,'#fff4b2',5);
+    },-.12);
+    local(-15,-162,.96,()=>{
+      path('M-59 4V37Q2 14 53 37V2Z','#203e52','#162e41',3);path('M-53 32Q0 12 49 31',null,'#ffd85c',4);
+      path('M-92 1L0 -32L92 0L-1 27Z','#234c64','#173245',3);path('M-89 1L0 -32L88 -1L1 -20Z','#548097');
+      path('M-2 1L-72 13V66',null,'#f7b535',3);dot(-2,1,6,4,'#ffd878');dot(-72,59,5,5,'#ffdf72','#ac6a2d',1);
+      path('M-72 63L-79 83Q-71 88 -65 83Z','#ffbf3c','#ba702c',1.5);
+    },-.16);
+    local(-44,17,1,()=>{
+      path('M-46 -11H46V11H-46Z','#fff7d9',edge,2);path('M-45 6H46V11H-45Z','#eec883');
+      dot(-46,0,5,11,'#fff7d9',edge,2);dot(46,0,5,11,'#fff3c1',edge,2);
+      path('M1 -11L-4 12L-12 27L0 22L9 31L7 11L10 -11Z','#ee6844','#ac482c',1.7);dot(5,2,8,8,'#ffcb54','#aa5c33',1.7);
+    },-.4);
+    path('M-72 -19C-102 -13 -93 29 -70 26C-45 21 -58 -3 -72 -2Z',yellow,edge,3);
+    path('M-82 1Q-82 -6 -76 -10',null,'#fff2a2',3);
+  });
+  // 近景是迎风的小花。樱花分画两侧，不让粉色压到正文。
+  function blossom(x,y,k,petal,heart){local(x,y,k,()=>{
+    for(let i=0;i<5;i++){c.rotate(Math.PI*.4);path('M0 0Q-7 -5 -4 -10Q-2 -13 0 -10Q4 -13 5 -9Q7 -3 0 0',petal);}
+    dot(0,0,2.8,2.8,heart);
+  },rand()*Math.PI);}
+  for(let i=0;i<260;i++){
+    const x=rand()*1024,y=635-rand()*Math.max(9,Math.abs(x-514)*.22-(x>704?68:10));
+    const r=.18+rand()*.47;
+    path(`M${x} ${y+18}q4 -6 0 -18 M${x} ${y+14}l-9 -7 9 3`,null,'#477d40',1.3);
+    if(i%2)blossom(x,y,r,choose(['#fffddc','#fbde4a','#fff7ed','#ffbc80']),'#e08a31');
+  }
+  for(const x of [10,39,62,181,220,757,878,910,945,960,980,1010])blossom(x,614-rand()*20,.6+rand()*.4,'#fffbdd','#ee982c');
+  function branch(){
+    path('M-7 141Q45 98 91 78Q140 68 204 12L182 16Q99 62 72 58L20 101L-7 111Z','#73534e');
+    path('M-10 205Q39 119 15 51M66 89Q142 87 190 112M141 53Q162 37 266 63M43 86Q34 64 88 3',null,'#91655a',4);
+    for(const [x,y,r] of [[0,43,95],[64,12,85],[135,-7,66],[203,0,62],[117,55,39],[53,92,42],[15,141,44],[167,100,22],[223,46,24],[265,8,33]]){
+      for(let j=0;j<44;j++){
+        const angle=rand()*6.28,rr=Math.sqrt(rand())*r,px=x+Math.cos(angle)*rr,py=y+Math.sin(angle)*rr*.76;
+        const color=py>y+4?choose(['#ee96a1','#fdacaf','#ffc6cb']):choose(['#ffcfce','#ffe6e0','#fff2eb']);
+        if(j<19)dot(px,py,rr*.1+10,rr*.06+9,color);
+        else blossom(px,py,.45+rand()*.52,color,'#f59a84');
+      }
+    }
+  }
+  branch();c.save();c.translate(1024,0);c.scale(-.7,.72);branch();c.restore();
+  for(let i=0;i<41;i++){
+    const x=rand()<.55?25+rand()*170:824+rand()*181,y=95+rand()*306;
+    local(x>830&&y>255?x-104:x,y,.46+rand()*.8,()=>path('M0 1Q-8 -7 0 -12Q6 -6 0 1',choose(['#f69a99','#fdc9ca','#fff6ec'])),rand()*4);
+  }
+  // 纸飞机和未走完的虚线，对应学习途中的探索。
+  c.setLineDash([5,7]);path('M692 183Q758 161 793 203C853 277 891 160 833 184Q805 204 848 207Q901 208 927 129',null,'#6ba9b2',1.7);c.setLineDash([]);
+  local(925,125,1,()=>{
+    path('M-62 -8L24 -30L-6 32L-20 5L-37 18L-34 0Z','#fffdf2','#6095aa',1.5);
+    path('M-34 0L24 -30L-20 5L-37 18Z','#8ec3d3');path('M-20 5L24 -30L-6 32Z','#edf9ff','#7aa5b1',1);
+  });
+  for(const [x,y,k] of [[250,164,8],[775,139,9],[804,298,5],[210,250,6],[517,499,7],[616,482,5],[705,422,8],[730,368,13],[946,299,10],[112,248,8]]){
+    halo(x,y,k*2,'#fffde0');star(x,y,k,'#ffc644');
+  }
+  for(const [x,y] of [[375,460],[403,447],[583,466],[602,459]])path(`M${x-9} ${y-3}q5 -1 9 3q3 -5 9 -6`,null,'#527e84',1.7);
+  // 典藏页脚与细金框。
+  path('M0 635Q178 625 334 633T671 633Q835 625 1024 635V724H0Z','#fff9e8','#b38943',2);
+  for(const [m,col,w] of [[10,'#ffffeb',5],[14,'#b38c4e',1.7],[20,'#fffdf0dc',1.6]]){c.strokeStyle=col;c.lineWidth=w;c.strokeRect(m,m,1024-2*m,724-2*m);}
+  for(const x of [20,1004])for(const y of [20,704])star(x,y,11,'#c69b55');
+  for(const [x,dir] of [[481,-1],[543,1]]){path(`M${x} 208h${dir*116}`,null,'#b78a3c',1.3);dot(x+dir*119,208,2.7,2.7,'#b78a3c');}
+  star(512,208,12,'#df973b');star(495,208,5,'#d6aa4c');star(529,208,5,'#d6aa4c');
+  artURL=sheet.toDataURL('image/png');return artURL;
+}
+// 八盏路灯按本人走完的路线依次亮起；静态证书本身已绘有同样的八个路点。
+function lightTrail(){
+  return `<svg class="plj-finish-trail" aria-hidden="true" viewBox="0 0 1024 724">${journeyLights.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path style="--plj-i:${i}" fill="#fffdeb" stroke="#efa12d" d="M0 -16Q1 -2 13 0Q2 2 0 16Q-2 1 -13 0Q-2 -2 0 -16"/></g>`).join('')}
+    <g transform="translate(906 311)"><path style="--plj-i:8" fill="#fffbe7" d="M0 -29Q3 -3 24 0Q3 3 0 29Q-3 3 -24 0Q-3 -3 0 -29"/></g></svg>`;
+}
+function rewardPeek(){
+  return `<div class="plj-reward"><svg aria-hidden="true" viewBox="0 0 68 56" width="55" height="46" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-9 31 28)"><rect x="7" y="10" width="47" height="35" rx="4" fill="#ffe59d" stroke="#b67a2e" stroke-width="1.4"/><rect x="10" y="13" width="41" height="29" rx="2" fill="#fff9df" stroke="#d3a051"/>
+    <path d="M13 39l7-7 7 4 7-6 14 7v3H13Z" fill="#a4cda2"/><path d="M19 20h22M23 25h14" stroke="#c49045" stroke-width="2"/>
+    <path d="M39 41l-2 11 6-3 5 4 1-12" fill="#e56d42" stroke="#aa5f2c"/><circle cx="44" cy="39" r="9" fill="#ffcc5c" stroke="#ae702d"/><path d="M44 33l2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="#fff9d4"/></g>
+    <path d="M59 2q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8M8 36q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7" fill="#efa431"/></svg>
+    <span><b>点亮八站，解锁专属结业证书</b><small>奶娃还为你准备了一段结业动画。</small></span></div>`;
+}
 // 结业只见证本人确认的八站学习路线，不从浏览、测验分数或游戏星数推断达标。
 let certDialog,lockDialog;
 const dayParts=t=>{
@@ -4806,7 +5016,8 @@ function award(from){
   const missing=pending();
   if(missing.length){
     if(!lockDialog){
-      lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><p>在每站的奶娃复盘下方确认学完，即可点亮这一格。</p><div class="plj-list"></div>`);
+      lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><div class="plj-preview"><img alt="戴着学士帽的奶娃站在终点等你"><b>集齐八格<br>解锁插画证书与结业动画</b></div><p>在每站的奶娃复盘下方确认学完，即可点亮这一格。</p><div class="plj-list"></div>`);
+      $('.plj-preview img',lockDialog).src=morning();
       lockDialog.addEventListener('click',e=>{if(e.target.closest('a'))lockDialog.close();});
     }
     $('#plj-left').textContent=`结业证书 · 还差 ${missing.length} 站`;
@@ -4827,15 +5038,16 @@ const journeyTitle='走过「A* 从零到会用」八站路线，8 / 8 站全部
 function createCertificate(){
   const date=dayParts(journey.cert.issuedAt);
   certDialog=box('plj-certificate','plj-heading',`<div class="plj-stage">
-    <article class="plj-paper"><div class="plj-frame" aria-hidden="true"></div>
+    <article class="plj-paper"><img class="plj-art" alt="晨光下，奶娃戴着学士帽，在八盏灯的终点向你挥手。">${lightTrail()}
       <div class="plj-academy">${academy}</div><h2 tabindex="-1" id="plj-heading">结业证书</h2>
       <div class="plj-recipient">兹证明 <input id="plj-student" aria-label="证书姓名，选填，仅保存在本机" maxlength="16" placeholder="同学" autocomplete="off" spellcheck="false"><span id="plj-suffix"></span></div>
       <p>于 ${date.text} ${journeyTitle}</p>
       <ol>${names.map(name=>`<li>${name}</li>`).join('')}</ol>
-      <svg class="plj-stamp" viewBox="0 0 96 96" aria-label="奶娃见证 ${date.year}" role="img"><g stroke="currentColor" fill="none"><circle cx="48" cy="48" r="45" stroke-width="2"/><circle cx="48" cy="48" r="39"/></g><g fill="currentColor" text-anchor="middle"><text x="48" y="28" font-size="10">✦</text><text x="48" y="54" font-size="24" font-weight="700">奶娃</text><text x="48" y="70" font-size="10">见证 · ${date.year}</text></g></svg>
+      <svg class="plj-stamp" viewBox="0 0 96 96" aria-label="奶娃见证 ${date.year}" role="img"><g stroke="currentColor" fill="none"><circle cx="48" cy="48" r="45" stroke-width="2.6" fill="#fff4ce"/><circle cx="48" cy="48" r="39"/></g><g fill="currentColor" text-anchor="middle"><text x="48" y="28" font-size="10">✦</text><text x="48" y="54" font-size="24" font-weight="700">奶娃</text><text x="48" y="70" font-size="10">见证 · ${date.year}</text></g></svg>
       <div class="plj-motto">${motto}</div><small>${journey.cert.id}</small>
-    </article><div class="plj-cert-controls">${action('png','保存这张证书','plj-primary')}${action('print','打印')}${action('fire','再放一次烟花')}${action('close','关闭')}</div>
+    </article><div class="plj-cert-controls">${action('png','保存这张证书','plj-primary')}${action('print','打印')}${action('fire','重播结业动画')}${action('close','关闭')}</div>
     <p class="plj-private">学习者自行确认 · 点击姓名即可修改，仅保存在本机</p></div>`);
+  $('.plj-art',certDialog).src=morning();
   const student=$('#plj-student');student.value=journey.name;
   function fit(){
     const name=student.value.trim();
@@ -4855,30 +5067,29 @@ function createCertificate(){
   certDialog.addEventListener('close',stopShow);
   addEventListener('hashchange',()=>{if(certDialog.open)certDialog.close();});
 }
-function savePicture(){
+// 手绘导出与屏幕共用晨光底图；姓名以文字绘制，不作为 HTML 解析。
+async function savePicture(){
   const date=dayParts(journey.cert.issuedAt),canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1448;
   const c=canvas.getContext('2d');c.scale(2,2);
-  const ink='#1f2328',gold='#976629',line='#c8a15a';
-  const serif='"Songti SC","SimSun",serif',sans='"Segoe UI","Microsoft YaHei",sans-serif';
+  const backdrop=$('.plj-art',certDialog);await backdrop.decode();c.drawImage(backdrop,0,0,1024,724);
+  const ink='#173f47',gold='#945921',serif='"Songti SC","SimSun",serif',sans='"Segoe UI","Microsoft YaHei",sans-serif';
   function write(str,x,y,size,color=ink,weight=400,font=sans,max=910){
     c.font=`${weight} ${size}px ${font}`;c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y,max);
   }
-  c.fillStyle='#fbf7ee';c.fillRect(0,0,1024,724);c.strokeStyle=line;
-  for(const m of [22,29]){c.lineWidth=m===22?1.8:.7;c.strokeRect(m,m,1024-2*m,724-2*m);}
-  for(const x of [29,995])for(const y of [29,695])write('✦',x,y,24,gold);
-  write(academy,512,99,20,gold,600);write('结 业 证 书',512,190,70,ink,700,serif);
+  write(academy,512,77,20,gold,600);write('结 业 证 书',512,145,72,ink,700,serif);
   const name=journey.name.trim()||'同学';
-  write(`兹证明  ${name}${name.endsWith('同学')?'':'  同学'}`,512,278,29,ink,600,serif,800);
-  write(`于 ${date.text} ${journeyTitle}`,512,337,21);
+  write(`兹证明  ${name}${name.endsWith('同学')?'':'  同学'}`,512,250,29,ink,600,serif,620);
+  write(`于 ${date.text} ${journeyTitle}`,512,298,19);
   names.forEach((n,i)=>{
-    const x=126+i%4*196,y=390+Math.floor(i/4)*64;
-    c.strokeStyle='#ddc9a4';c.strokeRect(x,y,184,52);
-    c.beginPath();c.moveTo(x+17,y+26);c.lineTo(x+22,y+31);c.lineTo(x+31,y+20);c.lineWidth=2.4;c.strokeStyle=gold;c.stroke();c.lineWidth=1;
-    write(n,x+104,y+27,18,ink,500);
+    const x=246+i%4*136,y=330+Math.floor(i/4)*50;
+    c.beginPath();c.roundRect(x,y,126,41,12);c.fillStyle='#fffef0d9';c.fill();c.strokeStyle='#d7b466';c.lineWidth=1.15;c.stroke();
+    c.beginPath();c.arc(x+19,y+20.5,9,0,Math.PI*2);c.fillStyle='#327961';c.fill();
+    c.beginPath();c.moveTo(x+15,y+20);c.lineTo(x+18.4,y+23.5);c.lineTo(x+23.5,y+17.5);c.lineWidth=1.8;c.strokeStyle='white';c.stroke();
+    write(n,x+73,y+21,16.5,ink,600);
   });
-  for(const r of [56,49]){c.beginPath();c.arc(133,597,r,0,Math.PI*2);c.lineWidth=r===56?2:1;c.strokeStyle=gold;c.stroke();}
-  write('✦',133,568,15,gold);write('奶娃',133,598,30,gold,700,serif);write(`见证 · ${date.year}`,133,624,13,gold);
-  write(motto,512,631,17,gold);write(journey.cert.id,845,631,16,gold,500,'Consolas,monospace');
+  for(const r of [51,45]){c.beginPath();c.arc(105,627,r,0,Math.PI*2);c.lineWidth=r===51?3:1;c.strokeStyle='#b97732';if(r===51){c.fillStyle='#fff4ce';c.fill();}c.stroke();}
+  write('✦',105,600,14,gold);write('奶娃',105,626,28,gold,700,serif);write(`见证 · ${date.year}`,105,651,12,gold);
+  write(motto,512,667,17,gold);write(journey.cert.id,865,667,16,gold,500,'Consolas,monospace');
   canvas.toBlob(blob=>{
     if(!blob){$('.plj-private',certDialog).textContent='生成图片失败，请尝试打印。';return;}
     const url=URL.createObjectURL(blob),a=make('a','plj-download');a.href=url;
@@ -4898,6 +5109,8 @@ function sizeSky(){
 }
 function celebrate(){
   stopShow();if(!certDialog?.open||motion.matches||document.hidden)return;
+  const paper=$('.plj-paper',certDialog);
+  paper.classList.remove('plj-celebrating');void paper.offsetWidth;paper.classList.add('plj-celebrating');
   fireCanvas=make('canvas','plj-sky');fireCanvas.id='plj-fireworks';fireCanvas.setAttribute('aria-hidden','true');certDialog.prepend(fireCanvas);sizeSky();
   const types=['ring','willow','spark','ring','willow'];
   const colors=['#ffe28a','#df8e29','#fff7e6','#ffe28a','#6fd6c2'];
