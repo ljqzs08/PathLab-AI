@@ -4127,7 +4127,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
 :root{--plj-ease-out:cubic-bezier(.22,1,.36,1);--plj-ease-std:cubic-bezier(.4,0,.2,1);--plj-dur-micro:180ms;--plj-dur-page:360ms;--plj-dur-enter:480ms}
 body.plj-ready{--plj-bg:#13251f;--plj-ink:#fef7de;--plj-fade:#bbcabe;--plj-rule:#385249;--plj-paper:#1d332c;--plj-warm:#ffe28a;--plj-tint:#394235;--plj-gold:#df8e29;--plj-gutter:clamp(24px,5.6vw,112px);background:var(--plj-bg)!important;color:var(--plj-ink)}
 body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962;--plj-rule:#dfdfcf;--plj-paper:#fffffb;--plj-warm:#88500e;--plj-tint:#fff1c8}
-.plj-ready [hidden]:not([hidden=until-found]),.plj-ready #pathlab-root .site-header :is(.mode-badge,.pl-toolbar),.plj-ready #pathlab-root .station-nav>:not(dialog),.plj-ready .naiwa-pet:not(:has([aria-expanded=true])),.plj-ready .naiwa-pet-tag,.plj-ready.plj-home .skip-link,.plj-home .plj-nav{display:none!important}
+.plj-ready [hidden]:not([hidden=until-found]),.plj-ready #pathlab-root .site-header :is(.mode-badge,.pl-toolbar),.plj-ready #pathlab-root .station-nav>:not(dialog),.plj-ready.plj-home .naiwa-pet,.plj-ready .naiwa-pet:not(:has([aria-expanded=true])),.plj-ready .naiwa-pet-tag,.plj-ready.plj-home .skip-link,.plj-home .plj-nav{display:none!important}
 .plj-ready #pathlab-root .station-nav{display:contents!important}
 .plj-ready #pathlab-root .site-header{position:sticky!important;top:0;z-index:55;display:flex!important;align-items:center;justify-content:space-between;gap:24px;min-height:56px;height:56px;max-width:none;margin:0;flex-wrap:nowrap;background:transparent;box-shadow:none;border:0;border-bottom:1px solid transparent;padding:0 max(var(--plj-gutter),calc((100% - 1360px)/2))!important;backdrop-filter:none;transition:background .2s,border-color .2s}
 .plj-ready #pathlab-root .site-header.plj-scrolled{background:color-mix(in srgb,var(--plj-bg) 87%,transparent);backdrop-filter:blur(14px);border-color:var(--plj-rule)}
@@ -4227,7 +4227,7 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
   .plj-ready .plj-links{order:5;margin:0}.plj-overview{display:none}.plj-ready .plj-progress{font-size:13px}.plj-home #pathlab-root .site-header:not(.plj-scrolled){transform:none}
   .plj-track:not(.plj-mini) [data-plj-node]{width:25px;height:25px;font-size:12px;flex-shrink:1;border-radius:6px}.plj-track :is(i,b):not(:last-child){margin-right:9px}.plj-track :is(i,b):not(:last-child):after{width:5px}
 }
-@media(max-width:570px){.plj-ready .plj-grid{grid-template-columns:1fr}.plj-ready .plj-card{padding:18px;gap:6px}.plj-ready .plj-card strong{font-size:18px}.plj-ready .plj-top{gap:4px}.plj-ready .plj-nav{gap:8px}.plj-ready .plj-nav .plj-link{font-size:13px}.plj-ready .plj-dialog{padding:20px}.plj-ready .plj-sectionhead{flex-wrap:wrap}.plj-ready #plj-where span{display:none}.plj-ready .plj-list a{font-size:15px}}
+@media(max-width:570px){.plj-ready .plj-grid{grid-template-columns:1fr}.plj-ready .plj-card{padding:18px;gap:6px}.plj-ready .plj-card strong{font-size:18px}.plj-ready .plj-top{gap:4px}.plj-ready .plj-nav{gap:8px}.plj-ready .plj-nav .plj-link{font-size:13px}.plj-ready .plj-dialog{padding:20px}.plj-ready .plj-sectionhead{flex-wrap:wrap}.plj-ready #plj-where .plj-here{display:none}.plj-ready .plj-list a{font-size:15px}}
 .plj-ready .plj-icon{position:relative;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:13px;border:1px solid transparent;background:transparent;color:var(--plj-ink);cursor:pointer;transition:color .2s,background .2s,border-color .2s,transform .18s}
 .plj-ready .plj-icon svg{pointer-events:none;display:block;color:inherit;stroke:currentColor}
 .plj-ready .plj-nav,.plj-ready .plj-tools,.plj-ready .plj-links{gap:6px}
@@ -4363,8 +4363,6 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 @keyframes plj-fade{from{opacity:0}to{opacity:1}}
 @keyframes plj-ray{from{transform:translate(0,0) rotate(var(--plj-a));opacity:1}to{transform:translate(var(--plj-x),var(--plj-y)) rotate(var(--plj-a));opacity:0}}
 @keyframes plj-count{from{transform:translateY(-50%)}to{transform:none}}
-.plj-ready .plj-card:after,.plj-paper:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;border-radius:inherit;background:radial-gradient(210px circle at var(--plj-mx,50%) var(--plj-my,50%),#ffc04925,transparent)}
-.plj-ready .plj-card:hover:after,.plj-paper:hover:after{opacity:1}
 .plj-ready .plj-primary:before{content:'';position:absolute;inset:0;transform:translateX(-110%);pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff70,transparent 65%)}
 .plj-spark{position:fixed;z-index:200;pointer-events:none;width:0;height:0}
 .plj-spark i{position:absolute;left:-5px;top:-1px;width:10px;height:2px;border-radius:2px;background:#df8e29;animation:plj-ray .36s var(--plj-ease-out) both}
@@ -4372,7 +4370,7 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 .plj-roll b{display:block;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){
   .plj-live:not([data-plj-seen]) .plj-copy h1 i{animation:plj-rise .6s calc(var(--plj-i)*32ms) var(--plj-ease-out) backwards}
-  .plj-live:not([data-plj-seen]) .plj-lead span{animation:plj-clear var(--plj-dur-enter) calc(200ms + var(--plj-i)*60ms) var(--plj-ease-out) backwards}
+  .plj-live:not([data-plj-seen]) .plj-lead span{animation:plj-clear var(--plj-dur-enter) calc(520ms + var(--plj-i)*60ms) var(--plj-ease-out) backwards}
   .plj-glow:before{animation:plj-drift 20s ease-in-out infinite alternate paused}
   .plj-lit[data-plj-seen] .plj-glow:before{animation-play-state:running}
   .plj-ready .plj-primary:hover:before{animation:plj-shine .4s var(--plj-ease-std)}
@@ -4387,6 +4385,75 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
   .plj-ready :is(.plj-landing,.plj-top,.plj-route,.plj-dialog,.plj-dock,.plj-review,.plj-tools,.plj-menu) *,.plj-ready .plj-icon,.plj-ready .plj-primary:before,.plj-ready .plj-card:after,.plj-ready .plj-paper:after{transition:none!important;animation:none!important}
   .plj-ready .plj-roll b{height:1.5em;overflow:hidden}.plj-ready .plj-primary:hover,.plj-ready .plj-icon:active{transform:none!important}
 }
+.plj-ready .plj-dialog h2[tabindex="-1"]:focus-visible{outline:none!important}
+.plj-ready .plj-route{min-height:calc(100svh - 174px)}
+/* Holo Card · 光谱只在卡面随指针移动，输入姓名、打印和导出均使用无特效的纸面。 */
+.plj-ready .plj-reward{position:relative;isolation:isolate;overflow:hidden;width:fit-content;padding:10px 19px 10px 10px;border-radius:17px;border:1px solid #e4b65366;box-shadow:inset 0 1px 0 #fff8,0 5px 15px #9670300b;background:linear-gradient(112deg,#ffc85e23,#ffe6922b 40%,#9ae0d62e 87%,#ffdc8a2b)}
+.plj-ready .plj-reward svg{flex:none}.plj-ready .plj-reward span{padding-left:14px;border-left:1px dashed #b88d4466}
+.plj-ready :is(.plj-reward,.plj-paper,.plj-preview,.plj-card){--plj-mx:50%;--plj-my:50%;--plj-angle:120deg;transition:transform .36s var(--plj-ease-out),box-shadow .3s,border-color .25s}
+.plj-ready :is(.plj-reward,.plj-card,.plj-paper,.plj-preview)::after{
+  content:'';pointer-events:none;opacity:0;position:absolute;inset:0;z-index:1;transition:opacity .32s;border-radius:inherit;
+  background:radial-gradient(ellipse 52% 95% at var(--plj-mx) var(--plj-my),#fffefa90,#ffd79828 46%,transparent 94%),repeating-linear-gradient(var(--plj-angle),#ffc2f325 7%,#fffaa44d 12%,#85ffd65c 18%,#83baf566 23%,#dd9bf950 29%,#ffcd9c4d 36%,#ffebe019 43%),repeating-linear-gradient(120deg,transparent 0 3px,#fcde721b 3px 4px);
+  background-size:100% 100%,240% 220%,100% 100%;background-position:center,var(--plj-mx) var(--plj-my),center;
+  mask-image:radial-gradient(ellipse 85% 105% at var(--plj-mx) var(--plj-my),#000,transparent 95%)}
+.plj-ready .plj-paper::after{mask-image:radial-gradient(ellipse at 50% 38%,transparent 32%,#0007 58%,black 85%)}
+.plj-ready .plj-card{isolation:isolate;overflow:hidden}
+.plj-ready .plj-card>*{position:relative;z-index:2}
+.plj-ready .plj-card::before,.plj-ready .plj-reward::before{content:'';position:absolute;inset:0;pointer-events:none;border:1.6px solid transparent;border-radius:inherit;background:linear-gradient(120deg,#65e8cf,#f7c96d,#ffba9c,#91ddcb,#b9bdef,#f4ca82) border-box;background-size:240% 100%;background-position:var(--plj-mx) 50%;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;transition:opacity .35s}
+.plj-ready .plj-card[data-plj-state=done] em{color:var(--plj-warm);font-weight:600}
+.plj-ready .plj-reward>*{position:relative;z-index:2}
+.plj-ready .plj-card.plj-current:before{opacity:.7}
+/* Glass Surface · 高光、磨砂层与边缘折射。文字与 SVG 在滤镜上面。 */
+.plj-filters{position:absolute;inset:0 auto auto 0;width:0;height:0;overflow:hidden;pointer-events:none}
+.plj-ready :is(.plj-nav,.plj-links,.plj-tools,.plj-menu,.plj-cert-controls),.plj-ready #pathlab-root .plj-dock{
+  --plj-mx:35%;--plj-my:0%;--plj-stroke:#ffffff29;--plj-shine:#fff7de14;--plj-lens:#1a392fc9;
+  isolation:isolate;background:linear-gradient(140deg,#ffffff0c,transparent 45%,#ffdd9810),var(--plj-lens);border:1px solid var(--plj-stroke);box-shadow:inset 0 1.5px 1px var(--plj-shine),inset 0 -1px 1px #977e5e0d,0 5px 16px #2c382610;backdrop-filter:blur(17px) saturate(145%)}
+.plj-ready.light-theme :is(.plj-nav,.plj-links,.plj-tools,.plj-menu),.plj-ready.light-theme #pathlab-root .plj-dock{--plj-stroke:#d6d9cdb3;--plj-shine:#fffffff2;--plj-lens:#fffef8b8}
+.plj-ready :is(.plj-links,.plj-nav,.plj-tools,.plj-cert-controls){position:relative;border-radius:18px;padding:4px 6px;justify-content:center;width:fit-content;max-width:100%}
+.plj-ready .plj-links{gap:4px;min-width:212px;justify-content:space-evenly}.plj-ready .plj-nav{padding:2px 4px;gap:1px;border-radius:16px}
+.plj-ready .plj-resume{padding-inline:9px}
+.plj-ready .plj-tools{gap:4px}.plj-ready .plj-tools .plj-icon,.plj-ready .plj-links .plj-icon{border-color:transparent;background:none;box-shadow:none;border-radius:12px}
+.plj-ready :is(.plj-links,.plj-nav,.plj-tools,.plj-cert-controls,.plj-menu,.plj-dock):before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:.72;transition:opacity .2s;background:radial-gradient(ellipse 46% 110% at var(--plj-mx) var(--plj-my),var(--plj-shine),transparent),linear-gradient(165deg,#ffffff0d,transparent 30%,transparent 65%,#ffeab913);mask:linear-gradient(180deg,black,transparent 34%,transparent 74%,black)}
+.plj-ready :is(.plj-links,.plj-nav,.plj-tools,.plj-cert-controls,.plj-menu,.plj-dock).plj-reflect:before{opacity:1;backdrop-filter:url(#plj-refract)}
+.plj-ready.light-theme .plj-menu{--plj-lens:#fffef9f5}
+.plj-ready .plj-cert-controls{gap:8px 18px;border-radius:22px;padding:6px 18px 6px 6px;--plj-lens:#294338bf}
+.plj-ready #pathlab-root .plj-dock{bottom:10px;width:min(940px,100%);border-radius:22px;padding:9px 12px calc(9px + env(safe-area-inset-bottom)) 22px;align-self:center;box-shadow:inset 0 1px var(--plj-shine),0 7px 28px #1a362218}
+.plj-ready.light-theme #pathlab-root .plj-dock{--plj-lens:#fffef8eb}
+.plj-ready .plj-icon:hover{background:#f7bb4130}
+/* Neon Logo · 品牌线条与地图上的同一条路响应光标。 */
+.plj-ready #pathlab-root .brand-mark,.plj-ready #pathlab-root .brand-wordmark{transition:color .22s,box-shadow .25s,text-shadow .25s,filter .25s}
+.plj-neon-road{opacity:0;transition:opacity .25s;pointer-events:none}
+.plj-ready:not(.light-theme) #pathlab-root .brand-mark{color:#ffe28a;box-shadow:inset 0 0 12px #6fe0ba33,0 0 16px #6fe0ba22}
+.plj-ready:not(.light-theme) .plj-island{filter:drop-shadow(0 0 26px #fbce5b15)}
+/* Split Flap Text · 上下叶片独立，数字仅用于展示，读屏只读一遍。 */
+.plj-verbal{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+#plj-where,.plj-tally{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.plj-tally{font-weight:600}.plj-tally>i{font-style:normal;font-weight:400;color:var(--plj-fade)}
+.plj-flap{width:23px;height:30px;flex-shrink:0;position:relative;display:inline-block;perspective:105px;font:600 19px/30px Consolas,monospace;text-align:center;border-radius:6px;box-shadow:0 2px 3px #2d362623;background:#122e28;color:#fff2c1}
+.plj-flap>i,.plj-flap:before,.plj-flap:after{font:inherit;position:absolute;overflow:hidden;left:0;right:0;height:50%;top:0;transform-origin:bottom;backface-visibility:hidden;border-radius:5px 5px 1px 1px;background:linear-gradient(#2a5548,#21483e);box-shadow:inset 0 -1px #143229}
+.plj-flap>i:before{content:attr(data-plj-digit)}
+.plj-flap>i:last-of-type,.plj-flap:after{top:50%;border-radius:1px 1px 5px 5px;transform-origin:top;line-height:0;background:linear-gradient(#16392f,#1c4237);box-shadow:inset 0 1px #436254}
+.plj-flap:before,.plj-flap:after{content:attr(data-plj-value);z-index:2}
+.plj-flap:first-of-type{color:#ffe28a}
+@keyframes plj-fold{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(-90deg);filter:brightness(.65)}}
+@keyframes plj-unfold{from{transform:rotateX(90deg);filter:brightness(1.35)}to{transform:rotateX(0);filter:brightness(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .plj-flap.plj-flip:before{content:attr(data-plj-old);animation:plj-fold .19s cubic-bezier(.5,0,.88,.65) forwards}
+  .plj-flap.plj-flip:after{animation:plj-unfold .24s .19s cubic-bezier(.1,.6,.22,1) backwards}
+  .plj-ready .plj-shimmer:not(:has(#plj-student:focus)){transform:perspective(1250px) rotateX(var(--plj-tilt-x)) rotateY(var(--plj-tilt-y));transition:transform .12s ease-out,box-shadow .28s,border-color .28s}
+  .plj-ready .plj-card.plj-shimmer{transform:perspective(1050px) translateY(-3px) rotateX(var(--plj-tilt-x)) rotateY(var(--plj-tilt-y));box-shadow:0 14px 35px #21473622}
+  .plj-ready .plj-shimmer:after{opacity:.87}.plj-ready .plj-shimmer:before{opacity:.98}
+  .plj-ready .plj-paper.plj-shimmer:not(:has(#plj-student:focus)):after{opacity:.7}
+  .plj-ready .plj-paper:has(#plj-student:focus):after{opacity:0}
+  .plj-ready #pathlab-root .brand.plj-neon .brand-mark{background:#103f38;color:#edfffc;box-shadow:inset 0 0 9px #6dffcc7d,0 0 0 1px #86ffe166,var(--plj-shift,0) 0 15px #48d3ad9e,0 0 26px #32c79942}
+  .plj-ready #pathlab-root .brand.plj-neon svg{filter:drop-shadow(0 0 2px #9afff0)}
+  .plj-ready #pathlab-root .brand.plj-neon .brand-wordmark{background:radial-gradient(ellipse 55% 140% at var(--plj-scan) 45%,#26ad87 0%,var(--plj-ink) 87%);background-clip:text;color:transparent;text-shadow:0 0 12px #32cd985c}
+  .plj-ready:not(.light-theme) #pathlab-root .brand.plj-neon .brand-wordmark{background-image:radial-gradient(ellipse 55% 140% at var(--plj-scan) 45%,#fff 0%,#8affdb 65%,#ffd579 100%);text-shadow:0 0 6px #70ffd57a,0 0 18px #42d0ab66}
+  .plj-charged .plj-neon-road{opacity:1}
+}
+@media(max-width:800px){.plj-ready .plj-reward{width:auto;margin:2px auto;padding:7px 12px;gap:5px}.plj-ready .plj-reward span{padding-left:10px}.plj-ready .plj-links{min-width:190px}.plj-ready .plj-nav{gap:0}.plj-ready #pathlab-root .plj-dock{bottom:6px;gap:3px;padding:9px 9px calc(9px + env(safe-area-inset-bottom))}.plj-ready .plj-dock .plj-step b{max-width:140px;margin:auto}.plj-dock .plj-flap{display:none}.plj-dock .plj-tally{display:none}.plj-dock .plj-verbal{position:static;clip-path:none;width:auto;height:auto}.plj-tally{gap:5px}.plj-flap{width:19px;height:26px;line-height:26px;font-size:16px}}
+@media(max-width:560px){.plj-ready .plj-cert-controls{padding:6px 8px;gap:4px 17px}}
+@media print{.plj-ready .plj-paper:after{display:none!important}}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4479,6 +4546,7 @@ function island(){
   const xy=([x,y])=>[342+(x-y)*45,147+(x+y)*24];
   const diamond='M-40 -2 L-5 -21 Q0 -24 5 -21 L40 -2 Q44 0 40 2 L5 21 Q0 24 -5 21 L-40 2 Q-44 0 -40 -2Z';
   const defs=`<defs>
+    <radialGradient id="plj-charge" gradientUnits="userSpaceOnUse" cx="342" cy="288" r="132"><stop stop-color="#f7fffd"/><stop offset=".4" stop-color="#87ffef"/><stop offset="1" stop-color="#58ebc8" stop-opacity="0"/></radialGradient>
     <linearGradient id="plj-stone" x2="0.3" y2="1"><stop stop-color="#fffffc"/><stop offset="1" stop-color="#f9f0d8"/></linearGradient>
     <linearGradient id="plj-sun" x2="0.6" y2="1"><stop stop-color="#ffe589"/><stop offset="1" stop-color="#ffb334"/></linearGradient>
     <linearGradient id="plj-pine"><stop stop-color="#80c4a0"/><stop offset=".45" stop-color="#53a488"/><stop offset="1" stop-color="#176455"/></linearGradient>
@@ -4520,7 +4588,8 @@ function island(){
     <path d="M342 139L662 310L342 484L22 310Z" fill="#815827" opacity=".18" style="filter:blur(16px)"/>
     <path d="M342 141L649 306L342 469L35 306Z" fill="#bca179"/>
     <path d="M342 124L649 290L342 455L35 290Z" fill="#dcca9e"/>
-    ${floor}<polyline points="${route}" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/>${dots}${props}
+    ${floor}<polyline points="${route}" stroke="#fffaf0" stroke-width="5" stroke-linejoin="round"/>${dots}
+    <g class="plj-neon-road"><polyline points="${route}" stroke="url(#plj-charge)" stroke-width="15" style="filter:blur(5px)"/><polyline points="${route}" stroke="url(#plj-charge)" stroke-width="4.5" stroke-linejoin="round"/></g>${props}
     <g transform="translate(344 183) scale(.95)">
       <path d="M-57 -16L-7 11L58 -24V-72L-57 -68Z" fill="#fff2c6"/><path d="M-7 11L58 -24V-72L-7 -37Z" fill="#e1b16e"/>
       <path d="M-57 -16L-7 11V2L-57 -25Z" fill="#f1cf94"/><path d="M-40 -7v-20a9 9 0 0 1 17 0v29" fill="#24806c"/>
@@ -4650,7 +4719,7 @@ function refreshTheme(){
 function progress(){
   const here=at(), index=ids.indexOf(here), n=8-pending().length, i=ids.indexOf(journey.current);
   document.body.classList.toggle('plj-home',here==='home');$('.brand').inert=here==='home';
-  $('#plj-where').innerHTML=here==='home'?`已完成 <b id="plj-count">${n}</b> / 8`:`第 ${index+1} / 8 站 <span>· ${names[index]}</span>`;
+  setCounter($('#plj-where'),index<0?n:index+1,8,index<0?'已完成':'站',index<0?'':`<span class="plj-here">· ${names[index]}</span>`);
   $('.plj-resume').hidden=here===journey.current;
   $('.plj-resume').textContent=n===8?'证书':'继续 →';
   $('#plj-start').textContent=n===8?'领取结业证书 →':!n&&!entry?'开始第 1 站 →':`继续 · 第 ${i+1} 站 · ${names[i]} →`;
@@ -4732,7 +4801,7 @@ function applyLesson(l,move=false){
   forward.classList.toggle('plj-link',last||locked);forward.classList.toggle('plj-primary',!last&&!locked);
   if(changed){
     const part=l.pager&&l.pager.groups.filter(v=>v===n).length>1?` · ${l.pager.groups.slice(0,page+1).filter(v=>v===n).length}/${l.pager.groups.filter(v=>v===n).length}`:'';
-    $('.plj-step',dock).innerHTML=`第 ${n} / ${count} 步 <b>${PLJ_STEPS[id][n-1]}${part}</b>`;
+    setCounter($('.plj-step',dock),n,count,'步',`<b>${PLJ_STEPS[id][n-1]}${part}</b>`);
     const target=$(groups[id][l.pager?0:n-1],view);
     if(target){
       if(target.querySelector('canvas')||target.matches('canvas'))dispatchEvent(new Event('resize'));
@@ -5099,6 +5168,7 @@ async function savePicture(){
 // 五束，每束 80 粒。所有位置按时间计算；停止、离开或减少动态时释放画布。
 let showFrame=0,fireCanvas,started=0,pausedAt=0,bursts=[];
 function stopShow(){
+  if(certDialog)$('.plj-paper',certDialog).classList.remove('plj-celebrating');
   cancelAnimationFrame(showFrame);showFrame=0;pausedAt=0;bursts=[];fireCanvas?.remove();fireCanvas=null;
 }
 function sizeSky(){
@@ -5110,7 +5180,7 @@ function sizeSky(){
 function celebrate(){
   stopShow();if(!certDialog?.open||motion.matches||document.hidden)return;
   const paper=$('.plj-paper',certDialog);
-  paper.classList.remove('plj-celebrating');void paper.offsetWidth;paper.classList.add('plj-celebrating');
+  void paper.offsetWidth;paper.classList.add('plj-celebrating');
   fireCanvas=make('canvas','plj-sky');fireCanvas.id='plj-fireworks';fireCanvas.setAttribute('aria-hidden','true');certDialog.prepend(fireCanvas);sizeSky();
   const types=['ring','willow','spark','ring','willow'];
   const colors=['#ffe28a','#df8e29','#fff7e6','#ffe28a','#6fd6c2'];
@@ -5170,17 +5240,11 @@ function guideMotion(){
   document.addEventListener('close',light,true);
   document.addEventListener('toggle',light,true);
   if(motion.matches)landing.dataset.pljSeen='true';
-  landing.addEventListener('animationend',e=>{if(e.animationName==='plj-rise'&&e.target===$('h1 span:last-child i:last-child',landing))landing.dataset.pljSeen='true';});
+  landing.addEventListener('animationend',e=>{if(e.animationName==='plj-clear'&&e.target===$('.plj-lead span:last-child',landing))landing.dataset.pljSeen='true';});
   document.addEventListener('animationend',e=>{
     const cls={'plj-pop':'plj-pulse','plj-fade':'plj-change','plj-reveal':'plj-enter'}[e.animationName];
     if(cls)e.target.classList.remove(cls);
   });
-  // SpotlightCard：小面积反光；不跟踪触屏，不启用循环绘制。
-  document.addEventListener('pointermove',e=>{
-    if(motion.matches||e.pointerType==='touch')return;
-    const tile=e.target.closest('.plj-card,.plj-paper');if(!tile)return;
-    const rect=tile.getBoundingClientRect();tile.style.setProperty('--plj-mx',`${e.clientX-rect.left}px`);tile.style.setProperty('--plj-my',`${e.clientY-rect.top}px`);
-  },{passive:true});
   // ClickSpark：只在原练习新显示答对反馈时触发，不在此处另算答案。
   document.addEventListener('click',e=>{
     if(motion.matches||!['mouse','pen'].includes(e.pointerType)||!e.isTrusted||!lesson)return;
@@ -5207,8 +5271,93 @@ function countUp(id){
   toast.append(roll,' / 8');
   if(!motion.matches)$(`.plj-mini [data-plj-node="${id}"]`).classList.add('plj-pulse');
 }
+// React Bits · Split Flap Text 的机械翻牌。每次只有真实值变动才翻一次，不循环、不滚随机数。
+function flap(value,previous,run){
+  const n=String(value),old=previous==null?'–':String(previous);
+  return `<span class="plj-flap${run&&!motion.matches&&n!==old?' plj-flip':''}" aria-hidden="true" data-plj-value="${n}" data-plj-old="${old}"><i data-plj-digit="${n}"></i><i data-plj-digit="${old}"></i></span>`;
+}
+function setCounter(el,number,total,unit,extra=''){
+  const before=el.dataset.pljNumber,home=unit==='已完成';
+  const label=home?`已完成 ${number} / ${total}`:`第 ${number} / ${total} ${unit}`;
+  el.dataset.pljNumber=number;
+  el.innerHTML=`<span class="plj-verbal">${label}</span><span class="plj-tally" aria-hidden="true">${home?'已完成':'第'} ${flap(number,before,!home||before!=null)}<i>/</i>${flap(total,total,false)} ${home?'':unit}</span>${extra}`;
+}
+function firstFlip(){
+  if(motion.matches||at()!=='home')return;
+  const tile=$('#plj-where .plj-flap');
+  if(tile?.dataset.pljOld==='–')tile.classList.add('plj-flip');
+}
+// React Bits · Holo Card / Glass Surface / Neon Logo 的原生轻量版本。
+// 折射仅作用于玻璃边框，阅读和输入层不做像素变形。每帧最多响应一次实际指针移动。
+function optics(){
+  const glass=make('div','plj-filters',`<svg width="0" height="0" aria-hidden="true"><defs>
+    <filter id="plj-refract" x="-12%" y="-24%" width="124%" height="148%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .034" numOctaves="1" seed="8" result="lens"/>
+      <feDisplacementMap in="SourceGraphic" in2="lens" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></defs></svg>`);
+  document.body.append(glass);
+  const brand=$('.brand'),mark=$('.brand-mark'), island=$('.plj-island'),charge=$('#plj-charge');
+  const glassSelector='.plj-links,.plj-nav,.plj-menu,.plj-tools,.plj-dock,.plj-cert-controls';
+  const foilSelector='.plj-card,.plj-paper,.plj-reward,.plj-preview';
+  let frame=0,latest,lastFoil,lastGlass,bright=false,lit=false;
+  function clear(){
+    if(frame)cancelAnimationFrame(frame);frame=0;latest=null;
+    lastFoil?.classList.remove('plj-shimmer');lastGlass?.classList.remove('plj-reflect');
+    lastFoil=lastGlass=null;brand.classList.remove('plj-neon');island.classList.remove('plj-charged');bright=lit=false;
+  }
+  function render(){
+    frame=0;if(!latest||motion.matches)return;
+    const {clientX:px,clientY:py,target}=latest;
+    const foil=target.closest('input,.plj-recipient')?null:target.closest(foilSelector);
+    const panel=target.closest(glassSelector);
+    if(lastFoil&&lastFoil!==foil)lastFoil.classList.remove('plj-shimmer');
+    if(lastGlass&&lastGlass!==panel)lastGlass.classList.remove('plj-reflect');
+    lastFoil=foil;lastGlass=panel;
+    const area=foil||panel;
+    if(area){
+      const r=area.getBoundingClientRect();
+      if(r.width&&r.height){
+        const x=Math.min(1,Math.max(0,(px-r.left)/r.width)),y=Math.min(1,Math.max(0,(py-r.top)/r.height));
+        area.style.setProperty('--plj-mx',`${(100*x).toFixed(1)}%`);area.style.setProperty('--plj-my',`${(100*y).toFixed(1)}%`);
+        if(foil){
+          const tilt=foil.classList.contains('plj-paper')?1.45:foil.classList.contains('plj-card')?4.2:2.4;
+          area.style.setProperty('--plj-tilt-x',`${((.5-y)*2*tilt).toFixed(2)}deg`);
+          area.style.setProperty('--plj-tilt-y',`${((x-.5)*2*tilt).toFixed(2)}deg`);
+          area.style.setProperty('--plj-angle',`${(110+x*38-y*22).toFixed(1)}deg`);
+        }
+        area.classList.add(foil?'plj-shimmer':'plj-reflect');
+      }
+    }
+    const overLogo=py<94&&px<innerWidth*.4&&!target.closest('dialog');
+    let near=false;
+    if(overLogo){
+      const r=brand.getBoundingClientRect();near=px>r.left-20&&px<r.right+20&&py>r.top-18&&py<r.bottom+18;
+      if(near){
+        const mx=Math.max(0,Math.min(100,(px-r.left)*100/r.width));brand.style.setProperty('--plj-scan',mx+'%');
+        mark.style.setProperty('--plj-shift',`${(mx-50)*.1}px`);
+      }
+    }
+    if(near!==bright){brand.classList.toggle('plj-neon',near);bright=near;}
+    let overMap=false;
+    if(target.closest('.plj-hero')&&!foil&&!panel){
+      const r=island.getBoundingClientRect();
+      overMap=px>r.left&&px<r.right&&py>r.top&&py<r.bottom;
+      if(overMap){charge.setAttribute('cx',((px-r.left)*684/r.width).toFixed(1));charge.setAttribute('cy',((py-r.top)*518/r.height).toFixed(1));}
+    }
+    if(overMap!==lit){island.classList.toggle('plj-charged',overMap);lit=overMap;}
+  }
+  document.addEventListener('pointermove',e=>{
+    if(motion.matches||e.pointerType==='touch'||document.hidden)return;
+    latest=e;if(!frame)frame=requestAnimationFrame(render);
+  },{passive:true});
+  for(const type of ['blur','pagehide','hashchange','resize','scroll'])addEventListener(type,clear,{passive:true});
+  for(const type of ['visibilitychange','pointercancel','close'])document.addEventListener(type,clear,true);
+  document.documentElement.addEventListener('pointerleave',clear);motion.addEventListener('change',clear);
+  const film=$('#nx-opening');film.addEventListener('close',firstFlip,{once:true});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!film.open)firstFlip();}));
+}
 function start(){
-  setup();guideMotion();
+  setup();guideMotion();optics();
   entry=Object.values(journey.stations).some(s=>s.step>1) || ids.slice(1).some(id=>journey.stations[id].state!=='todo') || !!$('.station-progress')?.textContent.match(/已到过\s*[1-8]/);
   function travel(){
     const id=at();toggleMenu(false);
