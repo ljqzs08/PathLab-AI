@@ -4454,6 +4454,32 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 @media(max-width:800px){.plj-ready .plj-reward{width:auto;margin:2px auto;padding:7px 12px;gap:5px}.plj-ready .plj-reward span{padding-left:10px}.plj-ready .plj-links{min-width:190px}.plj-ready .plj-nav{gap:0}.plj-ready #pathlab-root .plj-dock{bottom:6px;gap:3px;padding:9px 9px calc(9px + env(safe-area-inset-bottom))}.plj-ready .plj-dock .plj-step b{max-width:140px;margin:auto}.plj-dock .plj-flap{display:none}.plj-dock .plj-tally{display:none}.plj-dock .plj-verbal{position:static;clip-path:none;width:auto;height:auto}.plj-tally{gap:5px}.plj-flap{width:19px;height:26px;line-height:26px;font-size:16px}}
 @media(max-width:560px){.plj-ready .plj-cert-controls{padding:6px 8px;gap:4px 17px}}
 @media print{.plj-ready .plj-paper:after{display:none!important}}
+/* 可点击的预告票与正式证书使用同一幅晨光插画。 */
+.plj-ready button.plj-reward{font:inherit;cursor:pointer;max-width:100%;padding-right:14px;gap:12px;appearance:none}
+.plj-ready button.plj-reward:focus-visible,.plj-ready button.plj-preview:focus-visible{outline:3px solid var(--plj-gold)!important;outline-offset:4px}
+.plj-ready button.plj-reward:hover{border-color:#e7a43d;box-shadow:0 9px 28px #b4741926,inset 0 1px 1px #fff9}
+.plj-reward .plj-ticket-play{position:relative;display:grid;place-items:center;flex:none;width:36px;aspect-ratio:1;margin-left:4px;border-radius:50%;background:linear-gradient(145deg,#227964,#114737);box-shadow:0 3px 7px #214b3826,inset 0 1px 1px #fff6;color:#ffedab;border:1px solid #f2cc70}
+.plj-ticket-play:before{content:'';width:11px;height:13px;margin-left:3px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.plj-ticket-play:after{content:'';position:absolute;inset:-4px;border:1px solid #efbb5f;border-radius:50%;opacity:.7}
+.plj-ready button.plj-preview{display:block;border:0;padding:0;text-align:left;font-family:inherit;cursor:pointer;width:100%}
+.plj-ready button.plj-preview:after{right:0}
+#plj-certificate[data-plj-sample] .plj-private{color:#fff5d6;margin-top:12px;letter-spacing:.025em}
+#plj-certificate .plj-ticket-mark{position:absolute;top:4.6cqw;left:4.6cqw;padding:.45cqw 1.35cqw;border:1px solid #ffdd96;border-radius:2cqw;color:#ffefc3;background:#16483ff2;font:600 1.78cqw/1.6 'Microsoft YaHei',sans-serif;box-shadow:0 .3cqw 1.5cqw #233e2e25}
+#plj-certificate[data-plj-sample] .plj-recipient{font-size:2.72cqw;letter-spacing:.06em}
+#plj-certificate[data-plj-sample] .plj-paper small{letter-spacing:.09em;font-family:inherit}
+#plj-certificate[data-plj-sample] .plj-paper li:before{content:attr(data-plj-ordinal);font:600 1.28cqw/1 'Segoe UI',sans-serif;background:#f8df9c;color:#725123}
+#plj-certificate[data-plj-sample] .plj-paper li.plj-earned:before{content:'✓';background:#327961;color:white}
+@keyframes plj-invite{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.58);opacity:0}}
+@keyframes plj-ticket{0%,100%{transform:none}35%{transform:rotate(-10deg) translateY(-3px)}70%{transform:rotate(8deg)}}
+@keyframes plj-check-in{0%{transform:translateY(3px);opacity:.6}42%{transform:translateY(-3px);background:#ffe39e;box-shadow:0 0 0 2px #fff7c9,0 0 16px #f2b23d80}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .plj-live .plj-ticket-play:after{animation:plj-invite 1.25s 1.3s 2 ease-out}
+  .plj-ready .plj-reward:is(:hover,:focus-visible) .plj-ticket-play:after{animation:plj-invite .95s ease-out 3}
+  .plj-reward:is(:hover,:focus-visible)>svg{animation:plj-ticket .7s ease-in-out}
+  .plj-celebrating ol li{animation:plj-check-in .72s calc(320ms + var(--plj-i)*210ms) var(--plj-ease-out)}
+}
+@media(max-width:460px){.plj-ready button.plj-reward{padding:8px 10px;gap:7px}.plj-ready .plj-reward svg{width:38px}.plj-ready .plj-reward span{padding-left:8px}.plj-ready .plj-ticket-play{width:29px;margin:0 4px 0 1px}.plj-ready .plj-reward small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#plj-certificate [data-plj-action=fire]{display:none}}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4686,6 +4712,20 @@ function handleAction(e){
   if(key==='menu')return toggleMenu(menu.hidden);
   if(key==='directory')return openBox(directory,btn);
   if(key==='close')return btn.closest('dialog').close();
+  if(key==='peek'){
+    const source=lockDialog?.open?opener:from;
+    if(lockDialog?.open)lockDialog.close();
+    if(!pending().length)return award(source);
+    if($('dialog[open]'))return;
+    if(!certDialog)createCertificate(true);
+    openBox(certDialog,source);celebrate();return;
+  }
+  if(key==='learn'){
+    certDialog.close();
+    if(at()===journey.current){focus(lesson?.view);window.scrollTo({top:0,behavior:'instant'});}
+    else location.hash=journey.current;
+    return;
+  }
   if(key==='route'||key==='advanced'){
     if(at()==='home')panel(btn.getAttribute('aria-expanded')==='true'?'':key);
     else{requestedPanel=key;location.hash='home';}return;
@@ -4732,7 +4772,7 @@ function progress(){
   for(const node of $$('[data-plj-point]'))node.setAttribute('fill',journey.stations[ids[node.dataset.pljPoint]].state==='done'?'#176552':'#e99026');
   $('.plj-reward b').textContent=n===8?'你的专属结业证书已解锁':n?`再点亮 ${8-n} 站，领取专属结业证书`:'点亮八站，解锁专属结业证书';
   $('.plj-prize-note').textContent=n===8?'八格都已点亮。写上名字，把这段旅程珍藏起来。':'每学完一站，记得在奶娃复盘里点亮一格。集齐八格，领取你的插画证书，观看结业动画。';
-  $('.plj-reward small').textContent=n===8?'写上你的名字，重温结业动画。':'奶娃还为你准备了一段结业动画。';
+  $('.plj-reward small').textContent=n===8?'查看证书，重温结业动画':'提前看证书和结业动画';
   refreshTheme();
 }
 // 原页面的分页有自己的解锁条件，复用按钮而不是修改 React 状态。
@@ -5068,12 +5108,12 @@ function lightTrail(){
     <g transform="translate(906 311)"><path style="--plj-i:8" fill="#fffbe7" d="M0 -29Q3 -3 24 0Q3 3 0 29Q-3 3 -24 0Q-3 -3 0 -29"/></g></svg>`;
 }
 function rewardPeek(){
-  return `<div class="plj-reward"><svg aria-hidden="true" viewBox="0 0 68 56" width="55" height="46" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  return `<button type="button" class="plj-reward" data-plj-action="peek" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 68 56" width="55" height="46" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <g transform="rotate(-9 31 28)"><rect x="7" y="10" width="47" height="35" rx="4" fill="#ffe59d" stroke="#b67a2e" stroke-width="1.4"/><rect x="10" y="13" width="41" height="29" rx="2" fill="#fff9df" stroke="#d3a051"/>
     <path d="M13 39l7-7 7 4 7-6 14 7v3H13Z" fill="#a4cda2"/><path d="M19 20h22M23 25h14" stroke="#c49045" stroke-width="2"/>
     <path d="M39 41l-2 11 6-3 5 4 1-12" fill="#e56d42" stroke="#aa5f2c"/><circle cx="44" cy="39" r="9" fill="#ffcc5c" stroke="#ae702d"/><path d="M44 33l2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="#fff9d4"/></g>
     <path d="M59 2q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8M8 36q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7" fill="#efa431"/></svg>
-    <span><b>点亮八站，解锁专属结业证书</b><small>奶娃还为你准备了一段结业动画。</small></span></div>`;
+    <span><b>点亮八站，解锁专属结业证书</b><small>提前看证书和结业动画</small></span><i class="plj-ticket-play" aria-hidden="true"></i></button>`;
 }
 // 结业只见证本人确认的八站学习路线，不从浏览、测验分数或游戏星数推断达标。
 let certDialog,lockDialog;
@@ -5085,7 +5125,7 @@ function award(from){
   const missing=pending();
   if(missing.length){
     if(!lockDialog){
-      lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><div class="plj-preview"><img alt="戴着学士帽的奶娃站在终点等你"><b>集齐八格<br>解锁插画证书与结业动画</b></div><p>在每站的奶娃复盘下方确认学完，即可点亮这一格。</p><div class="plj-list"></div>`);
+      lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><button type="button" class="plj-preview" data-plj-action="peek" aria-haspopup="dialog"><img alt=""><b>先睹为快<br>▶ 预览证书与结业动画</b></button><p>在每站的奶娃复盘下方确认学完，即可点亮这一格。</p><div class="plj-list"></div>`);
       $('.plj-preview img',lockDialog).src=morning();
       lockDialog.addEventListener('click',e=>{if(e.target.closest('a'))lockDialog.close();});
     }
@@ -5104,19 +5144,36 @@ function award(from){
 const motto='PathLab AI · 让每一步，都有理由。';
 const academy='PathLab AI · A* 路径学习实验室';
 const journeyTitle='走过「A* 从零到会用」八站路线，8 / 8 站全部点亮。';
-function createCertificate(){
-  const date=dayParts(journey.cert.issuedAt);
+// 预览只读当前进度，不发编号、不填姓名，也不经过 award 的签发分支。
+function createCertificate(sample=false){
+  const date=sample?null:dayParts(journey.cert.issuedAt);
+  const left=pending().length;
+  const recipient=sample?'这里将写上你的名字':'兹证明 <input id="plj-student" aria-label="证书姓名，选填，仅保存在本机" maxlength="16" placeholder="同学" autocomplete="off" spellcheck="false"><span id="plj-suffix"></span>';
+  const primary=sample?action('learn',`${entry?'继续':'开始'}第 ${ids.indexOf(journey.current)+1} 站 →`,'plj-primary'):
+    action('png','保存这张证书','plj-primary')+action('print','打印');
   certDialog=box('plj-certificate','plj-heading',`<div class="plj-stage">
     <article class="plj-paper"><img class="plj-art" alt="晨光下，奶娃戴着学士帽，在八盏灯的终点向你挥手。">${lightTrail()}
       <div class="plj-academy">${academy}</div><h2 tabindex="-1" id="plj-heading">结业证书</h2>
-      <div class="plj-recipient">兹证明 <input id="plj-student" aria-label="证书姓名，选填，仅保存在本机" maxlength="16" placeholder="同学" autocomplete="off" spellcheck="false"><span id="plj-suffix"></span></div>
-      <p>于 ${date.text} ${journeyTitle}</p>
-      <ol>${names.map(name=>`<li>${name}</li>`).join('')}</ol>
-      <svg class="plj-stamp" viewBox="0 0 96 96" aria-label="奶娃见证 ${date.year}" role="img"><g stroke="currentColor" fill="none"><circle cx="48" cy="48" r="45" stroke-width="2.6" fill="#fff4ce"/><circle cx="48" cy="48" r="39"/></g><g fill="currentColor" text-anchor="middle"><text x="48" y="28" font-size="10">✦</text><text x="48" y="54" font-size="24" font-weight="700">奶娃</text><text x="48" y="70" font-size="10">见证 · ${date.year}</text></g></svg>
-      <div class="plj-motto">${motto}</div><small>${journey.cert.id}</small>
-    </article><div class="plj-cert-controls">${action('png','保存这张证书','plj-primary')}${action('print','打印')}${action('fire','重播结业动画')}${action('close','关闭')}</div>
-    <p class="plj-private">学习者自行确认 · 点击姓名即可修改，仅保存在本机</p></div>`);
+      ${sample?'<span class="plj-ticket-mark">证书预览 · 样张</span>':''}
+      <div class="plj-recipient">${recipient}</div>
+      <p>${sample?'走完「A* 从零到会用」八站路线，领取专属结业证书。':`于 ${date.text} ${journeyTitle}`}</p>
+      <ol>${names.map((name,i)=>`<li data-plj-ordinal="${i+1}" class="${journey.stations[ids[i]].state==='done'?'plj-earned':''}" style="--plj-i:${i}">${name}</li>`).join('')}</ol>
+      <svg class="plj-stamp" viewBox="0 0 96 96" aria-label="奶娃见证 ${sample?"样张":date.year}" role="img"><g stroke="currentColor" fill="none"><circle cx="48" cy="48" r="45" stroke-width="2.6" fill="#fff4ce"/><circle cx="48" cy="48" r="39"/></g><g fill="currentColor" text-anchor="middle"><text x="48" y="28" font-size="10">✦</text><text x="48" y="54" font-size="24" font-weight="700">奶娃</text><text x="48" y="70" font-size="10">见证 · ${sample?"样张":date.year}</text></g></svg>
+      <div class="plj-motto">${motto}</div><small>${sample?'预览 · 尚未签发':journey.cert.id}</small>
+    </article><div class="plj-cert-controls">${primary}${action('fire','重播结业动画')}${action('close','关闭')}</div>
+    <p class="plj-private">${sample?`已点亮 ${8-left} / 8 站 · 还差 ${left} 站，就能写上名字并保存。`:'学习者自行确认 · 点击姓名即可修改，仅保存在本机'}</p></div>`);
   $('.plj-art',certDialog).src=morning();
+  certDialog.addEventListener('close',()=>{
+    if(certDialog.open)return;
+    stopShow();
+    if(sample){certDialog.remove();certDialog=null;}
+  });
+  if(sample){
+    certDialog.dataset.pljSample='';
+    $('#plj-heading').setAttribute('aria-label','结业证书样张预览');
+    $('[data-plj-action=fire]',certDialog).addEventListener('click',celebrate);
+    return;
+  }
   const student=$('#plj-student');student.value=journey.name;
   function fit(){
     const name=student.value.trim();
@@ -5133,9 +5190,8 @@ function createCertificate(){
     if(k==='print')window.print();
     if(k==='fire')celebrate();
   });
-  certDialog.addEventListener('close',stopShow);
-  addEventListener('hashchange',()=>{if(certDialog.open)certDialog.close();});
 }
+addEventListener('hashchange',()=>{if(certDialog?.open)certDialog.close();if(lockDialog?.open)lockDialog.close();});
 // 手绘导出与屏幕共用晨光底图；姓名以文字绘制，不作为 HTML 解析。
 async function savePicture(){
   const date=dayParts(journey.cert.issuedAt),canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1448;
@@ -5199,6 +5255,16 @@ function celebrate(){
 function paintSky(time){
   if(!fireCanvas||!certDialog.open||time-started>=4300){stopShow();return;}
   const c=fireCanvas.getContext('2d');c.clearRect(0,0,innerWidth,innerHeight);c.lineCap='round';
+  // 沿两侧飘落的樱花只在这轮烟花的时间窗内绘制，不覆盖纸面和控件。
+  const elapsed=(time-started)/1000;
+  for(let i=0;i<30;i++){
+    const t=elapsed-(i%8)*.18;if(t<0)continue;
+    const x=(i%2?.84:.025)+.13*((i*17)%31)/31;
+    c.save();c.translate(x*innerWidth+24*Math.sin(i+t*2),innerHeight*(t*(.25+(i%5)*.027)-.08));
+    c.rotate(i+t*1.9);c.scale(.45+.55*Math.abs(Math.cos(t*3+i)),1);
+    c.globalAlpha=.85*Math.min(1,Math.max(0,4.3-elapsed));c.fillStyle=['#ffb9b8','#fff1cf','#ffe28a'][i%3];
+    c.beginPath();c.moveTo(0,-8);c.bezierCurveTo(11,-2,6,8,0,5);c.bezierCurveTo(-6,8,-8,-2,0,-8);c.fill();c.restore();
+  }
   for(const b of bursts){
     const t=(time-started-b.delay)/1000;if(t<0||t>b.life)continue;
     const gravity=b.type==='willow'?98:26,tail=b.type==='willow'?.14:b.type==='spark'?.065:.026,prev=Math.max(0,t-tail);

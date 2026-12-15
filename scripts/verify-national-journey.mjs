@@ -55,6 +55,17 @@ async function effects() {
     const r=await p.locator(selector).first().boundingBox();
     await p.mouse.move(r.x+r.width*x,r.y+r.height*y);
   };
+  const peek=p.locator('button.plj-reward');
+  assert.equal(await peek.count(),1,'Home reward must be a button');
+  const record=()=>p.evaluate(()=>localStorage.getItem('pathlab.journey.v1'));
+  const initial=await record();
+  await peek.focus();await p.keyboard.press('Enter');await p.waitForSelector('#plj-certificate[data-plj-sample] #plj-fireworks');
+  assert.equal(await p.locator('#plj-student,[data-plj-action=png],[data-plj-action=print]').count(),0);
+  assert.deepEqual(await p.locator('.plj-paper li').evaluateAll(nodes=>nodes.map(el=>getComputedStyle(el,'::before').content)),ids.map((_,i)=>`"${i+1}"`));
+  await p.click('#plj-certificate [data-plj-action=fire]');
+  assert.equal(await p.locator('#plj-fireworks').count(),1);
+  await p.keyboard.press('Escape');await p.waitForSelector('#plj-certificate',{state:'detached'});
+  assert.equal(await peek.evaluate(b=>b===document.activeElement),true);assert.equal(await record(),initial);
   await hover('.brand');await p.waitForSelector('.brand.plj-neon');
   await hover('.plj-island',.5,.54);await p.waitForSelector('.plj-charged');
   await hover('.plj-links');await p.waitForSelector('.plj-links.plj-reflect');
@@ -76,8 +87,11 @@ async function course(){
   for(const [width,height] of [[1440,960],[390,844],[1366,768]]){
     await p.setViewportSize({width,height});
     assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth,
-      [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,4]);
+      [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,5]);
   }
+  const before=await state();await tap('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
+  assert.equal(await p.locator('#plj-fireworks').count(),0);await tap('#plj-certificate [data-plj-action=close]');
+  assert.deepEqual(await state(),before);
   await tap('.plj-links [data-plj-action=route]');await tap('#plj-route .plj-award');
   assert.equal(await p.locator('#plj-locked a').count(),8);await p.keyboard.press('Escape');await tap('#plj-start');
   for(const [index,id] of ids.entries()){
@@ -85,6 +99,13 @@ async function course(){
     await p.waitForSelector(`${view}[data-plj-step="1"]`);await p.waitForTimeout(120);
     assert.equal((await state()).current,id);assert.equal((await state()).cert.id,'');
     assert.equal(await p.locator('#plj-where').getAttribute('data-plj-number'),String(index+1));
+    if(id==='pictures'){
+      await p.goto(url+'#home');await p.waitForSelector('.plj-reward:visible');
+      const partial=await state();await tap('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
+      assert.match(await p.locator('#plj-certificate .plj-private').innerText(),/还差 6 站/);
+      assert.deepEqual(await state(),partial);await tap('#plj-certificate [data-plj-action=learn]');
+      await p.waitForSelector('#view-pictures:visible');await p.waitForSelector('#plj-certificate',{state:'detached'});
+    }
     if(id==='intro'){
       await next();await prev();await next();await hit('.tile--start');await hit('.tile--goal');
       await next();await hit('.intro-step .choice:nth-child(2)');await next();await hit('[data-testid=intro-wave]');
@@ -125,7 +146,7 @@ async function course(){
   assert.equal((await state()).current,'done');assert.equal(await p.evaluate(()=>document.activeElement.id),'plj-heading');
   const serial=(await state()).cert.id;assert.match(serial,/^PL-\d{8}-[A-F0-9]{4}$/);
   await p.fill('#plj-student','示例');await p.keyboard.press('Escape');await p.waitForFunction(()=>document.activeElement?.dataset.pljAction==='finish');
-  await p.goto(url+'#home');await p.reload();await tap('#plj-start');assert.equal((await state()).cert.id,serial);assert.equal(await p.inputValue('#plj-student'),'示例');
+  await p.goto(url+'#home');await p.reload();await tap('.plj-reward');assert.equal(await p.locator('#plj-certificate[data-plj-sample]').count(),0);assert.equal((await state()).cert.id,serial);assert.equal(await p.inputValue('#plj-student'),'示例');
   const [dl]=await Promise.all([p.waitForEvent('download'),tap('[data-plj-action=png]')]);
   const png=readFileSync(await dl.path());assert.equal(dl.suggestedFilename(),`PathLab-结业证书-${serial.slice(3,11)}.png`);
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[2048,1448]);
