@@ -4561,6 +4561,31 @@ body>.standalone-notice{display:none!important}
 @media(max-width:1040px){.plj-ready .plj-top{gap:10px}.plj-ready:not(.plj-home) .plj-restart span{display:none}.plj-ready:not(.plj-home) .plj-restart{padding:8px}}
 @media(max-width:800px){.plj-ready .plj-top{gap:5px}.plj-ready .plj-restart span{display:none}.plj-ready .plj-restart{padding:7px}.plj-ready .plj-back{gap:6px}.plj-ready .plj-back .plj-link:not([hidden])+.plj-skip{padding-left:8px}.plj-ready .plj-skip svg{display:none}.plj-ready #pathlab-root .plj-dock{grid-template-columns:auto minmax(0,1fr) auto}.plj-ready .plj-dock .plj-step b{font-size:11px;text-wrap:balance}.plj-ready .plj-back .plj-prev-text{display:none}.plj-ready .plj-back [data-plj-action=prev]{font-size:20px;line-height:1;min-width:28px}}
 @media(max-width:380px){.plj-ready .plj-nav .plj-icon{width:30px}.plj-ready .plj-progress{gap:4px}.plj-ready .plj-nav{padding-inline:0}.plj-ready #pathlab-root .plj-dock .plj-primary{padding-inline:9px}.plj-ready #pathlab-root .site-header{gap:5px}.plj-ready .plj-back{gap:2px}.plj-ready .plj-back .plj-link:not([hidden])+.plj-skip{padding-left:5px}}
+/* 首页专用：Shape Blur 的局部虚焦轮廓。两层互补蒙版，只模糊指针附近的边缘。 */
+#plj-home-theme{display:none;--plj-dial:30px;--plj-lens-x:50%;--plj-lens-y:50%;--plj-rim:#5b8479;--plj-light:#82f4dc;--plj-puck:#b1f2df;--plj-shift:100%;--plj-angle:32deg}
+.plj-home #plj-home-theme{position:relative;isolation:isolate;flex:none;display:inline-grid;grid-template-columns:repeat(2,var(--plj-dial));grid-template-rows:var(--plj-dial);place-items:center;gap:0;padding:4px;border:0;border-radius:99px;cursor:pointer;color:#a9c7bf;background:#19382f;box-shadow:inset 0 1px 5px #051d1a45,0 2px 4px #142e2110;touch-action:manipulation}
+.light-theme #plj-home-theme{--plj-rim:#d5d9c8;--plj-light:#e7a52c;--plj-puck:#ffda78;--plj-shift:0%;--plj-angle:-32deg;color:#607971;background:#fffef8}
+#plj-home-theme:before,#plj-home-theme:after{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid var(--plj-rim);border-radius:inherit}
+#plj-home-theme:after{border:2px solid var(--plj-light);filter:blur(2.8px);opacity:0}
+#plj-home-theme .plj-dial{position:absolute;left:4px;top:4px;width:var(--plj-dial);height:var(--plj-dial);border-radius:50%;background:var(--plj-puck);box-shadow:inset 0 1px 2px #fff9,0 1px 5px #2c342137;transform:translateX(var(--plj-shift))}
+#plj-home-theme svg{pointer-events:none;position:relative;width:18px;height:18px;stroke-width:1.9}
+.light-theme #plj-home-theme svg:first-of-type{color:#804414}
+body:not(.light-theme) #plj-home-theme svg:last-of-type{color:#103e37}
+@keyframes plj-shape-blur{0%,100%{filter:blur(0);scale:1}42%{filter:blur(4px);scale:1.18 .86}70%{filter:blur(1.4px);scale:.94 1.04}}
+@keyframes plj-orb-turn{0%,100%{filter:blur(0);transform:none}43%{filter:blur(2.5px);transform:scale(.7) rotate(var(--plj-angle))}}
+@media(prefers-reduced-motion:no-preference){
+  #plj-home-theme{transition:background-color .44s ease}
+  #plj-home-theme:after{transition:opacity .22s;mask-image:radial-gradient(circle 30px at var(--plj-lens-x) var(--plj-lens-y),black 28%,transparent)}
+  #plj-home-theme:is(:hover,:focus-visible):before{mask-image:radial-gradient(circle 27px at var(--plj-lens-x) var(--plj-lens-y),transparent 16%,black)}
+  #plj-home-theme:is(:hover,:focus-visible):after{opacity:1}
+  #plj-home-theme .plj-dial{transition:transform .5s cubic-bezier(.4,0,.16,1),background-color .45s ease}
+  #plj-home-theme.plj-shifting .plj-dial{animation:plj-shape-blur .54s ease-in-out}
+  #plj-home-theme.plj-shifting svg{animation:plj-orb-turn .54s ease-in-out}
+}
+@media(max-width:420px){#plj-home-theme{--plj-dial:26px}#plj-home-theme svg{width:17px;height:17px}}
+@media(max-width:380px){.plj-home #plj-home-theme{grid-template-columns:28px;height:36px;--plj-dial:28px;--plj-shift:0%}.light-theme #plj-home-theme svg:last-of-type,body:not(.light-theme) #plj-home-theme svg:first-of-type{display:none}}
+@media(max-width:350px){.plj-home #pathlab-root .brand-wordmark{font-size:15px}.plj-home #pathlab-root .brand{gap:6px}}
+@media(forced-colors:active){#plj-home-theme .plj-dial{outline:2px solid ButtonText}#plj-home-theme svg{color:ButtonText!important}}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4740,9 +4765,20 @@ function setup(){
   header=$('.site-header');home=$('#view-home');lab=$('#nx-home');
   const toolbar=make('div','plj-top',`<span class="plj-progress"><span id="plj-where"></span>${pathHTML(true)}</span>
     ${action('restart',iconSVG('restart')+'<span>从头再来</span>','plj-link plj-restart','aria-label="从头再来" title="从第 1 站重新开始本轮路线，可撤销"')}
+    <button type="button" id="plj-home-theme" data-plj-action="theme" role="switch" aria-label="夜航模式" aria-checked="false"><span class="plj-dial" aria-hidden="true"></span>${iconSVG('sun')}${iconSVG('theme')}</button>
     <nav class="plj-nav" aria-label="路线与工具">${icon('route','路线图')}${icon('directory','八站目录','aria-haspopup="dialog"')}${icon('theme','切换主题')}${action('resume','继续 →','plj-link plj-resume')}
     ${icon('menu','更多学习工具','aria-expanded="false" aria-controls="plj-menu"')}</nav>`);
   header.append(toolbar);iconHints();
+  const homeTheme=$('#plj-home-theme');
+  homeTheme.addEventListener('pointermove',e=>{
+    if(motion.matches||e.pointerType==='touch')return;
+    const bounds=homeTheme.getBoundingClientRect();
+    homeTheme.style.setProperty('--plj-lens-x',`${e.clientX-bounds.left}px`);
+    homeTheme.style.setProperty('--plj-lens-y',`${e.clientY-bounds.top}px`);
+  },{passive:true});
+  homeTheme.addEventListener('animationend',e=>{
+    if(e.animationName==='plj-shape-blur')homeTheme.classList.remove('plj-shifting');
+  });
   menu=make('div','plj-menu',`${controls()}${icon('advanced','进阶实验室')}${icon('award','结业证书')}`);menu.id='plj-menu';menu.hidden=true;header.append(menu);
   const copy='让每一步，都有理由。';
   const parts=['八个格子，','从猜一步到会算 A*。','每站 5–15 分钟，','一次只学一件事。'];
@@ -4832,12 +4868,19 @@ function handleAction(e){
     $(proxy)?.click();
     const active=$('dialog[open]');
     if(active)active.addEventListener('close',()=>{if(!$('dialog[open]'))focus(from);},{once:true});
-    else if(key==='theme'){refreshTheme();focus(from);}
+    else if(key==='theme'){refreshTheme(btn);focus(from);}
   }
 }
-function refreshTheme(){
+function refreshTheme(trigger){
   const light=document.body.classList.contains('light-theme');
   for(const btn of $$('[data-plj-action=theme]')){
+    if(btn.id==='plj-home-theme'){
+      btn.setAttribute('aria-checked',String(!light));
+      btn.title=light?'切换到夜航模式':'切换到白天模式';
+      btn.classList.remove('plj-shifting');
+      if(trigger===btn&&!motion.matches){void btn.offsetWidth;btn.classList.add('plj-shifting');}
+      continue;
+    }
     btn.setAttribute('aria-label',light?'切换到夜航模式':'切换到晨光模式');btn.innerHTML=iconSVG(light?'theme':'sun');
   }
 }

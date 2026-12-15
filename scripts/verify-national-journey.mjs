@@ -48,6 +48,39 @@ async function open(motion='reduce') {
   });
   await p.goto(url);await p.waitForSelector('#plj-start');return p;
 }
+async function homeTheme(){
+  const p=await open(), toggle=p.locator('#plj-home-theme');
+  assert.equal(await toggle.isVisible(),true,'Home needs a day/night switch beside restart');
+  const progress=()=>p.evaluate(()=>localStorage.getItem('pathlab.journey.v1'));
+  const initial=await progress();
+  for(const [width,height] of [[320,740],[360,800],[390,844],[1366,768],[1440,960]]){
+    await p.setViewportSize({width,height});
+    const b=await toggle.boundingBox(), restart=await p.locator('.plj-restart').boundingBox();
+    assert.ok(b.x>=restart.x+restart.width&&b.x+b.width<=width&&Math.abs(b.y-restart.y)<4);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+  }
+  await toggle.focus();await p.keyboard.press('Space');
+  assert.equal(await toggle.getAttribute('aria-checked'),'true');
+  assert.equal(await p.evaluate(()=>localStorage.getItem('pathlab-theme')),'dark');
+  assert.equal(await toggle.evaluate(b=>b.getAnimations({subtree:true}).length),0);
+  assert.equal(await progress(),initial);
+  await p.reload();await toggle.waitFor();assert.equal(await toggle.getAttribute('aria-checked'),'true');
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  const saved=await progress();
+  await toggle.hover({position:{x:12,y:18}});
+  const x=await toggle.evaluate(b=>b.style.getPropertyValue('--plj-lens-x'));
+  await toggle.hover({position:{x:57,y:18}});
+  assert.ok(x&&x!==await toggle.evaluate(b=>b.style.getPropertyValue('--plj-lens-x')));
+  await toggle.click();assert.equal(await toggle.getAttribute('aria-checked'),'false');
+  assert.ok(await toggle.evaluate(b=>b.getAnimations({subtree:true}).some(a=>a.animationName==='plj-shape-blur')));
+  await p.mouse.move(10,90);await p.waitForTimeout(750);
+  assert.equal(await toggle.evaluate(b=>b.getAnimations({subtree:true}).length),0);
+  assert.equal(await p.evaluate(()=>localStorage.getItem('pathlab-theme')),'light');assert.equal(await progress(),saved);
+  await p.click('#plj-start');await p.waitForSelector('#view-intro:visible');assert.ok(await toggle.isHidden());
+  await p.click('.plj-nav [data-plj-action=theme]');await p.click('.brand');await toggle.waitFor();
+  assert.equal(await toggle.getAttribute('aria-checked'),'true');
+  await p.close();console.log('Home theme, five header widths, lens, keyboard, reduced motion, persistence and course sync OK');
+}
 async function effects() {
   const p=await open('no-preference');
   await p.waitForSelector('#nx-opening[open]');await p.click('#nx-film-skip');await p.waitForSelector('.plj-landing[data-plj-seen]');
@@ -134,7 +167,7 @@ async function course(fillGap=false){
   for(const [width,height] of [[1440,960],[390,844],[1366,768]]){
     await p.setViewportSize({width,height});
     assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth,
-      [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,6]);
+      [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,7]);
   }
   await p.locator('.plj-glyph').first().hover();assert.equal(await p.locator('.plj-flying,.plj-tracing,.plj-twinkle').count(),0);
   const before=await state();await tap('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
@@ -228,7 +261,7 @@ async function course(fillGap=false){
 }
 try{
   browser=await chromium.launch({channel:'msedge',downloadsPath:work,args:['--disable-background-networking','--disable-breakpad','--disable-crash-reporter']});
-  console.log('AI browser test: Edge',browser.version());await skipAndRestart();await effects();await course(true);await course();assert.deepEqual(errors,[]);
+  console.log('AI browser test: Edge',browser.version());await homeTheme();await skipAndRestart();await effects();await course(true);await course();assert.deepEqual(errors,[]);
   console.log('No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.');
 }finally{
   await browser?.close();
