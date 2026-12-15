@@ -4127,7 +4127,7 @@ var n=Symbol.for("react.transitional.element"),r=Symbol.for("react.portal"),a=Sy
 :root{--plj-ease-out:cubic-bezier(.22,1,.36,1);--plj-ease-std:cubic-bezier(.4,0,.2,1);--plj-dur-micro:180ms;--plj-dur-page:360ms;--plj-dur-enter:480ms}
 body.plj-ready{--plj-bg:#13251f;--plj-ink:#fef7de;--plj-fade:#bbcabe;--plj-rule:#385249;--plj-paper:#1d332c;--plj-warm:#ffe28a;--plj-tint:#394235;--plj-gold:#df8e29;--plj-gutter:clamp(24px,5.6vw,112px);background:var(--plj-bg)!important;color:var(--plj-ink)}
 body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962;--plj-rule:#dfdfcf;--plj-paper:#fffffb;--plj-warm:#88500e;--plj-tint:#fff1c8}
-.plj-ready [hidden]:not([hidden=until-found]),.plj-ready #pathlab-root .site-header :is(.mode-badge,.pl-toolbar),.plj-ready #pathlab-root .station-nav>:not(dialog),.plj-ready .naiwa-pet,.plj-ready.plj-home .skip-link,.plj-home .plj-nav{display:none!important}
+.plj-ready [hidden]:not([hidden=until-found]),.plj-ready #pathlab-root .site-header :is(.mode-badge,.pl-toolbar),.plj-ready #pathlab-root .station-nav>:not(dialog),.plj-ready .naiwa-pet:not(:has([aria-expanded=true])),.plj-ready .naiwa-pet-tag,.plj-ready.plj-home .skip-link,.plj-home .plj-nav{display:none!important}
 .plj-ready #pathlab-root .station-nav{display:contents!important}
 .plj-ready #pathlab-root .site-header{position:sticky!important;top:0;z-index:55;display:flex!important;align-items:center;justify-content:space-between;gap:24px;min-height:56px;height:56px;max-width:none;margin:0;flex-wrap:nowrap;background:transparent;box-shadow:none;border:0;border-bottom:1px solid transparent;padding:0 max(var(--plj-gutter),calc((100% - 1360px)/2))!important;backdrop-filter:none;transition:background .2s,border-color .2s}
 .plj-ready #pathlab-root .site-header.plj-scrolled{background:color-mix(in srgb,var(--plj-bg) 87%,transparent);backdrop-filter:blur(14px);border-color:var(--plj-rule)}
@@ -4301,6 +4301,77 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
   .plj-review p{display:block;font-size:14px}.plj-review p b{display:block;margin-bottom:4px}.plj-review .plj-says{gap:12px}.plj-review .plj-says img{width:52px}.plj-end{gap:8px}.plj-ready .plj-end .plj-primary{font-size:15px;padding:12px 14px}
   .plj-ready #pathlab-root .station[data-plj-step]{gap:10px}.plj-ready #pathlab-root [data-plj-step] .station-head>p:last-of-type{font-size:14px}
 }
+#plj-certificate{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;padding:20px 0;border:0;border-radius:0;background:transparent;box-shadow:none;isolation:isolate}
+#plj-certificate[open]{display:flex;flex-direction:column;align-items:center}
+#plj-certificate::backdrop{background:radial-gradient(ellipse at 90% 10%,#ffbc4230,transparent 40%),#0e231fe3;backdrop-filter:blur(16px)}
+#plj-fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.plj-stage{position:relative;z-index:1;width:min(820px,94vw,max(500px,calc((100dvh - 155px)*1.414)));margin:auto;container-type:inline-size}
+.plj-paper{position:relative;aspect-ratio:1024/724;width:100%;background:#fbf7ee;color:#1f2328;box-shadow:0 20px 54px #071d1945;overflow:hidden;text-align:center;border-radius:5px;font-size:2.05cqw;line-height:1.5;--plj-foil:#8d6026;--plj-serif:'Songti SC','SimSun',serif}
+.plj-frame{position:absolute;inset:2.15cqw;border:1.6px solid #c8a15a;outline:1px solid #c8a15a;outline-offset:-.85cqw;pointer-events:none}
+.plj-frame:before,.plj-frame:after{content:'✦';position:absolute;left:-.23cqw;top:-1.1cqw;color:var(--plj-foil);font-size:2.4cqw;text-shadow:94cqw 0 var(--plj-foil)}
+.plj-frame:after{top:auto;bottom:-1.1cqw}
+.plj-academy{padding-top:8cqw;color:var(--plj-foil);font-weight:600;letter-spacing:.1em;font-size:2cqw}
+#plj-heading{font:700 7.1cqw/1.25 var(--plj-serif);letter-spacing:.17em;text-indent:.17em;margin:3cqw 0 2.5cqw;color:inherit;outline:none}
+.plj-recipient{font:600 2.65cqw/1.45 var(--plj-serif);display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+#plj-student{font:inherit;line-height:1.3;border:0;border-bottom:1px solid #c8a15a;border-radius:0;padding:0 .3em;background:none;color:inherit;min-width:0;min-height:0;height:3.9cqw;text-align:center;box-shadow:none}
+#plj-student::placeholder{color:#1f2328;opacity:1}
+.plj-paper p{margin:2cqw 4cqw 3.7cqw;color:inherit;font-size:2.05cqw;line-height:1.55}
+.plj-paper ol{display:grid;list-style:none;grid-template-columns:repeat(4,1fr);gap:1.1cqw;margin:0 auto;width:75.5%;padding:0}
+.plj-paper li{display:flex;align-items:center;justify-content:center;gap:.8cqw;border:1px solid #ddc9a4;height:5cqw;font-size:1.8cqw;font-weight:500}
+.plj-paper li:before{content:'✓';color:var(--plj-foil);font-weight:700}
+.plj-stamp{position:absolute;bottom:6.5cqw;left:7.1cqw;width:11.6cqw;color:var(--plj-foil);font-family:var(--plj-serif)}
+.plj-motto,.plj-paper small{position:absolute;bottom:7.6cqw;color:var(--plj-foil);font-size:1.65cqw}
+.plj-motto{left:25%;width:50%}.plj-paper small{right:8cqw;font:1.6cqw/1.55 Consolas,monospace}
+.plj-cert-controls{display:flex;align-items:center;justify-content:center;gap:10px 28px;margin:22px auto 0;flex-wrap:wrap}
+#plj-certificate .plj-link{color:#fff7e6}.plj-private{margin:10px auto 0;text-align:center;color:#e4dfcc;font-size:13px}
+@media(max-width:560px){.plj-cert-controls{gap:6px 16px}.plj-cert-controls .plj-primary{width:100%}.plj-private{font-size:12px}.plj-paper li{border-width:.5px}}
+@media(prefers-reduced-motion:reduce){#plj-certificate:before{content:'✧    ✦     ✧     ✦';position:absolute;top:6%;color:#ffe28a;letter-spacing:2vw;white-space:pre}}
+@page plj-landscape{size:A4 landscape;margin:0}
+@media print{
+  html:has(#plj-certificate[open]),body:has(#plj-certificate[open]){page:plj-landscape;background:white!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+  body:has(#plj-certificate[open])>:not(#plj-certificate),#plj-certificate[open] :is(.plj-sky,.plj-cert-controls,.plj-private),#plj-certificate:before,#plj-certificate::backdrop{display:none!important}
+  #plj-certificate[open]{position:absolute!important;inset:0!important;width:297mm!important;height:209mm!important;overflow:hidden!important;padding:0!important;margin:0!important;background:white!important}
+  #plj-certificate .plj-stage{width:283mm;flex:none}
+  #plj-certificate .plj-paper{box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #plj-certificate *{animation:none!important;transform:none!important;transition:none!important}
+}
+/* 参照随附参数，原生重写 React Bits SplitText / BlurText / GlareHover / SoftAurora，未引入第三方运行时。 */
+@keyframes plj-rise{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes plj-clear{from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}
+@keyframes plj-drift{from{transform:translate(-2%,2%)}to{transform:translate(2%,-2%)}}
+@keyframes plj-shine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+@keyframes plj-paper-in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes plj-sign{from{opacity:0;transform:rotate(-7deg)}to{opacity:1;transform:rotate(0)}}
+@keyframes plj-pop{from{opacity:.4;transform:scale(.98)}50%{transform:scale(1.02)}to{opacity:1;transform:scale(1)}}
+@keyframes plj-reveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes plj-fade{from{opacity:0}to{opacity:1}}
+@keyframes plj-ray{from{transform:translate(0,0) rotate(var(--plj-a));opacity:1}to{transform:translate(var(--plj-x),var(--plj-y)) rotate(var(--plj-a));opacity:0}}
+@keyframes plj-count{from{transform:translateY(-50%)}to{transform:none}}
+.plj-ready .plj-card:after,.plj-paper:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;border-radius:inherit;background:radial-gradient(210px circle at var(--plj-mx,50%) var(--plj-my,50%),#ffc04925,transparent)}
+.plj-ready .plj-card:hover:after,.plj-paper:hover:after{opacity:1}
+.plj-ready .plj-primary:before{content:'';position:absolute;inset:0;transform:translateX(-110%);pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff70,transparent 65%)}
+.plj-spark{position:fixed;z-index:200;pointer-events:none;width:0;height:0}
+.plj-spark i{position:absolute;left:-5px;top:-1px;width:10px;height:2px;border-radius:2px;background:#df8e29;animation:plj-ray .36s var(--plj-ease-out) both}
+.plj-roll{display:inline-block;overflow:hidden;height:1.5em;line-height:1.5;vertical-align:middle}
+.plj-roll b{display:block;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+  .plj-live:not([data-plj-seen]) .plj-copy h1 i{animation:plj-rise .6s calc(var(--plj-i)*32ms) var(--plj-ease-out) backwards}
+  .plj-live:not([data-plj-seen]) .plj-lead span{animation:plj-clear var(--plj-dur-enter) calc(200ms + var(--plj-i)*60ms) var(--plj-ease-out) backwards}
+  .plj-glow:before{animation:plj-drift 20s ease-in-out infinite alternate paused}
+  .plj-lit[data-plj-seen] .plj-glow:before{animation-play-state:running}
+  .plj-ready .plj-primary:hover:before{animation:plj-shine .4s var(--plj-ease-std)}
+  .plj-ready .plj-enter{animation:plj-reveal .42s var(--plj-ease-out) backwards}
+  .plj-ready #pathlab-root .station.plj-change{animation:plj-fade .2s ease-out backwards}
+  .plj-ready [data-plj-node].plj-pulse{animation:plj-pop .6s var(--plj-ease-out)}
+  .plj-ready .plj-roll b{animation:plj-count .6s ease-out backwards}
+  .plj-ready .plj-dialog[open]:not(#plj-certificate){animation:plj-reveal var(--plj-dur-page) var(--plj-ease-out)}
+  #plj-certificate[open] .plj-paper{animation:plj-paper-in .56s var(--plj-ease-out) backwards}
+  #plj-certificate[open] .plj-stamp{animation:plj-sign .36s .2s var(--plj-ease-out) backwards}
+}
+@media(prefers-reduced-motion:reduce){
+  .plj-ready :is(.plj-landing,.plj-top,.plj-route,.plj-dialog,.plj-dock,.plj-review,.plj-tools,.plj-menu) *,.plj-ready .plj-icon,.plj-ready .plj-primary:before,.plj-ready .plj-card:after,.plj-ready .plj-paper:after{transition:none!important;animation:none!important}
+  .plj-ready .plj-roll b{height:1.5em;overflow:hidden}.plj-ready .plj-primary:hover,.plj-ready .plj-icon:active{transform:none!important}
+}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4363,6 +4434,7 @@ const icons={
   about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25" stroke-width="2.4"/>',
   replay:'<path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/><path d="M11 9l4 3-4 3Z" fill="currentColor" stroke-width="1.2"/>',
   award:'<path d="M8 14l-1 8 5-3 5 3-1-8"/><circle cx="12" cy="9" r="7"/><path d="M9.5 9l1.7 1.7 3.4-3.4"/>',
+  help:'<path d="M8 16c0-3-3-3-3-8a7 7 0 0 1 14 0c0 5-3 5-3 8ZM9 19h6m-5 3h4"/>',
   menu:'<path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.4"/>',
   close:'<path d="M6 6l12 12M18 6 6 18"/>'
 };
@@ -4453,7 +4525,7 @@ function island(){
 }
 const at=()=>ids.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 const pathHTML=(mini=false)=>`<span class="plj-track ${mini?'plj-mini':''}" aria-hidden="true"><b>S</b>${ids.map((id,i)=>`<i data-plj-node="${id}">${i+1}</i>`).join('')}<b>G</b></span>`;
-const controls=(theme=false)=>`${icon('coach','练习舱')}${theme?icon('theme','切换主题'):icon('about','关于本文件')}${icon('review','辅助复盘')}${icon('words','g / h / f 词典')}`;
+const controls=(theme=false)=>`${icon('coach','练习舱')}${theme?icon('theme','切换主题'):icon('help','奶娃提示')}${icon('review','辅助复盘')}${icon('words','g / h / f 词典')}`;
 const focus=el=>el?.focus({preventScroll:true});
 function show(el){focus(el);el.scrollIntoView({block:'start',behavior:motion.matches?'instant':'smooth'});}
 let entry, header, home, route, lab, menu, directory, toast, opener, toastTimer, remembered, requestedPanel='';
@@ -4544,7 +4616,7 @@ function handleAction(e){
     return award(directory.contains(btn)?$('[data-plj-action=directory]'):from);
   }
   if(key==='about')return $('.standalone-notice')?.scrollIntoView({block:'end'});
-  const proxy={coach:'#pl-open-coach',theme:'#pl-theme-toggle',review:'#pl-open-review',words:'.glossary-button',replay:'.nx-band-nav [data-nx="intro-replay"]'}[key];
+  const proxy={help:'.naiwa-pet-avatar',coach:'#pl-open-coach',theme:'#pl-theme-toggle',review:'#pl-open-review',words:'.glossary-button',replay:'.nx-band-nav [data-nx="intro-replay"]'}[key];
   if(proxy && !$('dialog[open]')){
     if(key==='replay')remembered=btn;
     $(proxy)?.click();
@@ -4674,7 +4746,7 @@ function complete(l,btn){
   const state=journey.stations[l.id],fresh=state.state!=='done';
   if(fresh){
     state.state='done';state.doneAt=now();save();progress();
-    announce(`第 ${ids.indexOf(l.id)+1} 格 · 已点亮 ✦　${8-pending().length} / 8`);
+    countUp(l.id);
   }
   if(journey.current==='done'){award(btn);return;}
   if(l.id==='playground'){award(btn);return;}
@@ -4700,6 +4772,7 @@ function mountLesson(id){
   if(id==='home')return;
   const view=$('#view-'+id);
   if(!view||view.hidden){watchTimer=setTimeout(()=>{if(at()===id)mountLesson(id);},60);return;}
+  if(!motion.matches)view.classList.add('plj-change');
   let review=$('.plj-review',view),dock=$('.plj-dock',view);
   if(!review){
     review=recap(id);review.tabIndex=-1;
@@ -4723,10 +4796,206 @@ function mountLesson(id){
   requestAnimationFrame(()=>{if(l===lesson)applyLesson(l,true);});
 }
 document.addEventListener('click',studyClick,true);
-function award(){announce('还差 '+pending().length+' 站：'+pending().map(id=>names[ids.indexOf(id)]).join('、'));}
-function enterStep(target,key){target.dataset.pljSeen=key;}
+// 结业只见证本人确认的八站学习路线，不从浏览、测验分数或游戏星数推断达标。
+let certDialog,lockDialog;
+const dayParts=t=>{
+  const d=new Date(t), pad=n=>String(n).padStart(2,'0');
+  return {year:d.getFullYear(),text:`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`,key:`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`};
+};
+function award(from){
+  const missing=pending();
+  if(missing.length){
+    if(!lockDialog){
+      lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><p>在每站的奶娃复盘下方确认学完，即可点亮这一格。</p><div class="plj-list"></div>`);
+      lockDialog.addEventListener('click',e=>{if(e.target.closest('a'))lockDialog.close();});
+    }
+    $('#plj-left').textContent=`结业证书 · 还差 ${missing.length} 站`;
+    $('.plj-list',lockDialog).innerHTML=missing.map(id=>`<a href="#${id}"><b>0${ids.indexOf(id)+1}</b>${names[ids.indexOf(id)]}<em>去学习 →</em></a>`).join('');
+    openBox(lockDialog,from);return;
+  }
+  if(!journey.cert.id){
+    const issuedAt=now();
+    const salt=crypto.getRandomValues(new Uint16Array(1))[0].toString(16).padStart(4,'0').toUpperCase();
+    journey.cert={id:`PL-${dayParts(issuedAt).key}-${salt}`,issuedAt};save();
+  }
+  if(!certDialog)createCertificate();
+  openBox(certDialog,from);celebrate();
+}
+const motto='PathLab AI · 让每一步，都有理由。';
+const academy='PathLab AI · A* 路径学习实验室';
+const journeyTitle='走过「A* 从零到会用」八站路线，8 / 8 站全部点亮。';
+function createCertificate(){
+  const date=dayParts(journey.cert.issuedAt);
+  certDialog=box('plj-certificate','plj-heading',`<div class="plj-stage">
+    <article class="plj-paper"><div class="plj-frame" aria-hidden="true"></div>
+      <div class="plj-academy">${academy}</div><h2 tabindex="-1" id="plj-heading">结业证书</h2>
+      <div class="plj-recipient">兹证明 <input id="plj-student" aria-label="证书姓名，选填，仅保存在本机" maxlength="16" placeholder="同学" autocomplete="off" spellcheck="false"><span id="plj-suffix"></span></div>
+      <p>于 ${date.text} ${journeyTitle}</p>
+      <ol>${names.map(name=>`<li>${name}</li>`).join('')}</ol>
+      <svg class="plj-stamp" viewBox="0 0 96 96" aria-label="奶娃见证 ${date.year}" role="img"><g stroke="currentColor" fill="none"><circle cx="48" cy="48" r="45" stroke-width="2"/><circle cx="48" cy="48" r="39"/></g><g fill="currentColor" text-anchor="middle"><text x="48" y="28" font-size="10">✦</text><text x="48" y="54" font-size="24" font-weight="700">奶娃</text><text x="48" y="70" font-size="10">见证 · ${date.year}</text></g></svg>
+      <div class="plj-motto">${motto}</div><small>${journey.cert.id}</small>
+    </article><div class="plj-cert-controls">${action('png','保存这张证书','plj-primary')}${action('print','打印')}${action('fire','再放一次烟花')}${action('close','关闭')}</div>
+    <p class="plj-private">学习者自行确认 · 点击姓名即可修改，仅保存在本机</p></div>`);
+  const student=$('#plj-student');student.value=journey.name;
+  function fit(){
+    const name=student.value.trim();
+    $('#plj-suffix').textContent=name&&!name.endsWith('同学')?' 同学':'';
+    student.style.width=Math.max(4,Math.min(name.length+1,17))+'em';
+    student.style.fontSize=name.length>10?'1.95cqw':name.length>6?'2.35cqw':'2.8cqw';
+  }
+  fit();student.addEventListener('input',()=>{fit();journey.name=student.value;save();});
+  student.addEventListener('focus',()=>student.select());
+  student.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)student.blur();});
+  certDialog.addEventListener('click',e=>{
+    const k=e.target.closest('button')?.dataset.pljAction;
+    if(k==='png')savePicture();
+    if(k==='print')window.print();
+    if(k==='fire')celebrate();
+  });
+  certDialog.addEventListener('close',stopShow);
+  addEventListener('hashchange',()=>{if(certDialog.open)certDialog.close();});
+}
+function savePicture(){
+  const date=dayParts(journey.cert.issuedAt),canvas=document.createElement('canvas');canvas.width=2048;canvas.height=1448;
+  const c=canvas.getContext('2d');c.scale(2,2);
+  const ink='#1f2328',gold='#976629',line='#c8a15a';
+  const serif='"Songti SC","SimSun",serif',sans='"Segoe UI","Microsoft YaHei",sans-serif';
+  function write(str,x,y,size,color=ink,weight=400,font=sans,max=910){
+    c.font=`${weight} ${size}px ${font}`;c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y,max);
+  }
+  c.fillStyle='#fbf7ee';c.fillRect(0,0,1024,724);c.strokeStyle=line;
+  for(const m of [22,29]){c.lineWidth=m===22?1.8:.7;c.strokeRect(m,m,1024-2*m,724-2*m);}
+  for(const x of [29,995])for(const y of [29,695])write('✦',x,y,24,gold);
+  write(academy,512,99,20,gold,600);write('结 业 证 书',512,190,70,ink,700,serif);
+  const name=journey.name.trim()||'同学';
+  write(`兹证明  ${name}${name.endsWith('同学')?'':'  同学'}`,512,278,29,ink,600,serif,800);
+  write(`于 ${date.text} ${journeyTitle}`,512,337,21);
+  names.forEach((n,i)=>{
+    const x=126+i%4*196,y=390+Math.floor(i/4)*64;
+    c.strokeStyle='#ddc9a4';c.strokeRect(x,y,184,52);
+    c.beginPath();c.moveTo(x+17,y+26);c.lineTo(x+22,y+31);c.lineTo(x+31,y+20);c.lineWidth=2.4;c.strokeStyle=gold;c.stroke();c.lineWidth=1;
+    write(n,x+104,y+27,18,ink,500);
+  });
+  for(const r of [56,49]){c.beginPath();c.arc(133,597,r,0,Math.PI*2);c.lineWidth=r===56?2:1;c.strokeStyle=gold;c.stroke();}
+  write('✦',133,568,15,gold);write('奶娃',133,598,30,gold,700,serif);write(`见证 · ${date.year}`,133,624,13,gold);
+  write(motto,512,631,17,gold);write(journey.cert.id,845,631,16,gold,500,'Consolas,monospace');
+  canvas.toBlob(blob=>{
+    if(!blob){$('.plj-private',certDialog).textContent='生成图片失败，请尝试打印。';return;}
+    const url=URL.createObjectURL(blob),a=make('a','plj-download');a.href=url;
+    a.download=`PathLab-结业证书-${date.key}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  },'image/png');
+}
+// 五束，每束 80 粒。所有位置按时间计算；停止、离开或减少动态时释放画布。
+let showFrame=0,fireCanvas,started=0,pausedAt=0,bursts=[];
+function stopShow(){
+  cancelAnimationFrame(showFrame);showFrame=0;pausedAt=0;bursts=[];fireCanvas?.remove();fireCanvas=null;
+}
+function sizeSky(){
+  if(!fireCanvas)return;
+  const dpr=Math.min(devicePixelRatio||1,2);
+  fireCanvas.width=Math.round(innerWidth*dpr);fireCanvas.height=Math.round(innerHeight*dpr);
+  fireCanvas.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
+}
+function celebrate(){
+  stopShow();if(!certDialog?.open||motion.matches||document.hidden)return;
+  fireCanvas=make('canvas','plj-sky');fireCanvas.id='plj-fireworks';fireCanvas.setAttribute('aria-hidden','true');certDialog.prepend(fireCanvas);sizeSky();
+  const types=['ring','willow','spark','ring','willow'];
+  const colors=['#ffe28a','#df8e29','#fff7e6','#ffe28a','#6fd6c2'];
+  for(let k=0;k<5;k++){
+    const type=types.splice(Math.floor(Math.random()*types.length),1)[0];
+    const x=k%2?.86+Math.random()*.09:.05+Math.random()*.09;
+    const y=[.25,.48,.6,.18,.38][k];
+    const particles=Array.from({length:80},(_,j)=>{
+      const a=j*Math.PI/40, r=type==='ring'?143:type==='willow'?50+Math.random()*74:90+Math.random()*180;
+      return {u:Math.cos(a)*r,v:Math.sin(a)*r,colour:colors[j%5]};
+    });
+    bursts.push({x,y,particles,type,delay:k*525,life:type==='spark'?.62:type==='willow'?1.95:1.45});
+  }
+  started=performance.now();showFrame=requestAnimationFrame(paintSky);
+}
+function paintSky(time){
+  if(!fireCanvas||!certDialog.open||time-started>=4300){stopShow();return;}
+  const c=fireCanvas.getContext('2d');c.clearRect(0,0,innerWidth,innerHeight);c.lineCap='round';
+  for(const b of bursts){
+    const t=(time-started-b.delay)/1000;if(t<0||t>b.life)continue;
+    const gravity=b.type==='willow'?98:26,tail=b.type==='willow'?.14:b.type==='spark'?.065:.026,prev=Math.max(0,t-tail);
+    c.globalAlpha=Math.max(0,1-t/b.life);c.lineWidth=b.type==='spark'?2.5:1.9;
+    for(const p of b.particles){
+      const x=b.x*innerWidth,y=b.y*innerHeight;c.strokeStyle=p.colour;c.beginPath();
+      c.moveTo(x+p.u*prev,y+p.v*prev+gravity*prev*prev);c.lineTo(x+p.u*t,y+p.v*t+gravity*t*t);c.stroke();
+    }
+  }
+  showFrame=requestAnimationFrame(paintSky);
+}
+addEventListener('resize',sizeSky);
+document.addEventListener('visibilitychange',()=>{
+  if(!fireCanvas)return;
+  if(document.hidden){cancelAnimationFrame(showFrame);pausedAt=performance.now();}
+  else if(pausedAt){started+=performance.now()-pausedAt;pausedAt=0;showFrame=requestAnimationFrame(paintSky);}
+});
+motion.addEventListener('change',()=>{if(motion.matches)stopShow();});
+// 原生移植 React Bits FadeContent、PixelTransition（淡切）、Stepper、CountUp 的节奏。
+const visibleOnce=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    if(!isIntersecting)continue;
+    visibleOnce.unobserve(target);
+    if(!motion.matches)target.classList.add('plj-enter');
+  }
+});
+function enterStep(target,key){
+  const seen=(target.dataset.pljSeen||'').split(' ').filter(Boolean);
+  target.classList.remove('plj-enter');visibleOnce.unobserve(target);
+  if(seen.includes(key))return;
+  target.dataset.pljSeen=[...seen,key].join(' ');visibleOnce.observe(target);
+}
+function guideMotion(){
+  const landing=$('.plj-landing');
+  let inView=false;
+  const light=()=>landing.classList.toggle('plj-lit',inView&&!document.hidden&&!$('dialog[open]'));
+  new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;light();}).observe(landing);
+  document.addEventListener('visibilitychange',light);
+  document.addEventListener('close',light,true);
+  document.addEventListener('toggle',light,true);
+  if(motion.matches)landing.dataset.pljSeen='true';
+  landing.addEventListener('animationend',e=>{if(e.animationName==='plj-rise'&&e.target===$('h1 span:last-child i:last-child',landing))landing.dataset.pljSeen='true';});
+  document.addEventListener('animationend',e=>{
+    const cls={'plj-pop':'plj-pulse','plj-fade':'plj-change','plj-reveal':'plj-enter'}[e.animationName];
+    if(cls)e.target.classList.remove(cls);
+  });
+  // SpotlightCard：小面积反光；不跟踪触屏，不启用循环绘制。
+  document.addEventListener('pointermove',e=>{
+    if(motion.matches||e.pointerType==='touch')return;
+    const tile=e.target.closest('.plj-card,.plj-paper');if(!tile)return;
+    const rect=tile.getBoundingClientRect();tile.style.setProperty('--plj-mx',`${e.clientX-rect.left}px`);tile.style.setProperty('--plj-my',`${e.clientY-rect.top}px`);
+  },{passive:true});
+  // ClickSpark：只在原练习新显示答对反馈时触发，不在此处另算答案。
+  document.addEventListener('click',e=>{
+    if(motion.matches||!['mouse','pen'].includes(e.pointerType)||!e.isTrusted||!lesson)return;
+    const btn=e.target.closest('.choice,.chip,.intro-step [type=submit]');if(!btn)return;
+    const area=btn.closest('.journey-card');if(!area)return;
+    const before=$$('.is-right',area).length;
+    requestAnimationFrame(()=>{
+      if(!area.isConnected||$$('.is-right',area).length<=before||motion.matches||!area.getClientRects().length)return;
+      $('.plj-spark')?.remove();
+      const spark=make('span','plj-spark');spark.setAttribute('aria-hidden','true');
+      spark.style.cssText=`top:${e.clientY}px;left:${e.clientX}px`;
+      for(let i=0;i<6;i++){
+        const a=i*Math.PI/3,ray=document.createElement('i');
+        ray.style.cssText=`--plj-x:${Math.cos(a)*24}px;--plj-y:${Math.sin(a)*24}px;--plj-a:${a}rad`;spark.append(ray);
+      }
+      document.body.append(spark);setTimeout(()=>spark.remove(),390);
+    });
+  },true);
+}
+function countUp(id){
+  const n=8-pending().length;
+  announce(`第 ${ids.indexOf(id)+1} 格 · 已点亮 ✦　`);
+  const roll=make('span','plj-roll',`<b>${n}<br><span aria-hidden="true">${n-1}</span></b>`);
+  toast.append(roll,' / 8');
+  if(!motion.matches)$(`.plj-mini [data-plj-node="${id}"]`).classList.add('plj-pulse');
+}
 function start(){
-  setup();
+  setup();guideMotion();
   entry=Object.values(journey.stations).some(s=>s.step>1) || ids.slice(1).some(id=>journey.stations[id].state!=='todo') || !!$('.station-progress')?.textContent.match(/已到过\s*[1-8]/);
   function travel(){
     const id=at();toggleMenu(false);
@@ -4736,7 +5005,9 @@ function start(){
       entry=true;
       if(journey.stations[id].state==='todo'){journey.stations[id].state='doing';save();}
     }
-    mountLesson(id);progress();panel(id==='home'?requestedPanel:'',false);
+    mountLesson(id);progress();
+    if(!motion.matches&&id!=='home')$('.plj-mini .plj-current')?.classList.add('plj-pulse');
+    panel(id==='home'?requestedPanel:'',false);
     if(id==='home'&&requestedPanel){const k=requestedPanel;requestAnimationFrame(()=>requestAnimationFrame(()=>panel(k)));}
     requestedPanel='';
   }
