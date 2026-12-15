@@ -95,13 +95,46 @@ async function effects() {
   assert.equal(await p.locator('#plj-locked a').count(),7);assert.equal(await p.locator('#plj-certificate').count(),0);
   await p.close();console.log('Ten glyphs, preview integrity, four optical effects, theme, skip and out-of-order lock OK');
 }
-async function course(){
+async function skipAndRestart(){
+  const p=await open();
+  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('pathlab.journey.v1')));
+  const check=async(id)=>{
+    await p.waitForSelector(`#view-${id} .plj-dock [data-plj-action=skip]:visible`);
+    assert.equal(await p.locator('.plj-dock:visible [data-plj-action=skip]').count(),1);
+    assert.equal(await p.locator('.standalone-notice,[data-plj-action=about]').count(),0);
+    const s=await state();assert.equal(s.cert.id,'');assert.equal(s.cert.issuedAt,null);
+    assert.ok(ids.every(k=>s.stations[k].state!=='done'&&s.stations[k].doneAt===null));
+  };
+  assert.equal(await p.locator('.standalone-notice').count(),0,'Removed standalone notice');
+  await p.click('#plj-start');
+  for(const [i,id] of ids.entries()){
+    await check(id);
+    if(i===0){await p.click('#view-intro [data-plj-action=next]');await p.waitForSelector('[data-testid=intro-step-2]');}
+    if(i===1){
+      await p.reload();await check(id);assert.equal((await state()).current,'life');
+      await p.click('.brand');await p.waitForSelector('#plj-start');assert.match(await p.locator('#plj-start').innerText(),/第 2 站/);
+      await p.click('#plj-start');await check('life');
+    }
+    if(i===3)await p.setViewportSize({width:390,height:844});
+    await p.click(`#view-${id} [data-plj-action=skip]`);
+    assert.equal((await state()).stations[id].state,'skipped');
+  }
+  await p.waitForSelector('#plj-locked[open]');assert.equal(await p.locator('#plj-locked a').count(),8);
+  await p.keyboard.press('Escape');await p.click('.plj-nav [data-plj-action=directory]');
+  assert.equal(await p.locator('#plj-directory [data-plj-state=skipped]').count(),8);
+  await p.keyboard.press('Escape');await p.click('[data-plj-action=restart]:visible');await check('intro');
+  await p.waitForSelector('[data-testid=intro-step-1]');
+  assert.ok(Object.values((await state()).stations).every(s=>s.step===1&&s.state!=='skipped'));
+  await p.click('.plj-toast [data-plj-action=undo]');await p.waitForFunction(()=>Object.values(JSON.parse(localStorage.getItem('pathlab.journey.v1')).stations).every(s=>s.state==='skipped'));
+  await p.close();console.log('No notice; all eight skips, resume, lock, restart and undo OK');
+}
+async function course(fillGap=false){
   const p=await open(), one=s=>p.locator(s).first(), tap=s=>one(s).click();
   const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('pathlab.journey.v1')));
   for(const [width,height] of [[1440,960],[390,844],[1366,768]]){
     await p.setViewportSize({width,height});
     assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth,
-      [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,5]);
+      [...document.querySelectorAll('button,a,summary,input,select,textarea')].filter(el=>!el.closest('[inert]')&&el.getClientRects().length&&el.getBoundingClientRect().y<innerHeight).length]),[width,6]);
   }
   await p.locator('.plj-glyph').first().hover();assert.equal(await p.locator('.plj-flying,.plj-tracing,.plj-twinkle').count(),0);
   const before=await state();await tap('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
@@ -109,11 +142,20 @@ async function course(){
   assert.deepEqual(await state(),before);
   await tap('.plj-links [data-plj-action=route]');await tap('#plj-route .plj-award');
   assert.equal(await p.locator('#plj-locked a').count(),8);await p.keyboard.press('Escape');await tap('#plj-start');
-  for(const [index,id] of ids.entries()){
+  const order=fillGap?[...ids,'game']:ids;
+  for(const [visit,id] of order.entries()){
+    const index=ids.indexOf(id);
+    if(visit===8){
+      await p.waitForSelector('#plj-locked[open]');assert.equal(await p.locator('#plj-locked a').count(),1);
+      assert.equal(await p.locator('#plj-locked a').getAttribute('href'),'#game');
+      assert.equal((await state()).cert.id,'');assert.equal((await state()).stations.game.state,'skipped');
+      await p.click('#plj-locked a');
+    }
     const view='#view-'+id, hit=s=>tap(`${view} ${s}`), next=()=>hit('[data-plj-action=next]'), prev=()=>hit('[data-plj-action=prev]');
     await p.waitForSelector(`${view}[data-plj-step="1"]`);await p.waitForTimeout(120);
     assert.equal((await state()).current,id);assert.equal((await state()).cert.id,'');
     assert.equal(await p.locator('#plj-where').getAttribute('data-plj-number'),String(index+1));
+    if(fillGap&&visit===5){await hit('[data-plj-action=skip]');continue;}
     if(id==='pictures'){
       await p.goto(url+'#home');await p.waitForSelector('.plj-reward:visible');
       const partial=await state();await tap('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
@@ -154,7 +196,8 @@ async function course(){
       await hit('.playground-cell[data-kind=road]');await next();await p.selectOption('[aria-label="扩展数量预测"]','astar');
       await hit('.playground-console .action-primary');await hit('[data-study=pin]');await next();
     }
-    await p.waitForSelector(view+' .plj-review:visible');assert.equal((await state()).stations[id].state,'doing');
+    await p.waitForSelector(view+' .plj-review:visible');assert.equal((await state()).stations[id].state,visit===8?'skipped':'doing');
+    if(fillGap&&visit===7)assert.doesNotMatch(await p.locator(view+' [data-plj-action=finish]').innerText(),/领取/);
     await hit('[data-plj-action=finish]');assert.equal((await state()).stations[id].state,'done');
   }
   await p.waitForSelector('#plj-certificate[open]');assert.equal(await p.locator('#plj-fireworks').count(),0);
@@ -170,11 +213,22 @@ async function course(){
   await p.emulateMedia({reducedMotion:'no-preference'});await tap('[data-plj-action=fire]');await p.waitForSelector('#plj-fireworks');
   await p.waitForSelector('#plj-fireworks',{state:'detached',timeout:5800});await tap('[data-plj-action=fire]');await p.waitForSelector('#plj-fireworks');
   await p.keyboard.press('Escape');await p.waitForSelector('#plj-fireworks',{state:'detached'});
-  console.log('Eight confirmations, resume, personalized PNG, landscape PDF, motion, replay and reduced motion OK');
+  await p.click('[data-plj-action=restart]:visible');await p.waitForSelector('#view-intro [data-testid=intro-step-1]');
+  const fresh=await state();assert.equal(fresh.cert.id,'');assert.equal(fresh.current,'intro');
+  assert.ok(Object.values(fresh.stations).every(s=>!s.doneAt&&s.step===1));
+  await p.click('.brand');await p.click('.plj-reward');await p.waitForSelector('#plj-certificate[data-plj-sample]');
+  assert.equal(await p.locator('#plj-student,[data-plj-action=png],[data-plj-action=print]').count(),0);
+  await p.keyboard.press('Escape');await p.waitForSelector('#plj-certificate',{state:'detached'});
+  await tap('#plj-start');await tap('.plj-nav [data-plj-action=directory]');await tap('#plj-directory [data-plj-action=undo]');
+  await p.waitForSelector('#plj-start:visible');assert.equal((await state()).cert.id,serial);
+  await tap('.plj-links [data-plj-action=route]');await tap('#plj-route [href="#life"]');
+  await tap('#view-life [data-plj-action=skip]');await p.waitForSelector('#view-pictures:visible');
+  assert.equal((await state()).cert.id,serial);assert.equal((await state()).stations.life.state,'done');
+  await p.close();console.log(fillGap?'Skip 6 → 7 → 8 → lock → finish 6 → issue OK':'Eight confirmations in order OK','; resume, PNG, PDF, animation and restart OK');
 }
 try{
   browser=await chromium.launch({channel:'msedge',downloadsPath:work,args:['--disable-background-networking','--disable-breakpad','--disable-crash-reporter']});
-  console.log('AI browser test: Edge',browser.version());await effects();await course();assert.deepEqual(errors,[]);
+  console.log('AI browser test: Edge',browser.version());await skipAndRestart();await effects();await course(true);await course();assert.deepEqual(errors,[]);
   console.log('No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.');
 }finally{
   await browser?.close();

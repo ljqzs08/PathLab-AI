@@ -4160,8 +4160,7 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 .plj-reset{position:relative}.plj-reset summary{cursor:pointer;list-style:none;padding:4px 10px;letter-spacing:.16em}
 .plj-reset>div{position:absolute;right:0;bottom:100%;z-index:3;min-width:194px;padding:12px;background:var(--plj-paper);border:1px solid var(--plj-rule);border-radius:12px}
 .plj-ready #pathlab-root .site-footer{padding:24px 4% 8px;margin:42px auto 0;max-width:1440px;border-top:1px solid var(--plj-rule);color:var(--plj-fade);font-size:13px}
-.plj-ready .standalone-notice{display:block;position:static;background:none;border:0;padding:5px 4% 24px;max-width:1440px;margin:auto;color:var(--plj-fade);text-align:left;font-size:12px;line-height:1.6}
-.plj-ready .standalone-notice p{font-size:12px;text-align:left;margin:0;color:inherit}
+body>.standalone-notice{display:none!important}
 .plj-home #pathlab-root .site-header:not(.plj-scrolled){top:0}
 .plj-landing{order:-2;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 56px);width:100%;max-width:1280px;align-self:center;color:var(--plj-ink);padding:32px 2% clamp(32px,7vh,88px)}
 .plj-glow{position:absolute;pointer-events:none;z-index:-1;inset:-56px -4% 0;overflow:hidden}
@@ -4545,6 +4544,23 @@ body.plj-ready.light-theme{--plj-bg:#fbf9f1;--plj-ink:#163d35;--plj-fade:#526962
 }
 @media(prefers-reduced-motion:reduce){.plj-confetti,.plj-location,.plj-trace{display:none}}
 @media(forced-colors:active){.plj-ready #pathlab-root .station :is(h1,h2,h3):hover{color:CanvasText;background:none}}
+/* 路线重练与通关分开，跳过始终是次要操作。 */
+.plj-ready .plj-restart{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--plj-rule);border-radius:13px;background:var(--plj-paper);padding:7px 13px;font-size:13px;min-height:37px;color:var(--plj-fade)}
+.plj-restart svg{width:18px;height:18px;flex:none}
+.plj-ready .plj-restart:hover{background:var(--plj-tint);text-decoration:none}
+.plj-ready:not(.plj-home) .plj-restart{margin-left:auto}
+.plj-ready .plj-back{grid-column:1;display:flex;align-items:center;gap:18px}
+.plj-ready .plj-skip{gap:6px;white-space:nowrap;color:var(--plj-fade);font-weight:400}
+.plj-ready .plj-back .plj-link:not([hidden])+.plj-skip{padding-left:18px;position:relative}
+.plj-ready .plj-back .plj-link:not([hidden])+.plj-skip:before{content:'';position:absolute;left:0;height:15px;border-left:1px solid var(--plj-rule)}
+.plj-skip svg{width:16px;height:16px}
+.plj-ready [data-plj-node][data-plj-state=skipped]:not(.plj-current){color:var(--plj-warm);border:1px dashed var(--plj-gold);background:transparent}
+.plj-ready [data-plj-state=skipped] em{color:var(--plj-warm);font-weight:600}
+.plj-ready .plj-toast .plj-link{min-height:0;margin-left:16px;padding:0;color:#ffe28a;text-decoration:underline;text-underline-offset:3px}
+.plj-ready .plj-directory-undo{width:100%;border-top:1px solid var(--plj-rule);margin-top:10px;padding-top:14px;font-size:13px;color:var(--plj-fade)}
+@media(max-width:1040px){.plj-ready .plj-top{gap:10px}.plj-ready:not(.plj-home) .plj-restart span{display:none}.plj-ready:not(.plj-home) .plj-restart{padding:8px}}
+@media(max-width:800px){.plj-ready .plj-top{gap:5px}.plj-ready .plj-restart span{display:none}.plj-ready .plj-restart{padding:7px}.plj-ready .plj-back{gap:6px}.plj-ready .plj-back .plj-link:not([hidden])+.plj-skip{padding-left:8px}.plj-ready .plj-skip svg{display:none}.plj-ready #pathlab-root .plj-dock{grid-template-columns:auto minmax(0,1fr) auto}.plj-ready .plj-dock .plj-step b{font-size:11px;text-wrap:balance}.plj-ready .plj-back .plj-prev-text{display:none}.plj-ready .plj-back [data-plj-action=prev]{font-size:20px;line-height:1;min-width:28px}}
+@media(max-width:380px){.plj-ready .plj-nav .plj-icon{width:30px}.plj-ready .plj-progress{gap:4px}.plj-ready .plj-nav{padding-inline:0}.plj-ready #pathlab-root .plj-dock .plj-primary{padding-inline:9px}.plj-ready #pathlab-root .site-header{gap:5px}.plj-ready .plj-back{gap:2px}.plj-ready .plj-back .plj-link:not([hidden])+.plj-skip{padding-left:5px}}
 </style>
 <script id="pl-journey-script">
 (() => {
@@ -4572,25 +4588,26 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const now = () => new Date().toISOString();
 const storageKey = 'pathlab.journey.v1';
 const validTime = t => typeof t==='string' && Number.isFinite(Date.parse(t));
-function readJourney(){
+function readJourney(fresh=false){
   let a;
-  try {a=JSON.parse(localStorage.getItem(storageKey));}catch{}
+  if(!fresh){try {a=JSON.parse(localStorage.getItem(storageKey));}catch{}}
   if(a?.v!==1 || !a.stations) a={};
   const stations={};
   for(const id of ids){
     const s=a.stations?.[id], done=s?.state==='done' && validTime(s.doneAt);
     const step=Number.isInteger(s?.step) && s.step>0 && s.step<=PLJ_STEPS[id].length?s.step:1;
-    stations[id]={state:done?'done':s?.state==='doing'?'doing':'todo', step,doneAt:done?s.doneAt:null};
+    stations[id]={state:done?'done':s?.state==='skipped'?'skipped':s?.state==='doing'?'doing':'todo', step,doneAt:done?s.doneAt:null};
   }
   const issued=ids.every(id=>stations[id].state==='done') && /^PL-\d{8}-[0-9A-F]{4}$/.test(a.cert?.id) && validTime(a.cert?.issuedAt);
-  return {v:1,name:typeof a.name==='string'?a.name.slice(0,16):'',current:'intro',stations,
+  return {v:1,name:typeof a.name==='string'?a.name.slice(0,16):'',current:ids.includes(a.current)?a.current:'intro',stations,
     cert:issued?{id:a.cert.id,issuedAt:a.cert.issuedAt}:{id:'',issuedAt:null},createdAt:validTime(a.createdAt)?a.createdAt:now(),updatedAt:now()};
 }
-const journey=readJourney();
+let journey=readJourney();
 const pending=()=>ids.filter(id=>journey.stations[id].state!=='done');
-function save(){
-  journey.current=pending()[0]||'done';
-  if(journey.current!=='done') journey.stations[journey.current].state='doing';
+function save(preferred=journey.current){
+  const left=pending();
+  journey.current=left.includes(preferred)?preferred:left.find(k=>journey.stations[k].state!=='skipped')||left[0]||'done';
+  if(journey.stations[journey.current]?.state==='todo')journey.stations[journey.current].state='doing';
   journey.updatedAt=now();
   try {localStorage.setItem(storageKey,JSON.stringify(journey));}catch{} // 文件模式禁用存储时仍可完成本次学习。
 }
@@ -4604,7 +4621,8 @@ const icons={
   words:'<path d="M12 6C9 4 6 4 2 4.5v14C6 18 9 18 12 20c3-2 6-2 10-1.5v-14C18 4 15 4 12 6Zm0 0v14M5.5 9l3 .4m7 0 3-.4"/>',
   review:'<path d="M8.5 19H6l-4 2 1.3-5A9 9 0 0 1 2 11.5C2 6.8 6.5 3 12 3s10 3.8 10 8.5c0 4-3.2 7.2-7.5 8"/><path d="M8 9h8m-8 5h5"/>',
   advanced:'<path d="M8 3h8m-6 0v6L4 18a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3l-6-9V3M7.5 13.5c3.5 2.2 6-2 9 0"/>',
-  about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25" stroke-width="2.4"/>',
+  restart:'<path d="M3.5 9A9 9 0 1 1 4 16M3.5 3.5V9H9M12 7.5V12l3.5 2"/>',
+  skip:'<path d="M5 5l10 7-10 7ZM19 5v14"/>',
   replay:'<path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/><path d="M11 9l4 3-4 3Z" fill="currentColor" stroke-width="1.2"/>',
   award:'<path d="M8 14l-1 8 5-3 5 3-1-8"/><circle cx="12" cy="9" r="7"/><path d="M9.5 9l1.7 1.7 3.4-3.4"/>',
   help:'<path d="M8 16c0-3-3-3-3-8a7 7 0 0 1 14 0c0 5-3 5-3 8ZM9 19h6m-5 3h4"/>',
@@ -4721,6 +4739,7 @@ function box(id,label,html){
 function setup(){
   header=$('.site-header');home=$('#view-home');lab=$('#nx-home');
   const toolbar=make('div','plj-top',`<span class="plj-progress"><span id="plj-where"></span>${pathHTML(true)}</span>
+    ${action('restart',iconSVG('restart')+'<span>从头再来</span>','plj-link plj-restart','aria-label="从头再来" title="从第 1 站重新开始本轮路线，可撤销"')}
     <nav class="plj-nav" aria-label="路线与工具">${icon('route','路线图')}${icon('directory','八站目录','aria-haspopup="dialog"')}${icon('theme','切换主题')}${action('resume','继续 →','plj-link plj-resume')}
     ${icon('menu','更多学习工具','aria-expanded="false" aria-controls="plj-menu"')}</nav>`);
   header.append(toolbar);iconHints();
@@ -4741,15 +4760,15 @@ function setup(){
     <p class="plj-prize-note"></p>${pathHTML()}<div class="plj-grid">${ids.map((id,i)=>`<a class="plj-card" href="#${id}" data-plj-id="${id}"><span><b>0${i+1}</b><small>${minutes[i]} 分钟</small></span><strong>${names[i]}</strong><span>${goals[i]}</span><em></em></a>`).join('')}</div>${action('collapse','收起路线 ↑')}`);
   route.id='plj-route';route.hidden=true;home.append(landing,route);
   lab.classList.add('plj-lab');
-  const optional=make('div','plj-lab-head',`<div class="plj-sectionhead"><h2 tabindex="-1">进阶实验室</h2>${action('collapse','收起 ↑')}</div><div class="plj-tools">${controls(true)}${icon('about','关于本文件')}</div>`);
+  const optional=make('div','plj-lab-head',`<div class="plj-sectionhead"><h2 tabindex="-1">进阶实验室</h2>${action('collapse','收起 ↑')}</div><div class="plj-tools">${controls(true)}</div>`);
   lab.prepend(optional);
   const reset=$('#nx-challenge .nx-cardfoot>div');
   if(reset){const more=make('details','plj-reset','<summary aria-label="更多练习操作">•••</summary>');reset.before(more);more.append(reset);more.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false;});}
   directory=box('plj-directory','plj-directory-title',`<div class="plj-sectionhead"><h2 id="plj-directory-title" tabindex="-1">八站目录</h2>${icon('close','关闭')}</div>
     <div class="plj-list">${ids.map((id,i)=>`<a href="#${id}" data-plj-id="${id}"><b>0${i+1}</b>${names[i]}<em></em></a>`).join('')}</div>
-    <div class="plj-sectionhead"><a href="#home">返回首页</a>${action('award','结业证书','plj-link plj-award')}</div>`);
+    <div class="plj-sectionhead"><a href="#home">返回首页</a>${action('award','结业证书','plj-link plj-award')}</div>${action('undo','恢复上一轮路线','plj-link plj-directory-undo','hidden')}`);
   toast=make('div','plj-toast');toast.hidden=true;toast.setAttribute('role','status');document.body.append(toast);
-  const foot=$('.site-footer'),notice=$('.standalone-notice');if(notice)foot.after(notice);
+  $('.standalone-notice')?.remove();
   document.body.classList.add('plj-ready');
   document.addEventListener('click',handleAction);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggleMenu(false);focus($('[data-plj-action=menu]'));}});
@@ -4806,7 +4825,7 @@ function handleAction(e){
     if(directory.open)directory.close();
     return award(directory.contains(btn)?$('[data-plj-action=directory]'):from);
   }
-  if(key==='about')return $('.standalone-notice')?.scrollIntoView({block:'end'});
+  if(key==='restart'||key==='undo')return changeRound(key==='undo');
   const proxy={help:'.naiwa-pet-avatar',coach:'#pl-open-coach',theme:'#pl-theme-toggle',review:'#pl-open-review',words:'.glossary-button',replay:'.nx-band-nav [data-nx="intro-replay"]'}[key];
   if(proxy && !$('dialog[open]')){
     if(key==='replay')remembered=btn;
@@ -4826,6 +4845,7 @@ function progress(){
   const here=at(), index=ids.indexOf(here), n=8-pending().length, i=ids.indexOf(journey.current);
   document.body.classList.toggle('plj-home',here==='home');$('.brand').inert=here==='home';
   setCounter($('#plj-where'),index<0?n:index+1,8,index<0?'已完成':'站',index<0?'':`<span class="plj-here">· ${names[index]}</span>`);
+  $('.plj-directory-undo',directory).hidden=!lastRound;
   $('.plj-resume').hidden=here===journey.current;
   $('.plj-resume').textContent=n===8?'证书':'继续 →';
   const cta=make('span','plj-cta-copy');
@@ -4834,12 +4854,12 @@ function progress(){
   for(const node of $$('[data-plj-node],[data-plj-id]')){
     const id=node.dataset.pljNode||node.dataset.pljId, s=journey.stations[id].state;
     node.dataset.pljState=s;node.classList.toggle('plj-current',id===(index<0?journey.current:here));
-    if(node.dataset.pljId)$('em',node).textContent={doing:'学习中',done:'已点亮 ✓',todo:'未开始'}[s];
+    if(node.dataset.pljId)$('em',node).textContent={doing:'学习中',done:'已点亮 ✓',skipped:'已跳过 · 待补学',todo:'未开始'}[s];
   }
   for(const node of $$('.plj-award'))node.textContent=n===8?'领取结业证书 →':`结业证书 · 还差 ${8-n} 站`;
   for(const node of $$('[data-plj-point]'))node.setAttribute('fill',journey.stations[ids[node.dataset.pljPoint]].state==='done'?'#176552':'#e99026');
   $('.plj-reward b').textContent=n===8?'你的专属结业证书已解锁':n?`再点亮 ${8-n} 站，领取专属结业证书`:'点亮八站，解锁专属结业证书';
-  $('.plj-prize-note').textContent=n===8?'八格都已点亮。写上名字，把这段旅程珍藏起来。':'每学完一站，记得在奶娃复盘里点亮一格。集齐八格，领取你的插画证书，观看结业动画。';
+  $('.plj-prize-note').textContent=n===8?'八格都已点亮。写上名字，把这段旅程珍藏起来。':'跳过不算完成。在每站复盘里确认学完，点亮八站后才能领取结业证书。';
   $('.plj-reward small').textContent=n===8?'查看证书，重温结业动画':'提前看证书和结业动画';
   $('.plj-reward').setAttribute('aria-label',$('.plj-reward b').textContent+'。'+$('.plj-reward small').textContent);
   for(const el of $$('.plj-reward b,.plj-reward small'))dressWords(el);
@@ -4902,7 +4922,11 @@ function applyLesson(l,move=false){
   if(id==='lab'&&n!==2&&$('#mission-content[data-state="running"]',view))$('[data-testid=play-pause]',view)?.click();
   review.hidden=!last;
   const seal=$('[data-plj-action=finish]',review);
-  const label=(id==='playground'||pending().every(k=>k===id))?'我学完了，领取结业证书 →':'我学完了，去下一站 →';
+  const left=pending(),finished=journey.stations[id].state==='done';
+  const label=!left.length?'查看结业证书 →':left.every(k=>k===id)?'我学完了，领取结业证书 →':
+    (finished?'':'我学完了，')+(nextPending(id)?'去下一站 →':'查看待补关卡 →');
+  const skip=$('[data-plj-action=skip]',dock);
+  skip.title=finished?'跳过复习，保留本关的完成记录':'跳过不算完成，之后可在目录里补学';
   if(seal.textContent!==label)seal.textContent=label;
   const prev=$('[data-plj-action=prev]',dock), forward=$('[data-plj-action=next]',dock);
   prev.hidden=n===1 && page<=0;
@@ -4939,16 +4963,58 @@ function setStep(l,n){
   if(l.pager){l.tabs[l.pager.groups.indexOf(n)]?.click();requestAnimationFrame(()=>applyLesson(l,true));}
   else{l.step=n;applyLesson(l,true);}
 }
-function complete(l,btn){
-  if(l!==lesson||l.review.hidden ||l.step!==PLJ_STEPS[l.id].length)return;
-  const state=journey.stations[l.id],fresh=state.state!=='done';
-  if(fresh){
-    state.state='done';state.doneAt=now();save();progress();
-    countUp(l.id);
+// 学习位置与结业资格是两件事：按顺序向前走，走到末尾再列出缺站。
+function nextPending(id){
+  return ids.slice(ids.indexOf(id)+1).find(k=>journey.stations[k].state!=='done');
+}
+function advance(l,btn,skip){
+  if(l!==lesson||at()!==l.id||$('dialog[open]'))return;
+  if(!skip&&(l.review.hidden||l.step!==PLJ_STEPS[l.id].length))return;
+  const state=journey.stations[l.id], next=nextPending(l.id);
+  if(skip&&state.state==='done'){
+    const following=ids[ids.indexOf(l.id)+1];
+    if(following)location.hash=following;
+    else if(pending().length)showMissing(btn);
+    else location.hash='home';
+    return;
   }
-  if(journey.current==='done'){award(btn);return;}
-  if(l.id==='playground'){award(btn);return;}
-  location.hash=journey.current;
+  if(state.state!=='done'){
+    state.state=skip?'skipped':'done';state.doneAt=skip?null:now();
+    save(next||null);progress();applyLesson(l);
+    if(!skip)countUp(l.id);
+    else if(next)announce(`第 ${ids.indexOf(l.id)+1} 站已跳过，补学后才能点亮。`);
+  }else if(next){save(next);progress();}
+  if(next){location.hash=next;return;}
+  // 第 8 站不是发证条件，最后补完的任意一站都能触发正式签发。
+  if(pending().length){showMissing(btn);return;}
+  if(!skip)award(btn);
+}
+// 不清空其他课程、主题或练习舱。前一轮仅驻留在本页内存，误点可以撤销。
+let lastRound=null;
+function changeRound(undo){
+  if(undo&&!lastRound)return;
+  if(directory.open)directory.close();
+  if($('dialog[open]'))return;
+  clearTimeout(watchTimer);lessonObserver?.disconnect();lesson=null;
+  if(certDialog){stopShow();certDialog.remove();certDialog=null;}
+  const old=journey;
+  journey=undo?lastRound:readJourney(true);
+  if(undo)lastRound=null;
+  else if(!lastRound||ids.some(k=>old.stations[k].state==='done'||old.stations[k].state==='skipped'||old.stations[k].step>1))lastRound=old;
+  // 内层原有分页不会随 hash 自动复位；只用它自己的翻页入口，不重填任何答案。
+  for(const [id,pager] of Object.entries(paged)){
+    const view=$('#view-'+id);
+    if(view)$(pager.tabs+' button',view)?.click();
+  }
+  save();progress();
+  const target=journey.current==='done'?'home':journey.current;
+  if(at()!==target)location.hash=target;
+  else requestAnimationFrame(()=>{if(at()===target)mountLesson(target);});
+  announce(undo?'已恢复上一轮路线。':'本轮从第 1 站重新开始。');
+  if(!undo){
+    toast.insertAdjacentHTML('beforeend',action('undo','撤销'));
+    clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},6500);
+  }
 }
 function studyClick(e){
   const l=lesson;if(!l||!l.view.contains(e.target))return;
@@ -4957,7 +5023,8 @@ function studyClick(e){
     case 'prev':turn(l,-1);return;
     case 'next':turn(l,1);return;
     case 'again':setStep(l,1);return;
-    case 'finish':complete(l,btn);return;
+    case 'skip':advance(l,btn,true);return;
+    case 'finish':advance(l,btn,false);return;
   }
   if(l.id==='video'&&btn.matches('[data-study="graph"],[data-study="back-video"],.nx-guide button')){
     e.stopPropagation();setStep(l,btn.dataset.study==='back-video'?1:2);
@@ -4974,7 +5041,7 @@ function mountLesson(id){
   let review=$('.plj-review',view),dock=$('.plj-dock',view);
   if(!review){
     review=recap(id);review.tabIndex=-1;
-    dock=make('nav','plj-dock',`${action('prev','← 上一步')}<span class="plj-step" aria-live="polite"></span>${action('next','下一步 →','plj-primary')}`);
+    dock=make('nav','plj-dock',`<div class="plj-back">${action('prev','←<span class="plj-prev-text">上一步</span>','plj-link','aria-label="上一步"')}${action('skip','跳过本关'+iconSVG('skip'),'plj-link plj-skip','aria-label="跳过本关"')}</div><span class="plj-step" aria-live="polite"></span>${action('next','下一步 →','plj-primary')}`);
     dock.setAttribute('aria-label','本站步骤');view.append(review,dock);
   }
   const pager=paged[id];
@@ -5191,18 +5258,19 @@ const dayParts=t=>{
   const d=new Date(t), pad=n=>String(n).padStart(2,'0');
   return {year:d.getFullYear(),text:`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`,key:`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`};
 };
-function award(from){
+function showMissing(from){
   const missing=pending();
-  if(missing.length){
-    if(!lockDialog){
-      lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><button type="button" class="plj-preview" data-plj-action="peek" aria-haspopup="dialog"><img alt=""><b>先睹为快<br>▶ 预览证书与结业动画</b></button><p>在每站的奶娃复盘下方确认学完，即可点亮这一格。</p><div class="plj-list"></div>`);
-      $('.plj-preview img',lockDialog).src=morning();
-      lockDialog.addEventListener('click',e=>{if(e.target.closest('a'))lockDialog.close();});
-    }
-    $('#plj-left').textContent=`结业证书 · 还差 ${missing.length} 站`;
-    $('.plj-list',lockDialog).innerHTML=missing.map(id=>`<a href="#${id}"><b>0${ids.indexOf(id)+1}</b>${names[ids.indexOf(id)]}<em>去学习 →</em></a>`).join('');
-    openBox(lockDialog,from);return;
+  if(!lockDialog){
+    lockDialog=box('plj-locked','plj-left',`<div class="plj-sectionhead"><h2 tabindex="-1" id="plj-left"></h2>${icon('close','关闭')}</div><button type="button" class="plj-preview" data-plj-action="peek" aria-haspopup="dialog"><img alt=""><b>先睹为快<br>▶ 预览证书与结业动画</b></button><p>跳过不算完成。补完下列关卡，在复盘中确认学完，才能领取证书。</p><div class="plj-list"></div>`);
+    $('.plj-preview img',lockDialog).src=morning();
+    lockDialog.addEventListener('click',e=>{if(e.target.closest('a'))lockDialog.close();});
   }
+  $('#plj-left').textContent=`结业证书 · 还差 ${missing.length} 站`;
+  $('.plj-list',lockDialog).innerHTML=missing.map(id=>`<a href="#${id}"><b>0${ids.indexOf(id)+1}</b>${names[ids.indexOf(id)]}<em>${journey.stations[id].state==='skipped'?'去补学':'去学习'} →</em></a>`).join('');
+  openBox(lockDialog,from);
+}
+function award(from){
+  if(pending().length)return showMissing(from);
   if(!journey.cert.id){
     const issuedAt=now();
     const salt=crypto.getRandomValues(new Uint16Array(1))[0].toString(16).padStart(4,'0').toUpperCase();
@@ -5234,7 +5302,7 @@ function createCertificate(sample=false){
     <p class="plj-private">${sample?`已点亮 ${8-left} / 8 站 · 还差 ${left} 站，就能写上名字并保存。`:'学习者自行确认 · 点击姓名即可修改，仅保存在本机'}</p></div>`);
   $('.plj-art',certDialog).src=morning();
   certDialog.addEventListener('close',()=>{
-    if(certDialog.open)return;
+    if(!certDialog||certDialog.open)return;
     stopShow();
     if(sample){certDialog.remove();certDialog=null;}
   });
