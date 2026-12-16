@@ -811,3 +811,12 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - AI 执行 `node src/print.cjs --proof` 后修正图文页和附录末尾越界；`node src/print.cjs`、`python -B src/build_check.py`、`pdftoppm -r 110 -png out/techdoc.pdf preview/page` 后逐页检图，回读确认 9 张新截屏像素与源图相同、306 个内部链接目标有效、31 图、19 表、9 字体子集、禁词 0、无正文越界。pypdf 克隆时报告对象数超过源 trailer 的提示，成品严格重开确认 Size 与最大编号加一均为 4055。见 `out/layout.json` 和 `out/qa.txt`。本轮试采、检查图与缓存已清理，不删源图与备份。
 - C01：`python -B src/check_n2.py` 复算结果与 `src/facts-check.txt` 一致。C02：实走八站及选格和回放。C03：抽查真实预测反馈与单格对照，不是新增独立用户报错链。文档中的完整路线行为回归仍引用同指纹 E068 的 `out/verify_n2.txt`，本次未重跑该全套或做真人、真机、实体打印测试。只做本地提交，未推送或对外提交。
 - E069 八站图解、原始截图与验证记录提交 `e3f36b925a6f0e25becfbc9e9d2469114260e42d`。交付 PDF 与构建副本同一 Git 对象。
+
+## E070 · 2026-12-17 N2 技术文档：三项技术重点与可复跑反例
+
+- 接续 E069 `e3f36b9`、`19566ef`。作者要求强调上下文与 Prompt、生成代码的架构与约束、可复现性论证，提供技术栈建议截图，并保留八站。真实可见消息 `prompts/sessions/2026-12-17-n2-core-review.{md,jsonl}` 共 4 条，含截图引用而非图像本体，末答待落盘。上一轮 `2026-12-16-n2-station-guide` 补到 5 条含末答。JSONL 逐条核验文本 SHA-256；Markdown 仅去行尾空格，非工具全量导出。
+- [成品 PDF](../国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 30 页 A4，5,291,142 B，SHA-256 `e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae`。更新前在 `国赛/techdoc_20261216/_backup_before_core_20261217.pdf` 留本地备份，与 E069 同指纹。网站 `c92ef5b6…ff3ad`、Next 工程、正式入口及其他历史改动未变。
+- 同一排版源 `国赛/techdoc_20261216/src/doc.html`：封面、目录、速览可直达 12、18、23 页。15 页核心采用分章色、加粗大标题、进度与案例交叉链接；第 15、20、27 页串起口语、执行条件与补学画面。核对 N2 第 2101、2144 行、`PathLab-AI/package.json`、`src/standalone.tsx`、`src/app/page.tsx`，说明 React + 原生 JavaScript/CSS、Next.js 工程入口、Node.js/Playwright 与 Python 复核工具的不同职责，不把推荐清单当安装清单。
+- AI 执行（下列命令在 `国赛/techdoc_20261216`）：`node src/verify_n2.cjs`，Edge 159.0.4402.55 离线，44.32 s、exit 0。网站内核 8/8，重开撤销、全跳、缺第六站补学和顺学签发、样张隔离、日夜主题、减少动态、PNG 与打印模拟等通过；无意外 HTTP(S)、报错或弹窗叠加。新增负对照只在内存副本把开门预期 4 改为 5，计算仍为 4，仅该项不符；未改动输入复测 8/8。`python -B src/check_n2.py` 两次结果一致，独立复算 5 选格、1 开门、2 竞速与加权算例；第 8 次选格首次分歧，候选相同，普通 A* 选 (0,4)，加权选 (4,4)。见 `src/facts-check.txt`、`out/verify_n2.txt`。
+- `node src/print.cjs --proof` 试排后 `node src/print.cjs`、`python -B src/build_check.py`、`pdftoppm -r 110 -png out/techdoc.pdf preview/page`，AI 逐页检图。30 页、332 个内部链接、31 图、19 表、9 嵌入字体、9 张站图像素一致，三章标题字号、技术职责、对照输出与禁词通过。第 4–11 页和第 27–30 页除页脚日期外文本不变。pypdf 克隆时提示对象计数高于打印源 trailer，成品严格重开核对 Size 与最大编号加一同为 4118。记录 `out/layout.json`、`out/qa.txt`。本轮检查图和临时目录已清理。
+- C01 内核与加权分歧复算，C02 离线交互回归，C03 核验预览、跳过、补学和发证条件；不新增产品功能或人类报错链。未做人类学习实验、真机和实体打印验收，未推送或发布。

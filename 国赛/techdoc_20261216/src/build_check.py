@@ -35,7 +35,10 @@ for i,p in enumerate(result.pages,1):
         annot=rec.get_object();dest=annot['/Dest'];assert '/A' not in annot and annot['/Subtype']=='/Link';links+=1
         num=result.get_destination_page_number(result.named_destinations[dest])+1; assert str(dest)==f'/p{num}';tar.append(num)
     if i>=2:assert {2,12,18,23}.issubset(tar) and 'PathLabAI·技术文档·N2' in norm,(i,tar)
-    if i==2:assert set(tar)==checkpages|set(range(4,12))|{25},tar
+    if i==1:assert set(tar)=={12,18,23},tar
+    if i==2:assert set(tar)==checkpages|set(range(4,12))|{15,20,25},tar
+    core_links={12:{15},15:{20},17:{18},21:{8},22:{23},23:{25},26:{15,20,27}}
+    if i in core_links:assert core_links[i].issubset(tar),(i,tar)
     if i in checkpages-{2}:assert checkpages.issubset(tar),(i,tar)
     if 5<=i<=11:assert set(range(4,12)).issubset(tar),(i,tar)
 assert result.trailer['/Size']==max(result.xref[0])+1
@@ -79,13 +82,20 @@ for k in ['R0','R5','8步','f=6','h=5','f=10/7/12/9','3分16秒','T←D←B←S'
     assert k in norm,k
 counts={k:norm.count(k) for k in kw};assert all(counts[k]>=v for k,v in kw.items()),counts
 assert 'c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad' in texts[29] and 'bfed950366336d5858532162b2c0e81ad611f8038bf6254261ff7f1253482365' in texts[29]
+assert all(phrase in texts[17] for phrase in ('React19.3.1','Next.js','Node.js','Python','Playwright','原生JavaScript','不需要启动Next.js服务'))
+assert all(word in texts[23] for word in ['(0,4)','(4,4)','第8次选择'])
+assert 'lens first split 8 g+h picks (0, 4) g+2h picks (4, 4)' in (root/'src/facts-check.txt').read_text('utf8')
+assert html.count('class="page core ')==15 and html.count('class="chHero"')==3
+assert 'gate control: expected 5, computed 4; mismatch detected 1/8' in (root/'out/verify_n2.txt').read_text('utf8')
 assert 'exit 0' in (root/'out/verify_n2.txt').read_text('utf8')
-for log,lines in [('out/verify_n2.txt',[1,3,-2,-1]),('src/facts-check.txt',[-1,-2])]:
+for log,lines in [('out/verify_n2.txt',[1,3,-5,-4,-2,-1]),('src/facts-check.txt',[-1,-2])]:
     lines_read=(root/log).read_text(encoding='utf8').splitlines()
     for idx in lines:assert ''.join(lines_read[idx].split()) in texts[24],log
 import pdfplumber
 with pdfplumber.open(pdf) as doc:
     for i,page in enumerate(doc.pages,1):
+        if i in (12,18,23):
+            assert any('YaHei-Bold' in ch['fontname'] and ch['size']>=25 for ch in page.chars),('chapter headline',i)
         outside=[c for c in page.chars if c['text'].strip() and (c['x0']<-1 or c['x1']>page.width+1 or c['top']<-1 or c['bottom']>page.height+1)]
         assert len(outside)==0,(i,len(outside))
         page.close()
@@ -93,4 +103,5 @@ print('PASS | 30 A4 pages; 29 correct N2 running headers; TOC 10/10;',links,'val
 print('PASS | overflow or off-page text: 0; external requests: 0; emphasis within limits')
 print('PASS |',len(fonts),'embedded Type0 font subsets with Unicode; searchable PDF text retained')
 print('PASS | 31 figures, 19 tables, 8 full station pages; 9 pixel-identical screenshots, 12 icons, 9 chapter paths; keywords:',counts)
+print('PASS | cover shortcuts, 15 highlighted core pages, 3 large headings, runtime roles and negative control')
 print('PDF',pdf.stat().st_size,'bytes; SHA-256',hashlib.sha256(pdf.read_bytes()).hexdigest())

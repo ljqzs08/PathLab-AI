@@ -21,7 +21,7 @@ assert.match(extra, /const storageKey = 'pathlab\.journey\.v1'/);
 assert.doesNotMatch(extra, /<script src=|@import|\bfetch\(|XMLHttpRequest|\bWebSocket\(/);
 const data = JSON.parse(html.split('<script id="pl-national-data" type="application/json">')[1].split('</script>')[0]);
 const core = html.split('<script id="pl-national-script">')[1].split('</script>')[0];
-const checks = Function('DATA', core.slice(core.indexOf('const NEI'),core.indexOf('/* 一格之差')) + ';return selfCheck()')(data);
+const runChecks = Function('DATA', core.slice(core.indexOf('const NEI'),core.indexOf('/* 一格之差')) + ';return selfCheck()');const checks=runChecks(data);
 assert.equal(checks.length, 8);
 for (const check of checks) assert.ok(check.ok, JSON.stringify(check));
 console.log('selfCheck 8/8');
@@ -264,6 +264,19 @@ async function course(fillGap=false){
   browser=await chromium.launch({channel:'msedge',downloadsPath:work,args:['--disable-background-networking','--disable-breakpad','--disable-crash-reporter','--disk-cache-dir='+resolve(work,'disk')]});
   console.log('AI browser test: Edge',browser.version());
   await homeTheme(); await skipAndRestart(); await effects(); await course(true); await course(false);
+  // Negative control: only the expected answer in an in-memory copy is varied.
+  // A verifier that merely repeated its answer key would fail this check.
+  const testData=structuredClone(data), gateIndex=Object.keys(data.cases).length;
+  assert.equal(testData.cases.main.expect.openPath,4);
+  testData.cases.main.expect.openPath=5;
+  const probe=runChecks(testData);
+  assert.deepEqual(probe.flatMap((row,i)=>row.ok?[]:[i]),[gateIndex]);
+  assert.equal(probe[gateIndex].actual,checks[gateIndex].actual);
+  assert.match(probe[gateIndex].actual,/开 4 步/);
+  assert.match(probe[gateIndex].expect,/开 5 步/);
+  assert.deepEqual(runChecks(data),checks);
+  console.log('gate control: expected 5, computed 4; mismatch detected 1/8');
+  console.log('original data rechecked: 8/8');
   assert.deepEqual(errors,[]);
   console.log('No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.');
 }finally{

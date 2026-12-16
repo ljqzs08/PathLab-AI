@@ -8,6 +8,8 @@ No notice; all eight skips, resume, lock, restart and undo OK
 Ten glyphs, preview integrity, four optical effects, theme, skip and out-of-order lock OK
 Skip 6 → 7 → 8 → lock → finish 6 → issue OK ; resume, PNG, PDF, animation and restart OK
 Eight confirmations in order OK ; resume, PNG, PDF, animation and restart OK
+gate control: expected 5, computed 4; mismatch detected 1/8
+original data rechecked: 8/8
 No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.
-PASS: offline journey / elapsed 47.40 s
+PASS: offline journey / elapsed 44.32 s
 exit 0

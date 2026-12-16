@@ -67,10 +67,17 @@ for k,m in data['cases'].items():
 for k,m in data['race'].items():
     for w,n in enumerate(['bfs','astar']):
         path,seen,_=search(m,w);print(k,n,'steps',len(path)-1,'expanded',len(seen));assert len(path)-1==m['expect']['path'] and len(seen)==m['expect'][n]
+lens_frames={}
 for w,expected in enumerate([(37,10),(21,10),(14,12)]):
-    path,seen,_=search(data['lens'],w)
+    path,seen,lens_frames[w]=search(data['lens'],w)
     assert (len(seen),len(path)-1)==expected
     print('lens (closed) weight',w,'steps',len(path)-1,'expanded',len(seen),path)
+# Pinpoint the first decision that changes solely because of heuristic weight.
+split=next(j for j,(a,b) in enumerate(zip(lens_frames[1],lens_frames[2])) if a[0]!=b[0])
+(u,frontier),(v,frontier2)=(lens_frames[w][split] for w in (1,2))
+assert frontier==frontier2 and (split+1,u,v)==(8,(0,4),(4,4))
+assert frontier[u]==(1,7) and frontier[v]==(7,3)
+print('lens first split',split+1,'g+h picks',u,'g+2h picks',v,'candidates (g,h)',sorted(frontier.items()))
 count=len(set(re.findall(r'plj-[a-zA-Z0-9-]+',extra)))
 writes=re.findall(r'localStorage\.setItem\(([^,]+)',extra)
 external=bool(re.search(r'<script\s+src=|@import|\bfetch\(|XMLHttpRequest|\bWebSocket\(|url\(["\x27]?https?://',extra,re.I))
