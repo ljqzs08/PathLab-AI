@@ -1,6 +1,6 @@
 banned hits: 0
-PASS | 29 A4 pages; 28 correct N2 running headers; TOC 10/10; 203 validated internal links
+PASS | 30 A4 pages; 29 correct N2 running headers; TOC 10/10; 306 validated internal links
 PASS | overflow or off-page text: 0; external requests: 0; emphasis within limits
 PASS | 9 embedded Type0 font subsets with Unicode; searchable PDF text retained
-PASS | 31 figures, 19 tables, 8 station cards, 12 icons, 9 chapter paths; keywords: {'意图控制': 34, '可复现': 34, '旁路增强': 6, 'SHA-256': 9, 'pathlab.journey.v1': 4, '跳过': 31, '我学完了': 3, 'AI执行': 4, '非真人': 4, '前测': 7, '后测': 7, '答对题数变化': 1}
-PDF 3254504 bytes; SHA-256 f1f07d54d0a333dad6eb18c60252b8170238110c68ab4807f07d77453ac68d0b
+PASS | 31 figures, 19 tables, 8 full station pages; 9 pixel-identical screenshots, 12 icons, 9 chapter paths; keywords: {'意图控制': 36, '可复现': 35, '旁路增强': 4, 'SHA-256': 8, 'pathlab.journey.v1': 4, '跳过': 31, '我学完了': 2, 'AI执行': 4, '非真人': 3, '前测': 3, '后测': 3, '答对题数变化': 1}
+PDF 5279557 bytes; SHA-256 96aa8e6bd22ee253ed91ded6880b881b397d5dfde25a9e88d7b46922ff2bd8ec

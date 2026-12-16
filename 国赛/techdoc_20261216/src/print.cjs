@@ -23,7 +23,7 @@ const {chromium}=require(path.resolve(dir,'../../PathLab-AI/node_modules/playwri
   console.log('Pages / mean gap (px):',res.map(x=>x.page+':'+x.gap).join(' '));
   let bad=res.filter(r=>r.out.length||r.width>1||r.height>1||r.red>2||r.blue>2);if(bad.length)console.log(JSON.stringify(bad));
   const proof=process.argv.includes('--proof');
-  if((bad.length||errors.length||res.length!==29)&&!proof)throw Error('Layout/asset count check failed: '+errors.join(', '));
+  if((bad.length||errors.length||res.length!==30)&&!proof)throw Error('Layout/asset count check failed: '+errors.join(', '));
   await p.pdf({path:path.join(dir,proof?'preview/proof.pdf':'.cache/print.pdf'),preferCSSPageSize:true,printBackground:true,tagged:true,outline:true,displayHeaderFooter:false,margin:{top:0,right:0,bottom:0,left:0}});
   if(!proof)fs.writeFileSync(path.join(dir,'out/layout.json'),JSON.stringify({browser:browser.version(),pages:res,externalOrErrors:errors},null,2)+'\n');
 }finally{await browser?.close();if(fs.realpathSync(temp)===temp && path.dirname(temp)===cache && /^print-[a-zA-Z0-9]{6}$/.test(path.basename(temp)))fs.rmSync(temp,{recursive:true,force:true,maxRetries:4});}})().catch(e=>{console.error(e);process.exitCode=1});
