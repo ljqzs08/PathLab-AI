@@ -1,0 +1,188 @@
+{
+  "executor": "AI 执行",
+  "entries": 21,
+  "localLinks": 91,
+  "websiteMessages": 22,
+  "websiteTurns": 7,
+  "sharedThenIndependentFinals": [
+    1012,
+    1262,
+    1415,
+    1535
+  ],
+  "websiteCommits": 9,
+  "changedPrompt": "rejected",
+  "algorithm": "same as verified reference",
+  "intro": {
+    "pages": 12,
+    "internalLinks": 67,
+    "sha256": "365311647b777f7ab63ede8d59c24ba99fa6408d0921da0170e440bd75ee4706"
+  },
+  "tech": {
+    "pages": 30,
+    "internalLinks": 332,
+    "sha256": "e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae"
+  },
+  "videoSha256": "9a3533630f1523c56a42d460c19ed4eff204aeeee737378fbdebb633cb195d8d",
+  "zip": "PathLab-AI-N2-核心参赛包-20261217.zip",
+  "zipBytes": 182232984,
+  "zipSha256": "f48354516b9e468099eb0e4a08e64b38b7e7aa79db2f1dd0e8d3c7f6828c4c16",
+  "zipCrc": "PASS",
+  "zipContent": "byte-identical",
+  "introRendered": "12/12 pages identical to reviewed proof; desktop print CSS; 13 real UI images and 2 recomputed grids on one figure.",
+  "media": {
+    "seconds": 420,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 12600,
+    "format": "H.264 High + AAC 48 kHz stereo",
+    "ffmpegDecodeExit": 0,
+    "evidence": "04:00 协同复现章；05:56–06:56 为新增复现。L1269、L1281、9b35fd2、N2 L5025/5032/5033、Edge 实际操作五张记录、L1365。实时性边界：原对话再呈现 + 新复测截图，是有剪辑的复现，不是假称原始开发录屏。",
+    "originalSha256": "6b82a5f4b414198898bc5dd229043ab5f1f9f1b379b2233339af64ed3450fe6c",
+    "captures": {
+      "allskip.png": "95bae324c52c37df5ce8047145634673c314389dbf2f2ca67da77c29a232cf2b",
+      "fix6.png": "2703a1f90c745e0f449455824ae637d129ffc2a3c5faad35d7c3237d8bd138ed",
+      "issued.png": "dddec5fe555eb4ddbde0aaf469bbc98c6d13750344f50bf6a93720b08bce3a05",
+      "missing.png": "28f613633e3e888fccbbbc75fe41d2b945e5d021fb31fb5fa0362e9808f869bc",
+      "sample.png": "50edaa6b19d71790391a6900f92237bb87c65c6f1d9f2317033854b3565625c0"
+    }
+  },
+  "editorialScope": "三条核心链：E058–062 分步学习、E063–064 证书预览与联动、E065 跳过与补学。E066 为同步成品的补充。按同一会话原始行号校验连续追加；E036 仅为另列的本人教学反馈；未声称三次独立人类报 Bug。",
+  "legacy": {
+    "missingIndependentFinals": "journey、finale 含在 journey→tools→finale→optics 的 L1012 统一末答；techdoc、scope 后接 focus 的 L574 统一末答，不单独复制计数。",
+    "attachments": "原清单两份提示词未寻获。检索现有项目（不含私有配置与依赖）、Git 全部对象与本地 ZIP；15 张旧图不抵作 14 个待补槽位。后两类为内部佐证，不列为提交附件。",
+    "searched": [
+      1485,
+      22,
+      0,
+      []
+    ],
+    "priorPacketMissingCopies": [
+      {
+        "former": "05-开发证据/本机原件/Git提交历史总结与顶级提示词_20261217.md",
+        "origin": "Git提交历史总结与顶级提示词_20261217.md",
+        "originHashMatches": true
+      },
+      {
+        "former": "05-开发证据/本机原件/代码开发AI助手约束_顶级提示词_20261217.md",
+        "origin": "代码开发AI助手约束_顶级提示词_20261217.md",
+        "originHashMatches": true
+      },
+      {
+        "former": "05-开发证据/本机原件/国赛参赛材料整理_顶级提示词_20261217.md",
+        "origin": "国赛/国赛参赛材料整理_顶级提示词_20261217.md",
+        "originHashMatches": true
+      }
+    ],
+    "priorNote": "对照 E073 的旧清单，仅记录发现；不改变旧包或重建用户可能移除的副本。"
+  },
+  "bounds": "仅 AI 执行；未查公网和实时评审权限、未逐帧核对授权隐私、未做真人/真机体验；不替代评委对协同片段与链路的判定。",
+  "files": [
+    {
+      "name": "00-打开最新参赛材料.html",
+      "bytes": 3670,
+      "sha256": "5fc8bb25478ab40e51cae3cc0c1c9e9fee1877dd37b1e524091b1e5dd298ad55"
+    },
+    {
+      "name": "01-作品介绍/PathLab-AI-N2-作品介绍.pdf",
+      "bytes": 4040033,
+      "sha256": "365311647b777f7ab63ede8d59c24ba99fa6408d0921da0170e440bd75ee4706"
+    },
+    {
+      "name": "02-技术文档/PathLab_AI_v4_国赛版_N2_技术文档.pdf",
+      "bytes": 5291142,
+      "sha256": "e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae"
+    },
+    {
+      "name": "03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html",
+      "bytes": 7465544,
+      "sha256": "c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad"
+    },
+    {
+      "name": "04-源码与演进/源码与演进.html",
+      "bytes": 6419,
+      "sha256": "1c82963939b911d9727f2f61b0a0fcf60f35dfdacf19b57fee66a34472f75627"
+    },
+    {
+      "name": "04-源码与演进/独立复算.py",
+      "bytes": 6218,
+      "sha256": "f065b1a366be585d1c96349f36268f5008cd51b6e60112b6f84733abffa8964f"
+    },
+    {
+      "name": "05-开发证据/Prompt历史快照.html",
+      "bytes": 27107,
+      "sha256": "19d58848285ff545a6245c421a4ec1eaf4f1056d4bd1bb3ae28e34bca7531436"
+    },
+    {
+      "name": "06-实际截图/01-intro.png",
+      "bytes": 284382,
+      "sha256": "2339c11c02a4764cf00ec32d315f068fcd0df1b94deff4caf294fc2951a9e5f5"
+    },
+    {
+      "name": "06-实际截图/02-life.png",
+      "bytes": 236456,
+      "sha256": "c3c37e123779d2dc56ec74c5ba92886374e7ac479cea8294616c8fab7b17af9a"
+    },
+    {
+      "name": "06-实际截图/03-pictures.png",
+      "bytes": 775567,
+      "sha256": "90c0048c0ff5efa2687392918fa6b4cd83e3954e4f81a8ccd0a488f01a906883"
+    },
+    {
+      "name": "06-实际截图/04-video.png",
+      "bytes": 233588,
+      "sha256": "f9c18f9134d3b586d515883173b1e9d23c7d89984cf8be0e547abc3d707ee763"
+    },
+    {
+      "name": "06-实际截图/05-primer.png",
+      "bytes": 252459,
+      "sha256": "d878c3cf8537c93527f142f0336bd728db18f11b28f835c953babe7145929d22"
+    },
+    {
+      "name": "06-实际截图/06-game.png",
+      "bytes": 208669,
+      "sha256": "a73e9a39afc02e7a49f3ab53daeefc79cc041546275439b2525f34c93e183532"
+    },
+    {
+      "name": "06-实际截图/07-lab-feedback.png",
+      "bytes": 13755,
+      "sha256": "a505f7e67995d7a38509a7e7ce1e0cce7945af3ab1ab511fcfc8b8bedfa91def"
+    },
+    {
+      "name": "06-实际截图/07-lab.png",
+      "bytes": 185550,
+      "sha256": "256704e7dd4ae04d00c4b1d2b659fd922797893ba5962e5a1cd5fdab2f7a87fd"
+    },
+    {
+      "name": "06-实际截图/08-playground.png",
+      "bytes": 152186,
+      "sha256": "5114925ee1f689b54257a82d6c88d94eb4b74cc79359aecb27304f4e80a01eef"
+    },
+    {
+      "name": "06-实际截图/home.png",
+      "bytes": 447638,
+      "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6"
+    },
+    {
+      "name": "06-实际截图/八站图解.html",
+      "bytes": 5190,
+      "sha256": "971ae8c01c5314975c55154af9ce043c16e7088a2d06690141bf205da9ab359a"
+    },
+    {
+      "name": "06-实际截图/阅读样式.css",
+      "bytes": 7218,
+      "sha256": "852ba7fa220599d8188e74f32c7e93572e9a01cb10a3179f415d627beddf44a2"
+    },
+    {
+      "name": "07-演示视频/PathLab-AI-N2-功能演示与AI协同.mp4",
+      "bytes": 166036500,
+      "sha256": "9a3533630f1523c56a42d460c19ed4eff204aeeee737378fbdebb633cb195d8d"
+    },
+    {
+      "name": "README.md",
+      "bytes": 5179,
+      "sha256": "8355a0c72d43621061f5df1e4c4b3dcc3a04a900b9bf93bd06a8c95448f0017d"
+    }
+  ]
+}

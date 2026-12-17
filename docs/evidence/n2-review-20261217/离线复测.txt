@@ -1,0 +1,22 @@
+AI 执行｜2026-12-17｜离线 Edge｜工具依据 国赛/techdoc_20261216/src/verify_n2.cjs，临时副本只调整路径并对真实操作采帧，未修改 HTML、进度或测试断言。
+N2 SHA-256 c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad
+selfCheck 8/8
+lens: [expanded,steps] [[37,10],[21,10],[14,12]]
+AI browser test: Edge 159.0.4402.55
+Header: 320/360/390/1366/1440; scroll width OK
+Home theme, five header widths, lens, keyboard, reduced motion, persistence and course sync OK
+No notice; all eight skips, resume, lock, restart and undo OK
+Ten glyphs, preview integrity, four optical effects, theme, skip and out-of-order lock OK
+Skip 6 → 7 → 8 → lock → finish 6 → issue OK ; resume, PNG, PDF, animation and restart OK
+Eight confirmations in order OK ; resume, PNG, PDF, animation and restart OK
+gate control: expected 5, computed 4; mismatch detected 1/8
+original data rechecked: 8/8
+No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.
+PASS: offline journey / elapsed 45.49 s
+
+
+解压副本：
+Edge 159.0.4402.55 5 widths x 4 documents; issues []
+Media [ 420, 1920, 1080, 356 ]
+N2 actual entry and prediction passed
+Single-wall check 20/8 steps; 56/32 BFS; 35/8 A*; OK
