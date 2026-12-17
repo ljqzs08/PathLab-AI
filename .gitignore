@@ -34,3 +34,7 @@ prompts/private/
 /国赛/国赛提交包-20261217/07-演示视频/*.mp4
 /国赛/国赛提交包-20261217/08-文档源稿/techdoc_20261216/
 /国赛/国赛提交包-20261217/提交压缩包/*.zip
+
+# E074: keep N2 video and the review ZIP as local delivery artifacts.
+/国赛/N2核心参赛材料-20261217/07-演示视频/*.mp4
+/国赛/releases/PathLab-AI-N2-核心参赛包-20261217.zip

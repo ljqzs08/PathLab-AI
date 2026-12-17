@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Prompt 历史快照 · PathLab AI N2</title><link rel="stylesheet" href="../06-实际截图/阅读样式.css"></head>
+<body><div class="wrap"><header><a class="brand" href="../00-打开最新参赛材料.html"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#10574a"/><path d="M10 26V10h16v15h-7v-8" fill="none" stroke="#fff9e5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="26" r="3.4" fill="#ffbf42"/><circle cx="19" cy="17" r="2.6" fill="#ffbf42"/></svg><span>PathLab<b>AI</b></span></a><span class="meta"><a href="../00-打开最新参赛材料.html">←　返回材料首页</a></span></header><main class="article">
+<div class="mark">05　/　开发证据</div><h1>从作者的要求到可复测的行为</h1><p class="lead">先看规则如何变化，再展开原始提问和 AI 回复。下方三条迭代都改动了同一个 N2 网站。</p><div class="nav"><a href="#c1">01　分步学习</a><a href="#c2">02　预览与联动</a><a href="#c3">03　跳过与补学</a></div>
+<div class="note"><b>读法：</b>2026 年 12 月 15 日，同一开发会话的 7 次作者输入、15 条 AI 可见回复。前三次输入发生在连续开发中，第四次输入后收到统一答复。时间为北京时间，L 为原会话行号。四次阶段答复分别在 L1012、L1262、L1415、L1535，均可展开查阅。历史回复里的“待落盘”指当时的归档状态。</div><section id="c1"><div class="rub"></div><h2>01　让初学者一次只处理一件事</h2><div class="quote">“结业证书太简陋了稍微丰富有创意一些”</div><div class="trace"><div><b>AI 提出的做法</b>保留原题与解锁条件，用一条路线组织八站。工具改成图标，答题和下一步仍显示文字。</div><div><b>作者如何引导</b>作者先限定不改教学内容，随后要求简化按钮、重绘证书，并用四个示例说明希望的反馈效果。</div><div><b>实施中发现的问题与修正</b>AI 核对发现开场和竞速计时被混为一谈，保留各自原时长。又发现自动聚焦会冻结整张卡的光效，改为仅在输入姓名时暂停。</div><div><b>如何复测</b>检查八站顺序、键盘提示、减少动态、证书保存与打印模拟。统一交付见第 04 轮 L1012。</div></div><p class="mini">E058–E062 · 179a9f2 → 1cd2f7c → fca3dad → db20c8f → 75e1864　·　<a href="../04-源码与演进/源码与演进.html#E058">定位功能提交 ↗</a></p><details id="journey"><summary>01　提出八站学习路线　·　3 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　15:12:33　·　L10</div><div class="talk role-user" id="msg10" data-source="451b904909c08feac53192263304aa3b02781cd802dd5a4257f8d8f623e8bc25" data-display="de2e2c1b2c016e7854ace86530df9ffe477622274f940be29f087498a5c8a5e0">你是一名AI创新应用的专家，这是一份页的提示词帮我对这个网站进行修改，发挥你的创意与创造，好好思考</div></div><p class="mini">作者附带改造任务书，首段原文：</p><p class="quote">你是资深前端交互工程师 + 信息架构设计师。请在**不改变教学内容**的前提下，把下面这个**单文件离线站点**的学习体验重构一遍：一条主线、一次只学一件事、走完八站有奶娃总结与结业证书、全站统一动效。</p><div class="snap"><div class="metabar"><b>AI 过程回复</b>　15:17:20　·　L44</div><div class="talk role-assistant" id="msg44" data-source="8da183d0284601a9ae75c4e9de1ef69b9758ddb4d35d53557a324c310ad8013f" data-display="8da183d0284601a9ae75c4e9de1ef69b9758ddb4d35d53557a324c310ad8013f">我会以你指定的 N1 改进版为底稿，另存 N2，保留原课程、算法和开场。提示词里有两处需要协调：首页把路线入口合并，保证首屏只有四个操作；提前看第八站也不会直接发证，必须八站都由学习者确认完成。接下来我会先检查实际页面结构，再逐站改造和离线验收。</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　15:39:13　·　L269</div><div class="talk role-assistant" id="msg269" data-source="7e0f0ab24deec0a928736b96f45b005f9665c07d32f6166f850c986a7bf5e7f5" data-display="7e0f0ab24deec0a928736b96f45b005f9665c07d32f6166f850c986a7bf5e7f5">首页和路线图已经做好，三个测试尺寸下首屏都只有四个可点击项。实测还发现，提示词把两个动画混在了一起：原开场约 3.8 秒，3 秒的是竞速速览。我保留了两者的原始计时。站内会沿用原课程的答题和解锁规则，避免新增的“下一步”绕过练习。</div></div></details><details id="tools"><summary>02　追加：用图标简化教学工具　·　2 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　15:43:07　·　L298</div><div class="talk role-user" id="msg298" data-source="c52715a6e671c1fc536bb8a12784b04cd32e2ab9058e7c0f0e177062e0851cc9" data-display="35e2413e551f954c5f3647efeb311a1bee32f90fac7ea8cfe8e28937815f00e2">类似于这种功能按钮，可以保留按钮，把解释去掉，换成浅显易懂的图标高级美观，</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　15:43:20　·　L303</div><div class="talk role-assistant" id="msg303" data-source="37992b3fb2cbea1a396432ddddc1d1ef34c07ff8aa1c7a45587294498745582c" data-display="37992b3fb2cbea1a396432ddddc1d1ef34c07ff8aa1c7a45587294498745582c">我会把夜航切换做成月亮／太阳图标，把目录、复盘、词典等工具也换成统一的线性图标。按钮上不常驻说明，鼠标悬停或键盘聚焦时再显示名称；“开始学习”“下一步”和答题选项保留文字，避免初学者靠猜。</div></div></details><details id="finale"><summary>03　指出证书过于简陋，要求重做　·　2 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　16:00:14　·　L510</div><div class="talk role-user" id="msg510" data-source="aba205f1a8d6e24ad5a94c7d0187276bfe7d97eb7dd9cab2e842586a007a69e1" data-display="b5dab5a2e559a8b392b1b823281812d195245a1c19abf16f64e4b71be4e70ccf">结业证书太简陋了稍微丰富有创意一些，参考一下优秀设计例如动漫绘画那种，然后就是可以提前告知他们学习完有这个证书还有结业动画激发他们的兴趣与好奇，</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　16:00:58　·　L515</div><div class="talk role-assistant" id="msg515" data-source="f60cd453106f5977ba848eefbc71748e0f7a892dba6a8bd324ade32fc2d85f10" data-display="f60cd453106f5977ba848eefbc71748e0f7a892dba6a8bd324ade32fc2d85f10">我会把证书改成一张“奶娃抵达终点”的插画纪念卡，让八站路线、姓名和编号都融进画面。首页会提前露出一角，告诉学习者完成后能拿到专属证书、看到结业动画，但不提前播完彩蛋。导出的图片和打印版也会用同一幅插画。</div></div></details><details id="optics"><summary>04　补充动效参考，并收到统一交付答复　·　4 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　16:17:55　·　L647</div><div class="talk role-user" id="msg647" data-source="2079503ff9704ac05f9c03598a23579a7b8ed59fe05da5af20086d065f1e43d9" data-display="3ecc2699ef2a9421fbab5247d56476b48e560344eba1b065cfa9981e3b9d9062">[https://www.reactbits.dev/components/holo-card](https://www.reactbits.dev/components/holo-card)，[https://www.reactbits.dev/components/glass-surfacehttps://www.reactbits.dev/animations/neon-logo](https://www.reactbits.dev/components/glass-surfacehttps://www.reactbits.dev/animations/neon-logo)，[https://www.reactbits.dev/text-animations/split-flap-text](https://www.reactbits.dev/text-animations/split-flap-text)，然后这几个都是关于网站设计的动态效果，请你帮我运用到我的网站里，发挥你的创意与创造，各种设计由你来改，达到最好就行，</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　16:18:36　·　L660</div><div class="talk role-assistant" id="msg660" data-source="915382ba6ba1c21f03ba4ee565a7c3dedb55e857f598df3bda2aba04093665a8" data-display="915382ba6ba1c21f03ba4ee565a7c3dedb55e857f598df3bda2aba04093665a8">第二个链接里连着两个网址，我拆开核对了，一共是四种效果。准备把全息光泽用在证书和路线卡，液态玻璃用在工具栏，霓虹光随鼠标扫过 PathLab 标志，机械翻牌显示站次和进度。做题区保持安静，所有效果都在本地运行。</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　16:39:42　·　L881</div><div class="talk role-assistant" id="msg881" data-source="4a041f46c2af6f06b486acf21989d613ece20a01a5e9245420a7555a67304d9d" data-display="4a041f46c2af6f06b486acf21989d613ece20a01a5e9245420a7555a67304d9d">四种效果都已经接进 N2。实测时发现，证书打开后标题会自动获得焦点，连带阻止整张卡倾斜。我把限制缩小到姓名输入框：现在移过证书会看到流光，改名字时纸面会稳住。八站确认、图片保存和单页横向打印也已通过离线测试。</div></div><div class="snap"><div class="metabar"><b>AI 最终回复</b>　16:54:43　·　L1012</div><div class="talk role-assistant" id="msg1012" data-source="bf3bbd24a8e05de498606d42de67c79f68db47a2936c81afbffaf7fef564c6e3" data-display="ccac0c16c91c9b773ea98f58aeb2ccde6592765baf09a01d4571b5ece30f4b2f">**PathLab AI 国赛 N2 版已完成。** 这次将视觉、学习流程和结业体验一起进行了升级，原来的 N1 文件完整保留。
+
+### 一、直接体验
+
+**[打开 PathLab AI 国赛 N2 完整版]**
+
+单文件离线运行，无需安装、无需联网。
+
+[网站交互动效演示]
+
+### 二、四种高级动效已经融入网站
+
+| 动效 | 应用位置 |
+|---|---|
+| **Holo Card · 全息卡片** | 学习路线卡、证书预告、结业证书，随鼠标产生光谱流动和轻微倾斜 |
+| **Glass Surface · 液态玻璃** | 导航工具栏、功能图标、底部步骤栏 |
+| **Neon Logo · 霓虹光效** | PathLab 品牌标志、首页立体地图路线 |
+| **Split Flap Text · 机械翻牌** | 已完成站数、当前站次、学习步骤 |
+
+同时将夜航模式、词典、复盘等辅助按钮改为统一的线性图标，悬停时显示名称，减少页面文字干扰。
+
+### 三、重新设计的结业证书
+
+采用原创动漫插画风格，加入樱花、校园钟楼、晨光湖面、纸飞机和戴学士帽的奶娃。
+
+[结业动画实际演示]
+
+- 首页提前展示证书奖励，激发学习兴趣。
+- 八站结束后分别提供奶娃复盘。
+- 全部确认完成后，八盏路灯依次点亮，伴随盖章和多种烟花。
+- 支持修改姓名、保存高清 PNG、横向打印及重播动画。
+
+### 四、验证结果
+
+- ✅ 原版教学内容、算法、视频及数据逐字节保留。
+- ✅ 八站学习流程、四种新增动效及证书解锁测试通过。
+- ✅ 1440×960、1366×768、390×844 三种视口检查通过。
+- ✅ 离线测试未发现控制台错误或外部网络请求。
+- ✅ 已完成六次本地 Git 提交，最新为 `8388e67`，未推送。
+
+[完整验收记录] · [本轮 Prompt 记录]
+
+C01 算法内核保持不变，C02 交互体验升级，C03 增加学习复盘与结业激励。以上为 AI 实测，尚未进行真人学习效果和实体打印验收，本轮最终答复待落盘补齐。
+
+**建议你现在直接打开 N2，重点体验首页鼠标光效、路线卡片和结业动画。**</div></div></details></section><section id="c2"><div class="rub"></div><h2>02　提前看样张，不提前签发</h2><div class="quote">“我觉得这个职业证书可以提前给他们看一下”</div><div class="trace"><div><b>AI 提出的做法</b>把奖励卡改成可点击的预告。预览不发编号、不改变进度；标题每个字都关联具体站点。</div><div><b>作者如何引导</b>作者提出提前展示动画和证书，再要求标题逐字响应，给出界面反馈的具体位置。</div><div><b>实施中发现的问题与修正</b>AI 检图发现样张序号全为 0、地图树木被星光动画带动。改用真实站序，把动画选择范围限制到星光，增加位置断言。</div><div><b>如何复测</b>实测零进度预览后记录不变。核对 1–8 序号、十个字符映射和树木坐标；两站完成后继续回到第 3 站。</div></div><p class="mini">E063–E064 · 1414b8f → 8c80a50　·　<a href="../04-源码与演进/源码与演进.html#E063">定位功能提交 ↗</a></p><details id="preview"><summary>05　把结业奖励改为可提前预览　·　4 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　17:05:04　·　L1019</div><div class="talk role-user" id="msg1019" data-source="2fe5cd7e6d65a987967bda88a0b66343af74dd2e7af478065c38f5d582a63478" data-display="2e8cb1f5c00a0a8b4fa6bcf5b34076592fd5d1d7feef90993a15326cf14e865d">我觉得这个职业证书可以提前给他们看一下，然后让他们更有兴趣地去学习这个算法，可以在这个模块里点击提前看动画和证书激发他们的兴趣，然后我觉得可以每个字上增加一些动态效果，鼠标移动上去有动态效果，然后你再为这个文件里所有可以加动态效果的地方，加一加花里胡哨一些，</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　17:06:08　·　L1031</div><div class="talk role-assistant" id="msg1031" data-source="314c488e4397539fde701a4e892ed816548d6f5d8f7a92e868b66db1d8a3ca07" data-display="314c488e4397539fde701a4e892ed816548d6f5d8f7a92e868b66db1d8a3ca07">我会把截图里的奖励卡做成可点击的预告，点开就能看完整插画和结业动画，再从弹窗直接继续学习。预览会标明“样张”，不写进度、不发编号。首页标题会逐字响应鼠标，课程里则把动效放在选格、作答和点亮站点这些动作上，避免干扰读题。</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　17:17:14　·　L1129</div><div class="talk role-assistant" id="msg1129" data-source="98cb4ddbf349609949abb53bb1ed8ebfc6846d1d9ddc5c49156abb177c24a0ee" data-display="98cb4ddbf349609949abb53bb1ed8ebfc6846d1d9ddc5c49156abb177c24a0ee">预览已经跑通：从零进度点开不会点亮任何站，学完两站后点“继续”会回到第 3 站。我还发现主标题去掉标点后正好是八个字，和八站一一对应。我会让鼠标划过每个字时，右侧小岛亮起对应的路点，并显示这一站学什么。</div></div><div class="snap"><div class="metabar"><b>AI 最终回复</b>　17:35:01　·　L1262</div><div class="talk role-assistant" id="msg1262" data-source="8a34deaf0edeb485e296fd8d764060fca137eb8b68e7b5619b60989452c4b637" data-display="6745541a8d7a749accc1895a38eeef884704ce694ee9a5e70b7028912036339d">已经改好了！这次我给网站增加了一个新的交互创意——**「一字一站，点亮旅程」**，让首页不再只是一个学习入口，本身也可以成为一个值得探索的互动场景。
+
+## 一、直接体验新版
+
+**[打开 PathLab AI 国赛 N2 最新增强版]**
+
+仍然是原来的文件，刷新页面即可体验。
+
+### 实际动态效果
+
+[新版首页逐字动效与证书预览]
+
+## 二、本次新增的创意
+
+### ① 提前预览结业证书和动画
+
+你截图中的奖励模块已经变成了一张可点击的全息预告卡。
+
+- 增加金色呼吸光圈和播放图标。
+- 点击即可查看完整的动漫插画证书。
+- 提前欣赏烟花、樱花飘落、八站点亮和盖章动画。
+- 自动显示还差多少站，点击即可继续学习。
+- 正式证书仍然需要完成八站才能领取。
+
+这样既能激发学习兴趣，又保留了最终获得证书的成就感。
+
+### ② 首页标题「一字一站」
+
+我发现「让每一步，都有理由。」去掉标点，刚好是八个汉字，对应网站的八个学习站。
+
+| 悬停文字 | 联动地图 |
+|---|---|
+| 让 | 第 1 站 · 认识 A* |
+| 每 | 第 2 站 · 生活里的 A* |
+| 一 | 第 3 站 · 图解 A* |
+| 步 | 第 4 站 · 视频课 |
+| 都 | 第 5 站 · 互动入门课 |
+| 有 | 第 6 站 · 闯关游戏 |
+| 理 | 第 7 站 · 任务工作台 |
+| 由 | 第 8 站 · 自由实验 |
+
+鼠标划过每个汉字时，文字会弹起、变色、发光，并迸发彩色星屑。与此同时，右侧立体地图会自动绘制对应路线，底部站点同步响应。
+
+**划到最后的句号时，抵达终点 G。**
+
+### ③ 全站动效增强
+
+| 区域 | 新增效果 |
+|---|---|
+| 首页文字 | 逐字弹跳、渐变、邻字联动 |
+| 奶娃 | 摇摆、互动反馈 |
+| 立体地图 | 路径流光、星光闪烁、动态站牌 |
+| 功能图标 | 悬停旋转、弹性反馈 |
+| 主按钮 | 逐字互动、点击星屑 |
+| 路线卡片 | 错峰入场、全息光泽 |
+| 学习页面 | 标题流彩、选项高亮 |
+| 闯关游戏 | 格子悬停、正确反馈光效 |
+| 奶娃复盘 | 卡片依次浮现 |
+| 结业典礼 | 樱花、烟花、逐站亮灯、盖章 |
+
+我刻意保留了题干、公式和视频的稳定性，让展示部分更华丽，但不让学习者因为文字一直晃动而看不清题目。
+
+## 三、验证结果
+
+- ✅ 首页十个字符及地图联动逐一测试通过。
+- ✅ 提前预览不会修改学习进度或签发证书。
+- ✅ 八站完整学习流程及正式证书领取通过。
+- ✅ 三种屏幕尺寸下证书预览正常。
+- ✅ 原算法 8 项自检全部通过，N1 原件保持不变。
+- ✅ 离线测试未发现页面报错或外部网络请求。
+
+[验收记录] · [本轮 Prompt 留证]
+
+本轮完成三个本地提交：`1414b8f`、`8c80a50`、`a7c15f8`，未推送。C01 算法保持不变，C02 交互和 C03 结业激励均已增强。以上为 AI 实测，尚未进行真人体验验收，末答复待落盘补齐。
+
+**建议你先把鼠标从「让」字慢慢划到最后的句号，再点击证书预告卡，体验这次的核心创意。**</div></div></details></section><section id="c3"><div class="rub"></div><h2>03　能跳过，补齐才领证</h2><div class="quote">“结业证书必须是完成八关之后再发，你要理解这个顺序”</div><div class="trace"><div><b>AI 提出的做法</b>把跳过和完成拆开。最后一站只检查是否仍有遗漏；未补齐就列出清单，误重开可以撤销。</div><div><b>作者如何引导</b>作者要求移除说明条，增加一键重开与逐关跳过，同时明确不能因为到了最后一站就发证。</div><div><b>实施中发现的问题与修正</b>AI 先在旧页面复现说明条仍存在，再移除并增加断言。将跳过写为 skipped，保持完成时间为空，签发前检查 pending()。</div><div><b>如何复测</b>全跳仍为 0/8；只跳过第 6 站时待补清单仅一项，补齐后才签发。复现过程见视频 05:56–06:56。</div></div><p class="mini">E065 · 9b35fd2　·　<a href="../04-源码与演进/源码与演进.html#E065">定位功能提交 ↗</a></p><details id="skip"><summary>06　规定跳过、重开与补学的先后　·　4 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　17:42:28　·　L1269</div><div class="talk role-user" id="msg1269" data-source="3e4c136134ea4bb4d2706e8140e35ca6265dfff6d341bfdc8831742cedd155d4" data-display="e05774bfc59f6c1ff07aa1320b4956412c2491104113613495460a690c972e25">把这里去掉不需要，还有就是增加一键重头再来的按钮，在每个关卡增加跳过本关的按钮，可以跳过关卡，但结业证书必须是完成八关之后再发，你要理解这个顺序</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　17:44:07　·　L1281</div><div class="talk role-assistant" id="msg1281" data-source="cd25abb2c2bf6d81b1cf2ccc246f8ef7a4ea8308cfb03f2c5883d7d9e285f0ae" data-display="cd25abb2c2bf6d81b1cf2ccc246f8ef7a4ea8308cfb03f2c5883d7d9e285f0ae">我会按八站主线来改：跳过只前进、不点亮，完成下一站后也不会被送回刚跳过的关卡。走到第八站还有缺关，就列出待补清单；补齐最后一关才发证。截图里的提示条会移除，“从头再来”只重置本轮路线，不清空原课程存档。</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　17:57:15　·　L1365</div><div class="talk role-assistant" id="msg1365" data-source="7c93c1b4acd00b723637d4ce12153ae36ba8e06ee43edf70abfeb8bcea5dae07" data-display="7c93c1b4acd00b723637d4ce12153ae36ba8e06ee43edf70abfeb8bcea5dae07">我在离线浏览器里实测了两条路径：连续跳过八关，完成数仍是 0；只跳过第 6 关，完成第 7、8 关后只列出第 6 关，补完才发证。“从头再来”也加了撤销，误点后可以恢复上一轮。</div></div><div class="snap"><div class="metabar"><b>AI 最终回复</b>　18:04:47　·　L1415</div><div class="talk role-assistant" id="msg1415" data-source="a51791939c342a922b606dd11e0a1b17a7c810d5f2a3e481f5075b0e67c76fc2" data-display="12416957b9bd0e2ce6e92c9e802861338634dda5e749c66582a2eef41a1a35c5">已经修改完成，**可以跳过关卡，但跳过不等于完成，必须集齐八关才能正式领取结业证书。**
+
+### [打开修改后的 PathLab AI 国赛 N2 版]
+
+### 一、本次修改
+
+- **删除提示条**：移除截图中的单文件运行说明和相关入口。
+- **从头再来**：右上角新增重置按钮，一键回到第一关，支持误操作撤销。
+- **跳过本关**：每一关底部新增跳过按钮，直接进入后续关卡。
+- **补学机制**：跳过的关卡在目录中标记为「已跳过 · 待补学」。
+
+### 二、结业证书发放逻辑
+
+| 学习情况 | 系统处理 |
+|---|---|
+| 正常完成一关 | 点亮该关 |
+| 跳过一关 | 不点亮，不计入完成数 |
+| 到达第八关，但仍有遗漏 | 显示待补学关卡清单 |
+| 补齐最后一个遗漏关卡 | 播放结业动画，正式发放证书 |
+| 提前预览证书 | 仅展示样张，不能正式领取 |
+
+**例如：跳过第六关，完成第七、八关后，系统只要求补学第六关。补完即可领取证书，不需要重复学习其他关卡。**
+
+### 三、验证结果
+
+已通过 AI 离线浏览器实测：
+
+- ✅ 连续跳过八关，完成进度仍为 0/8。
+- ✅ 跳过第六关，补学后才能获得证书。
+- ✅ 正常完成八关，成功领取证书。
+- ✅ 重置、撤销、刷新保存及四种屏幕尺寸检查通过。
+
+原算法和教学内容保持不变。本地提交 `9b35fd2`、`ec10630`，未推送。C01 内核不变，C02 跳关交互、C03 补学与发证机制已更新。
+
+[验收记录] · [本轮 Prompt]（末答复待落盘补齐）</div></div></details></section><section id="c4"><h2>与成品对应的最后一次调整</h2><p>首页增加日夜切换，保留课程进度。AI 复测并修正窄屏越界；该次调整不另算一条核心链。</p><p class="mini">E066 · 0fc2a07</p><details id="home-theme"><summary>07　首页增加日夜切换　·　3 条</summary><div class="snap"><div class="metabar"><b>作者提问</b>　18:24:40　·　L1422</div><div class="talk role-user" id="msg1422" data-source="ac083256371bc9d51a3fecd31a20c0dc908b2e87c96d0d87235e9726e866d724" data-display="e08758e4624887b9b790406b195f3364052062589f27ab6e989ba988d2b75c9c">这里我想加一个白天夜航模式的切换按钮，就是首页这里，方便一点，[https://www.reactbits.dev/animations/shape-blur](https://www.reactbits.dev/animations/shape-blur)，首页这个模式按钮切换做成这样的动画效果 ，其他不变</div></div><div class="snap"><div class="metabar"><b>AI 过程回复</b>　18:26:26　·　L1436</div><div class="talk role-assistant" id="msg1436" data-source="3e838dc9ce4d541c43e7458f872422a8c99e381d532b0ba306e6812732d4dce6" data-display="3e838dc9ce4d541c43e7458f872422a8c99e381d532b0ba306e6812732d4dce6">我会把日夜切换放在首页右上角「从头再来」旁边。鼠标移过时，按钮轮廓会跟着光标局部虚化；点击后，太阳和月亮滑动换位、重新变清晰。只改这个入口，沿用原来的主题设置。</div></div><div class="snap"><div class="metabar"><b>AI 最终回复</b>　18:44:18　·　L1535</div><div class="talk role-assistant" id="msg1535" data-source="de3542dbbe6c3b6618d54376c5f9bfa69cb76c72efc9a71a0efdba582cd60b74" data-display="103524bb21db8879864a7921728427a295314c8bcf0c95d0ac33361cda0664d4">已修改完成，**仅在首页右上角「从头再来」旁增加日夜切换按钮，其他功能保持不变。**
+
+### 实际切换效果
+
+[白天与夜航模式切换动画]
+
+- ☀️ 白天模式：暖金色太阳。
+- 🌙 夜航模式：薄荷色月亮。
+- 鼠标悬停时，按钮轮廓跟随光标局部虚化。
+- 点击切换时，滑块平滑移动，呈现 Shape Blur 风格的模糊与重新聚焦效果。
+- 自动记住主题选择，刷新页面后依然保留。
+
+**[打开修改后的网站]**
+
+已通过五种屏幕宽度及八站流程回归测试，学习进度、跳关、结业证书均不受影响。
+
+本地提交：`0fc2a07`、`fe1aa6c`，未推送。C01/C02/C03 原有功能链不变。[本轮 Prompt 留证]（末答复待补齐）。</div></div></details></section><section><h2>作者直接指出教学问题的一次记录</h2><div class="quote">“跟你说要教会零基础跟不知道这个算法的小白学会，刚打开你首先要解释什么是a*算法，从一步一步引导我学会，而且我根本不知道HFG是什么意思，”</div><p>作者指出，在解释概念前就要求使用符号，零基础学生无法跟上。根据这一反馈，课程先解释 A* 和三个量，再让学习者计算，另加名词词典和按站提示。当前第 1 站可以直接检查这项调整。</p><p class="mini">2026 年 11 月 14 日 · E036 · 33da034。来源为当时的人工转录，只用于说明保留至今的教学修正，不计入上面的三条 N2 迭代。</p></section>
+<div class="note"><b>来源与归因：</b>网站对话按原顺序从可见消息记录提取，不是工具全量导出。省略附件包装、设备路径和外围空白；引用保留当时的说法。原文和展示文本的 SHA-256 存于每条消息的 data 属性。作者提出的规则、返工要求与 AI 自测发现的故障分列。视频中的树木位移讨论是复演，不是作者首次报错的原始对话。</div>
+</main><footer><span>PathLab AI　/　N2</span><span class="links"><a href="../00-打开最新参赛材料.html">材料首页</a><a href="../README.md">复现指南</a><a href="https://github.com/ljqzs08/PathLab-AI" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a></span></footer></div></body></html>
