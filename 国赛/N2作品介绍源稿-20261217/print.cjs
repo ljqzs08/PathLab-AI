@@ -1,0 +1,12 @@
+// Reprint the N2 overview with the existing local assets and installed Edge.
+const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'); assert.equal(root,'D:\\竞赛');
+const dst=path.join(root,'国赛/N2核心参赛材料-20261217/01-作品介绍/PathLab-AI-N2-作品介绍.pdf');
+const tmp=path.resolve(root,'.n2-core-1217');fs.mkdirSync(tmp,{recursive:true});assert.equal(fs.realpathSync(tmp),tmp);
+for(const k of ['TEMP','TMP','TMPDIR','LOCALAPPDATA','APPDATA','XDG_CACHE_HOME','CRASHPAD_DATABASE_PATH'])process.env[k]=tmp;
+const {chromium}=require(path.resolve(root,'PathLab-AI/node_modules/playwright'));
+(async()=>{const b=await chromium.launch({channel:'msedge',downloadsPath:tmp,args:['--disable-crash-reporter','--disable-background-networking','--disable-breakpad','--disable-extensions','--disk-cache-dir='+path.resolve(tmp,'disk')]});try{
+const p=await b.newPage({offline:true,viewport:{width:860,height:1200}}),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))errs.push('external resource')});await p.emulateMedia({media:'print'});await p.goto(pathToFileURL(path.join(__dirname,'作品介绍.html')).href);await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(x=>x.decode()))});
+const layout=await p.evaluate(()=>Array.from(document.querySelectorAll('.pg'),s=>{const m=s.querySelector('main'),r=m.getBoundingClientRect(),g=[...m.children].map(x=>x.getBoundingClientRect()),ns=[...m.querySelectorAll('td,th,h2,.cols>div,figcaption,figure')];return [s.id,Math.round(r.bottom-g.at(-1).bottom),Math.round(Math.min(...g.slice(1).map((x,i)=>x.top-g[i].bottom))),Math.ceil(Math.max(...g.map(x=>x.right-r.right),...ns.map(n=>n.scrollWidth-n.clientWidth))),s.querySelector('h2').innerText.slice(0,9)]}));console.log(layout);const bad=layout.filter(a=>a[1]<-1||a[2]<8||a[3]>2);assert.equal(layout.length,12);assert.deepEqual(errs,[]);if(bad.length&&!process.argv.includes('--proof'))throw Error('Layout overflows');
+await p.pdf({path:process.argv.includes('--proof')?path.join(tmp,'proof.pdf'):dst,preferCSSPageSize:true,printBackground:true,outline:true,tagged:true,displayHeaderFooter:false,margin:{top:0,right:0,bottom:0,left:0}});console.log('Edge',b.version(),'external errors',errs.length,'overflows',bad.length);
+} finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
