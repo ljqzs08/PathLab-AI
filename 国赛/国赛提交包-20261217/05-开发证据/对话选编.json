@@ -1,0 +1,632 @@
+{
+  "scope": "12 轮、43 条可见文字。展示副本省去文件包装、剪贴板和设备路径、附件标记及外围空白。原正文与展示版分别标注指纹。非工具原生全量导出。",
+  "chains": [
+    {
+      "id": "H1",
+      "title": "跳过不算完成：补齐八站才发证",
+      "events": "E065",
+      "snapshots": [
+        "2026-12-15-n2-skip"
+      ],
+      "commits": [
+        "9b35fd2"
+      ],
+      "verification": "全跳 0/8；缺第 6 站时锁定，补齐才发证",
+      "repairLabels": [
+        "H2",
+        "A1"
+      ],
+      "countsToward3": true,
+      "noFinal": []
+    },
+    {
+      "id": "H2",
+      "title": "从插画证书到能提前看的样张",
+      "events": "E061、E063、E064",
+      "snapshots": [
+        "2026-12-15-n2-finale",
+        "2026-12-15-n2-preview"
+      ],
+      "commits": [
+        "db20c8f",
+        "1414b8f",
+        "8c80a50"
+      ],
+      "verification": "预览不改进度；十个字符联动、树木位置复测",
+      "repairLabels": [
+        "H1",
+        "A1"
+      ],
+      "countsToward3": true,
+      "noFinal": [
+        "2026-12-15-n2-finale"
+      ]
+    },
+    {
+      "id": "H3",
+      "title": "八站从哪里开始：把多入口收成一条路线",
+      "events": "E058",
+      "snapshots": [
+        "2026-12-15-n2-journey"
+      ],
+      "commits": [
+        "179a9f2"
+      ],
+      "verification": "入口初版三种尺寸各 4 项；保留两段计时",
+      "repairLabels": [
+        "A1"
+      ],
+      "countsToward3": true,
+      "noFinal": [
+        "2026-12-15-n2-journey"
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "从初稿到三项技术重点（不计入 3 条）",
+      "events": "E067–E070",
+      "snapshots": [
+        "2026-12-15-n2-techdoc",
+        "2026-12-15-n2-techdoc-scope",
+        "2026-12-15-n2-techdoc-focus",
+        "2026-12-16-n2-techdoc",
+        "2026-12-16-n2-station-guide",
+        "2026-12-17-n2-core-review"
+      ],
+      "commits": [
+        "3af7fd3",
+        "f307580",
+        "e3f36b9",
+        "619161a"
+      ],
+      "verification": "30 页；9 张站图；332 个内部链接",
+      "repairLabels": [
+        "H2",
+        "A1"
+      ],
+      "countsToward3": false,
+      "noFinal": [
+        "2026-12-15-n2-techdoc",
+        "2026-12-15-n2-techdoc-scope"
+      ]
+    },
+    {
+      "id": "X1",
+      "title": "入口页交付纠正（2026-10-17 · 非 N2 · 不计入 3 条）",
+      "events": "E011–E012",
+      "snapshots": [
+        "2026-10-17-local-html-entry",
+        "2026-10-17-standalone-html-correction"
+      ],
+      "commits": [
+        "5e369b5",
+        "4b11729"
+      ],
+      "verification": "当时离线检查 180/188 → 188/188",
+      "repairLabels": [
+        "H1",
+        "A1"
+      ],
+      "countsToward3": false,
+      "noFinal": []
+    }
+  ],
+  "messages": [
+    {
+      "chain": "H1",
+      "snapshot": "2026-12-15-n2-skip",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T09:42:28.428Z",
+      "sourceLine": 1269,
+      "sourceTextSha256": "3e4c136134ea4bb4d2706e8140e35ca6265dfff6d341bfdc8831742cedd155d4",
+      "text": "把这里去掉不需要，还有就是增加一键重头再来的按钮，在每个关卡增加跳过本关的按钮，可以跳过关卡，但结业证书必须是完成八关之后再发，你要理解这个顺序",
+      "displaySha256": "e05774bfc59f6c1ff07aa1320b4956412c2491104113613495460a690c972e25"
+    },
+    {
+      "chain": "H1",
+      "snapshot": "2026-12-15-n2-skip",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T09:44:07.740Z",
+      "sourceLine": 1281,
+      "sourceTextSha256": "cd25abb2c2bf6d81b1cf2ccc246f8ef7a4ea8308cfb03f2c5883d7d9e285f0ae",
+      "text": "我会按八站主线来改：跳过只前进、不点亮，完成下一站后也不会被送回刚跳过的关卡。走到第八站还有缺关，就列出待补清单；补齐最后一关才发证。截图里的提示条会移除，“从头再来”只重置本轮路线，不清空原课程存档。",
+      "displaySha256": "cd25abb2c2bf6d81b1cf2ccc246f8ef7a4ea8308cfb03f2c5883d7d9e285f0ae"
+    },
+    {
+      "chain": "H1",
+      "snapshot": "2026-12-15-n2-skip",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T09:57:15.645Z",
+      "sourceLine": 1365,
+      "sourceTextSha256": "7c93c1b4acd00b723637d4ce12153ae36ba8e06ee43edf70abfeb8bcea5dae07",
+      "text": "我在离线浏览器里实测了两条路径：连续跳过八关，完成数仍是 0；只跳过第 6 关，完成第 7、8 关后只列出第 6 关，补完才发证。“从头再来”也加了撤销，误点后可以恢复上一轮。",
+      "displaySha256": "7c93c1b4acd00b723637d4ce12153ae36ba8e06ee43edf70abfeb8bcea5dae07"
+    },
+    {
+      "chain": "H1",
+      "snapshot": "2026-12-15-n2-skip",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-12-15T10:04:47.709Z",
+      "sourceLine": 1415,
+      "sourceTextSha256": "a51791939c342a922b606dd11e0a1b17a7c810d5f2a3e481f5075b0e67c76fc2",
+      "text": "已经修改完成，**可以跳过关卡，但跳过不等于完成，必须集齐八关才能正式领取结业证书。**\n\n### [打开修改后的 PathLab AI 国赛 N2 版](国赛/PathLab_AI_v4_国赛版_N2_20261215.html)\n\n### 一、本次修改\n\n- **删除提示条**：移除截图中的单文件运行说明和相关入口。\n- **从头再来**：右上角新增重置按钮，一键回到第一关，支持误操作撤销。\n- **跳过本关**：每一关底部新增跳过按钮，直接进入后续关卡。\n- **补学机制**：跳过的关卡在目录中标记为「已跳过 · 待补学」。\n\n### 二、结业证书发放逻辑\n\n| 学习情况 | 系统处理 |\n|---|---|\n| 正常完成一关 | 点亮该关 |\n| 跳过一关 | 不点亮，不计入完成数 |\n| 到达第八关，但仍有遗漏 | 显示待补学关卡清单 |\n| 补齐最后一个遗漏关卡 | 播放结业动画，正式发放证书 |\n| 提前预览证书 | 仅展示样张，不能正式领取 |\n\n**例如：跳过第六关，完成第七、八关后，系统只要求补学第六关。补完即可领取证书，不需要重复学习其他关卡。**\n\n### 三、验证结果\n\n已通过 AI 离线浏览器实测：\n\n- ✅ 连续跳过八关，完成进度仍为 0/8。\n- ✅ 跳过第六关，补学后才能获得证书。\n- ✅ 正常完成八关，成功领取证书。\n- ✅ 重置、撤销、刷新保存及四种屏幕尺寸检查通过。\n\n原算法和教学内容保持不变。本地提交 `9b35fd2`、`ec10630`，未推送。C01 内核不变，C02 跳关交互、C03 补学与发证机制已更新。\n\n[验收记录](docs/verification-national-n2-20261215.md) · [本轮 Prompt](prompts/sessions/2026-12-15-n2-skip.md)（末答复待落盘补齐）",
+      "displaySha256": "6a7d0c1a53722c72996facc6bb4d5fb8332fd79b8bd731aa7d6c6dffa4f25c13"
+    },
+    {
+      "chain": "H2",
+      "snapshot": "2026-12-15-n2-finale",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T08:00:14.099Z",
+      "sourceLine": 510,
+      "sourceTextSha256": "aba205f1a8d6e24ad5a94c7d0187276bfe7d97eb7dd9cab2e842586a007a69e1",
+      "text": "结业证书太简陋了稍微丰富有创意一些，参考一下优秀设计例如动漫绘画那种，然后就是可以提前告知他们学习完有这个证书还有结业动画激发他们的兴趣与好奇，",
+      "displaySha256": "b5dab5a2e559a8b392b1b823281812d195245a1c19abf16f64e4b71be4e70ccf"
+    },
+    {
+      "chain": "H2",
+      "snapshot": "2026-12-15-n2-finale",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T08:00:58.201Z",
+      "sourceLine": 515,
+      "sourceTextSha256": "f60cd453106f5977ba848eefbc71748e0f7a892dba6a8bd324ade32fc2d85f10",
+      "text": "我会把证书改成一张“奶娃抵达终点”的插画纪念卡，让八站路线、姓名和编号都融进画面。首页会提前露出一角，告诉学习者完成后能拿到专属证书、看到结业动画，但不提前播完彩蛋。导出的图片和打印版也会用同一幅插画。",
+      "displaySha256": "f60cd453106f5977ba848eefbc71748e0f7a892dba6a8bd324ade32fc2d85f10"
+    },
+    {
+      "chain": "H2",
+      "snapshot": "2026-12-15-n2-preview",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T09:05:04.576Z",
+      "sourceLine": 1019,
+      "sourceTextSha256": "2fe5cd7e6d65a987967bda88a0b66343af74dd2e7af478065c38f5d582a63478",
+      "text": "我觉得这个职业证书可以提前给他们看一下，然后让他们更有兴趣地去学习这个算法，可以在这个模块里点击提前看动画和证书激发他们的兴趣，然后我觉得可以每个字上增加一些动态效果，鼠标移动上去有动态效果，然后你再为这个文件里所有可以加动态效果的地方，加一加花里胡哨一些，",
+      "displaySha256": "2e8cb1f5c00a0a8b4fa6bcf5b34076592fd5d1d7feef90993a15326cf14e865d"
+    },
+    {
+      "chain": "H2",
+      "snapshot": "2026-12-15-n2-preview",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T09:06:08.626Z",
+      "sourceLine": 1031,
+      "sourceTextSha256": "314c488e4397539fde701a4e892ed816548d6f5d8f7a92e868b66db1d8a3ca07",
+      "text": "我会把截图里的奖励卡做成可点击的预告，点开就能看完整插画和结业动画，再从弹窗直接继续学习。预览会标明“样张”，不写进度、不发编号。首页标题会逐字响应鼠标，课程里则把动效放在选格、作答和点亮站点这些动作上，避免干扰读题。",
+      "displaySha256": "314c488e4397539fde701a4e892ed816548d6f5d8f7a92e868b66db1d8a3ca07"
+    },
+    {
+      "chain": "H2",
+      "snapshot": "2026-12-15-n2-preview",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T09:17:14.148Z",
+      "sourceLine": 1129,
+      "sourceTextSha256": "98cb4ddbf349609949abb53bb1ed8ebfc6846d1d9ddc5c49156abb177c24a0ee",
+      "text": "预览已经跑通：从零进度点开不会点亮任何站，学完两站后点“继续”会回到第 3 站。我还发现主标题去掉标点后正好是八个字，和八站一一对应。我会让鼠标划过每个字时，右侧小岛亮起对应的路点，并显示这一站学什么。",
+      "displaySha256": "98cb4ddbf349609949abb53bb1ed8ebfc6846d1d9ddc5c49156abb177c24a0ee"
+    },
+    {
+      "chain": "H2",
+      "snapshot": "2026-12-15-n2-preview",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-12-15T09:35:01.063Z",
+      "sourceLine": 1262,
+      "sourceTextSha256": "8a34deaf0edeb485e296fd8d764060fca137eb8b68e7b5619b60989452c4b637",
+      "text": "已经改好了！这次我给网站增加了一个新的交互创意——**「一字一站，点亮旅程」**，让首页不再只是一个学习入口，本身也可以成为一个值得探索的互动场景。\n\n## 一、直接体验新版\n\n**[打开 PathLab AI 国赛 N2 最新增强版](国赛/PathLab_AI_v4_国赛版_N2_20261215.html)**\n\n仍然是原来的文件，刷新页面即可体验。\n\n### 实际动态效果\n\n![新版首页逐字动效与证书预览](docs/evidence/n2-20261215/home-preview.webp)\n\n## 二、本次新增的创意\n\n### ① 提前预览结业证书和动画\n\n你截图中的奖励模块已经变成了一张可点击的全息预告卡。\n\n- 增加金色呼吸光圈和播放图标。\n- 点击即可查看完整的动漫插画证书。\n- 提前欣赏烟花、樱花飘落、八站点亮和盖章动画。\n- 自动显示还差多少站，点击即可继续学习。\n- 正式证书仍然需要完成八站才能领取。\n\n这样既能激发学习兴趣，又保留了最终获得证书的成就感。\n\n### ② 首页标题「一字一站」\n\n我发现「让每一步，都有理由。」去掉标点，刚好是八个汉字，对应网站的八个学习站。\n\n| 悬停文字 | 联动地图 |\n|---|---|\n| 让 | 第 1 站 · 认识 A* |\n| 每 | 第 2 站 · 生活里的 A* |\n| 一 | 第 3 站 · 图解 A* |\n| 步 | 第 4 站 · 视频课 |\n| 都 | 第 5 站 · 互动入门课 |\n| 有 | 第 6 站 · 闯关游戏 |\n| 理 | 第 7 站 · 任务工作台 |\n| 由 | 第 8 站 · 自由实验 |\n\n鼠标划过每个汉字时，文字会弹起、变色、发光，并迸发彩色星屑。与此同时，右侧立体地图会自动绘制对应路线，底部站点同步响应。\n\n**划到最后的句号时，抵达终点 G。**\n\n### ③ 全站动效增强\n\n| 区域 | 新增效果 |\n|---|---|\n| 首页文字 | 逐字弹跳、渐变、邻字联动 |\n| 奶娃 | 摇摆、互动反馈 |\n| 立体地图 | 路径流光、星光闪烁、动态站牌 |\n| 功能图标 | 悬停旋转、弹性反馈 |\n| 主按钮 | 逐字互动、点击星屑 |\n| 路线卡片 | 错峰入场、全息光泽 |\n| 学习页面 | 标题流彩、选项高亮 |\n| 闯关游戏 | 格子悬停、正确反馈光效 |\n| 奶娃复盘 | 卡片依次浮现 |\n| 结业典礼 | 樱花、烟花、逐站亮灯、盖章 |\n\n我刻意保留了题干、公式和视频的稳定性，让展示部分更华丽，但不让学习者因为文字一直晃动而看不清题目。\n\n## 三、验证结果\n\n- ✅ 首页十个字符及地图联动逐一测试通过。\n- ✅ 提前预览不会修改学习进度或签发证书。\n- ✅ 八站完整学习流程及正式证书领取通过。\n- ✅ 三种屏幕尺寸下证书预览正常。\n- ✅ 原算法 8 项自检全部通过，N1 原件保持不变。\n- ✅ 离线测试未发现页面报错或外部网络请求。\n\n[验收记录](docs/verification-national-n2-20261215.md) · [本轮 Prompt 留证](prompts/sessions/2026-12-15-n2-preview.md)\n\n本轮完成三个本地提交：`1414b8f`、`8c80a50`、`a7c15f8`，未推送。C01 算法保持不变，C02 交互和 C03 结业激励均已增强。以上为 AI 实测，尚未进行真人体验验收，末答复待落盘补齐。\n\n**建议你先把鼠标从「让」字慢慢划到最后的句号，再点击证书预告卡，体验这次的核心创意。**",
+      "displaySha256": "a9d83e61b46e4801ef73af9ea89fe5c870680a550c7d12f14419540a1ee05c21"
+    },
+    {
+      "chain": "H3",
+      "snapshot": "2026-12-15-n2-journey",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T07:12:33.808Z",
+      "sourceLine": 10,
+      "sourceTextSha256": "451b904909c08feac53192263304aa3b02781cd802dd5a4257f8d8f623e8bc25",
+      "text": "你是一名AI创新应用的专家，这是一份页的提示词帮我对这个网站进行修改，发挥你的创意与创造，好好思考",
+      "displaySha256": "de2e2c1b2c016e7854ace86530df9ffe477622274f940be29f087498a5c8a5e0"
+    },
+    {
+      "chain": "H3",
+      "snapshot": "2026-12-15-n2-journey",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T07:17:20.315Z",
+      "sourceLine": 44,
+      "sourceTextSha256": "8da183d0284601a9ae75c4e9de1ef69b9758ddb4d35d53557a324c310ad8013f",
+      "text": "我会以你指定的 N1 改进版为底稿，另存 N2，保留原课程、算法和开场。提示词里有两处需要协调：首页把路线入口合并，保证首屏只有四个操作；提前看第八站也不会直接发证，必须八站都由学习者确认完成。接下来我会先检查实际页面结构，再逐站改造和离线验收。",
+      "displaySha256": "8da183d0284601a9ae75c4e9de1ef69b9758ddb4d35d53557a324c310ad8013f"
+    },
+    {
+      "chain": "H3",
+      "snapshot": "2026-12-15-n2-journey",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T07:39:13.806Z",
+      "sourceLine": 269,
+      "sourceTextSha256": "7e0f0ab24deec0a928736b96f45b005f9665c07d32f6166f850c986a7bf5e7f5",
+      "text": "首页和路线图已经做好，三个测试尺寸下首屏都只有四个可点击项。实测还发现，提示词把两个动画混在了一起：原开场约 3.8 秒，3 秒的是竞速速览。我保留了两者的原始计时。站内会沿用原课程的答题和解锁规则，避免新增的“下一步”绕过练习。",
+      "displaySha256": "7e0f0ab24deec0a928736b96f45b005f9665c07d32f6166f850c986a7bf5e7f5"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T11:06:01.691Z",
+      "sourceLine": 10,
+      "sourceTextSha256": "95759d4f6c6cb72f193feb28c7edfa90b3c93e87dc44fcc093a0118c8247692d",
+      "text": "专家，根据这个网站，这个提示词帮我生成一份技术文档，创意创造深度思考",
+      "displaySha256": "8c2a68d2faf18d8a5162d594ef39c1f63d790a1c58552280962907e548b1a1a6"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T11:08:07.325Z",
+      "sourceLine": 45,
+      "sourceTextSha256": "358b3434bad1e2f179541facfe8d33392ff29d5845acf6bf8fada5c25fd27a8d",
+      "text": "我会把提示词当作文档设计稿，逐项对照 N2 网站和开发记录。正文会用一个能亲手复算的寻路案例串起八站教学、设计取舍和验证方法，再逐页检查 PDF。网站原件保持不变。",
+      "displaySha256": "358b3434bad1e2f179541facfe8d33392ff29d5845acf6bf8fada5c25fd27a8d"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc-scope",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T11:09:22.457Z",
+      "sourceLine": 73,
+      "sourceTextSha256": "76904fc681d1ec50d15bc53d5db34c856083c816151fae2fbd8f527e9608b16f",
+      "text": "再加一个条件必须符合，并且不要给我乱写其他没有用的东西",
+      "displaySha256": "b78cae1d69f3ef900b430e56262bd64293f3bd9f0cbf0aa9a29802265c2b6034"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc-scope",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T11:10:13.697Z",
+      "sourceLine": 78,
+      "sourceTextSha256": "cf1ddda83154f89b7a2f4e635554b0bdbd88cc6e5eba8487932c0426c3c8fd82",
+      "text": "我会按截图把三项要求放在正文最前面：怎样设计上下文和 Prompt、怎样约束 AI 生成的代码、别人怎样复现。八站内容只保留能说明设计决策或用于复核的例子，不写宣传文案，也不为凑满 30 页加内容。",
+      "displaySha256": "cf1ddda83154f89b7a2f4e635554b0bdbd88cc6e5eba8487932c0426c3c8fd82"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc-focus",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T11:12:56.017Z",
+      "sourceLine": 109,
+      "sourceTextSha256": "4654ef781e344e259da9495620d01b268014df61c47f76ba53e9ac5987c13bc9",
+      "text": "你可以创意创造，让评委直观的可以看出重点核心，做出一份最满意最完美的技术文档",
+      "displaySha256": "6baef6846addf405dfed423e54453dfc00edc4247726131cb9afb57eedcbce1e"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc-focus",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T11:13:41.533Z",
+      "sourceLine": 122,
+      "sourceTextSha256": "e970577c2f7227a19f9d2139409d5ba39f85ea7bea8531c1b7d57c2363841eb6",
+      "text": "我选了两个评委一眼就能判断的对照：同一张地图只开一扇门，最短路从 8 步变成 4 步；同一条学习路线只跳过第 6 站，走到第 8 站也不能领证，补完第 6 站才签发。这两项刚在 N2 离线测试中通过。我会把对照图、关键代码和复核入口放在一起。",
+      "displaySha256": "e970577c2f7227a19f9d2139409d5ba39f85ea7bea8531c1b7d57c2363841eb6"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc-focus",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T11:52:22.748Z",
+      "sourceLine": 445,
+      "sourceTextSha256": "58be4ae3abc21e117bb039f5d8f120e49a4f31ad3ba26673a601750f982a43c3",
+      "text": "28 页初稿已经排好，三项核心内容占连续 14 页，页眉可以直接跳转。我又用独立的 Python 实现复算了网站案例，确认了一个值得评委看的反例：把剩余路程的估计权重加倍后，搜索少检查了 7 格，最终路线却多走了 2 步。第 16 页把两项指标分开画，避免误读成性能提升。",
+      "displaySha256": "58be4ae3abc21e117bb039f5d8f120e49a4f31ad3ba26673a601750f982a43c3"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-15-n2-techdoc-focus",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-12-15T12:05:17.562Z",
+      "sourceLine": 574,
+      "sourceTextSha256": "ee581b4f09ff193f1036a371a9442492b0b505a40e2625bb11495184fb6b0fdd",
+      "text": "# PathLab AI 国赛版｜技术文档已完成\n\n**共 28 页，A4 竖版，约 3.03 MB，符合你截图中不超过 30 页的要求。**\n\n:codex-file-citation{path=\"国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf\" purpose=\"output\"}\n\n### 一、突出评委最关注的三个核心\n\n| 核心内容 | 页码 | 重点呈现 |\n|---|---|---|\n| **意图控制策略** | 5–9 | 上下文设计、Prompt 设计、九轮真实迭代、纠偏案例 |\n| **架构设计** | 10–14 | 五层架构、状态机、代码约束、算法内核 |\n| **可复现性论证** | 15–18 | 独立算法复算、三级验证、10 分钟复核路径 |\n\n### 二、这份文档的设计亮点\n\n- **原创封面**：晨光校园、钟楼、纸飞机与八站寻路路线，呼应网站视觉。\n- **第 3 页一页看懂**：两组对照实验，让评委直观看到作品的技术价值。\n- **第 16 页算法反例**：用真实数据展示为什么搜索少检查了 7 格，最终路线反而多走了 2 步。\n- **可点击目录与页眉**：评委可以直接跳转到三个核心章节。\n- **30 张编号图、16 张表、8 张教学站卡**，结合真实网站截图，避免大段文字堆砌。\n\n### 三、最终验收\n\n| 检查项目 | 结果 |\n|---|---|\n| PDF 页数限制 | ✅ 28/30 页 |\n| 三项核心内容 | ✅ 连续 14 页 |\n| 字体嵌入、逐页排版检查 | ✅ 通过 |\n| 118 个内部跳转链接 | ✅ 通过 |\n| 算法内核自检 | ✅ 8/8 |\n| Edge 离线交互回归 | ✅ 通过 |\n| 原网站完整性 | ✅ 未修改 |\n\n[排版源文件](国赛/techdoc_20261215/src/doc.html) · [事实复核记录](国赛/techdoc_20261215/src/facts-check.txt) · [Prompt 留证](prompts/sessions/2026-12-15-n2-techdoc-focus.md)\n\n本地提交：`3af7fd3`、`f122db6`，未推送。C01、C02、C03 已分别完成相关复算与回归，未虚构真人验收或学习成效。\n\n**建议你先看第 3、7、13、16、20 页，这五页最能体现作品的技术深度和设计价值。**",
+      "displaySha256": "c7b6e7e65c67621b4b815f55813b7a69ba67672f084673d65fd68e5fa1ab7af9"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-techdoc",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-15T23:49:22.280Z",
+      "sourceLine": 588,
+      "sourceTextSha256": "0d7d29b393e144b73efca30e2ffba1c87f7862d988d48e340ded826c3699e20f",
+      "text": "专家，这是最新版的提示词，技术文档里只要求介绍我的最新版的网站内容，不要有有关于旧版的任何东西，其他内容排版不变，帮我创新创意深度思考好好修改优化。并把最后一张图片的文字：国赛版删掉",
+      "displaySha256": "a916099e92bef2da8e776cd57477def40c73473ce21150983ca2d8070954e64d"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-techdoc",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T23:50:30.301Z",
+      "sourceLine": 606,
+      "sourceTextSha256": "1bd22b8a943f049d61d1774c33bbb86abe7437717646b26d6629a991602632cf",
+      "text": "我会保留现有封面、配色、图表样式和导航，把页眉改成「PathLab AI · 技术文档 · N2」。正文、附录和复核脚本都只以你指定的 N2 网站为依据，原 PDF 会先备份。",
+      "displaySha256": "1bd22b8a943f049d61d1774c33bbb86abe7437717646b26d6629a991602632cf"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-techdoc",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-15T23:53:56.060Z",
+      "sourceLine": 670,
+      "sourceTextSha256": "6693d46d4ab54e7d2829f8fdbaa4957f13e275419ebc3ac54c825d6cd0a97304",
+      "text": "核对时发现提示词把“净增”同时列为禁词和必备词。我会按你“只介绍当前网站”的要求处理：学习报告改写为“答对题数变化”，保留前后测的计算方法。两份只读取 N2 的复核脚本已经跑通，算法自检 8/8，离线浏览器测试通过。",
+      "displaySha256": "6693d46d4ab54e7d2829f8fdbaa4957f13e275419ebc3ac54c825d6cd0a97304"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-techdoc",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T00:13:21.902Z",
+      "sourceLine": 847,
+      "sourceTextSha256": "1f39739ae9a499400accc019b9980b615752c79dd931c919605d776cd799f562",
+      "text": "成稿已通过逐页检查。第 2–29 页的页眉都是「PathLab AI · 技术文档 · N2」，正文、目录、书签和 PDF 属性也没有旧版引用。现在正在核对成品、备份和网站原件的指纹。",
+      "displaySha256": "1f39739ae9a499400accc019b9980b615752c79dd931c919605d776cd799f562"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-techdoc",
+      "sequence": 5,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-12-16T00:17:01.253Z",
+      "sourceLine": 882,
+      "sourceTextSha256": "137ed6107b6a164756c0e15bdd151dcfe4b902754e98fafd702890058f7e6f32",
+      "text": "# PathLab AI 技术文档｜优化完成\n\n已按最新提示词重新优化，**全文只介绍当前 N2 网站，不再以版本改动说明的形式呈现。**\n\n:codex-file-citation{path=\"国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf\" purpose=\"output\"}\n\n### 本次重点优化\n\n- **彻底删除旧版相关内容**：包括版本对比、旧文件指纹、代码增量及相关描述。\n- **删除「国赛版」文字**：所有内页页眉统一为 `PathLab AI · 技术文档 · N2`。\n- 保留原创晨光校园封面、金绿色视觉体系、图表风格与教学站卡。\n- 按最新提示词强化三大评审重点，增加可点击的章节路径导航。\n\n| 核心章节 | 页码 | 优化内容 |\n|---|---|---|\n| 意图控制策略 | 9–14 | 四层上下文、五级意图翻译、九项设计决策 |\n| 架构设计 | 15–19 | 五层架构、三个接口、11 条工程约束 |\n| 可复现性论证 | 20–23 | R0–R5 六级复核、独立算法复算 |\n| 创新设计与体验 | 24–25 | 四个创新点、真实网站界面证据 |\n\n### 最终验收\n\n| 检查项目 | 结果 |\n|---|---|\n| PDF 页数 | ✅ 29/30 页 |\n| 旧版相关禁词 | ✅ 0 处 |\n| 「国赛版」文字 | ✅ 0 处 |\n| 图表与站卡 | ✅ 31 张图、19 张表、8 张站卡 |\n| 字体、分页、内容溢出 | ✅ 全部通过 |\n| 内部导航链接 | ✅ 203 个通过 |\n| N2 独立复算及离线测试 | ✅ 通过 |\n| 网站原件 | ✅ 未修改 |\n\n[排版源文件](国赛/techdoc_20261216/src/doc.html) · [验证报告](国赛/techdoc_20261216/out/qa.txt) · [原文档备份](国赛/techdoc_20261216/_backup_before_v2.pdf)\n\n本地提交 `f307580`、`a3e7afa`，未推送。[Prompt 留证](prompts/sessions/2026-12-16-n2-techdoc.md)。C01、C02、C03 已完成相关复核，不冒充真人验收。\n\n**现在这份文档的主线是：你如何控制 AI、如何约束代码、如何证明结果可信。** 评委无需了解任何其他版本，就能独立理解你的作品。",
+      "displaySha256": "064f4e3774c38a84bd8b868f2140cd6612ce2a75c9c0a74465ba936d306b43b6"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-station-guide",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-16T04:48:36.349Z",
+      "sourceLine": 890,
+      "sourceTextSha256": "7009d04caa301fc0643c4047f66e34e5113d7a3e0070cc323ee3cb9bcbf51a0d",
+      "text": "技术文档里我想把八站学习网站的截图，都放在文档里，更容易让评委观看我的网站，然后技术文档要条理清晰，逻辑清晰，并且降低理解门槛，浅显易懂",
+      "displaySha256": "eaba3b14cfed2bafcc5a65d380a85d8c1b0292e533a59d19e7aae5826c0d915f"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-station-guide",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T04:50:15.185Z",
+      "sourceLine": 905,
+      "sourceTextSha256": "3f5928110621406f975fa1b697026a81065b846d021818bd7c0fddbbc6bcc37a",
+      "text": "我会从 N2 实际操作八个站点，每站挑一个最能说明玩法的画面，做成一页一站。评委可以从目录直接跳到截图，顺着“先看哪里、动手做什么、结果说明什么”读下去。三项技术重点会保留，整份 PDF 控制在 30 页以内。",
+      "displaySha256": "3f5928110621406f975fa1b697026a81065b846d021818bd7c0fddbbc6bcc37a"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-station-guide",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T05:20:10.196Z",
+      "sourceLine": 1057,
+      "sourceTextSha256": "c4c29eb5aa5b581daad6b3fa9803a7892affda12ff225427a0d638c9dea5c8a2",
+      "text": "八站都已实际打开并操作。我会把第 5 站截在“几个候选同分，下一格怎么选”，把第 8 站截在“只擦掉一格墙，路线从 20 步变成 8 步”。对应数字会在图下放大解释，评委不用放大截图找答案。",
+      "displaySha256": "c4c29eb5aa5b581daad6b3fa9803a7892affda12ff225427a0d638c9dea5c8a2"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-station-guide",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T05:45:13.952Z",
+      "sourceLine": 1256,
+      "sourceTextSha256": "b4be860197e500ffba9e0d9f5f80ad9be18293f5d398f45d80aa7da8ad9f303d",
+      "text": "八站大图已排在第 4–11 页，第 7 站还加了提交预测后的反馈截图。第 2 页可以直接点站名或问题跳转。我已从 PDF 中提取这 9 张截图，与采集原图逐像素核对，全部一致。",
+      "displaySha256": "b4be860197e500ffba9e0d9f5f80ad9be18293f5d398f45d80aa7da8ad9f303d"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-16-n2-station-guide",
+      "sequence": 5,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-12-16T06:00:11.813Z",
+      "sourceLine": 1324,
+      "sourceTextSha256": "22dfa0d1f0dbf03a9a28673fe2da6880431ea952ea484475024132732915956c",
+      "text": "# 技术文档优化完成｜八站实景图解版\n\n**共 30 页，约 5.28 MB，符合技术文档不超过 30 页的要求。**\n\n:codex-file-citation{path=\"国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf\" purpose=\"output\"}\n\n## 一、八站全部加入真实网站截图\n\n采用**一站一页、一张大图、一个核心问题**的设计，让评委不打开网站也能直观理解作品。\n\n| 页码 | 学习站点 | 评委能看到什么 |\n|---|---|---|\n| 04 | 认识 A* | 两种算法的寻路过程与结果 |\n| 05 | 生活里的 A* | 奶娃在小镇中自动寻路 |\n| 06 | 图解 A* | 公式讲解与随堂练习 |\n| 07 | 视频课 | 带权路线图与互动填表 |\n| 08 | 互动入门课 | 候选格预测与选择规则 |\n| 09 | 闯关游戏 | 实际画路线、获得三星 |\n| 10 | 任务工作台 | 提交预测前后的真实反馈 |\n| 11 | 自由实验 | 改变一格墙后的算法对照 |\n\n## 二、降低理解门槛\n\n每个站点统一采用以下阅读逻辑：\n\n**提出问题 → 真实截图 → 关键数字 → 先看哪里 → 动手试试 → 读懂结果 → 记住这一点**\n\n同时保留三项核心技术内容，共 15 页：\n\n- **第 12–17 页：** 意图控制策略\n- **第 18–22 页：** 架构设计与代码约束\n- **第 23–26 页：** 可复现性论证\n\n第 2 页增加了可点击的八站目录，评委可以直接跳转至感兴趣的页面。\n\n## 三、验证结果\n\n- ✅ 八站全部实际操作并截图，共新增 9 张真实界面截图。\n- ✅ PDF 内截图与采集原图逐像素一致。\n- ✅ 30 页逐页检查，无排版溢出，字体全部嵌入。\n- ✅ 306 个内部跳转链接验证通过。\n- ✅ 无旧版相关内容，无“国赛版”文字。\n- ✅ 网站原件未修改。\n\n[八站截图素材](国赛/techdoc_20261216/assets/stations) · [修改前备份](国赛/techdoc_20261216/_backup_before_station_guide.pdf) · [验证记录](国赛/techdoc_20261216/out/qa.txt) · [Prompt 留证](prompts/sessions/2026-12-16-n2-station-guide.md)\n\n本地提交：`e3f36b9`、`19566ef`，未推送。C01 完成算法复算，C02 完成八站操作，C03 核对预测反馈与条件对照，均为 AI 执行，非真人验收。\n\n**这次最重要的变化，是让评委先看懂你的产品，再理解你背后的技术能力。**",
+      "displaySha256": "f0132ac50314950f6324e320cdf514da85fba4b7c2399a78bfbf713b44eda349"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-17-n2-core-review",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-12-16T23:08:18.866Z",
+      "sourceLine": 1336,
+      "sourceTextSha256": "9a3e7b3cac4cf70577e645bb3f7c996e2907e2619d78db2e8ec851598248f9c2",
+      "text": "专家，我觉得这三个板块需重点阐述:意图控制策略(你是如何设计上下文和Prompt的)、架构设计(AI生成的代码采用了什么架构，你如何约束它)、可复现性论证。是重点，所以需着重论述一下，并且与其他内容区分一下（用字体字号的各种亮眼方式），采用架构看看图片提供的内容你是否觉得有用可以采用，其他内容保留但稍优化核心，主次分明，轻重标清，有条理，降低理解门槛，一眼看见重点，发挥你的创意，好好想",
+      "displaySha256": "b1af8920a793533e5eb2b7f951fe2bc538a77cf95df002d0db1133ce30e67153"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-17-n2-core-review",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T23:09:47.823Z",
+      "sourceLine": 1351,
+      "sourceTextSha256": "41075c1688ecb4231a4d31324f1901d2785fffecb1cdde8b904c02634468f602",
+      "text": "我会把三章做成评委能直接跳读的主线：先看你怎样给 AI 提要求，再看代码怎样分工，最后看别人怎样验证。截图里的技术栈是推荐清单，我会核对项目源码和离线网页，只写实际用到的技术，并保留八站截图和 30 页上限。",
+      "displaySha256": "41075c1688ecb4231a4d31324f1901d2785fffecb1cdde8b904c02634468f602"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-17-n2-core-review",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T23:13:52.173Z",
+      "sourceLine": 1411,
+      "sourceTextSha256": "e0c9d3938825d7c864213bbc1cbef0ec4854404c1dbc1439a462c4fb226ce903",
+      "text": "已核实：N2 离线网页用 React 和原生 JavaScript，Next.js 属于工程入口，Node.js 和 Python 用于复核，不是评委打开网页的前提。我还做了一次反向验证：只在内存副本里把开门答案从 4 步改成 5 步，算法仍算出 4 步，检查准确指出了这一处不符。这个例子会用来讲清楚验证为什么可信。",
+      "displaySha256": "e0c9d3938825d7c864213bbc1cbef0ec4854404c1dbc1439a462c4fb226ce903"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-17-n2-core-review",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-12-16T23:46:40.775Z",
+      "sourceLine": 1596,
+      "sourceTextSha256": "ae7d8ab2d5956e78c7bd90783b1ad6a2455974bc2a82832b4498ac280c733875",
+      "text": "三章已经分别用金棕、深蓝、松绿标出，封面和目录都能直接跳转。30 页逐页检查完成，八站的 9 张实景截图与原图逐像素一致。第 24 页还补了一个能手算的例子：两次搜索前七次选择相同，第八次才因估计权重不同而分开。",
+      "displaySha256": "ae7d8ab2d5956e78c7bd90783b1ad6a2455974bc2a82832b4498ac280c733875"
+    },
+    {
+      "chain": "D1",
+      "snapshot": "2026-12-17-n2-core-review",
+      "sequence": 5,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-12-16T23:50:47.384Z",
+      "sourceLine": 1631,
+      "sourceTextSha256": "a8fabc6517588c80749f2a1ed71e0286b40387b29f3675fa46e843fb8dce6577",
+      "text": "# PathLab AI 技术文档｜三大核心强化版\n\n已完成深度优化，**30 页中有 15 页专门论述三大技术重点**，保留八站实景截图及其他内容。\n\n:codex-file-citation{path=\"国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf\" purpose=\"output\"}\n\n## 一、让评委一眼看见三大重点\n\n| 核心板块 | 视觉设计 | 页码 | 重点强化内容 |\n|---|---|---|---|\n| **意图控制策略** | 🟤 金棕色 | 12–17 | 上下文设计、Prompt 设计、真实需求、AI 纠偏 |\n| **架构设计** | 🔵 深蓝色 | 18–22 | 技术栈、五层架构、代码权限、11 条工程约束 |\n| **可复现性论证** | 🟢 松绿色 | 23–26 | 独立复算、反向验证、真实测试结果 |\n\n三个章节均采用独立配色、超大加粗标题、专属图标和章节进度条。**封面和目录可以直接点击跳转**，与普通教学内容形成明确的视觉区别。\n\n## 二、技术内容进一步深化\n\n### ① 意图控制：证明你是如何驾驭 AI 的\n\n用真实的“允许跳关，但必须完成八站才能领证”案例，完整展示：\n\n**用户意图 → 上下文设计 → 提示词约束 → 代码实现 → 测试验证**\n\n### ② 架构设计：采用真实技术栈\n\n你提供的图片有参考价值，但推荐技术栈不代表必须全部使用。我核实了项目源码，明确区分了：\n\n- **React 19.3.1 + JavaScript + CSS**：网站运行与交互。\n- **Next.js**：工程入口与开发体系。\n- **Node.js + Playwright**：离线交互验证。\n- **Python**：独立算法复算。\n\n没有把未使用的技术写成项目成果。\n\n### ③ 可复现性：增加真实反向验证\n\n我专门执行了一项反向测试：\n\n| 测试条件 | 实际结果 |\n|---|---|\n| 正常输入 | 8/8 通过 |\n| 在内存副本中故意将正确答案 4 步改为 5 步 | 准确发现 1 处不一致 |\n| 使用未修改的数据重新验证 | 8/8 通过 |\n\n这比单纯写“测试通过”更有说服力，能够证明检查机制确实可以发现错误。\n\n## 三、最终验收\n\n- ✅ 30 页 A4，无排版溢出\n- ✅ 31 张编号图、19 张表格\n- ✅ 八站原始截图全部保留，像素一致\n- ✅ 332 个内部跳转链接验证通过\n- ✅ 无旧版相关内容，无“国赛版”文字\n- ✅ 网站原件未修改\n\n[修改前备份](国赛/techdoc_20261216/_backup_before_core_20261217.pdf) · [排版源文件](国赛/techdoc_20261216/src/doc.html) · [验证记录](国赛/techdoc_20261216/out/qa.txt) · [Prompt 留证](prompts/sessions/2026-12-17-n2-core-review.md)\n\n本地提交 `619161a`、`9d5f915`，未推送。C01–C03 相关复核通过，均为 AI 执行，非真人验收。\n\n**建议你重点看第 12、15、18、23、24 页。** 这几页最能体现你如何控制 AI、如何约束工程实现，以及如何用真实证据证明作品可信。",
+      "displaySha256": "02d09aa077a21febda3ea552b159b6a14bc855c4b78906c21f9436127c14a0cc"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-local-html-entry",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-10-17T04:45:14.951Z",
+      "sourceLine": 3922,
+      "sourceTextSha256": "1bb0782b031239ec1ddf597b67e654d44ca93eff11795ba510048b59876ebdb2",
+      "text": "把这个地址单独放到path lab AI文件中，并帮我弄成HTML文件",
+      "displaySha256": "c5718f6c187a745f05a2606ce20775b4bc192e687e49fdadb1d3f3f8ea65b3b5"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-local-html-entry",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-10-17T04:45:21.794Z",
+      "sourceLine": 3925,
+      "sourceTextSha256": "0ee5cc985084fbc0f9d19a399d4cb7e786a6a67a3d9412c592c4f0f34975bb0f",
+      "text": "我会在 `PathLab-AI` 中单独放一个 HTML 入口文件，双击即可看到并打开网站地址。这个文件是访问入口，不会把现有应用转换成离线单页网站。",
+      "displaySha256": "346bea7ad6c3f926d1b4e2cb932ba8d89c193a2742216ceafbbc9ccc8d61a1cc"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-local-html-entry",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-10-17T04:50:34.498Z",
+      "sourceLine": 4001,
+      "sourceTextSha256": "0ab0a5fe19b3fbd18790ab744b1347a802e3b8f66a4444b580e3a83376c451a7",
+      "text": "已放到 **`PathLab-AI` 文件夹**，并制作成独立 HTML 文件：\n\n### [打开 PathLab AI.html](PathLab-AI/打开%20PathLab%20AI.html)\n\n以后双击这个文件，再点击 **“打开 PathLab AI”**，就能访问网站。文件内已保存地址，并附上服务未启动时的操作说明。\n\n- **验证通过**：4 种窗口尺寸的布局、键盘操作及网站跳转检查均通过。\n- **注意**：这是 HTML **访问入口**，完整网站仍需要本机服务运行，不是离线单文件版。\n- **记录已保留**：[本轮 Prompt 快照](prompts/sessions/2026-10-17-local-html-entry.md)，本地提交为 `5e369b5`；最终答复将在下一轮补齐。本次入口整理不改变三条核心功能链的证据状态。",
+      "displaySha256": "9cb35c47ad0a2a126c368435b27dd8ae21de772cff6c91d461ad40b0ea6cf328"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-standalone-html-correction",
+      "sequence": 1,
+      "role": "user",
+      "phase": "",
+      "time": "2026-10-17T05:00:40.034Z",
+      "sourceLine": 4008,
+      "sourceTextSha256": "8dbf1f9a2632cc88533798c358138fad074f117e36f501528a6dc584b0229333",
+      "text": "我的意思是让你把这个网站制作成HTML文件，不是建一个HTML 的访问入口 ，重新修改",
+      "displaySha256": "59ba913ca6f6a356929f3cf7633e708d09b88f5c98e541d46f2c754c870de09f"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-standalone-html-correction",
+      "sequence": 2,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-10-17T05:00:46.759Z",
+      "sourceLine": 4011,
+      "sourceTextSha256": "b6a6e1ad9eb4c676c4fcb05a595bd44ff52b234bb553a604b92757153774af50",
+      "text": "明白，刚才我把“完整网站做成 HTML”误解成了“保存访问入口”。这次会改成可双击运行的完整 HTML 版本，保留学习、预测、回放、实验和存档功能，不再依赖 `localhost` 服务。",
+      "displaySha256": "b6a6e1ad9eb4c676c4fcb05a595bd44ff52b234bb553a604b92757153774af50"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-standalone-html-correction",
+      "sequence": 3,
+      "role": "assistant",
+      "phase": "commentary",
+      "time": "2026-10-17T05:15:21.995Z",
+      "sourceLine": 4272,
+      "sourceTextSha256": "860a457a9dd2c3470901bbe127a51501ca2d833c7969b90359ac8e462245fafd",
+      "text": "完整 HTML 已生成。离线全量检查发现了两个需要修正的问题：顶部说明缺少无障碍地标，另有一条旧测试误拦截了本地文件。我会修正后重跑，重点验证断网运行、JSON 存档恢复，以及只复制这一个文件后能否独立使用。",
+      "displaySha256": "860a457a9dd2c3470901bbe127a51501ca2d833c7969b90359ac8e462245fafd"
+    },
+    {
+      "chain": "X1",
+      "snapshot": "2026-10-17-standalone-html-correction",
+      "sequence": 4,
+      "role": "assistant",
+      "phase": "final_answer",
+      "time": "2026-10-17T05:28:18.099Z",
+      "sourceLine": 4457,
+      "sourceTextSha256": "da390260145fa522be72b8aa72c2a7d9cf17a96d6f2d7e6e29236aa5583d556d",
+      "text": "已重新修改。**这次是完整网站本体的单文件 HTML，不是访问入口、跳转页或网页截图。**\n\n## 完整网站文件\n\n**[打开 PathLab AI.html](PathLab-AI/PathLab%20AI.html)**\n\n保存位置：`PathLab-AI\\PathLab AI.html`\n\n**直接双击，用 Edge 打开即可。无需启动 localhost、安装 Node.js 或联网。** 也可以只复制这一个 HTML 文件到其他文件夹使用。此前错误的入口文件已移除。\n\n### 文件内已包含\n- 四个学习关卡及真实 BFS / A* 算法\n- 预测作答、分步与自动回放、Canvas 地图\n- 单因素条件实验、前后指标对比、复盘报告\n- 本机进度、JSON 备份与恢复\n\n这些功能复用原网站代码，不是另外制作的简化演示。\n\n### 验证结果\n- **离线 HTML：188/188 项通过**，覆盖四种视口，并验证“只复制一个文件后完成学习流程”。\n- **原网站回归：176/176 项通过**，生产构建通过。\n- 两版 PowerShell 的类型检查、零告警 lint、**102 项测试全部通过**。\n\n以上是本机 Edge 自动化验证，不等于所有浏览器或真实手机验收。移动文件、改名或换浏览器前，建议先导出 JSON，避免自动存档不能跟随。\n\n本地提交：`4b11729`。  \n[本轮真实 Prompt 记录](prompts/sessions/2026-10-17-standalone-html-correction.md)已保存，最后这条答复待下一轮从真实记录补齐。三项核心功能已有实现，但参赛要求的用户引导修复证据仍未齐全；本次 HTML 交付不冒充这些材料。",
+      "displaySha256": "ba7a7103768a31fe9b57d623af8b0aba596546d10608b531e9535986bca8c4ab"
+    }
+  ]
+}

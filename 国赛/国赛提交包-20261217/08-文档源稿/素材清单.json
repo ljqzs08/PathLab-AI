@@ -1,0 +1,110 @@
+[
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/cover_bg.svg",
+    "bytes": 34767,
+    "sha256": "8ab9e029c5fd4d1901d68b97516d513d4dbc99f591e2c68509caf37eb823c31e",
+    "source": "国赛/techdoc_20261216/assets/cover_bg.svg"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/formula.jpg",
+    "bytes": 15083,
+    "sha256": "c89d1adb3d9fb902a32064a1559926d63d2103d778446693b2c8b4735d83fd90",
+    "source": "国赛/techdoc_20261216/assets/formula.jpg"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/home.png",
+    "bytes": 447638,
+    "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6",
+    "source": "国赛/techdoc_20261216/assets/home.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/io.jpg",
+    "bytes": 16252,
+    "sha256": "34333d2e5254d6822c105bdac5320d80cd6d59c7823842dd295b18e9e6f75944",
+    "source": "国赛/techdoc_20261216/assets/io.jpg"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/locked.png",
+    "bytes": 72266,
+    "sha256": "69a607a57bbf073992704d90bc3467feecae499751e3223de96fbf6646882ef7",
+    "source": "国赛/techdoc_20261216/assets/locked.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/preview.png",
+    "bytes": 371643,
+    "sha256": "7b71067865f72fefc3cf7daea3fc300551a2c5eca31c962d2db56d85dd7bd3ef",
+    "source": "国赛/techdoc_20261216/assets/preview.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/principle.jpg",
+    "bytes": 14769,
+    "sha256": "d008e253d9cd4ee0f41282a6e722470466383572ba6379dbac7890bc1d4834ff",
+    "source": "国赛/techdoc_20261216/assets/principle.jpg"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/scenes.jpg",
+    "bytes": 16839,
+    "sha256": "553e810d90159f4720abfa9fa19bf49c06bf492b43c985246fb8bd1c05c93f22",
+    "source": "国赛/techdoc_20261216/assets/scenes.jpg"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/signed.png",
+    "bytes": 371896,
+    "sha256": "a5cf5bb77c9700ffc777293843dc645b8bfdfe6e3886761250388a8b08edda08",
+    "source": "国赛/techdoc_20261216/assets/signed.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/01-intro.png",
+    "bytes": 284382,
+    "sha256": "2339c11c02a4764cf00ec32d315f068fcd0df1b94deff4caf294fc2951a9e5f5",
+    "source": "国赛/techdoc_20261216/assets/stations/01-intro.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/02-life.png",
+    "bytes": 236456,
+    "sha256": "c3c37e123779d2dc56ec74c5ba92886374e7ac479cea8294616c8fab7b17af9a",
+    "source": "国赛/techdoc_20261216/assets/stations/02-life.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/03-pictures.png",
+    "bytes": 775567,
+    "sha256": "90c0048c0ff5efa2687392918fa6b4cd83e3954e4f81a8ccd0a488f01a906883",
+    "source": "国赛/techdoc_20261216/assets/stations/03-pictures.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/04-video.png",
+    "bytes": 233588,
+    "sha256": "f9c18f9134d3b586d515883173b1e9d23c7d89984cf8be0e547abc3d707ee763",
+    "source": "国赛/techdoc_20261216/assets/stations/04-video.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/05-primer.png",
+    "bytes": 252459,
+    "sha256": "d878c3cf8537c93527f142f0336bd728db18f11b28f835c953babe7145929d22",
+    "source": "国赛/techdoc_20261216/assets/stations/05-primer.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/06-game.png",
+    "bytes": 208669,
+    "sha256": "a73e9a39afc02e7a49f3ab53daeefc79cc041546275439b2525f34c93e183532",
+    "source": "国赛/techdoc_20261216/assets/stations/06-game.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/07-lab-feedback.png",
+    "bytes": 13755,
+    "sha256": "a505f7e67995d7a38509a7e7ce1e0cce7945af3ab1ab511fcfc8b8bedfa91def",
+    "source": "国赛/techdoc_20261216/assets/stations/07-lab-feedback.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/07-lab.png",
+    "bytes": 185550,
+    "sha256": "256704e7dd4ae04d00c4b1d2b659fd922797893ba5962e5a1cd5fdab2f7a87fd",
+    "source": "国赛/techdoc_20261216/assets/stations/07-lab.png"
+  },
+  {
+    "path": "08-文档源稿/techdoc_20261216/assets/stations/08-playground.png",
+    "bytes": 152186,
+    "sha256": "5114925ee1f689b54257a82d6c88d94eb4b74cc79359aecb27304f4e80a01eef",
+    "source": "国赛/techdoc_20261216/assets/stations/08-playground.png"
+  }
+]

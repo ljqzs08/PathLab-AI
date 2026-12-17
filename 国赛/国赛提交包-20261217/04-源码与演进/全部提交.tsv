@@ -1,0 +1,124 @@
+commit	date	subject
+30523e1622322bd44592b87f3c550cb8a88ef279	2026-10-17T07:09:01+08:00	docs: establish competition evidence policy and prompt archives
+eb8f05eb4aefd197e13f46799e48e22c6fe77f50	2026-10-17T07:10:18+08:00	docs: archive author confirmation and baseline commit reference
+d870a9f572e897017b08590f4e1d211f6ace8ad8	2026-10-17T07:44:25+08:00	docs: freeze stage zero specifications and validate contracts
+d4b7e541133b4bb2de295da9612f95bb6caf4ea3	2026-10-17T07:44:46+08:00	docs: link stage zero milestone to verification evidence
+90e64270ae54efa26ab720b5ee2e521717b780a6	2026-10-17T08:39:56+08:00	fix: preserve prompt boundaries and npm process environment
+ca4aa7ddeba2c5dd44c6322c1af4f42975e48c26	2026-10-17T08:41:06+08:00	feat: add responsive PathLab learning shell and fixed mission previews
+f6994513aa362fd0152a92babdfdfb5275e78f60	2026-10-17T08:41:48+08:00	docs: index verified stage one implementation and evidence gaps
+5c3eec624249ddfe149cf1768658ceabf62ef2ce	2026-10-17T09:12:16+08:00	feat: implement deterministic BFS and evidence-based mission lessons
+1a234685a6d39dfff88d827c5befd5d0f8e543a7	2026-10-17T09:15:55+08:00	docs: index verified BFS milestone and prompt gaps
+5ade0e82ad41cc867ae36f4ccfae8eb755998958	2026-10-17T09:38:18+08:00	feat: add deterministic A-star heap and verified algorithm comparisons
+572e15d8205eb881563459a78804d23c872ed1d5	2026-10-17T09:47:28+08:00	feat: gate learning predictions and replay behind private search traces
+fd82d8f1abdca0dbfcd54c8fbb1773e27467ca9c	2026-10-17T10:07:18+08:00	feat: connect gated predictions Canvas and evidence replay to the learning workbench
+3b2e9f353f55c5d5a303afa8a445b42dbb0e4c94	2026-10-17T10:16:42+08:00	feat: add controlled condition experiments and local evidence-based reflection
+f4a43cac7346689d33307e1d8b96d7166979f222	2026-10-17T10:59:46+08:00	feat: connect condition experiments and evidence reflection reports to the learning workbench
+a09b3cad2e2ed48333be18dfbd319fe7db78c8ad	2026-10-17T11:01:08+08:00	docs: index verified reflection workbench milestone and prompt evidence gaps
+14a7881b685cb420de27ae45dd98d8ea3e0554b2	2026-10-17T12:34:38+08:00	feat: persist learning progress with validated backups and safe recovery
+34c80f06e98aec060cba05abdd78379668b79687	2026-10-17T12:35:57+08:00	docs: index verified storage milestone and separate evidence from feature progress
+5e369b54349c5812b296c03f7800732d2bac1dd7	2026-10-17T12:50:01+08:00	feat: add standalone HTML entry for the local PathLab site
+4b117292176d36c9d6fe6b5edaea66131ec21a2b	2026-10-17T13:27:31+08:00	fix: deliver the complete PathLab website as an offline single HTML file
+6ba6bacec0061ac7f578535fd6dad46d2184eae6	2026-10-17T13:54:30+08:00	docs: archive standalone HTML evidence completion
+16138c27cbc9239d1818fce481ecfee634169ee1	2026-10-17T14:45:37+08:00	feat: add map-based predictions and restrained interaction motion
+c6bb3f23aac8e253349c1292db13c44bf3872627	2026-10-17T14:45:55+08:00	docs: archive motion enhancement commit verification
+c51334d001fb7a5a3c67e0f072f09e4eff392a6a	2026-10-17T15:09:36+08:00	feat: add offline editable map prediction and algorithm playground
+5fba3e6c728331c95f7ed557d12c63132ed0d826	2026-10-17T15:10:04+08:00	docs: archive playground verification and commit evidence
+c15d4a02757825ff96bc41e247756c1d92e29940	2026-10-17T15:38:45+08:00	chore: prepare verified review packet and traceable evidence handoff
+c4daee6a33593b653b92f1544ad352ea992e907d	2026-10-17T15:39:23+08:00	docs: index review readiness verification and local commit
+d235a91514014c10ed4ef68733f8a6536080c0ee	2026-10-17T16:08:11+08:00	feat: add opt-in DeepSeek evidence review with guarded fallback
+6b323414bb025b1a4c1ce7a2764eec38eb41096b	2026-10-17T16:08:56+08:00	docs: archive DeepSeek verification and implementation commit
+ce566d2c877f11f1ae29a8fb7e7a98ff517c477a	2026-10-17T16:59:30+08:00	feat: add local-first DeepSeek web review workbench
+83a6dee0593cebb1404e6e1777f9e045b9dca21b	2026-10-17T16:59:58+08:00	docs: archive web review verification and implementation commit
+06fd98aacd0430d276e91a37cd0cce377f6786b4	2026-10-21T21:58:05+08:00	docs: audit official competition submission requirements
+44b4ef24f39158c50229e96dd7ef048922dc1025	2026-10-21T21:58:39+08:00	docs: record submission audit commit and verification scope
+6455c846fb543f537cdf725cff88a4b80d70f94c	2026-10-25T08:38:39+08:00	fix: make offline HTML reproducible across Windows checkouts
+1c10e32fb1a28bd56b72ac864f5ca648635743a8	2026-10-25T08:55:29+08:00	docs: publish reproducible setup and authentic AI evolution evidence
+4fa3f0d1b8edbd2252fd680d9494bb02f5c536d0	2026-10-25T09:01:19+08:00	docs: archive public GitHub access and full-history verification
+9ca1ffcb096bf714ed2bcfcb1aa6da89d9c53ab7	2026-10-25T09:32:32+08:00	docs: assemble authentic core prompt chains and verified review packet
+ae91aa4abbf022bb26279f5486fb95f567745873	2026-10-25T09:34:21+08:00	docs: archive final prompt packet integrity and chain verification
+e438363692762398117756ceb7f72a3fb415e5ad	2026-10-25T09:55:01+08:00	docs: archive prompt evidence publication and anonymous download checks
+5f93b680f99febe6954c44edfbfb15cb5d1fc688	2026-10-25T10:58:53+08:00	docs: create evidence-bounded 24-page technical report locally
+e30dfcd1a078c1255e48cd5f610dc554b488bf9e	2026-10-25T16:36:55+08:00	docs: add project introduction PDF and verification
+650eb914a15240b44772444cb4d06f57ab0f2dfa	2026-10-25T16:37:53+08:00	docs: record project introduction evidence commit
+687c58ba74a37b3b6c863bd8711f23194dd59e12	2026-10-25T17:27:41+08:00	docs: package non-video submission materials and field mapping
+5cb620ef1e5f7365bf0b1dd800c2fba1bcbae01d	2026-10-25T17:52:56+08:00	docs: add direct GitHub links to submission materials
+06a8ace1514593b464c80dd3c31edc7a173a8629	2026-10-25T18:56:39+08:00	docs: include original Prompt photo evidence in submission packet
+ce11fb1d832fb2d1968879601ae994887dcd86b4	2026-10-25T22:15:00+08:00	docs: add truthful seven-minute recording and AI reproduction guide
+4f95b1ac26459f70e7cf3d105eeaec47e483f97e	2026-10-26T11:22:41+08:00	docs: create editable Word recording guide with native layout QA
+fa016353699331e94df4f2bd1a4ffb8230df34c5	2026-10-28T07:08:00+08:00	docs: archive demo video in submission materials
+87874dd0cb5c24b7ef0c29e4c174985dfd055d04	2026-11-10T22:30:27+08:00	feat: add zero-knowledge A* primer and numeric prediction explanations
+6bec7997945aa4b948c514fddef50f87dd9ec979	2026-11-10T22:30:46+08:00	docs: record reviewer-driven A* primer verification and AI-simulated novice walkthroughs
+3b3010cc2e8acf8a7de348060267b84bfd8ffd7a	2026-11-11T13:16:52+08:00	build: add v2 delivery packet builder with v2 video notes and history bundle docs
+b17545b88906da821fea9849fcd3034709b5ca68	2026-11-11T13:58:13+08:00	docs: mark v2.0.0 as published and record E032 GitHub push round
+dc3f3345074e4002ac321b5fef78d95ec773b188	2026-11-11T14:03:38+08:00	docs: archive anonymous verification of v2.0.0 GitHub publication
+5571d33cdb1479f15bfc7f6602a341b6eaf064f5	2026-11-11T19:15:47+08:00	feat: add pre/post mastery check, streamed A* reasoning and misconception diagnosis to the primer (v3.0.0)
+9c24a4fc1384ae69f2af593f47d1c39165c94701	2026-11-11T19:16:17+08:00	docs: record v3 mastery loop verification, E033 upgrade review and E034 prompt
+a20e505d019b473b7c6ec3bf81548b16c670b075	2026-11-11T19:58:47+08:00	build: add scripted v3 demo recorder, v3 document addenda and git-archive based delivery builder
+3bde60ae16c571e8be22b670e7847e97b778882e	2026-11-11T20:00:09+08:00	docs: record v3 demo video facts and E034 local commit hashes
+94915eb4426dfe9acda6e82192c33b789a1e18b9	2026-11-11T20:02:27+08:00	build: compare git-archive export against unquoted ls-files paths
+1d7905453b18f2d09b68e6984d401020f2881e7d	2026-11-11T20:08:11+08:00	docs: archive v3 delivery packet verification
+f30a83194c7d95efd3e0ac75836e5e77da59199c	2026-11-11T22:35:39+08:00	docs: archive v3.0.0 GitHub publication and update README to reflect pushed status
+b0f096eeef5ed05ebc884d9024fc04cb28ef2d9e	2026-11-11T22:37:10+08:00	docs: archive v3.0.0 GitHub publication and update README release link
+0aa7b274e2cce7dc0e2e46d7b19a6225dd5b4a56	2026-11-11T22:37:39+08:00	docs: record v3.0.0 GitHub push and release in verification document
+102902cc14e70dcbe31a1b4bae53fc4392b13cb2	2026-11-11T22:38:02+08:00	docs: add final HEAD and commit count to v3 publication evidence
+a2f6951c9de0d907af949a345f4377af2f9eb2cb	2026-11-14T17:34:21+08:00	feat: v4.0.0 click-through learning stations with Naiwa guide, picture/video lessons and game levels
+7b56426870d98348245845219ffc9fc76a2a8c06	2026-11-14T17:34:23+08:00	docs: record E035 v4 journey verification and prompt transcript
+33da034bcafc27868f658119bccc06f7979327e3	2026-11-14T18:25:30+08:00	feat: explain A* and g/h/f step by step before use, add glossary and draggable Naiwa hint pet
+51d1616e727359452c1c2212a0f3e513c8099bfa	2026-11-14T18:25:32+08:00	docs: record E036 beginner-first intro and hint pet verification
+5ddf101641521710fe380a28bb8ca7f9b8917427	2026-11-15T08:32:06+08:00	chore(e037): preserve selected offline HTML before UI changes
+8519c4d45ccb9098315cc7db66445a217bcb6b51	2026-11-15T08:32:32+08:00	fix(evidence): exclude continuation handoffs from prompt snapshots
+39e51b2947b6fb91b6dd646dc6db64c8164a51d8	2026-11-15T08:41:37+08:00	feat(e037): enhance standalone UI with beginner practice loop
+515752bf713429d9462fa873bf8832ef59001370	2026-11-15T08:42:53+08:00	docs(e037): archive UI verification and truthful delivery boundaries
+8c1e6c9df3178ef42a65542d9a5efbebd9e7eed2	2026-11-15T09:33:42+08:00	fix(standalone): expose manual DeepSeek review with honest evidence gates
+de2011ede05c9987648bf105c866d8430cd210b4	2026-11-15T09:34:18+08:00	docs: archive E038 review verification and local implementation hash
+a3389d14e849fef03046ea36562d6bfa89e131af	2026-11-15T11:11:42+08:00	docs(e039): prepare complete latest submission and preserve all v3 evidence
+18d86f6742822c2cf9a674de6a1789ba8d482880	2026-11-15T11:39:18+08:00	docs(e039): verify final packet and record reproduction and cleanup boundaries
+955df39c5db78bf07614486018d6b52b6ea07b69	2026-11-15T12:08:22+08:00	docs(e040): prepare focused formal packet with current docs and authentic evidence
+568eac83771d228168d7a545ac675adae1366c4f	2026-11-15T12:21:08+08:00	docs(e040): verify focused formal packet and preserve actual acceptance boundaries
+0a9d1673fb3b7254f9799cadd6d50fc61d5ef4c4	2026-11-15T17:27:37+08:00	docs(e041): publish exact formal packet and verify anonymous release downloads
+5ae84a24e8f769f8b40d6c60a3e52578b46f69b8	2026-11-15T17:34:16+08:00	docs(e041): record final public Git blobs and immutable release checks
+bd2a63e3a5e65ee2a8a04a6be7ae63fa938d8d99	2026-11-15T18:01:13+08:00	docs(e042): focus formal entry and separate historical release navigation
+c9be8fa8908dfb85c1e27aad891e17c69dfef61b	2026-11-15T18:12:11+08:00	docs(e042): record verified public navigation and preserved release history
+6896d9cd1a305a92f9ecfc3340af97462d20fc40	2026-12-07T16:33:53+08:00	docs(e043): specify national-track UI redesign and prototype
+51677644c5fef6fb438ae5fb2cbfe1f55e0277cb	2026-12-07T17:10:54+08:00	docs(e044): add national-track showcase to UI prototype
+ae449cfe154cab3182bd9261d2feb6729a0854d5	2026-12-08T09:41:12+08:00	docs(e045): consolidate national N1 website findings
+3afc9ee2f829124c43253ad9d62c841833d7b48f	2026-12-08T14:02:07+08:00	docs(e046): narrow national N1 diagnosis to desktop
+20739010dfaf802598c90ab3ae87c55d5c156306	2026-12-12T15:46:55+08:00	docs(e047): audit desktop N1 and verify two single-wall counterexamples
+071fcc544e73e9dd83234f8b12da4ce3261ba4a5	2026-12-12T16:26:04+08:00	chore(e048): preserve the supplied N1 desktop baseline and recorded regressions
+5755607891c5dc81da1ae2b3f72006823f5f5b9b	2026-12-12T17:15:13+08:00	feat(e049): link desktop predictions, dual-door search replay and independent A* exercises
+4eb192b75fa45639623b1f3233a7798e42e25b4a	2026-12-12T17:54:49+08:00	feat(e050): animate the first live A* choice into the desktop lesson
+0a7ff5cc9df45b026f932b9995b9766ed1dc2324	2026-12-12T18:25:27+08:00	feat(e051): let learners build and replay single-wall counterexamples
+a3085bbeee71af220193f50cbc1f8551a575011b	2026-12-12T18:53:55+08:00	feat(e052): connect eight learning stations and compare equivalent search counts
+e888752eb722aee4299c2ae9b6a8d775fcad2f7e	2026-12-12T21:25:20+08:00	feat(e053): turn completed searches into an interactive map postcard
+fe99640cd667218f6b5cecad03aea2e58f8798e1	2026-12-13T07:58:50+08:00	docs(e054): separate project rules from dated history and clarify N1 status
+368bb0eb05578d7cd16697407416c9548d036955	2026-12-13T09:46:19+08:00	feat(e055): rewind the first four checks and compare two shortest routes after prediction
+7e82c5e0ed9e70dd77ec96d18b14af3612cafb33	2026-12-13T10:01:32+08:00	feat(e056): compare heuristic weights at the first divergent search decision
+e947911d5e67b319778fa8c52fb14887fa0db2d5	2026-12-13T10:03:10+08:00	docs(e056): index the learning path, verified artifact and first-split evidence
+213da4aa50260caf5d33b14018074426a8d0e861	2026-12-13T15:25:20+08:00	style(e057): replace development notes and version labels with the PathLab signature
+a13be2afe62025ab504e59f4bca5dfe9afa65b02	2026-12-13T15:26:14+08:00	docs(e057): pair the two requested footer crops with the verified result
+179a9f215cdd376ccc0854a050781431c34046f8	2026-12-15T15:38:12+08:00	feat(e058): introduce the N2 island, eight-stop route and independent progress
+1cd2f7cae05ca1e1752b5776bd56718403df9666	2026-12-15T15:50:37+08:00	feat(e059): guide one lesson at a time, confirm recaps and simplify tools to icons
+fca3dad202e3a84b917eec1b7ffb85a2ba08a1ba	2026-12-15T16:01:51+08:00	feat(e060): issue an offline route certificate and celebrate confirmed milestones
+db20c8fcf5cae6b11d890720ce6988ddf5c3fe01	2026-12-15T16:21:17+08:00	feat(e061): illustrate the graduation scene and foreshadow its eight lights
+75e186467ab47b860d926279057c50dbe1d0de69	2026-12-15T16:47:19+08:00	feat(e062): add offline foil, refracted glass, neon and progress flaps with Edge coverage
+8388e676d7829a5dccc4abd117a9ed8d310b4de7	2026-12-15T16:52:48+08:00	docs(e062): index the offline N2 checks, prompts and motion captures
+1414b8ff97d1aa55b1a4230d850877cf6b0f1e71	2026-12-15T17:16:00+08:00	feat(e063): preview the illustrated ceremony without issuing a certificate or changing progress
+8c80a501f64a773b095e4ffe8ad62acea6387293	2026-12-15T17:32:13+08:00	feat(e064): map eight headline glyphs to eight stops and animate learning interactions
+a7c15f86ea13d0a58a55cb5edea9fda82fa2d5ae	2026-12-15T17:33:20+08:00	docs(e064): link the preview capture and distinguish it from signed-off learning progress
+9b35fd22ee9eb488c9777ca865be3a0a6873edc2	2026-12-15T18:02:34+08:00	feat(e065): separate skipping from completion, restart the route and gate issuance on all eight stops
+ec10630352c5ee24a38962fde3803e519899ff5c	2026-12-15T18:03:23+08:00	docs(e065): record skipped-stop recovery and certificate eligibility checks
+0fc2a070a5152342039933535ced9b86366ca2ab	2026-12-15T18:39:21+08:00	feat(e066): add a local shape-blur day/night switch to the N2 home header
+fe1aa6c9faaf46b9b593a63b978ea3292ad2ff1d	2026-12-15T18:40:55+08:00	docs(e066): index the home theme toggle and offline verification
+3af7fd33412ecbfd96d3995d8f776a80370280af	2026-12-15T20:04:13+08:00	docs(e067): explain N2 prompt constraints, layered code and reproducible results in a 28-page report
+f122db692be6e70e77da681cecd1c167c088c177	2026-12-15T20:04:13+08:00	docs(e067): index the verified N2 technical report and its evidence
+f307580394569c8c9302a56c1ea621f06bd5a884	2026-12-16T08:16:00+08:00	docs(e068): document only the N2 site and verify it with standalone reproduction checks
+a3e7afada663a55d5d4b256d17de966bc86892c2	2026-12-16T08:16:00+08:00	docs(e068): record the N2-only PDF and verification commit
+e3f36b925a6f0e25becfbc9e9d2469114260e42d	2026-12-16T13:58:44+08:00	docs(e069): guide readers through eight real N2 lesson screens with worked examples and direct navigation
+19566efa9aa926c29289728b1ae2255eb5dbbf92	2026-12-16T13:58:44+08:00	docs(e069): link the verified eight-station guide to its local evidence
+619161aecbccda0d052d5547f43206a82f6c6f3e	2026-12-17T07:49:19+08:00	docs(e070): foreground prompt design, architecture boundaries and reproducibility with a measured negative control
+9d5f915c7918d75a72785c4646246c6df242ded5	2026-12-17T07:49:19+08:00	docs(e070): index the three-chapter review edition and verification results
+9716d003b87dcaa9287834396bc7566333911008	2026-12-17T14:37:03+08:00	docs(e071): guide N2 reviewers through the two local packages and a reproducible one-wall experiment
+46f22fbb6c7b4e436378656c72558e9be53b6107	2026-12-17T14:41:07+08:00	docs(e071): record validation of both extracted N2 packages and publication limits
+603383b29fabeb67d0f7e4d157f27f8607f7a177	2026-12-17T14:52:38+08:00	docs(prompt): add top-tier constraints prompt for code-development AI assistants
+a89ecb152a9145f0662294f4d13aba1c3b34c369	2026-12-17T15:02:42+08:00	docs(git-log): summarize all 121 commits and add fine-grained-history prompt
+68733768cd782dd70075dbddb7939f2a471756f8	2026-12-17T15:26:21+08:00	docs(e072): map 122 PathLab commits to national review evidence

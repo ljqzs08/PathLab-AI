@@ -1,0 +1,217 @@
+[
+  {
+    "event": "E058",
+    "subject": "feat(e058): introduce the N2 island, eight-stop route and independent progress",
+    "commit": "179a9f215cdd376ccc0854a050781431c34046f8",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-journey"
+    ],
+    "action": "八站入口与独立进度",
+    "originalCommand": "node .plj-e058/nav.cjs",
+    "datedCheck": "三档首页各 4 个操作，首站与跳站；临时脚本未留存",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "沿用／新增入口／访问不计成绩"
+  },
+  {
+    "event": "E059",
+    "subject": "feat(e059): guide one lesson at a time, confirm recaps and simplify tools to icons",
+    "commit": "1cd2f7cae05ca1e1752b5776bd56718403df9666",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-journey",
+      "2026-12-15-n2-tools"
+    ],
+    "action": "分步教学与确认",
+    "originalCommand": "node .plj-e058/journey.cjs",
+    "datedCheck": "八站逐一确认、视频控制、选格回放；临时脚本未留存",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "沿用／新增分步／新增确认"
+  },
+  {
+    "event": "E060",
+    "subject": "feat(e060): issue an offline route certificate and celebrate confirmed milestones",
+    "commit": "fca3dad202e3a84b917eec1b7ffb85a2ba08a1ba",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-journey",
+      "2026-12-15-n2-tools",
+      "2026-12-15-n2-finale"
+    ],
+    "action": "初版证书与离线导出",
+    "originalCommand": "node .plj-e058/cert.cjs",
+    "datedCheck": "真实锁定与 7 站夹具分开，PNG、打印模拟；临时脚本未留存",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "沿用／反馈新增／签发条件新增"
+  },
+  {
+    "event": "E061",
+    "subject": "feat(e061): illustrate the graduation scene and foreshadow its eight lights",
+    "commit": "db20c8fcf5cae6b11d890720ce6988ddf5c3fe01",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-finale"
+    ],
+    "action": "重绘结业证书",
+    "originalCommand": "node .plj-e058/unlock.cjs",
+    "datedCheck": "修正站名压图，AI 检图；临时脚本未留存",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "沿用／题面不变／条件沿用"
+  },
+  {
+    "event": "E062",
+    "subject": "feat(e062): add offline foil, refracted glass, neon and progress flaps with Edge coverage",
+    "commit": "75e186467ab47b860d926279057c50dbe1d0de69",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-optics"
+    ],
+    "action": "四种原生视觉反馈",
+    "originalCommand": "node scripts/verify-national-journey.mjs",
+    "datedCheck": "自检、动效降级与逐站操作，见 06/交互采样",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "回归／新增反馈／确认回归"
+  },
+  {
+    "event": "E063",
+    "subject": "feat(e063): preview the illustrated ceremony without issuing a certificate or changing progress",
+    "commit": "1414b8ff97d1aa55b1a4230d850877cf6b0f1e71",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-preview"
+    ],
+    "action": "预览与签发隔离",
+    "originalCommand": "node scripts/verify-national-journey.mjs",
+    "datedCheck": "预览前后存档不变，样张序号修复",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "回归／新增预览／新增隔离"
+  },
+  {
+    "event": "E064",
+    "subject": "feat(e064): map eight headline glyphs to eight stops and animate learning interactions",
+    "commit": "8c80a501f64a773b095e4ffe8ad62acea6387293",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-preview"
+    ],
+    "action": "标题联动八站",
+    "originalCommand": "node scripts/verify-national-journey.mjs",
+    "datedCheck": "字符定位与树木位移回归",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "回归／新增联动／回归"
+  },
+  {
+    "event": "E065",
+    "subject": "feat(e065): separate skipping from completion, restart the route and gate issuance on all eight stops",
+    "commit": "9b35fd22ee9eb488c9777ca865be3a0a6873edc2",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-skip"
+    ],
+    "action": "重开、跳过与补学",
+    "originalCommand": "node scripts/verify-national-journey.mjs",
+    "datedCheck": "全跳 0/8，缺第六站锁定，补齐后签发",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "回归／新增重开／新增补学门槛"
+  },
+  {
+    "event": "E066",
+    "subject": "feat(e066): add a local shape-blur day/night switch to the N2 home header",
+    "commit": "0fc2a070a5152342039933535ced9b86366ca2ab",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html",
+    "promptStems": [
+      "2026-12-15-n2-home-theme"
+    ],
+    "action": "日夜同步",
+    "originalCommand": "node scripts/verify-national-journey.mjs",
+    "datedCheck": "五档宽度、键盘、减少动态、进度不变",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "回归／回归／回归"
+  },
+  {
+    "event": "E067",
+    "subject": "docs(e067): explain N2 prompt constraints, layered code and reproducible results in a 28-page report",
+    "commit": "3af7fd33412ecbfd96d3995d8f776a80370280af",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf",
+    "promptStems": [
+      "2026-12-15-n2-techdoc",
+      "2026-12-15-n2-techdoc-scope",
+      "2026-12-15-n2-techdoc-focus"
+    ],
+    "action": "文档首稿",
+    "originalCommand": "python -B 国赛/techdoc_20261215/src/check.py",
+    "datedCheck": "28 页，门开关 8→4；需底稿",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "复算／回归／门槛复核"
+  },
+  {
+    "event": "E068",
+    "subject": "docs(e068): document only the N2 site and verify it with standalone reproduction checks",
+    "commit": "f307580394569c8c9302a56c1ea621f06bd5a884",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf",
+    "promptStems": [
+      "2026-12-16-n2-techdoc"
+    ],
+    "action": "聚焦当前网站",
+    "originalCommand": "python -B 国赛/techdoc_20261216/src/check_n2.py",
+    "datedCheck": "29 页，五图、开门、竞速和加权对比",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "复算／回归／条件复核"
+  },
+  {
+    "event": "E069",
+    "subject": "docs(e069): guide readers through eight real N2 lesson screens with worked examples and direct navigation",
+    "commit": "e3f36b925a6f0e25becfbc9e9d2469114260e42d",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf",
+    "promptStems": [
+      "2026-12-16-n2-station-guide"
+    ],
+    "action": "八站实景导览",
+    "originalCommand": "node src/capture_stations.cjs",
+    "datedCheck": "文档目录执行；9 张图详见 06/station-shots.json",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "复算／抽测／单格对照抽测"
+  },
+  {
+    "event": "E070",
+    "subject": "docs(e070): foreground prompt design, architecture boundaries and reproducibility with a measured negative control",
+    "commit": "619161aecbccda0d052d5547f43206a82f6c6f3e",
+    "artifact": "国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf",
+    "promptStems": [
+      "2026-12-17-n2-core-review"
+    ],
+    "action": "三项重点及负对照",
+    "originalCommand": "node 国赛/techdoc_20261216/src/verify_n2.cjs",
+    "datedCheck": "30 页，改预期仅一项异常，恢复 8/8；详见 08 的 out/",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "复算／回归／签发回归"
+  },
+  {
+    "event": "E071",
+    "subject": "docs(e071): guide N2 reviewers through the two local packages and a reproducible one-wall experiment",
+    "commit": "9716d003b87dcaa9287834396bc7566333911008",
+    "artifact": "README.md",
+    "promptStems": [
+      "2026-12-17-n2-readme-packages"
+    ],
+    "action": "README 与两包",
+    "originalCommand": ".\\scripts\\Invoke-ProjectNpm.ps1 run check",
+    "datedCheck": "171/171；单格墙 20→8，见 E071",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "复算／解压回归／擦墙复核"
+  },
+  {
+    "event": "E072",
+    "subject": "docs(e072): map 122 PathLab commits to national review evidence",
+    "commit": "68733768cd782dd70075dbddb7939f2a471756f8",
+    "artifact": "国赛/Git提交日志总结_20261217.md",
+    "promptStems": [
+      "2026-12-17-national-git-history"
+    ],
+    "action": "提交日志与对照",
+    "originalCommand": "git rev-list --count a89ecb1",
+    "datedCheck": "文档统计 122 条；本次基线 123，不是功能变动",
+    "chainOrder": "C01/C02/C03",
+    "chainScope": "既有／既有／既有"
+  }
+]

@@ -1,0 +1,3 @@
+https://github.com/ljqzs08/PathLab-AI
+
+与本地 origin 配置核对一致。没有远程访问测试，Public 状态和评审访问权限均待本人确认。本轮未推送、未发布 Release、未改权限、未代交。GitHub 文件预览不是网页部署。

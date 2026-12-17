@@ -1,0 +1,704 @@
+{
+  "HEAD": "68733768cd782dd70075dbddb7939f2a471756f8",
+  "scope": "整理开始时；以 E071 完整包的工程白名单为准。项目文件与仓库逐一核对；README 为根版节选及路径适配。无私有配置、依赖目录、构建缓存或其他作品入口。",
+  "fileCount": 109,
+  "appFileCount": 105,
+  "node": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "next": "16.4.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.2"
+  },
+  "directDependencyCount": 12,
+  "lockfile": {
+    "path": "04-源码与演进/工程/PathLab-AI/package-lock.json",
+    "bytes": 220685,
+    "sha256": "27d314a461d1d7de47497a1d94da7aa8cd383a168d5fda029f70545f4d88f6a6",
+    "source": "PathLab-AI/package-lock.json"
+  },
+  "environmentTemplate": {
+    "path": "04-源码与演进/工程/PathLab-AI/.env.example",
+    "bytes": 535,
+    "sha256": "e2ec66210780c2ce34c97fcc2ba3b46a1493140a92fcdf658208d8e6fef4bea0",
+    "source": "PathLab-AI/.env.example"
+  },
+  "templateVariables": [
+    "AI_ENABLED",
+    "AI_BASE_URL",
+    "AI_MODEL",
+    "AI_API_KEY",
+    "AI_ACCESS_TOKEN",
+    "AI_ALLOWED_ORIGIN",
+    "AI_TIMEOUT_MS",
+    "AI_MAX_REQUESTS"
+  ],
+  "files": [
+    {
+      "path": "04-源码与演进/工程/docs/evidence/stage-2-bfs.json",
+      "bytes": 31426,
+      "sha256": "41d912083a373ab0b0d9381050a566d675a564a74d9ad671f0815e64d73842f0",
+      "source": "docs/evidence/stage-2-bfs.json"
+    },
+    {
+      "path": "04-源码与演进/工程/docs/evidence/stage-3-comparison.json",
+      "bytes": 66178,
+      "sha256": "c24097dbe8f66cb6540ee377db533d472cc39cb41a08e699de9dbcca61046510",
+      "source": "docs/evidence/stage-3-comparison.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/.env.example",
+      "bytes": 535,
+      "sha256": "e2ec66210780c2ce34c97fcc2ba3b46a1493140a92fcdf658208d8e6fef4bea0",
+      "source": "PathLab-AI/.env.example"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/.npmrc",
+      "bytes": 85,
+      "sha256": "882cddb3851d25633f9a4a4a7e8c6c1c53a09265a6cc94c6a81bf213e3ce299f",
+      "source": "PathLab-AI/.npmrc"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/event.schema.json",
+      "bytes": 28129,
+      "sha256": "d57751573a4b715335b775b8ed2cab2e55f631ab55b367ea42923d0478927cfc",
+      "source": "PathLab-AI/contracts/event.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/feedback-request.schema.json",
+      "bytes": 2584,
+      "sha256": "6395fc0c254ddf7f3e18ec73df19cba5cda064c464cccbeee4a5f0b4cb15a357",
+      "source": "PathLab-AI/contracts/feedback-request.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/feedback.schema.json",
+      "bytes": 1710,
+      "sha256": "bdfa241d9d0dbbb2b7fc985d6dec31875d2c5de638e6191f41a47295d8f8a7a1",
+      "source": "PathLab-AI/contracts/feedback.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/level.schema.json",
+      "bytes": 4965,
+      "sha256": "8a7a6510178cb6837c9a82b59bb8f6f4f84544ca573b42c40820ace000362661",
+      "source": "PathLab-AI/contracts/level.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/types.ts",
+      "bytes": 4794,
+      "sha256": "4010bb55dc4cb09e7c6879b716c6d89c1dd2c57b545ee26afaa325184dd2a5ae",
+      "source": "PathLab-AI/contracts/types.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/eslint.config.mjs",
+      "bytes": 316,
+      "sha256": "c53fc366752248443fe884541e4e35e952c8155f23540329e90d64dde14fb444",
+      "source": "PathLab-AI/eslint.config.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/fixtures/feedback-example.json",
+      "bytes": 1135,
+      "sha256": "ade6c60d118a01c657848455c55f136f0bcedea35f6e8c5caf39e6dd7e706542",
+      "source": "PathLab-AI/fixtures/feedback-example.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/fixtures/levels.json",
+      "bytes": 6353,
+      "sha256": "4bd4924f603c3f435014cacd2fe094dc1d173a872862bf3de5065eac97dce95c",
+      "source": "PathLab-AI/fixtures/levels.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/fixtures/state-machine.json",
+      "bytes": 2707,
+      "sha256": "c97d9621a17b6f5d3f99def523ed7925881ec5a71b3ab9c73bff97191ab1da73",
+      "source": "PathLab-AI/fixtures/state-machine.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/next.config.ts",
+      "bytes": 344,
+      "sha256": "ba29b447ffa13567a15080c642b1ba38f1024e0bbc0c28e3f0e11edd2dd9dc1b",
+      "source": "PathLab-AI/next.config.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/package-lock.json",
+      "bytes": 220685,
+      "sha256": "27d314a461d1d7de47497a1d94da7aa8cd383a168d5fda029f70545f4d88f6a6",
+      "source": "PathLab-AI/package-lock.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/package.json",
+      "bytes": 1378,
+      "sha256": "abff39723cd1d36c34c1ab5af6f1ad4e023a9205574af66ece91b8d966726280",
+      "source": "PathLab-AI/package.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/playwright.config.ts",
+      "bytes": 1098,
+      "sha256": "365d5d7529e9277719908b8d5bdc3d2e5e596b7d465d2f91aedbfcfd52ffa4de",
+      "source": "PathLab-AI/playwright.config.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/playwright.standalone.config.ts",
+      "bytes": 1260,
+      "sha256": "d62276170ed0e7bb6905dc8856ba7ba13d16bc4872690042eead9e4cc73a90bd",
+      "source": "PathLab-AI/playwright.standalone.config.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-formula.jpg",
+      "bytes": 164381,
+      "sha256": "17cde3fb52a140cd75f3bfdd084690b14918782380a6713ae8babc16bc975185",
+      "source": "PathLab-AI/public/media/astar-formula.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-io.jpg",
+      "bytes": 169395,
+      "sha256": "08cd0680442238aec650ce2f9e5dcff6c53ea9e8f94717c97f2a8a34d5f7ea8d",
+      "source": "PathLab-AI/public/media/astar-io.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-principle.jpg",
+      "bytes": 154061,
+      "sha256": "e653c09dfc16ca9bc3e99855d658179cb53bf5b9a90dd75c1c8a72ef30429a0e",
+      "source": "PathLab-AI/public/media/astar-principle.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-scenes.jpg",
+      "bytes": 192904,
+      "sha256": "960d9032406427429ad9da632977e158880162c9f954eecc305934d767c00ca8",
+      "source": "PathLab-AI/public/media/astar-scenes.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-video.mp4",
+      "bytes": 4069476,
+      "sha256": "94693e467c2e4e9b7279cd6bfe58b692de2cd4a1815b0d7e4ba2222955958761",
+      "source": "PathLab-AI/public/media/astar-video.mp4"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/naiwa.webp",
+      "bytes": 15510,
+      "sha256": "5cda897d5c771ec2f62598168362a04f95f6eabe0011e7ce5c4d5afcc0a76b6e",
+      "source": "PathLab-AI/public/media/naiwa.webp"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/build-standalone.mjs",
+      "bytes": 6455,
+      "sha256": "f2e0296347d9df222f2594fcd2d782aca8966f687ef96ef4fbef75bd6e849803",
+      "source": "PathLab-AI/scripts/build-standalone.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/contract-checks.mjs",
+      "bytes": 2406,
+      "sha256": "44196904e8a0c1612e63c73277603f1b1541b91719019ae75c2d2661bbb3d024",
+      "source": "PathLab-AI/scripts/contract-checks.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/inspect-bfs.mjs",
+      "bytes": 3684,
+      "sha256": "8972062ac4bf30a7971b9c17d6ac6338119b7e4d72aede2180745193d59e761b",
+      "source": "PathLab-AI/scripts/inspect-bfs.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/inspect-comparison.mjs",
+      "bytes": 2964,
+      "sha256": "3b1ecd308858e3c731e788d60b0b73d874b33d369595ef59c76612bc0b5bbb03",
+      "source": "PathLab-AI/scripts/inspect-comparison.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/standalone-typescript-loader.mjs",
+      "bytes": 808,
+      "sha256": "eac851ae05710fdc608283533845d8f3257fa757bea913e2241b09a3b80e9513",
+      "source": "PathLab-AI/scripts/standalone-typescript-loader.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/api/feedback/route.ts",
+      "bytes": 161,
+      "sha256": "7778d0f3620f39a28264717e0f02f9703cbf3576449170dd4ead00f321c02cff",
+      "source": "PathLab-AI/src/app/api/feedback/route.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/globals.css",
+      "bytes": 22805,
+      "sha256": "5a1dbc9184c072252155f6779a6d1809392ee7762a0bb3ed21b8f0fd86def2b6",
+      "source": "PathLab-AI/src/app/globals.css"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/icon.svg",
+      "bytes": 338,
+      "sha256": "2924d710c404964b18c0f7cdd9386ee818987191b656a61826868b99daed2dbf",
+      "source": "PathLab-AI/src/app/icon.svg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/journey.css",
+      "bytes": 24096,
+      "sha256": "6be3997230cfac906a2914a7ae55afe36736e9a45fcd59365ca1a0141d40685f",
+      "source": "PathLab-AI/src/app/journey.css"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/layout.tsx",
+      "bytes": 712,
+      "sha256": "f7cc1664f8305520f3b90448f114781ada978f42e6cd9772a519e7c7fc0ba0d0",
+      "source": "PathLab-AI/src/app/layout.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/learning.css",
+      "bytes": 30206,
+      "sha256": "b94e53cf8a00a793f74bdada78b4ea41e12f30927a449a48c4dbd117878d59f5",
+      "source": "PathLab-AI/src/app/learning.css"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/page.tsx",
+      "bytes": 122,
+      "sha256": "1d4d641339a25f9744260e1d7f3739e1ebe8638c3a47ae462ddeb9715748dfc8",
+      "source": "PathLab-AI/src/app/page.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/AstarPrimer.tsx",
+      "bytes": 36139,
+      "sha256": "62e7788ccaa9c537b99416dd22789c6092254c1c1860cf37d522d1136e74b612",
+      "source": "PathLab-AI/src/components/AstarPrimer.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/EvidenceInspector.tsx",
+      "bytes": 4219,
+      "sha256": "fa87f51c016d83067fae88e1a2a94edbb12f122cc937e2c76f0aedd10ae39dcb",
+      "source": "PathLab-AI/src/components/EvidenceInspector.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/GridCanvas.tsx",
+      "bytes": 6871,
+      "sha256": "8fcae23ba33acf064b23f3af483157de15f060d5583e1a4f26e807d1a3321e50",
+      "source": "PathLab-AI/src/components/GridCanvas.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/GameView.tsx",
+      "bytes": 17847,
+      "sha256": "e1077b0c5cffe465639a50bdf42779cf30a2e2dd4f7f8f2d5f0390f0632958f0",
+      "source": "PathLab-AI/src/components/journey/GameView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/Glossary.tsx",
+      "bytes": 2227,
+      "sha256": "881924ff16eff70e676111fee640658ff613831be6bd266e5b1cd9cd18e10f05",
+      "source": "PathLab-AI/src/components/journey/Glossary.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/IntroView.tsx",
+      "bytes": 19656,
+      "sha256": "e002ec37d0ec46f4aa627d9d9012f02bfdda5f389c722822a6fe60be523cef52",
+      "source": "PathLab-AI/src/components/journey/IntroView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/LifeView.tsx",
+      "bytes": 9177,
+      "sha256": "3fdaccf60d0f77c1f84d2c9aeb75f8f01c0225b6fac9a098b38c967839da1837",
+      "source": "PathLab-AI/src/components/journey/LifeView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/NaiwaPet.tsx",
+      "bytes": 6647,
+      "sha256": "d3bf81ff0746ca1189a951265c00180f57807619653f1ec7928887e8a8471661",
+      "source": "PathLab-AI/src/components/journey/NaiwaPet.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/PicturesView.tsx",
+      "bytes": 8452,
+      "sha256": "f15e8cd339b60ae36373e3a9348aec1070c62d4f37967fb3e73f227cacb11e84",
+      "source": "PathLab-AI/src/components/journey/PicturesView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/TileGrid.tsx",
+      "bytes": 1767,
+      "sha256": "5d309ae8dd3877fbc3ce839a8d4666e21c9d24afc4b6c9edaa4e279e63174315",
+      "source": "PathLab-AI/src/components/journey/TileGrid.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/VideoView.tsx",
+      "bytes": 11737,
+      "sha256": "6f73a9fce1d155dd7dfa5a606f69e404bacf30a20e50f88dc9106f5dc8b034a4",
+      "source": "PathLab-AI/src/components/journey/VideoView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/LearningWorkbench.tsx",
+      "bytes": 14379,
+      "sha256": "d4c34235002775e6822ffa817df69437ad9577bda21105b9b2f25a63b14bcec3",
+      "source": "PathLab-AI/src/components/LearningWorkbench.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/Naiwa.tsx",
+      "bytes": 2781,
+      "sha256": "4a38187a624eaa1959c2526ec888f22bd087e1372f5b571ac8116e0fdb5708f6",
+      "source": "PathLab-AI/src/components/Naiwa.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/PathLabShell.tsx",
+      "bytes": 16219,
+      "sha256": "081d7ffb9ba9833d9c40b08a324d514f2b43380fb627e30dc0de69020f9b9b50",
+      "source": "PathLab-AI/src/components/PathLabShell.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/Playground.tsx",
+      "bytes": 9541,
+      "sha256": "41cb7cc5dfd346d4a427062d38b21bc06725dad5d1cefc701e5ff814f4dd6d5e",
+      "source": "PathLab-AI/src/components/Playground.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/ProgressPanel.tsx",
+      "bytes": 6643,
+      "sha256": "d813552988068c4192220c6c5f598a4c914dc53a5dbff65185bcdf16c16f09b0",
+      "source": "PathLab-AI/src/components/ProgressPanel.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/ReflectionPanel.tsx",
+      "bytes": 11698,
+      "sha256": "e724afc0a096ad31fd9086912ca9393d0ac3c33d16fbf6040a83d9346b3cb43c",
+      "source": "PathLab-AI/src/components/ReflectionPanel.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/RemoteFeedback.tsx",
+      "bytes": 6698,
+      "sha256": "f875eeb45aed083505b83c72d7c258267aa1e5607a5c44082b4ed3baa74eee80",
+      "source": "PathLab-AI/src/components/RemoteFeedback.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/WebReview.tsx",
+      "bytes": 6509,
+      "sha256": "1802a115b56d03af9a539c2aaf713f98573d50c7b1b5727e9bc469535faabf11",
+      "source": "PathLab-AI/src/components/WebReview.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/data/missions.ts",
+      "bytes": 339,
+      "sha256": "c96e2fe6768e3c56db0129531de135ce7e198f0375a731f29ec1c03af546448d",
+      "source": "PathLab-AI/src/data/missions.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/algorithms/astar.ts",
+      "bytes": 5181,
+      "sha256": "4c955e07ee3140ddf9515dc8deafbd69aac8770d3e0e1aa8a900d1c61cbf38b9",
+      "source": "PathLab-AI/src/domain/algorithms/astar.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/algorithms/bfs.ts",
+      "bytes": 4396,
+      "sha256": "32e0863dd5204b70f141d89b0ec8a3e411360452289f71ee80778bd36ff45d27",
+      "source": "PathLab-AI/src/domain/algorithms/bfs.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/algorithms/priorityQueue.ts",
+      "bytes": 1468,
+      "sha256": "37e076d740a92355b16b7e40eb1c03240d1579d01e8db19d24d1b5dba3122dce",
+      "source": "PathLab-AI/src/domain/algorithms/priorityQueue.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/game.ts",
+      "bytes": 8400,
+      "sha256": "5c104cdebc649e057e66a169d84e63e76a63f5356fdcdd29b256e00f2d000812",
+      "source": "PathLab-AI/src/domain/game.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/grid.ts",
+      "bytes": 3154,
+      "sha256": "0d295794ff92c164cbd739eed6f42073d153f03c98c4aec82dd5099e9b83b586",
+      "source": "PathLab-AI/src/domain/grid.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/astar-primer.ts",
+      "bytes": 8806,
+      "sha256": "05720d737c61c4378fde8a644997f62c8276f3c25ae533aed35980235fe5b345",
+      "source": "PathLab-AI/src/domain/learning/astar-primer.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/diagnose.ts",
+      "bytes": 5981,
+      "sha256": "ebb9935a990591717e7f8c186cabe2ac70b34f3319ded2bae1591fe659480629",
+      "source": "PathLab-AI/src/domain/learning/diagnose.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/feedback-validation.ts",
+      "bytes": 1334,
+      "sha256": "d2dde9768f63e5ad093865f5296b02cef97d7e5ccff3af17e1ccb7c56ca1b328",
+      "source": "PathLab-AI/src/domain/learning/feedback-validation.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/mastery.ts",
+      "bytes": 11270,
+      "sha256": "b85afb5a95659acf3bac12cbd893888ac65619f5c81ea8c302d156cabf0628f1",
+      "source": "PathLab-AI/src/domain/learning/mastery.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/progress-store.ts",
+      "bytes": 5354,
+      "sha256": "527a46bb6a098aba0f46c5dac322f8b665a52db8427743ad0c5583197f0b0fde",
+      "source": "PathLab-AI/src/domain/learning/progress-store.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/progress.ts",
+      "bytes": 7724,
+      "sha256": "a46cb7be7d953e666933f97dac864401c90696a48c212214b3e12313c919748d",
+      "source": "PathLab-AI/src/domain/learning/progress.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/report.ts",
+      "bytes": 3725,
+      "sha256": "7309a6868171d8bc5658fe067807502d6e7338d5912c11f1e4ae453849e496a9",
+      "source": "PathLab-AI/src/domain/learning/report.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/session.ts",
+      "bytes": 18538,
+      "sha256": "5830488ca34691cbe6511529eabf1cffb849421316a6966a3fef9b6e6a298d1a",
+      "source": "PathLab-AI/src/domain/learning/session.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/web-review.ts",
+      "bytes": 4953,
+      "sha256": "3b2de6fd314fdb3dd1be917538969619e40959048a8405cd83b11c52a0f95f92",
+      "source": "PathLab-AI/src/domain/learning/web-review.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/weighted-graph.ts",
+      "bytes": 3624,
+      "sha256": "ad07c5a87d33b40ba9e0074bc8e73983c25cf48e39c4e188fa0b10cf9c228c42",
+      "source": "PathLab-AI/src/domain/learning/weighted-graph.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/playground.ts",
+      "bytes": 2275,
+      "sha256": "e218dd90e4d54dfff6c416b9e5a2124175f17d161f7606b2cf3614a383963ffa",
+      "source": "PathLab-AI/src/domain/playground.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/media.ts",
+      "bytes": 1154,
+      "sha256": "7c3a2a7684718b42ebd51aa89cc87fc7d1ac8e3444f8b7d5ff3d4a37b200d463",
+      "source": "PathLab-AI/src/media.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/server/deepseek.ts",
+      "bytes": 6862,
+      "sha256": "2c6e8eb28460577346362e512b783a0e048ea95c69d70b6770f83f1b398a5355",
+      "source": "PathLab-AI/src/server/deepseek.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/standalone.tsx",
+      "bytes": 435,
+      "sha256": "cbf044b92ed2255ba8c91e8b9198ddb37d3308633dd15b7f198055ae26ceb021",
+      "source": "PathLab-AI/src/standalone.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/astar-primer.test.mjs",
+      "bytes": 3973,
+      "sha256": "71014529894190a132d5025757ff54a9da982a1f5b5efd67fe89d6e03091c2d9",
+      "source": "PathLab-AI/tests/astar-primer.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/astar.test.mjs",
+      "bytes": 7570,
+      "sha256": "2859ead6cb071f204df02ae0b6ad912683dd2f25c44f6ca7d6d428e9ddcc134b",
+      "source": "PathLab-AI/tests/astar.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/bfs-missions.test.mjs",
+      "bytes": 5786,
+      "sha256": "456550ce011bc713ca6f76017205730be03fe1d9fde480d07e0228e1fb0481e8",
+      "source": "PathLab-AI/tests/bfs-missions.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/bfs.test.mjs",
+      "bytes": 6450,
+      "sha256": "fc51f802851a39c0432bdfbcd2c66f06ed8eeea8a13353ace9cb0ab47e1385e3",
+      "source": "PathLab-AI/tests/bfs.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/canvas.spec.ts",
+      "bytes": 5960,
+      "sha256": "565bfaf8164290753590d73575eff0b2c99c7f0df03f1996d7570ca976378f97",
+      "source": "PathLab-AI/tests/browser/canvas.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/deepseek.spec.ts",
+      "bytes": 6913,
+      "sha256": "c004dcc11d74d377f1e59404cbe736249c2ad704a4633d8d61ef4ade5cc345ab",
+      "source": "PathLab-AI/tests/browser/deepseek.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/helpers.ts",
+      "bytes": 2809,
+      "sha256": "8cdadc4c10a7695727711ca92d8080f559d3786b8f727cb0f63fd0d9b1e2b331",
+      "source": "PathLab-AI/tests/browser/helpers.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/journey.spec.ts",
+      "bytes": 12533,
+      "sha256": "e45c8d46a260a0bdea875e2efba90f62ef2b750f1f262a0e2736e9fba5591c4f",
+      "source": "PathLab-AI/tests/browser/journey.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/learning.spec.ts",
+      "bytes": 9624,
+      "sha256": "2375c0f6af77f77da221d9fb2c7f0e30ce03013ba64e82b6c7bf3a9d8064c791",
+      "source": "PathLab-AI/tests/browser/learning.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/motion.spec.ts",
+      "bytes": 5441,
+      "sha256": "18b656f104381a545b4fda362b68188905fec40abc2d39de079e47530a80920d",
+      "source": "PathLab-AI/tests/browser/motion.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/playground.spec.ts",
+      "bytes": 8315,
+      "sha256": "852f02ab999d4a3f322d307113fd834eea8715d94e6b17facf24a2a7b9802220",
+      "source": "PathLab-AI/tests/browser/playground.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/primer.spec.ts",
+      "bytes": 8201,
+      "sha256": "41261c32fc916fccbe688c40b5a90fc7ee29c210cb9b63d2d4a92795c89873dd",
+      "source": "PathLab-AI/tests/browser/primer.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/progress.spec.ts",
+      "bytes": 9920,
+      "sha256": "563cf572803d7f5f3dcbbdb0e2c787f099ccf335367b93b3651ed683e96af84c",
+      "source": "PathLab-AI/tests/browser/progress.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/reflection.spec.ts",
+      "bytes": 9727,
+      "sha256": "f916a80e022cd7ce4b83c2e7bae7c4f9d28a59ab6f00bfd7bb22f31ae1422a51",
+      "source": "PathLab-AI/tests/browser/reflection.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/shell.spec.ts",
+      "bytes": 5869,
+      "sha256": "78a4fb413a3310d2421a489d9c2d9dbadcbdf37919cd7a8b95e271f309ff5be1",
+      "source": "PathLab-AI/tests/browser/shell.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/web-review.spec.ts",
+      "bytes": 9245,
+      "sha256": "ad4f49edcc167d8e720f6d02f00b446662ec355f9c41675294bbf03af8c08779",
+      "source": "PathLab-AI/tests/browser/web-review.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/comparison.test.mjs",
+      "bytes": 4431,
+      "sha256": "44e4a369c875996cb06c0993572346f3df6a20db9bd52b30ed5e2a565ebe3531",
+      "source": "PathLab-AI/tests/comparison.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/contracts.test.mjs",
+      "bytes": 8708,
+      "sha256": "ab4852e0c230ae986576d2abd082322d03bdb4f38f069e96c0774985f738895b",
+      "source": "PathLab-AI/tests/contracts.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/deepseek.test.mjs",
+      "bytes": 8950,
+      "sha256": "a7888b16b42a92917256435edd7655390e29dd4b0852198c94ad4172e96d53b6",
+      "source": "PathLab-AI/tests/deepseek.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/grid.test.mjs",
+      "bytes": 3398,
+      "sha256": "e1c6c57468f06e0b590ab59862307c9f8c108a43fa9d4783dcbd41577737bf05",
+      "source": "PathLab-AI/tests/grid.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/helpers/astar-checks.mjs",
+      "bytes": 5131,
+      "sha256": "bcd556c142876ebdab4c149fa1b0a89f5ca0120f5adef14970c0ab649da992b6",
+      "source": "PathLab-AI/tests/helpers/astar-checks.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/helpers/search-checks.mjs",
+      "bytes": 5925,
+      "sha256": "cd7b30b47dd25765919fbf1e57bef4eac01ee81568ed2f2f66bb70cd27fc8c9b",
+      "source": "PathLab-AI/tests/helpers/search-checks.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/journey.test.mjs",
+      "bytes": 3802,
+      "sha256": "d4df085b722927608bde6eaa7e0d2cd8a074dc0ff03c93b32e0bc33c60a5f105",
+      "source": "PathLab-AI/tests/journey.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/learning-session.test.mjs",
+      "bytes": 10943,
+      "sha256": "809e2ce6f7408aa2d5f0158a0e38571f7b90ac81c85367a3944896957bdd77b1",
+      "source": "PathLab-AI/tests/learning-session.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/mastery.test.mjs",
+      "bytes": 4974,
+      "sha256": "b2bc4160f6406e12cece34a227c93cc7ef69d29f1d81d6370371b4a00a75fd15",
+      "source": "PathLab-AI/tests/mastery.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/playground.test.mjs",
+      "bytes": 2896,
+      "sha256": "97c818e28db66f0a55f2a1f1263da42eff06efb41d6d71e71180a54575b78a36",
+      "source": "PathLab-AI/tests/playground.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/priority-queue.test.mjs",
+      "bytes": 2181,
+      "sha256": "e052ba99d3364f2f18439e2dad72d21754352ad77a46653489b5cfb42d8119b9",
+      "source": "PathLab-AI/tests/priority-queue.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/progress.test.mjs",
+      "bytes": 10040,
+      "sha256": "602a58299c62bdc6014be9d03a9aa2af0b241f8a2bae7104363ff4dbeb1b7eca",
+      "source": "PathLab-AI/tests/progress.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/reflection.test.mjs",
+      "bytes": 11423,
+      "sha256": "f408d839b6d3b2aebceea2fb3ab18b9c249ecf1a59420dcbb3f22bb5f696a53b",
+      "source": "PathLab-AI/tests/reflection.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/standalone/offline.spec.ts",
+      "bytes": 4985,
+      "sha256": "40693f50b18900e28dbcf29374a6f6e0339232bd498c9a7f24ea2ddfe87f7e13",
+      "source": "PathLab-AI/tests/standalone/offline.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/web-review.test.mjs",
+      "bytes": 4440,
+      "sha256": "7825f206caf51f9fa59fa647d2205671faa0406caed67c55f1a6393c7dad098b",
+      "source": "PathLab-AI/tests/web-review.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tsconfig.json",
+      "bytes": 986,
+      "sha256": "8f015953b9a0cf6ee66fa401989c656eef2172997419965c8d0652a3f93b4ff8",
+      "source": "PathLab-AI/tsconfig.json"
+    },
+    {
+      "path": "04-源码与演进/工程/README.md",
+      "bytes": 8730,
+      "sha256": "990147f456ec7dae917635679fad8fabd9d855ccb6461f8ea50ff2786e42fb36",
+      "source": "README.md"
+    },
+    {
+      "path": "04-源码与演进/工程/scripts/Invoke-ProjectNpm.ps1",
+      "bytes": 1813,
+      "sha256": "0c10b8224f61704148f51399c561fbba93291687444f226bc7dcad88ba1b11bc",
+      "source": "scripts/Invoke-ProjectNpm.ps1"
+    }
+  ]
+}
