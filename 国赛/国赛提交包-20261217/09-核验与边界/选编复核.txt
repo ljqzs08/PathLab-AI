@@ -1,0 +1,16 @@
+AI 执行 | node 国赛/Prompt历史快照_20261217/92-核验/verify-prompt-history.mjs --negative-control
+OK 01  Scope and separation | 3 N2 chains; D1 / X1 excluded from count
+OK 02  Byte-identical snapshot copies | 24 files incl. original line endings
+OK 03  Roles, text digests, and final-answer boundaries | 12 rounds; 8 with final, 4 without independent final
+OK 04  Verbatim comparison and coverage | 43/43 texts in source order
+OK 05  Source tuple and attribution anchors | 43/43 tuples; author statements and AI checks separated
+OK 06  Git objects, touched files and evolution log | 21 commits checked, incl. 15 mapped deliveries
+OK 07  Photo inventory and tables | 0 supplied, 14 pending; no unlisted photos
+OK 08  Full local archive, independent of selected chains | 37 turns / 105 messages checked; 6 video turns kept separate
+FAIL: Inputs and current artifact fingerprints — ENOENT: no such file or directory, open 'D:\竞赛\国赛\Prompt历史快照_顶级提示词_20261217.md'
+
+exit 1：第九项依赖缺件。以上是原脚本实测，不是 11/11。
+
+独立核实：对照选编 quote 标记与 12 份源 JSONL，43/43 引文一致、正文散列一致；24 份快照逐字节一致，8 轮有末答，4 轮无独立末答。19 个附件按文件摘要另查，原位 2，移位 15，缺失 2。
+H1 L1269 | 仅内存：“把”→“将”，长度相同，逐字比较与原始 SHA-256 均拒绝。
+包内独立重试：python -B 09-核验与边界/verify.py（复算展示指纹与单字替换；本机归档另核原引文及 24 个副本）。原脚本未运行到其第 11 项。

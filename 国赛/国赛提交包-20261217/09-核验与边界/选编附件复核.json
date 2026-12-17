@@ -1,0 +1,140 @@
+{
+  "checked": "2026-12-17T15:44:36+08:00",
+  "executor": "AI 执行",
+  "scope": "辅助附件，不替代 P-01–P-14 待补拍屏。历史脚本为原路径断言，本次按文件摘要单独核查。",
+  "items": [
+    {
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_改造提示词_Codex版_20261215.md",
+      "sha256": "bfed950366336d5858532162b2c0e81ad611f8038bf6254261ff7f1253482365",
+      "bytes": 29696,
+      "located": "国赛/PathLab_AI_v4_国赛版_N2_改造提示词_Codex版_20261215.md",
+      "state": "原位匹配"
+    },
+    {
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_技术文档_Codex提示词_v2_20261216.md",
+      "sha256": "e8f64e50cac0c550c8115a7db4bb5d1290d19b2520f7a293e9d2b9acf85f50be",
+      "bytes": 105922,
+      "located": "国赛/PathLab_AI_v4_国赛版_N2_技术文档_Codex提示词_v2_20261216.md",
+      "state": "原位匹配"
+    },
+    {
+      "source": "国赛/Prompt历史快照_顶级提示词_20261217.md",
+      "sha256": "b4571f90d2e43d6593b22daee6909fc06c15faf7495c62b47eb9b6dd16fdb637",
+      "bytes": 37341,
+      "located": null,
+      "state": "待补"
+    },
+    {
+      "source": "国赛/README重写_顶级提示词_20261217.md",
+      "sha256": "99787be8e25372ce87f2a5d18f114c5e5ae0955d97b5e5a34a69e74b1be0a36f",
+      "bytes": 22162,
+      "located": null,
+      "state": "待补"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100611_745_2.jpg",
+      "sha256": "e34788fb316ce8f129c15b75692904c6bfe79e21b0b30078f89c77aeefdce6f9",
+      "bytes": 117987,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100611_745_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100611_746_2.jpg",
+      "sha256": "9511de7011ffa5674acd3994e9cb69000d9bc192055f4a356bbf32efa397eb36",
+      "bytes": 216200,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100611_746_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100612_748_2.jpg",
+      "sha256": "71afcca617fd9b98e170eaf9d1b7354ce99b9d9e24631d0bb3b5caea7961246e",
+      "bytes": 203061,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100612_748_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100614_749_2.jpg",
+      "sha256": "0f3bf042b5441640d8a1fe2511a2c4d92ffc621089fd23051200cc5668aa4d7f",
+      "bytes": 198276,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100614_749_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100615_750_2.jpg",
+      "sha256": "c3589fccb19d7d59517b7e55c38a2e2e04fb97120a0b74143f0c7d0a4326caac",
+      "bytes": 186873,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100615_750_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100616_751_2.jpg",
+      "sha256": "5404ac28ac7828b908d6a9b5898ec9f68a8142dbe3e952769677266d51a9c5f4",
+      "bytes": 183208,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100616_751_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261115100617_753_2.jpg",
+      "sha256": "c93a17b3a52ff901b1ece6fa3c6db003c6b4ead0eaf843f28a8968c807ee1d4b",
+      "bytes": 207372,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100617_753_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131948_968_2.jpg",
+      "sha256": "e7213f84079876a70e701e584b043d99815dfa7851112c0a3b4ffa2bc7916723",
+      "bytes": 182276,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131948_968_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131949_969_2.jpg",
+      "sha256": "f97cb69a089161bcf4701d92e306ec0ab9860677f5d0988161631b0a3845bb35",
+      "bytes": 187413,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131949_969_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131951_970_2.jpg",
+      "sha256": "a002f7fcb14d6cf6b8ae6e327e2b30673fd8d87d785af0a6e3f1141b40eeb03f",
+      "bytes": 175300,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131951_970_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131954_971_2.jpg",
+      "sha256": "927302ad700fd6f78762d7f38ada18045ca25a55aeee4da2044d1c7835e0e148",
+      "bytes": 146888,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131954_971_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131955_972_2.jpg",
+      "sha256": "413ad1486d565285c85082411efc55fcfd1731b497f42b77375c9b38d23b9867",
+      "bytes": 213386,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131955_972_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131956_973_2.jpg",
+      "sha256": "63aa09b1e7356a9a37317aa3ab99065ea96f514a4107b451a7cc722fc95304a7",
+      "bytes": 151541,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131956_973_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131956_974_2.jpg",
+      "sha256": "7ef001b71efa2bb0960bcb3a7a937c362d4ff6b8a872dd01294fb593cea8f3ef",
+      "bytes": 235875,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131956_974_2.jpg",
+      "state": "移位匹配"
+    },
+    {
+      "source": "国赛/截图prompt/微信图片_20261217131957_975_2.jpg",
+      "sha256": "caff007c3fa5cc194edd344624d44ce180c2f2ffd657075ea388cf133e3a3b6c",
+      "bytes": 284508,
+      "located": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131957_975_2.jpg",
+      "state": "移位匹配"
+    }
+  ]
+}

@@ -1,0 +1,2633 @@
+{
+  "format": "pathlab-n2-package/v1",
+  "scope": "本机完整归档",
+  "created": "2026-12-17T15:54:53+08:00",
+  "sourceHead": "68733768cd782dd70075dbddb7939f2a471756f8",
+  "fileCount": 371,
+  "totalFiles": 373,
+  "roles": {
+    "current": 152,
+    "verification": 26,
+    "evidence": 117,
+    "history": 74,
+    "archive": 2
+  },
+  "note": "path 相对本包根，source 为仓库来源、git:提交:路径或原 ZIP!/成员。新编说明以素材或用户要求为来源；非逐字复制声明。manifest.json 与 SHA256SUMS.txt 为封装层；前者由 SHA256SUMS.txt 校验，后者不自签。评审 ZIP 单独独立清单，在外包另附 ZIP.sha256。",
+  "files": [
+    {
+      "path": "00-打开最新参赛材料.html",
+      "bytes": 4355,
+      "sha256": "667a720fdc8338a36741c58aebd4a901e9007ddcf1ad475a98e1db25b176dc11",
+      "role": "current",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "00-提交说明.md",
+      "bytes": 2647,
+      "sha256": "9d577e636821c885c184735837f761b86cf33f7e8d33849a8eeafd23de20e60d",
+      "role": "current",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "01-作品介绍/作品介绍.html",
+      "bytes": 4178,
+      "sha256": "a649b14591d4d135768c5d4cbbe83ef94c51de6eda5b16ca92981ea317a2ccfc",
+      "role": "current",
+      "source": "README.md"
+    },
+    {
+      "path": "01-作品介绍/阅读样式.css",
+      "bytes": 5706,
+      "sha256": "4f3098b2a91509030ad293a1a533599918b97e7f49abe764a99d56e5ff088383",
+      "role": "current",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "02-技术文档/PathLab_AI_v4_国赛版_N2_技术文档.pdf",
+      "bytes": 5291142,
+      "sha256": "e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae",
+      "role": "current",
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf"
+    },
+    {
+      "path": "02-技术文档/编辑与复核.md",
+      "bytes": 377,
+      "sha256": "d72a6157d4d59ebcfb627f7a83675dcc1bf9ce63a4118ae8941df90bafbdc382",
+      "role": "current",
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf"
+    },
+    {
+      "path": "03-离线体验/30秒上手.txt",
+      "bytes": 617,
+      "sha256": "0dc96197868d5c4dc826b2f45d8d5da9c4738620a11445f094ad64486d5f2be8",
+      "role": "current",
+      "source": "国赛/releases/PathLab-AI-N2-minimal-html-20261215.zip!/30秒上手.txt"
+    },
+    {
+      "path": "03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html",
+      "bytes": 7465544,
+      "sha256": "c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad",
+      "role": "current",
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_20261215.html"
+    },
+    {
+      "path": "03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html.sha256",
+      "bytes": 108,
+      "sha256": "6914a5e4a7fab4fda74ccdeedbd5d9f313f4b8408ca59cd80bcf4f5826b2d206",
+      "role": "verification",
+      "source": "国赛/releases/PathLab-AI-N2-minimal-html-20261215.zip!/PathLab_AI_v4_国赛版_N2_20261215.html.sha256"
+    },
+    {
+      "path": "04-源码与演进/全部提交.tsv",
+      "bytes": 17166,
+      "sha256": "09df5b02b5b676816d078bf206dd054f9102f098b68023ffd84d12ff90bf5587",
+      "role": "evidence",
+      "source": "国赛/Git提交日志明细_20261217.md @ 68733768cd782dd70075dbddb7939f2a471756f8"
+    },
+    {
+      "path": "04-源码与演进/四向对齐表.md",
+      "bytes": 5848,
+      "sha256": "d7e40b02c478c880f84ab7432d92d19375fa2a7d1585c5c1b0d7a897e7ba587d",
+      "role": "evidence",
+      "source": "docs/evolution-log.md"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/check_n2.py",
+      "bytes": 6218,
+      "sha256": "65e077dd9f7d37f422747920e22ca09fe69e9c7e26848b5fd9cccc05189dd356",
+      "role": "verification",
+      "source": "国赛/techdoc_20261216/src/check_n2.py"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/verify_n2.cjs",
+      "bytes": 22112,
+      "sha256": "3c781ba406c49c87628adeb9e1cc4065ebe56a8d857daaf82e9bce51f485b376",
+      "role": "verification",
+      "source": "国赛/techdoc_20261216/src/verify_n2.cjs"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/仓库参考/enhance-standalone-ui.mjs",
+      "bytes": 4901,
+      "sha256": "197b907baa3f78ac3c95869fdcaff3acebff2f8d4f42ad2c54810a9e57361df7",
+      "role": "verification",
+      "source": "scripts/enhance-standalone-ui.mjs"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/仓库参考/Export-PromptSnapshot.ps1",
+      "bytes": 8589,
+      "sha256": "4112ce07a5cf1fb26d14a7c686a8b3a4102192491857cb5ad64afa9d38f75660",
+      "role": "verification",
+      "source": "scripts/Export-PromptSnapshot.ps1"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/仓库参考/ui-light-palette.mjs",
+      "bytes": 2277,
+      "sha256": "60c6b8847ca6cc25ed55a5071ed1e67079da24572a1573cd042de2e7c31360c1",
+      "role": "verification",
+      "source": "scripts/ui-light-palette.mjs"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/仓库参考/verify-national-journey.mjs",
+      "bytes": 20867,
+      "sha256": "ee2ab98fe4ed768bb2fae5651d39d531f3ebac4ef84872ca9ec5f03dd51fd345",
+      "role": "verification",
+      "source": "scripts/verify-national-journey.mjs"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/仓库参考/verify-national-pc.mjs",
+      "bytes": 32252,
+      "sha256": "e9bbb9361dc6ccd14ee046119fcc3c731dac7786b8bcbdd78b4b6b556cd851c7",
+      "role": "verification",
+      "source": "scripts/verify-national-pc.mjs"
+    },
+    {
+      "path": "04-源码与演进/复现脚本/读我.md",
+      "bytes": 1121,
+      "sha256": "f315b1ac8be9d257407a9a0ebb46a21f9e62dfa85a422f5593ab669fd8db62a2",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "04-源码与演进/工程/docs/evidence/stage-2-bfs.json",
+      "bytes": 31426,
+      "sha256": "41d912083a373ab0b0d9381050a566d675a564a74d9ad671f0815e64d73842f0",
+      "role": "current",
+      "source": "docs/evidence/stage-2-bfs.json"
+    },
+    {
+      "path": "04-源码与演进/工程/docs/evidence/stage-3-comparison.json",
+      "bytes": 66178,
+      "sha256": "c24097dbe8f66cb6540ee377db533d472cc39cb41a08e699de9dbcca61046510",
+      "role": "current",
+      "source": "docs/evidence/stage-3-comparison.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/.env.example",
+      "bytes": 535,
+      "sha256": "e2ec66210780c2ce34c97fcc2ba3b46a1493140a92fcdf658208d8e6fef4bea0",
+      "role": "current",
+      "source": "PathLab-AI/.env.example"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/.npmrc",
+      "bytes": 85,
+      "sha256": "882cddb3851d25633f9a4a4a7e8c6c1c53a09265a6cc94c6a81bf213e3ce299f",
+      "role": "current",
+      "source": "PathLab-AI/.npmrc"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/event.schema.json",
+      "bytes": 28129,
+      "sha256": "d57751573a4b715335b775b8ed2cab2e55f631ab55b367ea42923d0478927cfc",
+      "role": "current",
+      "source": "PathLab-AI/contracts/event.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/feedback-request.schema.json",
+      "bytes": 2584,
+      "sha256": "6395fc0c254ddf7f3e18ec73df19cba5cda064c464cccbeee4a5f0b4cb15a357",
+      "role": "current",
+      "source": "PathLab-AI/contracts/feedback-request.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/feedback.schema.json",
+      "bytes": 1710,
+      "sha256": "bdfa241d9d0dbbb2b7fc985d6dec31875d2c5de638e6191f41a47295d8f8a7a1",
+      "role": "current",
+      "source": "PathLab-AI/contracts/feedback.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/level.schema.json",
+      "bytes": 4965,
+      "sha256": "8a7a6510178cb6837c9a82b59bb8f6f4f84544ca573b42c40820ace000362661",
+      "role": "current",
+      "source": "PathLab-AI/contracts/level.schema.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/contracts/types.ts",
+      "bytes": 4794,
+      "sha256": "4010bb55dc4cb09e7c6879b716c6d89c1dd2c57b545ee26afaa325184dd2a5ae",
+      "role": "current",
+      "source": "PathLab-AI/contracts/types.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/eslint.config.mjs",
+      "bytes": 316,
+      "sha256": "c53fc366752248443fe884541e4e35e952c8155f23540329e90d64dde14fb444",
+      "role": "current",
+      "source": "PathLab-AI/eslint.config.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/fixtures/feedback-example.json",
+      "bytes": 1135,
+      "sha256": "ade6c60d118a01c657848455c55f136f0bcedea35f6e8c5caf39e6dd7e706542",
+      "role": "current",
+      "source": "PathLab-AI/fixtures/feedback-example.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/fixtures/levels.json",
+      "bytes": 6353,
+      "sha256": "4bd4924f603c3f435014cacd2fe094dc1d173a872862bf3de5065eac97dce95c",
+      "role": "current",
+      "source": "PathLab-AI/fixtures/levels.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/fixtures/state-machine.json",
+      "bytes": 2707,
+      "sha256": "c97d9621a17b6f5d3f99def523ed7925881ec5a71b3ab9c73bff97191ab1da73",
+      "role": "current",
+      "source": "PathLab-AI/fixtures/state-machine.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/next.config.ts",
+      "bytes": 344,
+      "sha256": "ba29b447ffa13567a15080c642b1ba38f1024e0bbc0c28e3f0e11edd2dd9dc1b",
+      "role": "current",
+      "source": "PathLab-AI/next.config.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/package-lock.json",
+      "bytes": 220685,
+      "sha256": "27d314a461d1d7de47497a1d94da7aa8cd383a168d5fda029f70545f4d88f6a6",
+      "role": "current",
+      "source": "PathLab-AI/package-lock.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/package.json",
+      "bytes": 1378,
+      "sha256": "abff39723cd1d36c34c1ab5af6f1ad4e023a9205574af66ece91b8d966726280",
+      "role": "current",
+      "source": "PathLab-AI/package.json"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/playwright.config.ts",
+      "bytes": 1098,
+      "sha256": "365d5d7529e9277719908b8d5bdc3d2e5e596b7d465d2f91aedbfcfd52ffa4de",
+      "role": "current",
+      "source": "PathLab-AI/playwright.config.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/playwright.standalone.config.ts",
+      "bytes": 1260,
+      "sha256": "d62276170ed0e7bb6905dc8856ba7ba13d16bc4872690042eead9e4cc73a90bd",
+      "role": "current",
+      "source": "PathLab-AI/playwright.standalone.config.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-formula.jpg",
+      "bytes": 164381,
+      "sha256": "17cde3fb52a140cd75f3bfdd084690b14918782380a6713ae8babc16bc975185",
+      "role": "current",
+      "source": "PathLab-AI/public/media/astar-formula.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-io.jpg",
+      "bytes": 169395,
+      "sha256": "08cd0680442238aec650ce2f9e5dcff6c53ea9e8f94717c97f2a8a34d5f7ea8d",
+      "role": "current",
+      "source": "PathLab-AI/public/media/astar-io.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-principle.jpg",
+      "bytes": 154061,
+      "sha256": "e653c09dfc16ca9bc3e99855d658179cb53bf5b9a90dd75c1c8a72ef30429a0e",
+      "role": "current",
+      "source": "PathLab-AI/public/media/astar-principle.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-scenes.jpg",
+      "bytes": 192904,
+      "sha256": "960d9032406427429ad9da632977e158880162c9f954eecc305934d767c00ca8",
+      "role": "current",
+      "source": "PathLab-AI/public/media/astar-scenes.jpg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/astar-video.mp4",
+      "bytes": 4069476,
+      "sha256": "94693e467c2e4e9b7279cd6bfe58b692de2cd4a1815b0d7e4ba2222955958761",
+      "role": "current",
+      "source": "PathLab-AI/public/media/astar-video.mp4"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/public/media/naiwa.webp",
+      "bytes": 15510,
+      "sha256": "5cda897d5c771ec2f62598168362a04f95f6eabe0011e7ce5c4d5afcc0a76b6e",
+      "role": "current",
+      "source": "PathLab-AI/public/media/naiwa.webp"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/build-standalone.mjs",
+      "bytes": 6455,
+      "sha256": "f2e0296347d9df222f2594fcd2d782aca8966f687ef96ef4fbef75bd6e849803",
+      "role": "current",
+      "source": "PathLab-AI/scripts/build-standalone.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/contract-checks.mjs",
+      "bytes": 2406,
+      "sha256": "44196904e8a0c1612e63c73277603f1b1541b91719019ae75c2d2661bbb3d024",
+      "role": "current",
+      "source": "PathLab-AI/scripts/contract-checks.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/inspect-bfs.mjs",
+      "bytes": 3684,
+      "sha256": "8972062ac4bf30a7971b9c17d6ac6338119b7e4d72aede2180745193d59e761b",
+      "role": "current",
+      "source": "PathLab-AI/scripts/inspect-bfs.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/inspect-comparison.mjs",
+      "bytes": 2964,
+      "sha256": "3b1ecd308858e3c731e788d60b0b73d874b33d369595ef59c76612bc0b5bbb03",
+      "role": "current",
+      "source": "PathLab-AI/scripts/inspect-comparison.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/scripts/standalone-typescript-loader.mjs",
+      "bytes": 808,
+      "sha256": "eac851ae05710fdc608283533845d8f3257fa757bea913e2241b09a3b80e9513",
+      "role": "current",
+      "source": "PathLab-AI/scripts/standalone-typescript-loader.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/api/feedback/route.ts",
+      "bytes": 161,
+      "sha256": "7778d0f3620f39a28264717e0f02f9703cbf3576449170dd4ead00f321c02cff",
+      "role": "current",
+      "source": "PathLab-AI/src/app/api/feedback/route.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/globals.css",
+      "bytes": 22805,
+      "sha256": "5a1dbc9184c072252155f6779a6d1809392ee7762a0bb3ed21b8f0fd86def2b6",
+      "role": "current",
+      "source": "PathLab-AI/src/app/globals.css"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/icon.svg",
+      "bytes": 338,
+      "sha256": "2924d710c404964b18c0f7cdd9386ee818987191b656a61826868b99daed2dbf",
+      "role": "current",
+      "source": "PathLab-AI/src/app/icon.svg"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/journey.css",
+      "bytes": 24096,
+      "sha256": "6be3997230cfac906a2914a7ae55afe36736e9a45fcd59365ca1a0141d40685f",
+      "role": "current",
+      "source": "PathLab-AI/src/app/journey.css"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/layout.tsx",
+      "bytes": 712,
+      "sha256": "f7cc1664f8305520f3b90448f114781ada978f42e6cd9772a519e7c7fc0ba0d0",
+      "role": "current",
+      "source": "PathLab-AI/src/app/layout.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/learning.css",
+      "bytes": 30206,
+      "sha256": "b94e53cf8a00a793f74bdada78b4ea41e12f30927a449a48c4dbd117878d59f5",
+      "role": "current",
+      "source": "PathLab-AI/src/app/learning.css"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/app/page.tsx",
+      "bytes": 122,
+      "sha256": "1d4d641339a25f9744260e1d7f3739e1ebe8638c3a47ae462ddeb9715748dfc8",
+      "role": "current",
+      "source": "PathLab-AI/src/app/page.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/AstarPrimer.tsx",
+      "bytes": 36139,
+      "sha256": "62e7788ccaa9c537b99416dd22789c6092254c1c1860cf37d522d1136e74b612",
+      "role": "current",
+      "source": "PathLab-AI/src/components/AstarPrimer.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/EvidenceInspector.tsx",
+      "bytes": 4219,
+      "sha256": "fa87f51c016d83067fae88e1a2a94edbb12f122cc937e2c76f0aedd10ae39dcb",
+      "role": "current",
+      "source": "PathLab-AI/src/components/EvidenceInspector.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/GridCanvas.tsx",
+      "bytes": 6871,
+      "sha256": "8fcae23ba33acf064b23f3af483157de15f060d5583e1a4f26e807d1a3321e50",
+      "role": "current",
+      "source": "PathLab-AI/src/components/GridCanvas.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/GameView.tsx",
+      "bytes": 17847,
+      "sha256": "e1077b0c5cffe465639a50bdf42779cf30a2e2dd4f7f8f2d5f0390f0632958f0",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/GameView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/Glossary.tsx",
+      "bytes": 2227,
+      "sha256": "881924ff16eff70e676111fee640658ff613831be6bd266e5b1cd9cd18e10f05",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/Glossary.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/IntroView.tsx",
+      "bytes": 19656,
+      "sha256": "e002ec37d0ec46f4aa627d9d9012f02bfdda5f389c722822a6fe60be523cef52",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/IntroView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/LifeView.tsx",
+      "bytes": 9177,
+      "sha256": "3fdaccf60d0f77c1f84d2c9aeb75f8f01c0225b6fac9a098b38c967839da1837",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/LifeView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/NaiwaPet.tsx",
+      "bytes": 6647,
+      "sha256": "d3bf81ff0746ca1189a951265c00180f57807619653f1ec7928887e8a8471661",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/NaiwaPet.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/PicturesView.tsx",
+      "bytes": 8452,
+      "sha256": "f15e8cd339b60ae36373e3a9348aec1070c62d4f37967fb3e73f227cacb11e84",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/PicturesView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/TileGrid.tsx",
+      "bytes": 1767,
+      "sha256": "5d309ae8dd3877fbc3ce839a8d4666e21c9d24afc4b6c9edaa4e279e63174315",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/TileGrid.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/journey/VideoView.tsx",
+      "bytes": 11737,
+      "sha256": "6f73a9fce1d155dd7dfa5a606f69e404bacf30a20e50f88dc9106f5dc8b034a4",
+      "role": "current",
+      "source": "PathLab-AI/src/components/journey/VideoView.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/LearningWorkbench.tsx",
+      "bytes": 14379,
+      "sha256": "d4c34235002775e6822ffa817df69437ad9577bda21105b9b2f25a63b14bcec3",
+      "role": "current",
+      "source": "PathLab-AI/src/components/LearningWorkbench.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/Naiwa.tsx",
+      "bytes": 2781,
+      "sha256": "4a38187a624eaa1959c2526ec888f22bd087e1372f5b571ac8116e0fdb5708f6",
+      "role": "current",
+      "source": "PathLab-AI/src/components/Naiwa.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/PathLabShell.tsx",
+      "bytes": 16219,
+      "sha256": "081d7ffb9ba9833d9c40b08a324d514f2b43380fb627e30dc0de69020f9b9b50",
+      "role": "current",
+      "source": "PathLab-AI/src/components/PathLabShell.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/Playground.tsx",
+      "bytes": 9541,
+      "sha256": "41cb7cc5dfd346d4a427062d38b21bc06725dad5d1cefc701e5ff814f4dd6d5e",
+      "role": "current",
+      "source": "PathLab-AI/src/components/Playground.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/ProgressPanel.tsx",
+      "bytes": 6643,
+      "sha256": "d813552988068c4192220c6c5f598a4c914dc53a5dbff65185bcdf16c16f09b0",
+      "role": "current",
+      "source": "PathLab-AI/src/components/ProgressPanel.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/ReflectionPanel.tsx",
+      "bytes": 11698,
+      "sha256": "e724afc0a096ad31fd9086912ca9393d0ac3c33d16fbf6040a83d9346b3cb43c",
+      "role": "current",
+      "source": "PathLab-AI/src/components/ReflectionPanel.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/RemoteFeedback.tsx",
+      "bytes": 6698,
+      "sha256": "f875eeb45aed083505b83c72d7c258267aa1e5607a5c44082b4ed3baa74eee80",
+      "role": "current",
+      "source": "PathLab-AI/src/components/RemoteFeedback.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/components/WebReview.tsx",
+      "bytes": 6509,
+      "sha256": "1802a115b56d03af9a539c2aaf713f98573d50c7b1b5727e9bc469535faabf11",
+      "role": "current",
+      "source": "PathLab-AI/src/components/WebReview.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/data/missions.ts",
+      "bytes": 339,
+      "sha256": "c96e2fe6768e3c56db0129531de135ce7e198f0375a731f29ec1c03af546448d",
+      "role": "current",
+      "source": "PathLab-AI/src/data/missions.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/algorithms/astar.ts",
+      "bytes": 5181,
+      "sha256": "4c955e07ee3140ddf9515dc8deafbd69aac8770d3e0e1aa8a900d1c61cbf38b9",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/algorithms/astar.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/algorithms/bfs.ts",
+      "bytes": 4396,
+      "sha256": "32e0863dd5204b70f141d89b0ec8a3e411360452289f71ee80778bd36ff45d27",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/algorithms/bfs.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/algorithms/priorityQueue.ts",
+      "bytes": 1468,
+      "sha256": "37e076d740a92355b16b7e40eb1c03240d1579d01e8db19d24d1b5dba3122dce",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/algorithms/priorityQueue.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/game.ts",
+      "bytes": 8400,
+      "sha256": "5c104cdebc649e057e66a169d84e63e76a63f5356fdcdd29b256e00f2d000812",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/game.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/grid.ts",
+      "bytes": 3154,
+      "sha256": "0d295794ff92c164cbd739eed6f42073d153f03c98c4aec82dd5099e9b83b586",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/grid.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/astar-primer.ts",
+      "bytes": 8806,
+      "sha256": "05720d737c61c4378fde8a644997f62c8276f3c25ae533aed35980235fe5b345",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/astar-primer.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/diagnose.ts",
+      "bytes": 5981,
+      "sha256": "ebb9935a990591717e7f8c186cabe2ac70b34f3319ded2bae1591fe659480629",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/diagnose.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/feedback-validation.ts",
+      "bytes": 1334,
+      "sha256": "d2dde9768f63e5ad093865f5296b02cef97d7e5ccff3af17e1ccb7c56ca1b328",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/feedback-validation.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/mastery.ts",
+      "bytes": 11270,
+      "sha256": "b85afb5a95659acf3bac12cbd893888ac65619f5c81ea8c302d156cabf0628f1",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/mastery.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/progress-store.ts",
+      "bytes": 5354,
+      "sha256": "527a46bb6a098aba0f46c5dac322f8b665a52db8427743ad0c5583197f0b0fde",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/progress-store.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/progress.ts",
+      "bytes": 7724,
+      "sha256": "a46cb7be7d953e666933f97dac864401c90696a48c212214b3e12313c919748d",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/progress.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/report.ts",
+      "bytes": 3725,
+      "sha256": "7309a6868171d8bc5658fe067807502d6e7338d5912c11f1e4ae453849e496a9",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/report.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/session.ts",
+      "bytes": 18538,
+      "sha256": "5830488ca34691cbe6511529eabf1cffb849421316a6966a3fef9b6e6a298d1a",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/session.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/web-review.ts",
+      "bytes": 4953,
+      "sha256": "3b2de6fd314fdb3dd1be917538969619e40959048a8405cd83b11c52a0f95f92",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/web-review.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/learning/weighted-graph.ts",
+      "bytes": 3624,
+      "sha256": "ad07c5a87d33b40ba9e0074bc8e73983c25cf48e39c4e188fa0b10cf9c228c42",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/learning/weighted-graph.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/domain/playground.ts",
+      "bytes": 2275,
+      "sha256": "e218dd90e4d54dfff6c416b9e5a2124175f17d161f7606b2cf3614a383963ffa",
+      "role": "current",
+      "source": "PathLab-AI/src/domain/playground.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/media.ts",
+      "bytes": 1154,
+      "sha256": "7c3a2a7684718b42ebd51aa89cc87fc7d1ac8e3444f8b7d5ff3d4a37b200d463",
+      "role": "current",
+      "source": "PathLab-AI/src/media.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/server/deepseek.ts",
+      "bytes": 6862,
+      "sha256": "2c6e8eb28460577346362e512b783a0e048ea95c69d70b6770f83f1b398a5355",
+      "role": "current",
+      "source": "PathLab-AI/src/server/deepseek.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/src/standalone.tsx",
+      "bytes": 435,
+      "sha256": "cbf044b92ed2255ba8c91e8b9198ddb37d3308633dd15b7f198055ae26ceb021",
+      "role": "current",
+      "source": "PathLab-AI/src/standalone.tsx"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/astar-primer.test.mjs",
+      "bytes": 3973,
+      "sha256": "71014529894190a132d5025757ff54a9da982a1f5b5efd67fe89d6e03091c2d9",
+      "role": "current",
+      "source": "PathLab-AI/tests/astar-primer.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/astar.test.mjs",
+      "bytes": 7570,
+      "sha256": "2859ead6cb071f204df02ae0b6ad912683dd2f25c44f6ca7d6d428e9ddcc134b",
+      "role": "current",
+      "source": "PathLab-AI/tests/astar.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/bfs-missions.test.mjs",
+      "bytes": 5786,
+      "sha256": "456550ce011bc713ca6f76017205730be03fe1d9fde480d07e0228e1fb0481e8",
+      "role": "current",
+      "source": "PathLab-AI/tests/bfs-missions.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/bfs.test.mjs",
+      "bytes": 6450,
+      "sha256": "fc51f802851a39c0432bdfbcd2c66f06ed8eeea8a13353ace9cb0ab47e1385e3",
+      "role": "current",
+      "source": "PathLab-AI/tests/bfs.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/canvas.spec.ts",
+      "bytes": 5960,
+      "sha256": "565bfaf8164290753590d73575eff0b2c99c7f0df03f1996d7570ca976378f97",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/canvas.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/deepseek.spec.ts",
+      "bytes": 6913,
+      "sha256": "c004dcc11d74d377f1e59404cbe736249c2ad704a4633d8d61ef4ade5cc345ab",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/deepseek.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/helpers.ts",
+      "bytes": 2809,
+      "sha256": "8cdadc4c10a7695727711ca92d8080f559d3786b8f727cb0f63fd0d9b1e2b331",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/helpers.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/journey.spec.ts",
+      "bytes": 12533,
+      "sha256": "e45c8d46a260a0bdea875e2efba90f62ef2b750f1f262a0e2736e9fba5591c4f",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/journey.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/learning.spec.ts",
+      "bytes": 9624,
+      "sha256": "2375c0f6af77f77da221d9fb2c7f0e30ce03013ba64e82b6c7bf3a9d8064c791",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/learning.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/motion.spec.ts",
+      "bytes": 5441,
+      "sha256": "18b656f104381a545b4fda362b68188905fec40abc2d39de079e47530a80920d",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/motion.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/playground.spec.ts",
+      "bytes": 8315,
+      "sha256": "852f02ab999d4a3f322d307113fd834eea8715d94e6b17facf24a2a7b9802220",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/playground.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/primer.spec.ts",
+      "bytes": 8201,
+      "sha256": "41261c32fc916fccbe688c40b5a90fc7ee29c210cb9b63d2d4a92795c89873dd",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/primer.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/progress.spec.ts",
+      "bytes": 9920,
+      "sha256": "563cf572803d7f5f3dcbbdb0e2c787f099ccf335367b93b3651ed683e96af84c",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/progress.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/reflection.spec.ts",
+      "bytes": 9727,
+      "sha256": "f916a80e022cd7ce4b83c2e7bae7c4f9d28a59ab6f00bfd7bb22f31ae1422a51",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/reflection.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/shell.spec.ts",
+      "bytes": 5869,
+      "sha256": "78a4fb413a3310d2421a489d9c2d9dbadcbdf37919cd7a8b95e271f309ff5be1",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/shell.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/browser/web-review.spec.ts",
+      "bytes": 9245,
+      "sha256": "ad4f49edcc167d8e720f6d02f00b446662ec355f9c41675294bbf03af8c08779",
+      "role": "current",
+      "source": "PathLab-AI/tests/browser/web-review.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/comparison.test.mjs",
+      "bytes": 4431,
+      "sha256": "44e4a369c875996cb06c0993572346f3df6a20db9bd52b30ed5e2a565ebe3531",
+      "role": "current",
+      "source": "PathLab-AI/tests/comparison.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/contracts.test.mjs",
+      "bytes": 8708,
+      "sha256": "ab4852e0c230ae986576d2abd082322d03bdb4f38f069e96c0774985f738895b",
+      "role": "current",
+      "source": "PathLab-AI/tests/contracts.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/deepseek.test.mjs",
+      "bytes": 8950,
+      "sha256": "a7888b16b42a92917256435edd7655390e29dd4b0852198c94ad4172e96d53b6",
+      "role": "current",
+      "source": "PathLab-AI/tests/deepseek.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/grid.test.mjs",
+      "bytes": 3398,
+      "sha256": "e1c6c57468f06e0b590ab59862307c9f8c108a43fa9d4783dcbd41577737bf05",
+      "role": "current",
+      "source": "PathLab-AI/tests/grid.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/helpers/astar-checks.mjs",
+      "bytes": 5131,
+      "sha256": "bcd556c142876ebdab4c149fa1b0a89f5ca0120f5adef14970c0ab649da992b6",
+      "role": "current",
+      "source": "PathLab-AI/tests/helpers/astar-checks.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/helpers/search-checks.mjs",
+      "bytes": 5925,
+      "sha256": "cd7b30b47dd25765919fbf1e57bef4eac01ee81568ed2f2f66bb70cd27fc8c9b",
+      "role": "current",
+      "source": "PathLab-AI/tests/helpers/search-checks.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/journey.test.mjs",
+      "bytes": 3802,
+      "sha256": "d4df085b722927608bde6eaa7e0d2cd8a074dc0ff03c93b32e0bc33c60a5f105",
+      "role": "current",
+      "source": "PathLab-AI/tests/journey.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/learning-session.test.mjs",
+      "bytes": 10943,
+      "sha256": "809e2ce6f7408aa2d5f0158a0e38571f7b90ac81c85367a3944896957bdd77b1",
+      "role": "current",
+      "source": "PathLab-AI/tests/learning-session.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/mastery.test.mjs",
+      "bytes": 4974,
+      "sha256": "b2bc4160f6406e12cece34a227c93cc7ef69d29f1d81d6370371b4a00a75fd15",
+      "role": "current",
+      "source": "PathLab-AI/tests/mastery.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/playground.test.mjs",
+      "bytes": 2896,
+      "sha256": "97c818e28db66f0a55f2a1f1263da42eff06efb41d6d71e71180a54575b78a36",
+      "role": "current",
+      "source": "PathLab-AI/tests/playground.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/priority-queue.test.mjs",
+      "bytes": 2181,
+      "sha256": "e052ba99d3364f2f18439e2dad72d21754352ad77a46653489b5cfb42d8119b9",
+      "role": "current",
+      "source": "PathLab-AI/tests/priority-queue.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/progress.test.mjs",
+      "bytes": 10040,
+      "sha256": "602a58299c62bdc6014be9d03a9aa2af0b241f8a2bae7104363ff4dbeb1b7eca",
+      "role": "current",
+      "source": "PathLab-AI/tests/progress.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/reflection.test.mjs",
+      "bytes": 11423,
+      "sha256": "f408d839b6d3b2aebceea2fb3ab18b9c249ecf1a59420dcbb3f22bb5f696a53b",
+      "role": "current",
+      "source": "PathLab-AI/tests/reflection.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/standalone/offline.spec.ts",
+      "bytes": 4985,
+      "sha256": "40693f50b18900e28dbcf29374a6f6e0339232bd498c9a7f24ea2ddfe87f7e13",
+      "role": "current",
+      "source": "PathLab-AI/tests/standalone/offline.spec.ts"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tests/web-review.test.mjs",
+      "bytes": 4440,
+      "sha256": "7825f206caf51f9fa59fa647d2205671faa0406caed67c55f1a6393c7dad098b",
+      "role": "current",
+      "source": "PathLab-AI/tests/web-review.test.mjs"
+    },
+    {
+      "path": "04-源码与演进/工程/PathLab-AI/tsconfig.json",
+      "bytes": 986,
+      "sha256": "8f015953b9a0cf6ee66fa401989c656eef2172997419965c8d0652a3f93b4ff8",
+      "role": "current",
+      "source": "PathLab-AI/tsconfig.json"
+    },
+    {
+      "path": "04-源码与演进/工程/README.md",
+      "bytes": 8730,
+      "sha256": "990147f456ec7dae917635679fad8fabd9d855ccb6461f8ea50ff2786e42fb36",
+      "role": "current",
+      "source": "README.md"
+    },
+    {
+      "path": "04-源码与演进/工程/scripts/Invoke-ProjectNpm.ps1",
+      "bytes": 1813,
+      "sha256": "0c10b8224f61704148f51399c561fbba93291687444f226bc7dcad88ba1b11bc",
+      "role": "current",
+      "source": "scripts/Invoke-ProjectNpm.ps1"
+    },
+    {
+      "path": "04-源码与演进/提交链.md",
+      "bytes": 2834,
+      "sha256": "21362cbd3a3f515e2616821401145cde933da450fce941412e852b652c627104",
+      "role": "evidence",
+      "source": "docs/evolution-log.md"
+    },
+    {
+      "path": "04-源码与演进/本机原文/Git提交日志总结_20261217.md",
+      "bytes": 9229,
+      "sha256": "2098e466aa951d82a0e954c23de481cc85990f2082b5327bc130701db5adf669",
+      "role": "history",
+      "source": "国赛/Git提交日志总结_20261217.md"
+    },
+    {
+      "path": "04-源码与演进/本机原文/Git提交日志明细_20261217.md",
+      "bytes": 31609,
+      "sha256": "6e65c88f2544bdba5adb675c9f2023d58c30279989801faaa85413bfa1f5de12",
+      "role": "history",
+      "source": "国赛/Git提交日志明细_20261217.md"
+    },
+    {
+      "path": "04-源码与演进/源码清单.json",
+      "bytes": 29406,
+      "sha256": "0e5f780036aed1ec2fc5dfda4ff05bab020e22cb2717420f60d50bb4219a1b27",
+      "role": "current",
+      "source": "PathLab-AI/package.json"
+    },
+    {
+      "path": "04-源码与演进/源码索引.html",
+      "bytes": 2921,
+      "sha256": "8dcf36b4f870e8d01144a18d59e59882be4737fea727077072888e35d47ce59c",
+      "role": "current",
+      "source": "docs/evolution-log.md"
+    },
+    {
+      "path": "04-源码与演进/演进索引.json",
+      "bytes": 8944,
+      "sha256": "521578322561507b805c8c29010ef628fa0d5edfdd8a9416106c5692a6cbf91b",
+      "role": "evidence",
+      "source": "docs/evolution-log.md"
+    },
+    {
+      "path": "04-源码与演进/版本历史/历史归档登记.json",
+      "bytes": 26700,
+      "sha256": "1d8e1c1d5ded800743573a6a243d478363043a8bc0b4e79080c76f7e1abc2606",
+      "role": "history",
+      "source": "delivery/"
+    },
+    {
+      "path": "04-源码与演进/版本历史/字节对照.json",
+      "bytes": 1842,
+      "sha256": "f881a6d53895dfcbc48afe5ed8f496d7b76f124b094314ba950d10c91565d889",
+      "role": "history",
+      "source": "国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html @ 68733768cd782dd70075dbddb7939f2a471756f8"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/cover_bg.svg",
+      "bytes": 34767,
+      "sha256": "8ab9e029c5fd4d1901d68b97516d513d4dbc99f591e2c68509caf37eb823c31e",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/cover_bg.svg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/formula.jpg",
+      "bytes": 15083,
+      "sha256": "c89d1adb3d9fb902a32064a1559926d63d2103d778446693b2c8b4735d83fd90",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/formula.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/home.png",
+      "bytes": 447638,
+      "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/home.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/io.jpg",
+      "bytes": 16252,
+      "sha256": "34333d2e5254d6822c105bdac5320d80cd6d59c7823842dd295b18e9e6f75944",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/io.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/locked.png",
+      "bytes": 72266,
+      "sha256": "69a607a57bbf073992704d90bc3467feecae499751e3223de96fbf6646882ef7",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/locked.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/preview.png",
+      "bytes": 371643,
+      "sha256": "7b71067865f72fefc3cf7daea3fc300551a2c5eca31c962d2db56d85dd7bd3ef",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/preview.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/principle.jpg",
+      "bytes": 14769,
+      "sha256": "d008e253d9cd4ee0f41282a6e722470466383572ba6379dbac7890bc1d4834ff",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/principle.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/scenes.jpg",
+      "bytes": 16839,
+      "sha256": "553e810d90159f4720abfa9fa19bf49c06bf492b43c985246fb8bd1c05c93f22",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/scenes.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/assets/signed.png",
+      "bytes": 371896,
+      "sha256": "a5cf5bb77c9700ffc777293843dc645b8bfdfe6e3886761250388a8b08edda08",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/assets/signed.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/out/journey-test.txt",
+      "bytes": 790,
+      "sha256": "f3c3261119dcc2e0157d900ffa78f3ce328b50adfa288bdfedb759daacaebf51",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/out/journey-test.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/out/layout.json",
+      "bytes": 4761,
+      "sha256": "888b479859bf70847cdb6e1ee5bc69833d4dd77cca440bed2c45bd6901a3c85e",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/out/layout.json"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/out/techdoc.pdf",
+      "bytes": 3026201,
+      "sha256": "f1517661866d4efde9dd1bb5d48fb323fa9716b2f0fb6b730f4a35d35b3a1018",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/out/techdoc.pdf"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/src/check.py",
+      "bytes": 5824,
+      "sha256": "e3765229f81cc8ad1fa36870bd46d0e8cea3995228aa395ad404d379c77a66db",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/src/check.py"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/src/doc.html",
+      "bytes": 215455,
+      "sha256": "51077f79db45e794780b3920a6201a36d4926d376aa3ea074cdca985a9e929c1",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/src/doc.html"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/src/facts-check.txt",
+      "bytes": 3170,
+      "sha256": "4e582b2f2517ec637994c92106004e318a313d3ababbd07d8c41b2c9f508040f",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/src/facts-check.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/src/finish.py",
+      "bytes": 4989,
+      "sha256": "15d4eadf650932a3277947899efe88c14d0fb3b86d919b011904f82ad5a5bab0",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/src/finish.py"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E067/src/print.cjs",
+      "bytes": 3722,
+      "sha256": "e3d243c38abee486b3c6d3ec0d315dc8f2897eb6695d779a6cf1bc41507849b4",
+      "role": "history",
+      "source": "国赛/techdoc_20261215/src/print.cjs"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/cover_bg.svg",
+      "bytes": 34745,
+      "sha256": "39c0dc285060ee227a0ccda3208dc835e8f81bd9695ca34614f342837cb09e25",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/cover_bg.svg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/formula.jpg",
+      "bytes": 15083,
+      "sha256": "c89d1adb3d9fb902a32064a1559926d63d2103d778446693b2c8b4735d83fd90",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/formula.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/home.png",
+      "bytes": 447638,
+      "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/home.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/io.jpg",
+      "bytes": 16252,
+      "sha256": "34333d2e5254d6822c105bdac5320d80cd6d59c7823842dd295b18e9e6f75944",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/io.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/locked.png",
+      "bytes": 72266,
+      "sha256": "69a607a57bbf073992704d90bc3467feecae499751e3223de96fbf6646882ef7",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/locked.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/preview.png",
+      "bytes": 371643,
+      "sha256": "7b71067865f72fefc3cf7daea3fc300551a2c5eca31c962d2db56d85dd7bd3ef",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/preview.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/principle.jpg",
+      "bytes": 14769,
+      "sha256": "d008e253d9cd4ee0f41282a6e722470466383572ba6379dbac7890bc1d4834ff",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/principle.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/scenes.jpg",
+      "bytes": 16839,
+      "sha256": "553e810d90159f4720abfa9fa19bf49c06bf492b43c985246fb8bd1c05c93f22",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/scenes.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/assets/signed.png",
+      "bytes": 371896,
+      "sha256": "a5cf5bb77c9700ffc777293843dc645b8bfdfe6e3886761250388a8b08edda08",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/assets/signed.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/out/layout.json",
+      "bytes": 4927,
+      "sha256": "d967a9cc18e0a51d1429f4c5a227b3d37c2360eb3cc6d19f08f2dafb3b20d112",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/out/layout.json"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/out/qa.txt",
+      "bytes": 655,
+      "sha256": "995dee49a6c74ac688fdf3a3be7cf0796bc1a1f68060d67b7d69dad4658ac8e6",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/out/qa.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/out/techdoc.pdf",
+      "bytes": 3254504,
+      "sha256": "f1f07d54d0a333dad6eb18c60252b8170238110c68ab4807f07d77453ac68d0b",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/out/techdoc.pdf"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/out/verify_n2.txt",
+      "bytes": 777,
+      "sha256": "5ef8ecc73797dbe16931e88f347523c14b18b7e8b38654d69e0b6ddd847a663c",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/out/verify_n2.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/src/build_check.py",
+      "bytes": 7732,
+      "sha256": "04d3b1a0e57b8d98be6a44910a384b0fb0cb8c18a338a298a407c342cd6b1f8a",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/src/build_check.py"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/src/check_n2.py",
+      "bytes": 5674,
+      "sha256": "f61f9533f81214e8892cb14fffa85eaddea4c59431274dee8cf3bc72b5f82794",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/src/check_n2.py"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/src/doc.html",
+      "bytes": 239411,
+      "sha256": "60e7f56f74e8f09fd21c432b9ae1d7bb07defaf1f057af8a7fedb80b2bb37aa3",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/src/doc.html"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/src/facts-check.txt",
+      "bytes": 2659,
+      "sha256": "aeef24c4fda10a774aeb07e45116d3c5f573609e3cbfb2076f4a4232d8d727b3",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/src/facts-check.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/src/print.cjs",
+      "bytes": 3721,
+      "sha256": "5916a89826c368af4907f7f70885de2792a6e6e5de1a53d6427c5d33822ca15f",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/src/print.cjs"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E068/src/verify_n2.cjs",
+      "bytes": 21196,
+      "sha256": "791ef9e2b0b49b8a5229289cd139ca3723e830c017a6211d4004b52657828664",
+      "role": "history",
+      "source": "git:f307580:国赛/techdoc_20261216/src/verify_n2.cjs"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/cover_bg.svg",
+      "bytes": 34745,
+      "sha256": "39c0dc285060ee227a0ccda3208dc835e8f81bd9695ca34614f342837cb09e25",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/cover_bg.svg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/formula.jpg",
+      "bytes": 15083,
+      "sha256": "c89d1adb3d9fb902a32064a1559926d63d2103d778446693b2c8b4735d83fd90",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/formula.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/home.png",
+      "bytes": 447638,
+      "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/home.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/io.jpg",
+      "bytes": 16252,
+      "sha256": "34333d2e5254d6822c105bdac5320d80cd6d59c7823842dd295b18e9e6f75944",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/io.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/locked.png",
+      "bytes": 72266,
+      "sha256": "69a607a57bbf073992704d90bc3467feecae499751e3223de96fbf6646882ef7",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/locked.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/preview.png",
+      "bytes": 371643,
+      "sha256": "7b71067865f72fefc3cf7daea3fc300551a2c5eca31c962d2db56d85dd7bd3ef",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/preview.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/principle.jpg",
+      "bytes": 14769,
+      "sha256": "d008e253d9cd4ee0f41282a6e722470466383572ba6379dbac7890bc1d4834ff",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/principle.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/scenes.jpg",
+      "bytes": 16839,
+      "sha256": "553e810d90159f4720abfa9fa19bf49c06bf492b43c985246fb8bd1c05c93f22",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/scenes.jpg"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/signed.png",
+      "bytes": 371896,
+      "sha256": "a5cf5bb77c9700ffc777293843dc645b8bfdfe6e3886761250388a8b08edda08",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/signed.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/01-intro.png",
+      "bytes": 284382,
+      "sha256": "2339c11c02a4764cf00ec32d315f068fcd0df1b94deff4caf294fc2951a9e5f5",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/01-intro.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/02-life.png",
+      "bytes": 236456,
+      "sha256": "c3c37e123779d2dc56ec74c5ba92886374e7ac479cea8294616c8fab7b17af9a",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/02-life.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/03-pictures.png",
+      "bytes": 775567,
+      "sha256": "90c0048c0ff5efa2687392918fa6b4cd83e3954e4f81a8ccd0a488f01a906883",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/03-pictures.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/04-video.png",
+      "bytes": 233588,
+      "sha256": "f9c18f9134d3b586d515883173b1e9d23c7d89984cf8be0e547abc3d707ee763",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/04-video.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/05-primer.png",
+      "bytes": 252459,
+      "sha256": "d878c3cf8537c93527f142f0336bd728db18f11b28f835c953babe7145929d22",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/05-primer.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/06-game.png",
+      "bytes": 208669,
+      "sha256": "a73e9a39afc02e7a49f3ab53daeefc79cc041546275439b2525f34c93e183532",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/06-game.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/07-lab-feedback.png",
+      "bytes": 13755,
+      "sha256": "a505f7e67995d7a38509a7e7ce1e0cce7945af3ab1ab511fcfc8b8bedfa91def",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/07-lab-feedback.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/07-lab.png",
+      "bytes": 185550,
+      "sha256": "256704e7dd4ae04d00c4b1d2b659fd922797893ba5962e5a1cd5fdab2f7a87fd",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/07-lab.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/assets/stations/08-playground.png",
+      "bytes": 152186,
+      "sha256": "5114925ee1f689b54257a82d6c88d94eb4b74cc79359aecb27304f4e80a01eef",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/assets/stations/08-playground.png"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/out/layout.json",
+      "bytes": 5093,
+      "sha256": "0fb9f4ebef03aa3720a811e06b7dd87d0301d0f42bbf142b9853b5efc76aa0b0",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/out/layout.json"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/out/qa.txt",
+      "bytes": 691,
+      "sha256": "c9b3a19d7b2ea51e495ee22b95c3f34888e4d68b0ef8d4e0dc00c4f8ba6392d8",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/out/qa.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/out/station-shots.json",
+      "bytes": 4694,
+      "sha256": "de60ad663021ddb65ea53d83e5ca6fcf3d8875fb2cc1d8ab2c4523fecbd6f8b8",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/out/station-shots.json"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/out/techdoc.pdf",
+      "bytes": 5279557,
+      "sha256": "96aa8e6bd22ee253ed91ded6880b881b397d5dfde25a9e88d7b46922ff2bd8ec",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/out/techdoc.pdf"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/out/verify_n2.txt",
+      "bytes": 777,
+      "sha256": "5ef8ecc73797dbe16931e88f347523c14b18b7e8b38654d69e0b6ddd847a663c",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/out/verify_n2.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/build_check.py",
+      "bytes": 8658,
+      "sha256": "9ce6112b4ec5e83d9ec76cb707c355d7f50f1779611ff1c000471adb25e93a08",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/build_check.py"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/capture_stations.cjs",
+      "bytes": 8540,
+      "sha256": "685f150c6f671b5e3388cd99879cfca9b91d2e43297bdd3d18be5f9f82a74fdb",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/capture_stations.cjs"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/check_n2.py",
+      "bytes": 5674,
+      "sha256": "f61f9533f81214e8892cb14fffa85eaddea4c59431274dee8cf3bc72b5f82794",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/check_n2.py"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/doc.html",
+      "bytes": 239292,
+      "sha256": "a9eaee790740faea070baa6a1506f7528dfec9b17785514acfb5d6bf1a7f6523",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/doc.html"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/facts-check.txt",
+      "bytes": 2659,
+      "sha256": "aeef24c4fda10a774aeb07e45116d3c5f573609e3cbfb2076f4a4232d8d727b3",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/facts-check.txt"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/print.cjs",
+      "bytes": 3721,
+      "sha256": "9894ed7f1f4a99a5eec37e0adfed8e135135c80d6a1c72e61880060ea3abacee",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/print.cjs"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/E069/src/verify_n2.cjs",
+      "bytes": 21196,
+      "sha256": "791ef9e2b0b49b8a5229289cd139ca3723e830c017a6211d4004b52657828664",
+      "role": "history",
+      "source": "git:e3f36b9:国赛/techdoc_20261216/src/verify_n2.cjs"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/PathLab_AI_v4_optimized_final.html.txt",
+      "bytes": 7127303,
+      "sha256": "7bd7f222529701b1912be5f30f4ea097d8f2205521e6e900d829cd97c03c917a",
+      "role": "history",
+      "source": "PathLab_AI_v4_optimized_final.html"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/PathLab_AI_v4_国赛版_N1_20261207.html.txt",
+      "bytes": 7195805,
+      "sha256": "4fb3cf8b1cbbea9555dd9fd552ecdba71511aea403e03144b2032722bb9ced37",
+      "role": "history",
+      "source": "PathLab_AI_v4_国赛版_N1_20261207.html"
+    },
+    {
+      "path": "04-源码与演进/版本历史/本机档案/PathLab_AI_v4_国赛版_N1_改进版_20261208.html.txt",
+      "bytes": 7328926,
+      "sha256": "11b001b6c68dd370a251d46f802c8c2941eb419be4db94c63d962b4954844708",
+      "role": "history",
+      "source": "git:68733768cd782dd70075dbddb7939f2a471756f8:国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html"
+    },
+    {
+      "path": "04-源码与演进/版本历史/版本链.md",
+      "bytes": 3061,
+      "sha256": "eeff9a6d8d0253298d63ff150c8d9a4149af24132581d73c2cc5c92a40796f81",
+      "role": "history",
+      "source": "docs/evolution-log.md"
+    },
+    {
+      "path": "05-开发证据/对话选编.json",
+      "bytes": 46930,
+      "sha256": "5501e6b162bb023e382f94f379ea0a8b13911373fbbabf8d3b4517a1e044cffb",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217"
+    },
+    {
+      "path": "05-开发证据/开发证据.html",
+      "bytes": 35466,
+      "sha256": "4774a6f5f802c7c370ac9f2656884822534c7a828c4976b46edcba6a6473731d",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217"
+    },
+    {
+      "path": "05-开发证据/待补照片清单.json",
+      "bytes": 5308,
+      "sha256": "33070d885016dfc82ff13b64ea8cc9a4cd37889641915c3182df673f6aa7b6eb",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/91-照片/照片清单.json"
+    },
+    {
+      "path": "05-开发证据/本机原件/Git提交历史总结与顶级提示词_20261217.md",
+      "bytes": 42808,
+      "sha256": "041970326623852e138065f179ec0206ba5d9ec8634ac7db47236a7f55e15183",
+      "role": "evidence",
+      "source": "Git提交历史总结与顶级提示词_20261217.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/PathLab_AI_v4_国赛版_N2_技术文档_Codex提示词_v2_20261216.md",
+      "bytes": 105922,
+      "sha256": "e8f64e50cac0c550c8115a7db4bb5d1290d19b2520f7a293e9d2b9acf85f50be",
+      "role": "evidence",
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_技术文档_Codex提示词_v2_20261216.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/PathLab_AI_v4_国赛版_N2_改造提示词_Codex版_20261215.md",
+      "bytes": 29696,
+      "sha256": "bfed950366336d5858532162b2c0e81ad611f8038bf6254261ff7f1253482365",
+      "role": "evidence",
+      "source": "国赛/PathLab_AI_v4_国赛版_N2_改造提示词_Codex版_20261215.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/prompt历史.md",
+      "bytes": 208270,
+      "sha256": "1938de2a839736653cbb91ec12c376bc7c4137ea723ad149da8391046d1b8751",
+      "role": "evidence",
+      "source": "国赛/prompt历史.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/00-从这里读.md",
+      "bytes": 10726,
+      "sha256": "38d71a21902aa9f16ee9602eebaeb6e41cf8e32116abd7d9343116dc77b6d3eb",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/00-从这里读.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-10-17-local-html-entry.jsonl",
+      "bytes": 1653,
+      "sha256": "e552f01e500ee97ac2bc22f7e9684378a3fbbc1d1fb768518ba2730ce8c76ab9",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-10-17-local-html-entry.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-10-17-local-html-entry.md",
+      "bytes": 2434,
+      "sha256": "b33503a878119719b07a8c4554c18e360bec56608ab171e283f8cd22e7514f7c",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-10-17-local-html-entry.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-10-17-standalone-html-correction.jsonl",
+      "bytes": 3033,
+      "sha256": "126cf192581254e1fd7d24b7aa21492c89c008041c857692a4587952cb0f9eff",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-10-17-standalone-html-correction.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-10-17-standalone-html-correction.md",
+      "bytes": 3770,
+      "sha256": "495ab1a7e098b737357df99bc267feb7e69b8964aa8196706bc4a6bf3a829932",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-10-17-standalone-html-correction.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-finale.jsonl",
+      "bytes": 908,
+      "sha256": "673aa0bd328d10aa556e880d2ab63ae23282fb6a777a15ba9a56cd7e4f4ef5cf",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-finale.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-finale.md",
+      "bytes": 1749,
+      "sha256": "d3b64c934253ce68df6def1069622e86b772edd85ea5aa39d1d8ad44b18b3a22",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-finale.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-journey.jsonl",
+      "bytes": 1828,
+      "sha256": "034ed1bf5ff2a0290041044e8188009341c064121a7db76220ff8005076fb4db",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-journey.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-journey.md",
+      "bytes": 2620,
+      "sha256": "81ad2b34fce691f662a6993da70ca8ed53853d389607629fe447a11ad444744d",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-journey.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-preview.jsonl",
+      "bytes": 6012,
+      "sha256": "26d32848bcc05616c893e864ffaf9f9f695f6fbdbbefe701301ca9a8267cd91b",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-preview.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-preview.md",
+      "bytes": 6679,
+      "sha256": "3669ea71bbcc76176d37b77f823d23c99a9ffa566c774f0719b3cd77e624f7a4",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-preview.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-skip.jsonl",
+      "bytes": 3805,
+      "sha256": "bed29f6718e5e60c7798649e3509394c226a861e3add63725616806a6e8b8be0",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-skip.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-skip.md",
+      "bytes": 4526,
+      "sha256": "7243cb9e717c1b143cde54818dbe61a0f762181487aa4f743a582085b9bdf537",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-skip.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-focus.jsonl",
+      "bytes": 3658,
+      "sha256": "90de6bde90032e4d43421d49db6cb9119437c2f7a731479d3cbe27c21b840120",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-focus.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-focus.md",
+      "bytes": 4389,
+      "sha256": "9bd58282da9da229993d5927646fe59711eab692b49a19f6d87d5a61835fe95d",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-focus.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-scope.jsonl",
+      "bytes": 1178,
+      "sha256": "09f2c9ccb8b166fa107a34d5356b4d988669d5977c0dd05a1f754c83e6c8f94f",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-scope.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-scope.md",
+      "bytes": 2000,
+      "sha256": "f5c50c5e649821c9b05a416074565e9a6666520eb9ad2db0bd75c197155a8582",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc-scope.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc.jsonl",
+      "bytes": 1116,
+      "sha256": "adc2b06b8c2332a9d7b0ded8e3202341f1def416a195e07a0c449aa6e66e803f",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc.md",
+      "bytes": 1941,
+      "sha256": "0533554bf536c7ec619295514b19f799942a8063502dd83db9a11304d797a575",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-15-n2-techdoc.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-station-guide.jsonl",
+      "bytes": 4386,
+      "sha256": "f22200e13cd475119514404afcb2cec74bff7f7e5a6758e90a85d10680bad55a",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-station-guide.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-station-guide.md",
+      "bytes": 5075,
+      "sha256": "b798505b0c482c7273b2f4ec4587d90ac7c348890cea480f9e42e0b69d4dad18",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-station-guide.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-techdoc.jsonl",
+      "bytes": 4925,
+      "sha256": "2cab515af75ddf1a1b61471a7e97bc3631de3e5e72fb547a9890a9b63fd6c47d",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-techdoc.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-techdoc.md",
+      "bytes": 5591,
+      "sha256": "b1dabe3f3d6b55206828e77ad0c8c94af7b2b5220aad0c0307e20a7a7d440065",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-16-n2-techdoc.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-17-n2-core-review.jsonl",
+      "bytes": 5934,
+      "sha256": "45b401330b141cc776c4b2c34780764cd775c6e3a419a13153e48f834377983e",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-17-n2-core-review.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/2026-12-17-n2-core-review.md",
+      "bytes": 6634,
+      "sha256": "9076139cb9b832a7d36b56cb4517b4e91184ab7590791a281f8a9d4daa48d2b1",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/2026-12-17-n2-core-review.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/90-原轮快照/manifest.json",
+      "bytes": 5594,
+      "sha256": "fb2a549bed6340ae58e3b327cc5f0382f1e29774463eef356335f52889dccdff",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/90-原轮快照/manifest.json"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/91-照片/README.md",
+      "bytes": 3136,
+      "sha256": "1851dc3bf09f5bbe4618d6c2885999b74ba33cc8648accc5ffe7214fcc250d7d",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/91-照片/README.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/91-照片/照片清单.json",
+      "bytes": 5308,
+      "sha256": "33070d885016dfc82ff13b64ea8cc9a4cd37889641915c3182df673f6aa7b6eb",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/91-照片/照片清单.json"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/92-核验/chain-index.json",
+      "bytes": 16770,
+      "sha256": "a241b2d92c6af533491ab7d8052e00b6af53628ba70b387dd33587323c7b1ebe",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/92-核验/chain-index.json"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/92-核验/verify-output.txt",
+      "bytes": 2498,
+      "sha256": "a61a48c1e7349707248f6ee986d917f6cd391d62a819ea0a661197820878d47a",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/92-核验/verify-output.txt"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/92-核验/verify-prompt-history.mjs",
+      "bytes": 12560,
+      "sha256": "906292ea6920117d28c1064c2be45550cb02698031dc5945d1bdc2a9214c02cf",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/92-核验/verify-prompt-history.mjs"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/92-核验/本次复核.txt",
+      "bytes": 4126,
+      "sha256": "51d70d3ea2c7ed51b7a6a47d3152a905b8f53dd23172610b66d274fce3427fff",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/92-核验/本次复核.txt"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/99-未纳入轮次说明.md",
+      "bytes": 3645,
+      "sha256": "9e0e60144c1f271020468b56b9930f1b4f5c1a2544bacca84e45379c76bd7c19",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/99-未纳入轮次说明.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100611_745_2.jpg",
+      "bytes": 117987,
+      "sha256": "e34788fb316ce8f129c15b75692904c6bfe79e21b0b30078f89c77aeefdce6f9",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100611_745_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100611_746_2.jpg",
+      "bytes": 216200,
+      "sha256": "9511de7011ffa5674acd3994e9cb69000d9bc192055f4a356bbf32efa397eb36",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100611_746_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100612_748_2.jpg",
+      "bytes": 203061,
+      "sha256": "71afcca617fd9b98e170eaf9d1b7354ce99b9d9e24631d0bb3b5caea7961246e",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100612_748_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100614_749_2.jpg",
+      "bytes": 198276,
+      "sha256": "0f3bf042b5441640d8a1fe2511a2c4d92ffc621089fd23051200cc5668aa4d7f",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100614_749_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100615_750_2.jpg",
+      "bytes": 186873,
+      "sha256": "c3589fccb19d7d59517b7e55c38a2e2e04fb97120a0b74143f0c7d0a4326caac",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100615_750_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100616_751_2.jpg",
+      "bytes": 183208,
+      "sha256": "5404ac28ac7828b908d6a9b5898ec9f68a8142dbe3e952769677266d51a9c5f4",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100616_751_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261115100617_753_2.jpg",
+      "bytes": 207372,
+      "sha256": "c93a17b3a52ff901b1ece6fa3c6db003c6b4ead0eaf843f28a8968c807ee1d4b",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261115100617_753_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131948_968_2.jpg",
+      "bytes": 182276,
+      "sha256": "e7213f84079876a70e701e584b043d99815dfa7851112c0a3b4ffa2bc7916723",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131948_968_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131949_969_2.jpg",
+      "bytes": 187413,
+      "sha256": "f97cb69a089161bcf4701d92e306ec0ab9860677f5d0988161631b0a3845bb35",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131949_969_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131951_970_2.jpg",
+      "bytes": 175300,
+      "sha256": "a002f7fcb14d6cf6b8ae6e327e2b30673fd8d87d785af0a6e3f1141b40eeb03f",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131951_970_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131954_971_2.jpg",
+      "bytes": 146888,
+      "sha256": "927302ad700fd6f78762d7f38ada18045ca25a55aeee4da2044d1c7835e0e148",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131954_971_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131955_972_2.jpg",
+      "bytes": 213386,
+      "sha256": "413ad1486d565285c85082411efc55fcfd1731b497f42b77375c9b38d23b9867",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131955_972_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131956_973_2.jpg",
+      "bytes": 151541,
+      "sha256": "63aa09b1e7356a9a37317aa3ab99065ea96f514a4107b451a7cc722fc95304a7",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131956_973_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131956_974_2.jpg",
+      "bytes": 235875,
+      "sha256": "7ef001b71efa2bb0960bcb3a7a937c362d4ff6b8a872dd01294fb593cea8f3ef",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131956_974_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/截图prompt/微信图片_20261217131957_975_2.jpg",
+      "bytes": 284508,
+      "sha256": "caff007c3fa5cc194edd344624d44ce180c2f2ffd657075ea388cf133e3a3b6c",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/截图prompt/微信图片_20261217131957_975_2.jpg"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/板块一-网站核心功能N2/H1-跳过与补学-发证顺序.md",
+      "bytes": 7941,
+      "sha256": "719dd8ee6e24bccaa5e185240f1f8b8db7b29b17841a39aed5821888c7860606",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/板块一-网站核心功能N2/H1-跳过与补学-发证顺序.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/板块一-网站核心功能N2/H2-结业证书与提前预览.md",
+      "bytes": 12196,
+      "sha256": "d3ad49b4be201e0878eb66158f8d3d27e98f1d9273ef0b646daffa25b50ba8ef",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/板块一-网站核心功能N2/H2-结业证书与提前预览.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/板块一-网站核心功能N2/H3-八站路线与意图纠偏.md",
+      "bytes": 5910,
+      "sha256": "41e4f02332908c6e713eee1128588fb7ae45a0d0b4b62ffa7e015d2c2f81f5d2",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/板块一-网站核心功能N2/H3-八站路线与意图纠偏.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/板块二-技术文档/D1-技术文档-从初稿到三项重点（不计入3条）.md",
+      "bytes": 28443,
+      "sha256": "767c25065d4116acb17ca9f09cf6afabf78edc2b255c36f6d41a57c0a3e2ce01",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/板块二-技术文档/D1-技术文档-从初稿到三项重点（不计入3条）.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/Prompt历史快照_20261217/附录-历史人工纠正/X1-离线HTML交付纠正-20261017（不计入3条-非N2）.md",
+      "bytes": 8999,
+      "sha256": "7ba95aea6732c3f6a477655c84cc4d6e06d99726a2d93dcbd35a1ab3831ec1dd",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/附录-历史人工纠正/X1-离线HTML交付纠正-20261017（不计入3条-非N2）.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/仓库原文/README.md.txt",
+      "bytes": 28462,
+      "sha256": "365e472016cb708af895491cf2e6fe1970436b39966f8855a69e184ddca7f3e2",
+      "role": "evidence",
+      "source": "README.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/仓库原文/verification-national-n2-20261215.md.txt",
+      "bytes": 12404,
+      "sha256": "1b76361e5cf477f27736a0cc0ec008b48f9c868c2ac003d6adc929f3bf462b5a",
+      "role": "evidence",
+      "source": "docs/verification-national-n2-20261215.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/代码开发AI助手约束_顶级提示词_20261217.md",
+      "bytes": 11277,
+      "sha256": "0880ff2c24e5a9328009af02d6801ac23c0a055c83d477b9088d7947016d0335",
+      "role": "evidence",
+      "source": "代码开发AI助手约束_顶级提示词_20261217.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/国赛参赛材料整理_顶级提示词_20261217.md",
+      "bytes": 23934,
+      "sha256": "379cc0fcc01703ac7e3cf8cb72259c7d59aec5e14702fc993dcf4abf55db617c",
+      "role": "evidence",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/早期链/core-chain-evidence.md",
+      "bytes": 6286,
+      "sha256": "53a1bdd6e4a080b7082b1f661ecea4b18f34315682cc10add55a2e1015dd03d5",
+      "role": "evidence",
+      "source": "docs/core-chain-evidence.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/早期链/U01-human-html-correction.md",
+      "bytes": 2758,
+      "sha256": "d99ba26d5dee7c535e0096f6be64df41a0b1e6f6db07c8bed59a2c3f359f3480",
+      "role": "evidence",
+      "source": "prompts/submission/U01-human-html-correction.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-15-n2-home-theme.jsonl",
+      "bytes": 2496,
+      "sha256": "3f6e07095000f179a414408ca27755535ed9fc9bb7dbea689f1d675f2e2397a9",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-15-n2-home-theme.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-15-n2-home-theme.md",
+      "bytes": 3268,
+      "sha256": "710742955c14d01ec2ef7967cf152282b96cb54799b1bd64bdc983c3ee381961",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-15-n2-home-theme.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-15-n2-optics.jsonl",
+      "bytes": 4403,
+      "sha256": "b6bc0ab5e057ca96fa75364a85027a50b65396615e07c86c0b9fffe41d8d8f83",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-15-n2-optics.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-15-n2-optics.md",
+      "bytes": 5133,
+      "sha256": "24da9c3cb606b4a585aeadfe1d6bd8f9409d5ee5200d38c3c3ded90d3c84524b",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-15-n2-optics.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-15-n2-tools.jsonl",
+      "bytes": 1225,
+      "sha256": "7878e6b9f238c8366f14302e71822f8e053cd553543a0c661238669555e96bc4",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-15-n2-tools.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-15-n2-tools.md",
+      "bytes": 2047,
+      "sha256": "0bafc7d89c7be11441b019db39f238d4551365614cedde1ffb2ce4d0395c3db5",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-15-n2-tools.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-bug-replay.jsonl",
+      "bytes": 3855,
+      "sha256": "8e35d13bda72ae755a50c011d680254c400dfe53cef2084b319ebd9aff0e0220",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-bug-replay.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-bug-replay.md",
+      "bytes": 4612,
+      "sha256": "0fff300d99cb4dc531f17dc7922c0704e6ef87f35b3c2a80521a8cb16ebeb134",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-bug-replay.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-bug.jsonl",
+      "bytes": 3177,
+      "sha256": "14c4053a0d2fec48cf7530f1fbfdaa6a813d38dd3bd8db8b9e67fa0138d60775",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-bug.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-bug.md",
+      "bytes": 4000,
+      "sha256": "8423abb84f32a611ed8d513555a044e87725399b9ac9701a7b62781d024145e3",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-bug.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-copy.jsonl",
+      "bytes": 6008,
+      "sha256": "6acbefbc26a14a54745d2cf1dafcc9bbb1a82543e1228841c13ea5d4cbba7c01",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-copy.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-copy.md",
+      "bytes": 6779,
+      "sha256": "8835e3150800b06e7c88e4616036374a4bf14c8c6695c9fcc4a2e34ed64ae86a",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-copy.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-plan.jsonl",
+      "bytes": 13207,
+      "sha256": "1cf116fb6659130c824fe2c44c38e09c8f50410bdcb6556874b022ed25ecc27d",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-plan.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-plan.md",
+      "bytes": 13685,
+      "sha256": "b6ce918bb5d316c29f66ad429ca806d4e2ecd089207762f3dfecc68deb185379",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-plan.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-rehearsal.jsonl",
+      "bytes": 1894,
+      "sha256": "b00f7b6498091dadb8bfb83516434fa6f6e670482c46d52ac8b45f8c3de86b70",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-rehearsal.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-rehearsal.md",
+      "bytes": 2737,
+      "sha256": "17371104d99123d0e4049c7cf82ccc7148dfbefb51e0bf7ca3569f7fb787905b",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-rehearsal.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-request.jsonl",
+      "bytes": 444,
+      "sha256": "997afd2c59dd43625031e15a1a5db9a21e04511ba6680cfd3f273ad40d5c479f",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-request.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-demo-request.md",
+      "bytes": 1336,
+      "sha256": "724d027dba7f402715f6ad918ce665f8f472a678cf23cb2dfffbaa53d44719aa",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-demo-request.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-readme-packages.jsonl",
+      "bytes": 5156,
+      "sha256": "cc24334f27bbd8b18c4940ef1e23164235214da40eb409b4f46ff5f775f62822",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-readme-packages.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-n2-readme-packages.md",
+      "bytes": 5838,
+      "sha256": "052e8726cd1a530b2ee6e8507d52eb3d2ff2164d3555373fd4abc8e59dc3a643",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-n2-readme-packages.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-national-git-history-supplement.jsonl",
+      "bytes": 4487,
+      "sha256": "387ed4592613529ba016bd8899df3b3c03fbe53529de240378a4ca320665f1dd",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-national-git-history-supplement.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-national-git-history-supplement.md",
+      "bytes": 5206,
+      "sha256": "71c3ce15a036843b8caedeed53766975c63affd70ec77fa1380caf4889c3c10b",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-national-git-history-supplement.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-national-git-history.jsonl",
+      "bytes": 2348,
+      "sha256": "e8e39723159675783827c11a612cf503ee9d5d2496a252bd24094f998b3a74e7",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-national-git-history.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-national-git-history.md",
+      "bytes": 3098,
+      "sha256": "1ac89c8df400a5f4e365f9800fbc9709ca485593ab7794f7192817b8bc6646ae",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-national-git-history.md"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-national-prompt-history.jsonl",
+      "bytes": 5750,
+      "sha256": "f3977e5f0ce3d3d540135eae43557cad739f5517ee5d1783515f22aa47166455",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-national-prompt-history.jsonl"
+    },
+    {
+      "path": "05-开发证据/本机原件/补充快照/2026-12-17-national-prompt-history.md",
+      "bytes": 6473,
+      "sha256": "3691fb81f57a095c39e90df2bf6965c54858792626cbe209384c427b96ddcf66",
+      "role": "evidence",
+      "source": "prompts/sessions/2026-12-17-national-prompt-history.md"
+    },
+    {
+      "path": "05-开发证据/演进摘录.md",
+      "bytes": 39750,
+      "sha256": "a453c346d4ab625fe9410d11ac63f67fcb9ba527dd5005f2eca7a2274b6a9953",
+      "role": "evidence",
+      "source": "docs/evolution-log.md"
+    },
+    {
+      "path": "05-开发证据/证据范围.md",
+      "bytes": 2093,
+      "sha256": "18392dc61b3b179005fbb5296dabc36f18ca6aa34ee036ac6faa3a3eb375dfb5",
+      "role": "evidence",
+      "source": "国赛/Prompt历史快照_20261217/00-从这里读.md"
+    },
+    {
+      "path": "06-实际截图/home.png",
+      "bytes": 447638,
+      "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/home.png"
+    },
+    {
+      "path": "06-实际截图/locked.png",
+      "bytes": 72266,
+      "sha256": "69a607a57bbf073992704d90bc3467feecae499751e3223de96fbf6646882ef7",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/locked.png"
+    },
+    {
+      "path": "06-实际截图/preview.png",
+      "bytes": 371643,
+      "sha256": "7b71067865f72fefc3cf7daea3fc300551a2c5eca31c962d2db56d85dd7bd3ef",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/preview.png"
+    },
+    {
+      "path": "06-实际截图/signed.png",
+      "bytes": 371896,
+      "sha256": "a5cf5bb77c9700ffc777293843dc645b8bfdfe6e3886761250388a8b08edda08",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/signed.png"
+    },
+    {
+      "path": "06-实际截图/station-shots.json",
+      "bytes": 4694,
+      "sha256": "de60ad663021ddb65ea53d83e5ca6fcf3d8875fb2cc1d8ab2c4523fecbd6f8b8",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/out/station-shots.json"
+    },
+    {
+      "path": "06-实际截图/stations/01-intro.png",
+      "bytes": 284382,
+      "sha256": "2339c11c02a4764cf00ec32d315f068fcd0df1b94deff4caf294fc2951a9e5f5",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/01-intro.png"
+    },
+    {
+      "path": "06-实际截图/stations/02-life.png",
+      "bytes": 236456,
+      "sha256": "c3c37e123779d2dc56ec74c5ba92886374e7ac479cea8294616c8fab7b17af9a",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/02-life.png"
+    },
+    {
+      "path": "06-实际截图/stations/03-pictures.png",
+      "bytes": 775567,
+      "sha256": "90c0048c0ff5efa2687392918fa6b4cd83e3954e4f81a8ccd0a488f01a906883",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/03-pictures.png"
+    },
+    {
+      "path": "06-实际截图/stations/04-video.png",
+      "bytes": 233588,
+      "sha256": "f9c18f9134d3b586d515883173b1e9d23c7d89984cf8be0e547abc3d707ee763",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/04-video.png"
+    },
+    {
+      "path": "06-实际截图/stations/05-primer.png",
+      "bytes": 252459,
+      "sha256": "d878c3cf8537c93527f142f0336bd728db18f11b28f835c953babe7145929d22",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/05-primer.png"
+    },
+    {
+      "path": "06-实际截图/stations/06-game.png",
+      "bytes": 208669,
+      "sha256": "a73e9a39afc02e7a49f3ab53daeefc79cc041546275439b2525f34c93e183532",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/06-game.png"
+    },
+    {
+      "path": "06-实际截图/stations/07-lab-feedback.png",
+      "bytes": 13755,
+      "sha256": "a505f7e67995d7a38509a7e7ce1e0cce7945af3ab1ab511fcfc8b8bedfa91def",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/07-lab-feedback.png"
+    },
+    {
+      "path": "06-实际截图/stations/07-lab.png",
+      "bytes": 185550,
+      "sha256": "256704e7dd4ae04d00c4b1d2b659fd922797893ba5962e5a1cd5fdab2f7a87fd",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/07-lab.png"
+    },
+    {
+      "path": "06-实际截图/stations/08-playground.png",
+      "bytes": 152186,
+      "sha256": "5114925ee1f689b54257a82d6c88d94eb4b74cc79359aecb27304f4e80a01eef",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/assets/stations/08-playground.png"
+    },
+    {
+      "path": "06-实际截图/交互采样/graduation-demo.webp",
+      "bytes": 1174232,
+      "sha256": "e6a2bf4b07a3fe201b43e27f76ae8d99b87570f69410b2f20e127931477a67ed",
+      "role": "evidence",
+      "source": "docs/evidence/n2-20261215/graduation-demo.webp"
+    },
+    {
+      "path": "06-实际截图/交互采样/home-preview.webp",
+      "bytes": 1482016,
+      "sha256": "81041c3132b0bba36c96a6c0b0d2932073e9c6d08ae2d6908a7b9de4aba13a8d",
+      "role": "evidence",
+      "source": "docs/evidence/n2-20261215/home-preview.webp"
+    },
+    {
+      "path": "06-实际截图/交互采样/home-theme.webp",
+      "bytes": 61028,
+      "sha256": "8d771442cf56badff788913181521f23d6341205a11bd0f372d49a25b4640923",
+      "role": "evidence",
+      "source": "docs/evidence/n2-20261215/home-theme.webp"
+    },
+    {
+      "path": "06-实际截图/交互采样/optics-demo.webp",
+      "bytes": 675656,
+      "sha256": "2d93ba1d305701a92b47054d77d353e919983a7e3e4f041c5087a7334345d297",
+      "role": "evidence",
+      "source": "docs/evidence/n2-20261215/optics-demo.webp"
+    },
+    {
+      "path": "06-实际截图/八站图解.html",
+      "bytes": 5762,
+      "sha256": "d483aeddf0cd734eea148d63fb0ea98bb86b116f8975b3c3e74a73d78d0d7ba3",
+      "role": "evidence",
+      "source": "国赛/techdoc_20261216/out/station-shots.json"
+    },
+    {
+      "path": "07-演示视频/PathLab_AI_功能演示与AI协同.mp4",
+      "bytes": 265229116,
+      "sha256": "6b82a5f4b414198898bc5dd229043ab5f1f9f1b379b2233339af64ed3450fe6c",
+      "role": "current",
+      "source": "国赛/PathLab_AI_功能演示与AI协同.mp4"
+    },
+    {
+      "path": "07-演示视频/演示说明.html",
+      "bytes": 2297,
+      "sha256": "ebcdcd518ba33527f45a809ac6201484e9f81bc9b5d2db9509a658c7b385b659",
+      "role": "current",
+      "source": "国赛/PathLab_AI_功能演示与AI协同.mp4"
+    },
+    {
+      "path": "07-演示视频/解码记录.txt",
+      "bytes": 2117,
+      "sha256": "c83cff5129bbc50e2ea519026053761c748e1290855b9343be1a290dd40fc167",
+      "role": "verification",
+      "source": "国赛/PathLab_AI_功能演示与AI协同.mp4"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/cover_bg.svg",
+      "bytes": 34767,
+      "sha256": "8ab9e029c5fd4d1901d68b97516d513d4dbc99f591e2c68509caf37eb823c31e",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/cover_bg.svg"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/formula.jpg",
+      "bytes": 15083,
+      "sha256": "c89d1adb3d9fb902a32064a1559926d63d2103d778446693b2c8b4735d83fd90",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/formula.jpg"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/home.png",
+      "bytes": 447638,
+      "sha256": "3004c66a44600b595f1f8577f18981eba9529331b1a57f860bd885fbb3966fb6",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/home.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/io.jpg",
+      "bytes": 16252,
+      "sha256": "34333d2e5254d6822c105bdac5320d80cd6d59c7823842dd295b18e9e6f75944",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/io.jpg"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/locked.png",
+      "bytes": 72266,
+      "sha256": "69a607a57bbf073992704d90bc3467feecae499751e3223de96fbf6646882ef7",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/locked.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/preview.png",
+      "bytes": 371643,
+      "sha256": "7b71067865f72fefc3cf7daea3fc300551a2c5eca31c962d2db56d85dd7bd3ef",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/preview.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/principle.jpg",
+      "bytes": 14769,
+      "sha256": "d008e253d9cd4ee0f41282a6e722470466383572ba6379dbac7890bc1d4834ff",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/principle.jpg"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/scenes.jpg",
+      "bytes": 16839,
+      "sha256": "553e810d90159f4720abfa9fa19bf49c06bf492b43c985246fb8bd1c05c93f22",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/scenes.jpg"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/signed.png",
+      "bytes": 371896,
+      "sha256": "a5cf5bb77c9700ffc777293843dc645b8bfdfe6e3886761250388a8b08edda08",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/signed.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/01-intro.png",
+      "bytes": 284382,
+      "sha256": "2339c11c02a4764cf00ec32d315f068fcd0df1b94deff4caf294fc2951a9e5f5",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/01-intro.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/02-life.png",
+      "bytes": 236456,
+      "sha256": "c3c37e123779d2dc56ec74c5ba92886374e7ac479cea8294616c8fab7b17af9a",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/02-life.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/03-pictures.png",
+      "bytes": 775567,
+      "sha256": "90c0048c0ff5efa2687392918fa6b4cd83e3954e4f81a8ccd0a488f01a906883",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/03-pictures.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/04-video.png",
+      "bytes": 233588,
+      "sha256": "f9c18f9134d3b586d515883173b1e9d23c7d89984cf8be0e547abc3d707ee763",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/04-video.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/05-primer.png",
+      "bytes": 252459,
+      "sha256": "d878c3cf8537c93527f142f0336bd728db18f11b28f835c953babe7145929d22",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/05-primer.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/06-game.png",
+      "bytes": 208669,
+      "sha256": "a73e9a39afc02e7a49f3ab53daeefc79cc041546275439b2525f34c93e183532",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/06-game.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/07-lab-feedback.png",
+      "bytes": 13755,
+      "sha256": "a505f7e67995d7a38509a7e7ce1e0cce7945af3ab1ab511fcfc8b8bedfa91def",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/07-lab-feedback.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/07-lab.png",
+      "bytes": 185550,
+      "sha256": "256704e7dd4ae04d00c4b1d2b659fd922797893ba5962e5a1cd5fdab2f7a87fd",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/07-lab.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/assets/stations/08-playground.png",
+      "bytes": 152186,
+      "sha256": "5114925ee1f689b54257a82d6c88d94eb4b74cc79359aecb27304f4e80a01eef",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/assets/stations/08-playground.png"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/out/layout.json",
+      "bytes": 5096,
+      "sha256": "0dc8004c1e66d2877961c30b1cf2a54d7720d236c7b0f3a8ebcd8ed100f5afe6",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/out/layout.json"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/out/qa.txt",
+      "bytes": 802,
+      "sha256": "7e0f9a007862f918ca212345a6d8e8ef2fc859d3a25ef9e7ad96b11a90944906",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/out/qa.txt"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/out/station-shots.json",
+      "bytes": 4694,
+      "sha256": "de60ad663021ddb65ea53d83e5ca6fcf3d8875fb2cc1d8ab2c4523fecbd6f8b8",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/out/station-shots.json"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/out/verify_n2.txt",
+      "bytes": 881,
+      "sha256": "6abb5328387d4ac4393ab9534791a8b7614696d1d489cff88b09e1b370fddb5d",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/out/verify_n2.txt"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/build_check.py",
+      "bytes": 9656,
+      "sha256": "ea467cd6b0382171c908675e8d9e9b09bbc8b0fd4e60b9e586356a7507cd2367",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/build_check.py"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/capture_stations.cjs",
+      "bytes": 8559,
+      "sha256": "aef409811c07629fd293ec3b7f1f9175ff76bd7c682018bbe6125a2dce3c1aa7",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/capture_stations.cjs"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/check_n2.py",
+      "bytes": 6154,
+      "sha256": "03bbe21a4ddc8e9e3f1280aad76b24e08ec4eb882e7fb67379235fc33f189ade",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/check_n2.py"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/doc.html",
+      "bytes": 252790,
+      "sha256": "7ec0952233bebfa4be9c9ada062f08cb6c03329ea0ca3920d81895cccc7ebb8f",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/doc.html"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/facts-check.txt",
+      "bytes": 2873,
+      "sha256": "0d4d11f2be5eaeed49c9109284e384e049c0a3d662a47b9a9cbf6b564e2a410a",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/facts-check.txt"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/print.cjs",
+      "bytes": 3721,
+      "sha256": "9894ed7f1f4a99a5eec37e0adfed8e135135c80d6a1c72e61880060ea3abacee",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/print.cjs"
+    },
+    {
+      "path": "08-文档源稿/techdoc_20261216/src/verify_n2.cjs",
+      "bytes": 22002,
+      "sha256": "da672a0d34268f01eabaa806b1d7142919123389ded48859d00e91a1d89b9b52",
+      "role": "current",
+      "source": "国赛/techdoc_20261216/src/verify_n2.cjs"
+    },
+    {
+      "path": "08-文档源稿/源稿说明.md",
+      "bytes": 450,
+      "sha256": "8655e55564065543a963650f5dabf707b2e67d2258389cb485e055e055345e98",
+      "role": "current",
+      "source": "国赛/techdoc_20261216"
+    },
+    {
+      "path": "08-文档源稿/素材清单.json",
+      "bytes": 4468,
+      "sha256": "86b2fcf019ecfee2e4242a5329e96f0692b8bc3b91e0d1017f58b732404f7a22",
+      "role": "current",
+      "source": "国赛/techdoc_20261216"
+    },
+    {
+      "path": "09-核验与边界/verify.py",
+      "bytes": 8859,
+      "sha256": "455ba3f065a49537879d3929c13b3cfd25d3708afb31a70a5eea9d22cef33422",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/事实基线复核.txt",
+      "bytes": 3677,
+      "sha256": "529eead39393d06d4326df13c1105db865255cf54f82c687593bd323ab62c79a",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/入口复核.txt",
+      "bytes": 620,
+      "sha256": "24aec87d30d2ffae2e42d1096b416ea52e2686d6203beb16c3fb3c0c3b4cd32b",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/双包逐项复核.json",
+      "bytes": 26068,
+      "sha256": "cc11e777327ad95be75a25f986958f56054d274186e1cee4b53d9fa58eb82e88",
+      "role": "verification",
+      "source": "国赛/releases/SHA256SUMS.txt"
+    },
+    {
+      "path": "09-核验与边界/外部大件.json",
+      "bytes": 1102,
+      "sha256": "35e71f6d4ce73a97affb164d43a2fc211bfaec75fff240eb76b524e0873b0caf",
+      "role": "verification",
+      "source": "国赛/releases/SHA256SUMS.txt"
+    },
+    {
+      "path": "09-核验与边界/工程测试.txt",
+      "bytes": 17635,
+      "sha256": "35956043b271320d6585fc39401a6b3aea531e1b535ade5d659e049a0b73dc8a",
+      "role": "verification",
+      "source": "PathLab-AI/package.json"
+    },
+    {
+      "path": "09-核验与边界/条款映射.md",
+      "bytes": 2281,
+      "sha256": "80ca48c059cd387407fb91c8084a07a1c04d58a8677526b3a67bae0c2c081b36",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/核验导航.html",
+      "bytes": 2654,
+      "sha256": "9274431700d64960fd19e8764866a0f882bea4f2acbe8ca9e31c1c3b6113ea9a",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/独立复算.txt",
+      "bytes": 2873,
+      "sha256": "0d4d11f2be5eaeed49c9109284e384e049c0a3d662a47b9a9cbf6b564e2a410a",
+      "role": "verification",
+      "source": "国赛/techdoc_20261216/src/check_n2.py"
+    },
+    {
+      "path": "09-核验与边界/离线交互.txt",
+      "bytes": 881,
+      "sha256": "7ad9ebbf96b7ade044c01503524428867375c4c5e09c9d0dd20c06ba63205fba",
+      "role": "verification",
+      "source": "国赛/techdoc_20261216/src/verify_n2.cjs"
+    },
+    {
+      "path": "09-核验与边界/缺项清单.md",
+      "bytes": 2867,
+      "sha256": "c6604fa322a79e514d77fa8d30f3f021f37d01b32a25ad2f3729f93634126f89",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/评审对照.md",
+      "bytes": 2268,
+      "sha256": "5d59fa3272b716af957354ca630b0f5c3024993cdf4ff7781e9b9ba121931875",
+      "role": "verification",
+      "source": "国赛/国赛参赛材料整理_顶级提示词_20261217.md"
+    },
+    {
+      "path": "09-核验与边界/选编复核.txt",
+      "bytes": 1609,
+      "sha256": "eef50b3a880939cf24605a82d7a8c6eb0def0af82d83ad3033e6083baa0c16a3",
+      "role": "verification",
+      "source": "国赛/Prompt历史快照_20261217/92-核验/verify-prompt-history.mjs"
+    },
+    {
+      "path": "09-核验与边界/选编附件复核.json",
+      "bytes": 6365,
+      "sha256": "f3b2b9dd71b9dc53bab6a9b657c79937a0de14676fb53101793fc264c5a94289",
+      "role": "verification",
+      "source": "国赛/Prompt历史快照_20261217/92-核验/chain-index.json"
+    },
+    {
+      "path": "GitHub作品仓库地址.txt",
+      "bytes": 265,
+      "sha256": "6ae7c022a3803aefc6d445f4b8c819653f069f7ac287d17d44c034bc892f3930",
+      "role": "verification",
+      "source": "README.md"
+    },
+    {
+      "path": "提交压缩包/PathLab-AI-N2-评审材料-20261217.zip",
+      "bytes": 25359125,
+      "sha256": "6d8d9ffb1fbfca2f276c4cfcf6a80176151f18304e69488756bcb5ac935d1f9e",
+      "role": "archive",
+      "source": "国赛/国赛提交包-20261217/"
+    },
+    {
+      "path": "提交压缩包/PathLab-AI-N2-评审材料-20261217.zip.sha256",
+      "bytes": 106,
+      "sha256": "3d286d20434f0fa08a3b1155ce8f750941b73882aa669d8206c1bab17b0db398",
+      "role": "archive",
+      "source": "国赛/国赛提交包-20261217/"
+    },
+    {
+      "path": "最终校验回执.json",
+      "bytes": 7554,
+      "sha256": "50bde584cf311509281dcafd58d3f0e3ac2d1690af50e02f9044f7aecaf1a4b0",
+      "role": "verification",
+      "source": "国赛/国赛提交包-20261217/09-核验与边界/verify.py"
+    }
+  ],
+  "references": [
+    {
+      "path": "../releases/PathLab-AI-N2-full-20261215.zip",
+      "source": "国赛/releases/PathLab-AI-N2-full-20261215.zip",
+      "bytes": 282876939,
+      "role": "archive",
+      "sha256": "fd2552b75c75208f0bfffb1fd681167eea6e382539c5c559dcd8318482da70b7",
+      "entries": 129
+    },
+    {
+      "path": "../releases/PathLab-AI-N2-minimal-html-20261215.zip",
+      "source": "国赛/releases/PathLab-AI-N2-minimal-html-20261215.zip",
+      "bytes": 5116368,
+      "role": "archive",
+      "sha256": "e2e0eb1dc6ffb3c2604487c6cf162f4ad8d5a9cd2176ab8256bc72d80150dcb0",
+      "entries": 3
+    }
+  ]
+}
