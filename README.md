@@ -1,476 +1,104 @@
 <div align="center">
-
-# PathLab AI
-
-**让每一步，都有理由。** · 面向零基础学习者的 A* 寻路实验室
-
-<kbd>国赛 N2 · 2026.12.15</kbd>　<kbd>单文件离线 · 7.47 MB</kbd>　<kbd>8 站 · 29 步</kbd>　<kbd>免安装</kbd>
-
-[10 分钟复现](#quick) · [环境配置](#setup) · [环境变量](#env) · [八站路线](#tour) · [复现性声明](#proof) · [技术文档](#paper) · [演示视频](#video)
-
+  <p><a href="https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2.html">
+    <img src="docs/assets/n2/pathlab.png" width="100%" alt="PathLab AI 国赛 N2 · 让每一步，都有理由。下载单文件，离线练习 BFS 与 A* 寻路。">
+  </a></p>
+  <p>
+    <a href="https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2.html"><b>下载离线作品</b></a>　·　<a href="https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2-review.zip"><b>完整参赛包</b></a>　·　<a href="https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2-demo.mp4">7 分钟演示</a>
+  </p>
+  <p><a href="#quickstart">复现</a> · <a href="#lessons">课程</a> · <a href="#verify">源码</a> · <a href="国赛/作品介绍.pdf">作品介绍</a> · <a href="国赛/技术文档.pdf">技术文档</a> · <a href="prompts/README.md">对话记录</a></p>
 </div>
 
-**同样走 8 步，为什么一种方法查了 29 格，另一种只查了 8 格？**
-在第 1 站先猜步数，再对照广度优先搜索（BFS）和 A* 的回放。
-到第 8 站，亲手擦掉一格墙，看最短路怎样从 20 步变成 8 步。[看两张地图](#tour)
+**同样走 8 步，为什么一种算法查了 29 格，另一种只查了 8 格？**
 
-## 选一个包就够了
+PathLab AI 是一间给初学者的寻路实验室。你先猜下一格，再逐步回放广度优先搜索（BFS）和 A\* 的选择，最后自己改地图，看原来的解释还成不成立。第 1 站两条路一样短，差别在于**找到路之前，算法检查了多少格**。
 
-| 本地下载 | 包含内容 | 大小 / 校验前缀 | 解压后先打开 |
-| --- | --- | --- | --- |
-| **[A · 轻量包](国赛/releases/PathLab-AI-N2-minimal-html-20261215.zip)**<br>不附演示视频 | N2 单文件、校验值、30 秒上手说明 | 5.12 MB<br>`e2e0eb1dc6ff` | 包内的 `.html` 文件 |
-| **[B · 完整包](国赛/releases/PathLab-AI-N2-full-20261215.zip)**<br>含演示视频 | 同一作品、6 分钟演示、技术文档、截图、工程源码和验证脚本 | 282.88 MB<br>`fd2552b75c75` | `00-打开作品.html` |
+判断来自真实搜索记录。AI 参与课程与代码迭代，不替算法选格，也不需要你提供模型密钥。
 
-**两包的八站课程完全相同。** 第 4 站教学视频已嵌入 HTML，轻量包也能断网播放。只有完整包附带独立的演示 MP4。
+<a id="quickstart"></a>
 
-> **本地交付 · GitHub Release 待发布**（2026-12-17 核对）。上表链接指向本地 `国赛/releases/`，不是公网下载地址。
-> [两个 ZIP 的文件名与完整 SHA-256](国赛/releases/SHA256SUMS.txt) · [直接查看作品文件](国赛/PathLab_AI_v4_国赛版_N2_20261215.html) · [技术文档 PDF](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf)
+## 10 分钟复现
 
-在 `国赛/releases/` 下用 PowerShell 运行 `Get-FileHash .\*.zip -Algorithm SHA256`，与清单中同名文件核对。表中只列 SHA-256 前 12 位。
+下载 **[PathLab-AI-N2.html](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2.html)**（7.47 MB），用桌面 Edge 或 Chrome 打开，允许 JavaScript。图片和第 4 站教学片都在文件里，断网也能上课。**不需要安装依赖、启动服务器或注册账号。**
 
-<a id="quick"></a>
+| 分钟 | 在页面里做什么 | 核对结果 |
+| :--- | :--- | :--- |
+| 0–2 | 开始第 1 站 → 下一步 → 依次点 S 和 G，预测最少步数，再看回放。 | 都走 **8 步**；BFS 展开 29 格，A\* 展开 8 格。 |
+| 2–5 | 从八站目录到第 7 站「施工区绕行」，进入预测，比较入队号再提交。 | 第 2 次有效选择是 **(1, 0)**，入队序号为 1。[提交后反馈](国赛/techdoc_20261216/assets/stations/07-lab-feedback.png) |
+| 5–8 | 第 8 站「绕路挑战」→ 下一步 → 提交预测并对比 → 固定本轮作对照。选「擦除障碍」，只点顶行正中的墙 `(4, 0)`，重新预测并提交。 | 提示「只改了 1 格墙」。步数 **20 → 8**，BFS 展开 **56 → 32**，A\* 展开 **35 → 8**。 |
+| 8–10 | 打开[作品介绍](国赛/作品介绍.pdf)第 9 页，对照同一张关门地图的两种估计权重。 | 权重从 1 调到 2，展开 **21 → 14** 格，路线反而从 **10 → 12** 步。 |
 
-## 10 分钟极速复现指南
+十分钟用于抽查，不是完整课时。已有进度时点首页「8 站路线」选站，无需清空存档。
 
-**10 分钟用来核对作品，不是学完八站。** 以下是建议安排，不含下载、安装工具或完整观看演示的时间。
+### 一格墙，为什么能省 12 步？
 
-### 路线 A · 约 60 秒，做出第一次预测
+<a href="国赛/techdoc_20261216/assets/stations/08-playground.png"><img src="docs/assets/n2/one-wall.png" width="100%" alt="第 8 站实测地图重绘：左图必须向下绕 6 步再返回，右图擦掉顶行中央一格后可直行。橙框为唯一改动，绿线为一条最短路。"></a>
 
-1. **解压**轻量包。确认有 `PathLab_AI_v4_国赛版_N2_20261215.html`、同名 `.html.sha256` 和 `30秒上手.txt`。不要在 ZIP 预览窗口里运行。
-2. **核对文件**。在解压目录打开 PowerShell，运行 `Get-FileHash .\*.html -Algorithm SHA256`。结果应与 `.sha256` 首列相同，开头为 `c92ef5b6738c`。
-3. **双击 HTML**，或用桌面 Edge / Chrome 打开。看到「让每一步，都有理由。」和「开始第 1 站」即已启动。
-4. **点「开始第 1 站」→「下一步」**。在地图上依次点起点 S、终点 G，确认两格都已标出。
-5. **再点「下一步」**。先猜从 S 到 G 最少要走几步，在 6、8、10 步中选一个。出现路线和绕墙解释，说明交互正常。
+原图只能从墙底绕过，横向 8 步之外还得向下 6 步、向上 6 步。擦掉橙框里的一格，就能沿顶行直走。图中绿线是一条最短路；**展开数**统计的是算法取出并检查邻居的格子，两者不能混用。[查看当次实验界面](国赛/techdoc_20261216/assets/stations/08-playground.png)
 
-全程可以断网。不需要 Node.js、Python、数据库、Docker、服务器、模型账号或 API Key。
-若首页显示「继续」，可从「8 站路线」进入「认识 A*」，不必重置进度。
+<a id="lessons"></a>
 
-<img src="国赛/techdoc_20261216/assets/home.png" alt="N2 首页：左侧是开始第 1 站，右侧是从 S 到 G 的立体格子地图，底部列出八站" width="100%">
+## 八站课程
 
-> **首页怎么看：** 黄色按钮进入课程。下方的路线图图标可直接选站；上方的证书预告只展示样张。
+| [先认地图](国赛/techdoc_20261216/assets/stations/01-intro.png) | [再自己选格](国赛/techdoc_20261216/assets/stations/05-primer.png) | [用记录解释选择](国赛/techdoc_20261216/assets/stations/07-lab.png) |
+| :---: | :---: | :---: |
+| ![第 1 站，对照两种搜索](国赛/techdoc_20261216/assets/stations/01-intro.png) | ![第 5 站，比较候选格](国赛/techdoc_20261216/assets/stations/05-primer.png) | ![第 7 站，提交预测前核对证据](国赛/techdoc_20261216/assets/stations/07-lab.png) |
+| **01–02 认识寻路**：从起终点到[生活里的导航](国赛/techdoc_20261216/assets/stations/02-life.png)。 | **03–05 学会选择**：看[图解](国赛/techdoc_20261216/assets/stations/03-pictures.png)和[视频例题](国赛/techdoc_20261216/assets/stations/04-video.png)，用已走代价 `g` 和估计余程 `h` 算出 `f = g + h`。 | **06–08 独立实验**：[闯关画路](国赛/techdoc_20261216/assets/stations/06-game.png)，到工作台做预测，再自由改图。 |
 
-### 路线 B · 约 10 分钟，复核一次实验
+可以跳过，也可以回来补学。预览证书不会增加进度，八站逐一确认后才能签发。它记录课程完成情况，不代表掌握程度。[看一次跳过与补学的复测](prompts/README.md#skip)
 
-完整包解压后，双击根目录的 **`00-打开作品.html`**。这是离线阅读入口，作品本体在 `国赛/` 下。
-也可以直接打开 [N2 单文件](国赛/PathLab_AI_v4_国赛版_N2_20261215.html)。代码托管平台的文件预览页不会运行课程。
+<a id="verify"></a>
 
-| 时间 | 操作 | 核对结果 | 遇到问题 |
-| --- | --- | --- | --- |
-| 0–1 分 | 解压，在包根目录执行[自检第 1 步](#checks) | HTML 指纹与本页相同 | [文件校验](#faq) |
-| 1–3 分 | 打开作品，完成路线 A 的第 3–5 步；对照 PDF 第 4 页 | 能先猜步数，再看到路线 | [打开页面](#faq) |
-| 3–6 分 | 进第 8 站，按下方步骤只擦一格墙 | 两次结果并排显示，路线少走 12 步 | [实验复位](#faq) |
-| 6–8 分 | 对照 PDF 第 11、24 页；已备好依赖可跑[自检第 2、3 步](#checks) | 区分路线步数与展开格数，检查错误参考值是否被识别 | [复核工具](#faq) |
-| 8–10 分 | 对照第 7 站提交前后两张截图，打开独立演示片段 | 能指出哪条记录解释了这次选格 | [媒体播放](#faq) |
+## 源码与验证
 
-### 现在试试：只擦掉一格墙
+**[N2 的 HTML](国赛/PathLab_AI_v4_国赛版_N2_20261215.html) 既是作品，也是可读源码。** GitHub 文件页不会直接运行它。下载后搜索 `selfCheck`、`lensRun`、`readJourney` 和 `advance`，可分别定位算法自检、权重对照、进度恢复与签发条件。[源码定位表](docs/README.md)
 
-从首页「8 站路线」选「自由实验」，或在课内打开「八站目录」选第 8 站。
-使用「绕路挑战」的 **9 列 × 7 行** 地图，不移动 S 和 G。
-
-1. 点「下一步」，预测哪种算法展开更少，点「提交预测并对比」。这里的**展开**指取出一格，检查从它还能走到哪里。
-2. 点「固定本轮作对照」。在「编辑画笔」选择「擦除障碍」，点最上面一行正中的墙 `(4,0)`。坐标从 0 开始。
-3. 再次预测并提交。先找「只改了 1 格墙」，再读三组数字。
-
-| 观察量 | 原图 | 擦墙后 | 怎么解释 |
-| --- | ---: | ---: | --- |
-| 两种算法找到的最短路线 | 20 步 | 8 步 | 原来要向下绕 6 步，再向上走 6 步。现在可以直走。 |
-| BFS 展开 | 56 格 | 32 格 | BFS 逐层向外查，仍会检查路线两侧的格子。 |
-| A* 展开 | 35 格 | 8 格 | 在这张图上，指向终点的估计恰好引导搜索沿直线前进。 |
-
-[看实验截图](#station8) · [核对采集结果](国赛/techdoc_20261216/out/station-shots.json) · [技术文档第 11 页](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf#page=11)
-
-<a id="setup"></a>
-
-## 环境配置
-
-**只看作品可跳到[八站图解](#tour)。** 下列工程环境用于跑测试或启动开发服务。
-
-| 项目 | 直接体验 N2 | 复核工程与算法（可选） |
-| --- | --- | --- |
-| 入口 | 本机打开 `.html`，允许 JavaScript | 在含 `PathLab-AI/`、`scripts/`、`国赛/` 的目录执行命令 |
-| 浏览器 | 建议桌面 Edge 或 Chrome | 离线浏览器脚本使用本机 Microsoft Edge |
-| 依赖 | HTML 自带运行时、课程图像和教学视频 | 工程要求 Node.js `>=22.13.0` 和 npm；独立复算用 Python 3.9+ 标准库 |
-| 网络 | 获得文件后，八站课程可离线使用 | 首次装包通常要联网；复算和已装好依赖的浏览器检查不需要模型服务 |
-| 数据 | 当前浏览器的本机存储 | 使用空白配置运行自动化，不读取个人学习进度 |
-
-本次 AI 核对：Windows 11（25H2，构建 26200）、Edge 159.0.4402.55、PowerShell 7.6.9、Node.js 24.19.0、npm 11.17.0、Python 3.14.6。
-最低要求不代表每种系统和浏览器组合均已测试。
-
-<details>
-<summary><strong>可选：在 Windows 上检查工程，或用 Bash 安装依赖</strong></summary>
-
-**PowerShell** · 请在干净的完整包目录执行。`ci` 会重建该副本的 `node_modules`。
-
-```powershell
-node --version
-.\scripts\Invoke-ProjectNpm.ps1 ci
-.\scripts\Invoke-ProjectNpm.ps1 run check
-```
-
-[项目脚本](scripts/Invoke-ProjectNpm.ps1) 会进入应用目录，把 npm 缓存和临时文件放在项目的 `.cache/`。
-它禁用安装生命周期脚本、浏览器自动下载和 Next.js 遥测。无需全局安装依赖。
-
-本轮从完整包重新解压，复用已有 npm 缓存，`ci` 用时 13.17 秒。`run check` 用时 10.11 秒，类型检查、静态检查和 171 项测试均通过。离线浏览器脚本另用 44.57 秒。以上不含缓存准备、下载与人工操作时间。
-若 PowerShell 阻止脚本，先检查脚本来源与本机策略。仅在获准时针对当前进程使用 `Set-ExecutionPolicy -Scope Process Bypass`，不改全局策略。
-
-**需要开发服务时**，执行 `.\scripts\Invoke-ProjectNpm.ps1 run dev`，在浏览器打开 `http://127.0.0.1:3000`。结束用 `Ctrl+C`。
-本轮检查了开发命令及其参数，未对开发服务器做 HTTP 验收。
-
-**Bash** · 等价操作示例，未在本轮跨平台实测。
-
-```bash
-mkdir -p .cache/npm .cache/tmp
-export npm_config_cache="$PWD/.cache/npm" TMPDIR="$PWD/.cache/tmp"
-export NEXT_TELEMETRY_DISABLED=1 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
-cd PathLab-AI
-npm ci --ignore-scripts --no-audit --no-fund
-npm run check
-```
-
-**复现对象不同：** `run check` 检查工程版的类型、静态规则和测试。
-`build:html` 的目标是 `PathLab-AI/PathLab AI.html`，不会重建 N2 的全部交互层。
-要核验国赛作品，请用原始 N2 文件和[三步自检](#checks)。
-
-</details>
-
-## 依赖清单
-
-### 单文件里有什么
-
-| 内嵌内容 | 用途 |
-| --- | --- |
-| React、React DOM `19.3.1` | 在本机渲染课程界面，配合内联 JavaScript 和 CSS 工作。 |
-| 4 张 JPG、1 张 WebP | 公式、流程、应用示意和向导形象。 |
-| 1 段教学 MP4 | 第 4 站按需从 Base64 解码为本机 Blob 播放，与独立的 6 分钟演示分开。 |
-
-打开作品不用安装上述依赖，也不需要从 CDN 拉取脚本或字体。
-
-### 源码依赖
-
-直接版本来自 [package.json](PathLab-AI/package.json)，传递依赖见 [package-lock.json](PathLab-AI/package-lock.json)。
-
-| 用途 | 包与锁定版本 |
-| --- | --- |
-| 工程框架 | `next 16.4.2` · `react 19.3.1` · `react-dom 19.3.1` |
-| 数据结构校验 | `ajv 8.20.0` |
-| 类型检查 | `typescript 5.9.3` · `@types/node 24.19.2` · `@types/react 19.3.0` · `@types/react-dom 19.3.0` |
-| 静态检查 | `eslint 9.39.5` · `eslint-config-next 16.4.2` |
-| 浏览器与可访问性测试 | `@playwright/test 1.64.1` · `@axe-core/playwright 4.14.0` |
-
-<a id="env"></a>
-
-## 环境变量模板
-
-**默认 `AI_ENABLED=false`。不创建 `.env.local` 也能完成八站。** 离线 HTML 不读取该文件，也不带模型密钥。
-
-<details>
-<summary><strong>仅在启用工程版服务端复盘时展开：8 个变量与安全边界</strong></summary>
-
-下面是 [.env.example](PathLab-AI/.env.example) 原文。模板中的模型名是配置示例，不代表账号已开通服务。
-
-```dotenv
-# Disabled until the owner configures credentials, budget and explicit data consent.
-AI_ENABLED=false
-AI_BASE_URL=https://api.deepseek.com
-AI_MODEL=deepseek-flash
-AI_API_KEY=
-# Independent random access token, at least 32 characters; NEVER use the provider API key here.
-AI_ACCESS_TOKEN=
-# Exact browser origin; adjust the port if starting on another port.
-AI_ALLOWED_ORIGIN=http://127.0.0.1:3000
-AI_TIMEOUT_MS=8000
-# Process lifetime attempt cap (including provider failures); restart resets this, NOT a money cap.
-AI_MAX_REQUESTS=20
-```
-
-首次配置时在根目录执行。若已有私有配置，请保留原文件。
-
-```powershell
-if (-not (Test-Path PathLab-AI\.env.local)) {
-    Copy-Item PathLab-AI\.env.example PathLab-AI\.env.local
-}
-```
-
-| 变量 | 模板默认值 | 启用服务端复盘时的作用 |
-| --- | --- | --- |
-| `AI_ENABLED` | `false` | 远程请求开关。不开启时使用本地解释。 |
-| `AI_BASE_URL` | `https://api.deepseek.com` | 服务端校验的提供方地址。 |
-| `AI_MODEL` | `deepseek-flash` | 服务端请求的模型标识。 |
-| `AI_API_KEY` | 空 | 仅服务端持有，不填进 HTML，不随包分发。 |
-| `AI_ACCESS_TOKEN` | 空 | 独立随机口令，32–256 字符，不能复用 API Key。 |
-| `AI_ALLOWED_ORIGIN` | `http://127.0.0.1:3000` | 必须与实际来源的协议、主机和端口一致。 |
-| `AI_TIMEOUT_MS` | `8000` | 单次请求超时毫秒数；失败时仍可本地复盘。 |
-| `AI_MAX_REQUESTS` | `20` | 每进程尝试次数，含提供方失败。重启重置，不是金额上限。 |
-
-不要把 `.env.local`、凭证或私人对话放进仓库、截图或评审包。
-要向外部服务发送复盘内容，需先核对预览、授权和预算。具体限制见[服务端实现](PathLab-AI/src/server/deepseek.ts)。
-
-</details>
-
-<a id="tour"></a>
-
-## 八站学习路线
-
-**先猜，再说理由；只改一个条件，最后换一张陌生图独立作答。**
-下表的「步」是课程分组，不是地图上的路程，也不是回放帧数。分钟数是课程建议值。
-
-| 站 | 名称 | 页面标题 | 要回答的问题 | 步 | 分钟 |
-| ---: | --- | --- | --- | ---: | ---: |
-| 1 | [认识 A*](#station1) | 先看清地图，再学 A* | 走得一样远，为什么查得不一样多？ | 5 | 8 |
-| 2 | [生活里的 A*](#station2) | 从导航到小镇寻路 | 换个终点，搜索量怎么变？ | 3 | 5 |
-| 3 | [图解 A*](#station3) | 用四张图讲清一次搜索 | 隔着墙，怎样估计剩余路程？ | 4 | 6 |
-| 4 | [视频课](#station4) | 从格子走到带权路线图 | 第一段路更短，就该先走吗？ | 3 | 8 |
-| 5 | [互动入门课](#station5) | 先测一次，再练最难的一步 | 总分相同时先查谁？ | 5 | 10 |
-| 6 | [闯关游戏](#station6) | 奶娃送奶大冒险 | 怎样绕墙而不多走一步？ | 3 | 10 |
-| 7 | [任务工作台](#station7) | 校园配送任务工作台 | 你能用入队顺序解释预测吗？ | 3 | 15 |
-| 8 | [自由实验](#station8) | 自由实验室 | 一格墙能让路线多绕几步？ | 3 | 5 |
-| | **合计** | **8 站** | | **29** | **67** |
-
-每站末尾点「我学完了」才把该站记为 `done`。新跳过的站不写完成时间，复习时跳过不会扣回已完成的站。
-**八站都确认后才能领取结业证书。** 提前预览的是样张。结业记录表示学习者自行确认，不是对掌握程度的测评。
-
-下面的图片由 AI 操作 N2，在 Edge 离线采集。演示答案与星数不代表参赛者成绩。
-[截图步骤、视口与逐图指纹](国赛/techdoc_20261216/out/station-shots.json) 对应技术文档第 4–11 页。
-
-<a id="station1"></a>
-
-### 01 · 认识 A*：查过的格子，不一定要走
-
-![第 1 站：绿色边框标出绕墙路线，右栏并列显示路长与两种算法的搜索量](国赛/techdoc_20261216/assets/stations/01-intro.png)
-
-> 先沿着绿框从 S 数到 G，再看右栏。路线都是 8 步；这张图上 BFS 查了 29 格，A* 查了 8 格。**少查 21 格，不是少走 21 步。**
-
-<a id="station2"></a>
-
-### 02 · 生活里的 A*：把终点换到小镇另一头
-
-![第 2 站：小镇右下方为目的地，面板显示走了 18 步、A* 处理 26 格、BFS 处理 56 格](国赛/techdoc_20261216/assets/stations/02-life.png)
-
-> 点右下角空地，勾选显示 A* 考虑过的格子。试着换一个终点，看看「走了几步」和「处理了几格」是否一起变化。
-
-<a id="station3"></a>
-
-### 03 · 图解 A*：先把墙放到一边
-
-![第 3 站：左侧是估计总代价公式，右侧用坐标练习横向和纵向距离](国赛/techdoc_20261216/assets/stations/03-pictures.png)
-
-> `g` 是已走代价，`h` 是估计的剩余代价，`f = g + h` 是估计总成本。在四向等代价格子里，从 `(2,3)` 到 `(5,1)` 横差 3、纵差 2，所以 `h = 5`。遇墙实际可能更远。
-
-<a id="station4"></a>
-
-### 04 · 视频课：第一段更便宜，为什么选择另一个点？
-
-![第 4 站：带权路线图与手填表格，A 的总分是 11，B 是 6](国赛/techdoc_20261216/assets/stations/04-video.png)
-
-> 暂停视频，自己填两行表。到 A 的第一段只花 1，但 `1 + 10 = 11`；到 B 花 4，却有 `4 + 2 = 6`。按估计总成本，应先查 B。
-
-<a id="station5"></a>
-
-### 05 · 互动入门课：六个候选格同分怎么办？
-
-![第 5 站：第 4 轮预测，六个候选格的总分都是 8，表中保留剩余估计与加入序号](国赛/techdoc_20261216/assets/stations/05-primer.png)
-
-> 看表格最后两行。`(2,1)` 与 `(2,3)` 的 `f` 都是 8、`h` 都是 5。加入序号 7 早于 8，所以先查 `(2,1)`。
-
-<a id="station6"></a>
-
-### 06 · 闯关游戏：画一条不绕远的路
-
-![第 6 站：从下侧绕过墙的路线正好 8 步，与最短路长度一致](国赛/techdoc_20261216/assets/stations/06-game.png)
-
-> 从左侧起点向下绕过斜纹墙，再向右抵达终点。亮边只表示下一格可以走；用「你的路线」和「最短」两项检查是否走了弯路。
-
-<a id="station7"></a>
-
-### 07 · 任务工作台：先交预测，再查证据
-
-![第 7 站：L02 施工区绕行，左边是地图，右侧列出 BFS 候选格和入队序号](国赛/techdoc_20261216/assets/stations/07-lab.png)
-
-> 提交前看右侧四个候选。它们离起点一样远，BFS 按进入队列的先后取格。先选一个，再点提交。
-
-![第 7 站提交后：所选与实际都是 (1,0)，反馈标出排队号 1 和首次作答](国赛/techdoc_20261216/assets/stations/07-lab-feedback.png)
-
-> 提交后核对「你选择」和「实际选择」。`(1,0)` 排队号为 1，这才是它先被取出的理由。
-
-<a id="station8"></a>
-
-### 08 · 自由实验：让地图替你检验解释
-
-![第 8 站：顶行中间一格已擦掉，右侧同时显示路线、BFS 展开和 A* 展开的前后差值](国赛/techdoc_20261216/assets/stations/08-playground.png)
-
-> 先看顶行是否从 S 直通 G，再核对右侧三组变化。若还移动了起点或终点，就不能把差异全部归因于这一格墙。[重做实验](#quick)
-
-## 核心设计
-
-- **搜索与讲解分开。** BFS 逐层查找，A* 用 `f` 排序。相同输入下，固定的邻居次序与平局规则让选择过程可回放。
-- **预测门控。** 在指定停顿点，先提交自己的判断，再展示该步的实际选择。回放读取算法事件，解释不改写计算结果。
-- **单因素对照。** 先固定原图结果，再只改变一格。这样才能回答「假如只开这扇门，结果会怎样」。
-- **用反例检验直觉。** 加大 `h` 的权重可能少查格子，却走出更长的路。加权实验和普通 A* 分开计算。
-- **课程与路线分工。** 原课程保留作答和判题，路线层管引导、跳过、补学与结业。访问次数不计作掌握程度。
-
-| 固定算例 | BFS：展开 / 步数 | A*：展开 / 步数 | 能得出的结论 |
-| --- | ---: | ---: | --- |
-| `courtyard` | 299 / 23 | 70 / 23 | 在这张图上，A* 少查 229 格，路一样长。 |
-| `corridor` | 23 / 23 | 23 / 23 | 通道没有多余分支时，两者展开数可以相同。 |
-| `lens` 关门图 | 37 / 10 | 21 / 10 | 改用 `g + 2h` 后是 14 格 / 12 步：少查了 7 格，却多走 2 步。 |
-
-数据来自[独立复算输出](国赛/techdoc_20261216/src/facts-check.txt)。
-加权例在第 8 次选格首次分歧，技术文档第 24 页给出了两个候选的计算。这里比较的是展开数，不是运行毫秒数。
-
-<a id="proof"></a>
-
-## 复现性声明
-
-**复核对象是相同文件、相同地图与相同操作下能观察到的结果。**
-先用 SHA-256 确认文件，再查算法输出和页面行为；界面截图不能替代计算结果。
-
-### 可以复核什么
-
-| 检查项 | 操作或证据 | 预期结果 | AI 核对 |
-| --- | --- | --- | --- |
-| 离线启动 | 断网打开 N2，完成第一次猜步 | 可进入课程、提交判断；第 4 站教学片可播放 | 已实测 |
-| 路线规模 | 比较站点表和[独立复算](国赛/techdoc_20261216/src/check_n2.py)的 `steps:` 行 | 8 站、29 个课程步骤、标称 67 分钟 | 已复算 |
-| 确定性 | 自检第 2 步，查 `door`、`courtyard`、`lens` | 开门后路长 8 → 4 步，起点估计仍为 4；其余数值见上表 | 已复算 |
-| 单格实验 | 按路线 B 重做，只擦 `(4,0)` | 路线 20 → 8；BFS 56 → 32；A* 35 → 8 | 已实测 |
-| 跳过与补学 | 自检第 3 步，跳过第 6 站，确认其余七站 | 7/8 时锁定；补完第 6 站可领取，刷新保留状态 | 已实测 |
-| 请求边界 | [离线脚本](国赛/techdoc_20261216/src/verify_n2.cjs)监听页面请求和错误 | 所测流程未观察到 HTTP(S) 请求或页面报错 | 已实测 |
-| 服务默认关闭 | 对照环境模板和 `src/server/deepseek.ts` | 模板为 `false`，服务端仅在显式开启时处理远程调用 | 已核对配置与代码 |
-
-### 文件指纹
-
-以下为**解压后的原件**。网页按 UTF-8 文本计 5,714 行，保留文件末尾换行。重新保存可能改变指纹。
-
-| 文件 | 字节数 | 识别信息 |
-| --- | ---: | --- |
-| [作品 HTML](国赛/PathLab_AI_v4_国赛版_N2_20261215.html) | 7,465,544 | N2 · 内嵌 React / React DOM 19.3.1 |
-| [技术文档](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) | 5,291,142 | 30 页 · A4 |
-| [功能演示与 AI 协同](#video) | 265,229,116 | 06:00 · 1920 × 1080 · 30 fps |
-
-```text
-HTML  c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad
-PDF   e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae
-MP4   6b82a5f4b414198898bc5dd229043ab5f1f9f1b379b2233339af64ed3450fe6c
-```
-
-### 自检能识别错误答案吗？
-
-[验证脚本](国赛/techdoc_20261216/src/verify_n2.cjs) 先用原始输入完成 8 项自检。
-随后只在内存副本里把「开门后应走 4 步」改成「应走 5 步」。地图和求解器不变。
-
-- 实际仍算出 **4 步**，恰好 1 项不匹配。这是刻意加入的错误参考值，不是产品缺陷。
-- 切回原始数据，重新得到 **8/8**。若错误副本也全通过，就不能采信这轮检查。
-
-[查看随技术文档保存的浏览器记录](国赛/techdoc_20261216/out/verify_n2.txt) · [独立计算记录](国赛/techdoc_20261216/src/facts-check.txt)
-
-### 哪些事没有验证
-
-- AI 执行的自动化和桌面浏览器走查，不等于真人学习实验、移动真机或实体打印验收。
-- 不从本机计时推断其他设备的速度，不从本例推断所有地图上 A* 都更快。
-- 浏览器的本地存储策略、页面渲染效果和后续依赖升级可能带来差异。未做真实付费模型联调。
-
-### 数据与隐私
-
-八站路线、跳过状态和证书记录使用浏览器本机存储 `pathlab.journey.v1`。
-工作台进度另用 `pathlab.progress.v1`，主题和可选练习记录也各自保存。
-
-换电脑、浏览器或文件路径前，在工作台「备份、恢复与数据边界」里点「导出当前进度 JSON」。
-**这份 JSON 不是八站路线或证书的完整备份。** 请单独保存需要的证书图片。分享截图、报告和视频前先检查姓名与对话内容。
-
-<a id="checks"></a>
-
-## 三步自检
-
-在完整包或仓库根目录打开 PowerShell。三步可独立执行；缺少相应工具时，只能记为未运行。
-
-**1 · 选对文件。** 对照上面的 HTML 完整指纹，不只比较文件名。
-
-```powershell
-Get-FileHash -Algorithm SHA256 .\国赛\PathLab_AI_v4_国赛版_N2_20261215.html
-```
-
-**2 · 独立复算。** 用 Python 标准库读取作品中的固定地图，独立计算，不需要启动浏览器。
+在仓库根目录执行以下命令，只需 **Python 3.9+ 标准库**。脚本读取 HTML 内的地图重新计算，不会改写学习记录。
 
 ```powershell
 python -B 国赛/techdoc_20261216/src/check_n2.py
 ```
 
-最后一行应为 `PASS: 5 choices + 1 door + 2 races + weighted example`。
+预期末行：`PASS: 5 choices + 1 door + 2 races + weighted example`。完整参赛包内的等价命令为 `python -B 04-源码与演进/独立复算.py`。
 
-**3 · 离线操作。** 先按[环境配置](#setup)执行 `ci`，并确认本机有 Edge。脚本使用独立浏览器环境。
+<details>
+<summary><b>工程依赖、环境变量与离线交互回归</b></summary>
+
+[PathLab-AI/](PathLab-AI/README.md) 是课程基础工程，不是 N2 的启动器。`build:html` 不会重建 N2 的全部独立交互层。以下命令从干净的仓库副本根目录执行，`ci` 会重装依赖。首次安装需要网络或可用的 npm 缓存。
+
+- 环境：Node.js ≥ 22.13.0、npm、PowerShell；交互验证另需桌面 Edge。本次验证使用 Node 24.19.0、Edge 159。
+- 运行依赖：Next.js 16.4.2、React / React DOM 19.3.1、Ajv 8.20.0。开发工具包括 TypeScript、ESLint、Playwright 和 axe。[完整清单](PathLab-AI/package.json) · [依赖锁](PathLab-AI/package-lock.json)
+- 离线 N2 **没有必填环境变量**。仅基础工程启用可选服务端复盘时，才按[八项环境变量模板](PathLab-AI/.env.example)配置本地 `.env.local`。默认 `AI_ENABLED=false`，密钥与访问令牌留空。不要把凭证写入 HTML 或提交到 Git。
 
 ```powershell
+.\scripts\Invoke-ProjectNpm.ps1 ci
+.\scripts\Invoke-ProjectNpm.ps1 run check
 node 国赛/techdoc_20261216/src/verify_n2.cjs
 ```
 
-应先看到 `selfCheck 8/8`，再看到 `mismatch detected 1/8`、`original data rechecked: 8/8`，最后为 `PASS: offline journey` 和本机耗时。
+工程检查覆盖类型、静态检查与 171 项测试。N2 单独验证八站、跳过补学、主题、证书与离线请求；脚本还在内存中把开门预期从 4 改为 5，必须检出 1 项不匹配，恢复后回到 8/8。以上为 AI 执行的自动化验证。
 
-<a id="faq"></a>
+</details>
 
-## 常见问题排查
+<details>
+<summary><b>核对下载文件与版本</b></summary>
 
-| 现象 | 可能原因 | 怎么处理 |
-| --- | --- | --- |
-| 双击后空白或显示源代码 | 在压缩包、代码预览器或受限窗口内打开 | 完整解压，右键用桌面 Edge / Chrome 打开实际 `.html`。不要关闭系统安全防护。 |
-| SHA-256 不一致 | 文件下载不全、被编辑或换行有变化 | 分清 ZIP 和解压原件。重新获取对应文件，校验相符后再继续。 |
-| 第 4 站视频没有自动播放 | 浏览器要求用户主动播放 | 点击课程内播放或章节按钮。独立演示片请在完整包里用本机播放器打开。 |
-| 结果不是 20 → 8 | 改了其他墙、端点或没有固定原图 | 在自由实验选「绕路挑战」，确认 9 × 7、6 格墙，先固定结果，再只擦顶行中间一格。 |
-| 换电脑后进度不在 | 本机存档与文件位置、浏览器配置有关 | 工作台可手动导入已导出的 JSON；八站路线不会随它同步。 |
-| `file://` 下不能保存 | 隐私模式或组织策略限制了本地存储 | 换获准的普通浏览器配置。先导出工作台记录，不要依赖刷新恢复。 |
-| `npm ci` 失败 | Node.js 版本过低、依赖源不可达、锁文件不配套 | 确认版本与网络，用完整包原配清单和锁文件，从根目录执行 `ci`。不要先删锁文件。 |
-| 缺少 Playwright 或 Edge | 尚未装工程依赖或找不到浏览器 | 先跑 `ci`，再确认安装了 Microsoft Edge；只看课程可直接走路线 A。 |
-| 3000 端口占用 | 本机已有服务 | 用 `.\scripts\Invoke-ProjectNpm.ps1 run dev '--' '--port' '3001'`。若开启 API，同步设置 `AI_ALLOWED_ORIGIN=http://127.0.0.1:3001`。 |
-| npm 提示 ESLint 9 停止支持 | 锁定版本安装时的弃用提示 | 复核时保持锁文件，区分警告和非零退出码。升级另行测试。 |
+在下载目录运行 `Get-FileHash .\PathLab-AI-N2* -Algorithm SHA256`，按文件名与 [SHA256SUMS.txt](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/SHA256SUMS.txt) 核对。网页 SHA-256 为 `c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`。
 
-## 目录结构
+如果浏览器只显示代码，确认下载的是 `.html` 而不是保存的 GitHub 页面。若浏览器限制本机存储，跨次打开可能不能恢复进度。更换浏览器或移动文件前，先导出需要保留的内容。
 
-完整包使用下面的相对路径。轻量包只保留作品 HTML、它的校验文件和上手说明。
+</details>
 
-```text
-├─ 00-打开作品.html                         完整包的离线导航，双击阅读
-├─ README.md                                本指南；包内版直接链接解压后的文件
-├─ 国赛/
-│  ├─ PathLab_AI_v4_国赛版_N2_20261215.html  八站单文件作品
-│  ├─ PathLab_AI_v4_国赛版_N2_技术文档.pdf   设计、实现和验证依据
-│  ├─ PathLab_AI_功能演示与AI协同.mp4         独立演示片，仅完整包附带
-│  └─ techdoc_20261216/                     站点原图、验证脚本与记录
-├─ PathLab-AI/                              工程源码、测试、契约、媒体、依赖锁与环境模板
-├─ docs/evidence/                           工程测试读取的 BFS 与算法对照基准
-├─ scripts/Invoke-ProjectNpm.ps1            Windows 工程命令入口
-└─ CHECKSUMS.sha256                         完整包内其余文件的 SHA-256 清单
-```
+## 参赛材料与 AI 协作
 
-<a id="paper"></a>
+**[下载完整参赛包](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2-review.zip)**，完整解压后打开 `00-打开最新参赛材料.html`。包内 21 项材料包括独立演示视频。GitHub 自动生成的 `Source code` 不含演示，非完整参赛包。
 
-## 技术文档
-
-[打开 30 页技术文档](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf)。如果阅读器不支持链接跳页，请直接输入页码。
-
-| 想核对什么 | 建议阅读 | 具体看什么 |
-| --- | --- | --- |
-| 课堂里实际能做什么 | [第 4–11 页](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf#page=4) | 八站截图，每站一项操作与解释 |
-| 怎样约束 AI 生成结果 | [第 12–17 页](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf#page=12) | 从「跳过不算完成」写出可测试的条件 |
-| 谁负责判断对错 | [第 18–22 页](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf#page=18) | 分清课程判题、路线状态和算法事件 |
-| 如何排除照抄预期值 | [第 23–26 页](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf#page=23) | 独立复算、加权反例与错误参考值对照 |
-| 还欠哪些证据 | [第 28–30 页](国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf#page=28) | 验证边界、术语和索引 |
-
-<a id="video"></a>
-
-## 演示视频
-
-**[打开本地演示视频](国赛/PathLab_AI_功能演示与AI协同.mp4)** · [获取含视频的完整包](国赛/releases/PathLab-AI-N2-full-20261215.zip)
-
-完整包内位置：`国赛/PathLab_AI_功能演示与AI协同.mp4`。
-
-这段实拍展示课程操作、预测与复盘，以及 AI 协同过程的回看。它和第 4 站讲解带权路线的教学片是两份不同的素材。
-
-| 时长 | 画面 | 编码 | 声音 | 文件大小 |
-| --- | --- | --- | --- | ---: |
-| 06:00 | 1920 × 1080 · 30 fps | H.264 High | AAC-LC · 48 kHz · 立体声 | 265,229,116 字节 |
-
-## 素材授权与使用边界
-
-仓库根目录未附 `LICENSE`。本页不授予代码、截图、音视频或字体的额外使用许可。公开转载、改编或分发前，请另行核实素材授权及个人信息。
+| 想核对什么 | 阅读入口 |
+| --- | --- |
+| 教学设计与实验结果 | [12 页作品介绍](国赛/作品介绍.pdf) · [30 页技术文档](国赛/技术文档.pdf)，第 12–26 页说明意图控制、架构与可复现性 |
+| 一条需求如何改变代码 | [分步学习](prompts/README.md#route) · [提前预览](prompts/README.md#preview) · [跳过与补学](prompts/README.md#skip)，同一会话 7 次输入、15 条可见回复，对应 9 次网页提交 |
+| 哪些修改由作者引导 | [真实纠正记录](prompts/README.md#correction) · [7 分钟视频](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2-demo.mp4)，04:00 起看 AI 协同，05:56–06:56 对照作者要求、代码与补学实测。这是依据开发记录剪辑的复现。 |
+| 完整版本演进 | [Git 历史](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [开发日志](docs/evolution-log.md) · [版本与证据边界](docs/progress-status.md) |
 
 ---
 
-**核对日期：2026-12-17** · [作品原件](国赛/PathLab_AI_v4_国赛版_N2_20261215.html) · [截图清单](国赛/techdoc_20261216/out/station-shots.json) · [复核命令](#checks) · [回到快速指南](#quick)
+[国赛入口](00-正式参赛入口.md) · [Release 与校验值](https://github.com/ljqzs08/PathLab-AI/releases/tag/n2-20261218) · [返回快速复现](#quickstart)　｜　公开展示不授予额外的代码或素材使用许可。
