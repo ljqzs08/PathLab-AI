@@ -14,6 +14,10 @@ PathLab AI 是一间给初学者的寻路实验室。你先猜下一格，再逐
 
 判断来自真实搜索记录。AI 参与课程与代码迭代，不替算法选格，也不需要你提供模型密钥。
 
+<a href="#trace-code"><img src="docs/assets/n2/search-curve.png" width="100%" alt="第 1 站搜索轨迹：两条最短路线均为 8 步，选中终点前 BFS 展开 29 格，A* 展开 8 格。点击查看复现代码。"></a>
+
+两条路线的第 3 步都到达 `(2, 1)`。选中这一格之前，BFS 已经展开 **10 格**，A\* 只展开了 **3 格**。[用代码复现这两条曲线 ↓](#trace-code)
+
 <a id="quickstart"></a>
 
 ## 10 分钟复现
@@ -91,6 +95,49 @@ node 国赛/techdoc_20261216/src/verify_n2.cjs
 如果浏览器只显示代码，确认下载的是 `.html` 而不是保存的 GitHub 页面。若浏览器限制本机存储，跨次打开可能不能恢复进度。更换浏览器或移动文件前，先导出需要保留的内容。
 
 </details>
+
+<a id="trace-code"></a>
+
+### 复现第 1 站的搜索曲线
+
+**CLI · 对比路径长度和展开格数**
+
+在仓库根目录用 Node.js 22.13.0 或更高版本运行。示例直接调用[第 1 站的算法](PathLab-AI/src/domain/learning/astar-primer.ts)，不用安装依赖或启动网站。
+
+```bash
+node --experimental-strip-types --input-type=module -e "
+  import { buildPrimerTrace } from './PathLab-AI/src/domain/learning/astar-primer.ts'
+  const { bfs, astar } = buildPrimerTrace()
+  console.table({ BFS: bfs, 'A*': astar }, ['pathLength', 'expandedCount'])
+"
+```
+
+**JavaScript · 还原每个数据点**
+
+把下面的代码保存为仓库根目录的 `curve.mjs`，运行 `node --experimental-strip-types curve.mjs`。横轴是各自最短路线上的步数，纵轴是选中该格之前已经展开的格数。算法选中终点就停止，因此终点不计入展开数。
+
+```javascript
+import { PRIMER_INPUT } from './PathLab-AI/src/domain/learning/astar-primer.ts'
+import { runBfs } from './PathLab-AI/src/domain/algorithms/bfs.ts'
+import { runAstar } from './PathLab-AI/src/domain/algorithms/astar.ts'
+
+const key = ({ x, y }) => `${x},${y}`
+
+function curve(search) {
+  const { path, events } = search(PRIMER_INPUT)
+  const counts = new Map()
+  let expanded = 0
+
+  for (const { type, payload } of events) {
+    if (type === 'node_selected') counts.set(key(payload.node), expanded)
+    if (type === 'node_expanded') expanded++
+  }
+  return path.map(cell => counts.get(key(cell)))
+}
+
+console.log('BFS', curve(runBfs))   // [0, 1, 5, 10, 14, 17, 20, 24, 29]
+console.log('A*', curve(runAstar))  // [0, 1, 2, 3, 4, 5, 6, 7, 8]
+```
 
 ## 参赛材料与 AI 协作
 
