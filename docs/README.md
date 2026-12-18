@@ -1,30 +1,32 @@
-# 文档导航
+# 从课堂到源码
 
-[返回首页](../README.md) · [当前正式参赛入口](../00-正式参赛入口.md)
+[体验 N2](../README.md#quickstart) · [技术文档](../国赛/技术文档.pdf) · [工程运行方式](../PathLab-AI/README.md) · [开发对话](../prompts/README.md)
 
-## 本次评审优先阅读
+## 在同一个 HTML 中找代码
 
-正式包内的 **12 页作品介绍 / 16 页技术 PDF 和可编辑 Word** 为当前文档，见正式参赛入口的下载链接。
-本目录不是把所有旧规格合并成一份“最新验收”，阅读时应保留日期和版本边界。
+下面的行号固定到网页提交 `0fc2a07`。GitHub 可能不渲染整个大文件，下载[单文件](../国赛/PathLab_AI_v4_国赛版_N2_20261215.html)后按函数名搜索即可。
 
-| 目的 | 文档 |
-| --- | --- |
-| 看当前状态与未完成项 | [进度与风险](progress-status.md) |
-| 核对正式包选材、哈希和验收 | [正式材料验收](formal-submission-verification.md) |
-| 核对 GitHub 原发布与完整匿名下载 | [正式包发布核验](verification-formal-github-publication.md) |
-| 看本次仓库导航整理 | [导航整理核验](verification-github-navigation.md) |
-| 区分当前作品、工程生成物和旧版 | [版本历史](version-history.md) |
-| 看本轮指定 HTML 的增量修改 | [E037 零基础体验](verification-ui-beginner.md) / [E038 辅助复盘入口](verification-web-review-entry.md) |
-| 运行工程及核对复现前提 | [工程指南](development-guide.md) / [复现性声明](reproducibility.md) |
-| 核对 C01 / C02 / C03 与 U01 | [核心链索引](core-chain-evidence.md) / [Prompt 导引](../prompts/submission/README.md) |
-| 查真实开发演进 | [演进日志](evolution-log.md) |
+| 问题 | 源码位置 | 复核方法 |
+| --- | --- | --- |
+| 最短路与展开数如何核对？ | [`selfCheck`、`lensRun`](https://github.com/ljqzs08/PathLab-AI/blob/0fc2a070a5152342039933535ced9b86366ca2ab/国赛/PathLab_AI_v4_国赛版_N2_20261215.html#L2649-L2678) | [读取网页地图独立计算](../国赛/techdoc_20261216/src/check_n2.py)，试算两种权重第 8 次选择的分歧 |
+| 刷新怎样恢复进度？ | [`readJourney`](https://github.com/ljqzs08/PathLab-AI/blob/0fc2a070a5152342039933535ced9b86366ca2ab/国赛/PathLab_AI_v4_国赛版_N2_20261215.html#L4616-L4645) | 第 2 站刷新，核对当前站与已确认站数 |
+| 跳过算不算完成？ | [`advance`、`changeRound`](https://github.com/ljqzs08/PathLab-AI/blob/0fc2a070a5152342039933535ced9b86366ca2ab/国赛/PathLab_AI_v4_国赛版_N2_20261215.html#L5013-L5058) | [跳过第 6 站再补学](../prompts/README.md#skip)，验证发证条件与重开撤销 |
+| 预览会不会改记录？ | [离线交互验证](../国赛/techdoc_20261216/src/verify_n2.cjs) | 零进度预览，不签发；主题切换不应改变学习记录 |
 
-## 历史与归档
+## 工程设计与历史基线
 
-- [完整迁移母版导航](latest-evidence-guide.md)：E039 全量归档，不是 E040 正式评审包的目录结构。
-- [技术报告 Markdown](technical-report.md) 等早期正文按各自日期保留，不替代正式包的最新 PDF / Word。
-- `assets/` 的截图分阶段保留；旧截图不会被改成当前画面，当前正式截图位于 `assets/submission-20261115/`。
-- `evidence/` 为真实回执、日志和清单；后置核验不会被反写进早期冻结源码或 bundle。
-- 更早架构、规格、验收模板和历史验证继续按原路径保留，参见 [历史归档导航](../archive/README.md)。
+- [架构](architecture.md) · [产品规格](product-spec.md) · [验收约定](acceptance.md) · [关卡](levels.md) · [自由地图](playground-spec.md)
+- [状态机](state-machine.md) · [事件](events.md) · [本机存储](storage.md) · [复盘契约](ai-contract.md) · [手动复盘](web-review-guide.md) · [可选服务端](deepseek-setup.md)
+- [进度与证据边界](progress-status.md) · [演进日志](evolution-log.md) · [八站截图索引](../国赛/techdoc_20261216/out/station-shots.json) · [核心包逐项校验](evidence/n2-review-20261217/复核.json)
 
-“通过”只针对文档明确记载的执行者、基线与检查范围；AI 自动化不冒充真人/真机或学习效果验收。
+上述工程规格按写作阶段保留。N2 的网页行为以本页链接的单文件为准，文档中的截图、测试样例和自动化证书不是个人成绩。
+
+## 查旧版本，不必在主目录里找副本
+
+[整理前的完整文件树](https://github.com/ljqzs08/PathLab-AI/tree/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72) 保留 E074 及以前的证据，包括 [PDF 排版与采集源稿](https://github.com/ljqzs08/PathLab-AI/tree/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/techdoc_20261216/src)、[作品介绍源稿](https://github.com/ljqzs08/PathLab-AI/tree/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/N2作品介绍源稿-20261217)、[原始校验器](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/scripts/verify-n2-core-20261217.py) 和 [旧版材料导航](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/archive/README.md)。旧校验器还依赖本地归档文件；只检出 Git 请用[当前复核命令](../README.md#verify)。
+
+```powershell
+git log --oneline -- 国赛/PathLab_AI_v4_国赛版_N2_20261215.html
+git show 9b35fd2 --stat
+git ls-tree --name-only 25d1aa8:国赛
+```

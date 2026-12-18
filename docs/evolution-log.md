@@ -713,7 +713,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - 真实回放：关门时前 7 次选择相同，第 8 次标准 A* 选甲（1+7=8），2× 改选乙（7+2×3=13，甲为 15）。开门后两档的第 8 次都选门。表格与格子双向选择，实线取该帧父链，虚线按横竖距离；推理按需展开。概念核对：[UC Berkeley CS188 的一致性与最优性](https://inst.eecs.berkeley.edu/~cs188/archive/su25/assets/lectures/cs188-su25-lec03.pdf#page=63)、[Amit Patel 的启发估计讨论](https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html)。未接入第三方运行资源。
 - AI 执行 `node --experimental-strip-types scripts/verify-national-pc.mjs`，Node 24.19.0 / Windows Edge 159.0.4402.55 离线。首轮 1093×614 对说明末段的断言早于原生 details 的 toggle；另测点击后底部 y=748.7、事件滚动后 y=600.7。改为等待说明进入弹窗可视区再断言，不由测试代替页面滚动。完整复跑退出 0：8 项自检，27 图原 BFS/A* 路径和展开顺序及 A* 各决策帧对照，两状态的 2× 路径合法性、排序、实际分歧及全部候选 g/h。1366×768、1440×960（减动）、1093×614 含三档路线、门、表图互选、返回焦点、成绩隔离与既有八站/终章专项，1920×1080 含片头及倒带。AI 查看亮暗主题、反例表、推理和窄屏检查图，修正路线遮挡字标及选中行框。
 - 补充单次 AI 检查：独立 Node 整数格号 + 线性最小值扫描，复算关门/开门 2× 的路径与展开顺序均一致；对比 E053 备份，三块外字节和既有 cases/race/studio 数据不变。Edge 1920×1080 另以键盘走查实验、格名、门与 Esc，回到原倒带帧后提交并切换路线。非完整历史复测、真人读屏或真人教学验收。C01 为权重对照，C02 为分歧选择与路线，C03 为启发估计边界，仍共享原文，非三次独立用户报错；U01 不变。本地提交，未推送、发布或代交。
-- 提交后索引：E056 本地功能提交 `7e82c5e0ed9e70dd77ec96d18b14af3612cafb33`。[首个分歧帧](../output/report/PathLab-N1-E056-first-split-20261213.png) 是 AI 用 Edge 离线 1366×768、减少动态、关门、选择乙时的界面原图（SHA-256 `a30e7d06b04584265bdba7717c6e4d95ddc8e570605764913a0f9eb8ccff9e0b`），不是用户实测或评审凭证。`docs/progress-status.md` 同步了复现路径。本次索引归档不另计新功能链。
+- 提交后索引：E056 本地功能提交 `7e82c5e0ed9e70dd77ec96d18b14af3612cafb33`。[首个分歧帧](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/output/report/PathLab-N1-E056-first-split-20261213.png) 是 AI 用 Edge 离线 1366×768、减少动态、关门、选择乙时的界面原图（SHA-256 `a30e7d06b04584265bdba7717c6e4d95ddc8e570605764913a0f9eb8ccff9e0b`），不是用户实测或评审凭证。`docs/progress-status.md` 同步了复现路径。本次索引归档不另计新功能链。
 
 ## E057 · 2026-12-13 精简国赛版页脚，只留品牌和一句话
 
@@ -721,7 +721,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - 原件保留在 E056（`7e82c5e`，索引 `e947911`）的 `国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html`。改前复查，首页末尾是开发清单，页脚有署名、功能版本及日期三段。仅改该单文件的国赛样式与挂载逻辑：开发清单及旧功能版本不参与布局、打印或可访问树；取消额外的 PC 日期标签。沿用开场的路径图形，原句「PathLab AI / 让每一步，都有理由。」不变。原 React 包和实际辅助复盘入口不删，不改八站或正式版。修改后 SHA-256 `11b001b6c68dd370a251d46f802c8c2941eb419be4db94c63d962b4954844708`。
 - AI 执行 `node --experimental-strip-types scripts/verify-national-pc.mjs`（新增页脚断言），Node 24.19.0 / Edge 159.0.4402.55 离线通过。1366×768、1440×960（减动）、1093×614 的首页、八站切换及回首页均只显示原句和单个装饰图标；1920×1080 查首屏、倒带和页脚。既有受保护字节、8 项自检、27 图 BFS/A* 对照、权重反例与交互专项通过。另以 Playwright 离线检查日夜显示、打印样式、辅助复盘入口与返回按钮；1366 宽时旧清单占高 271.5→0 像素，未留空框。非真人、实际读屏、物理打印或教学验收。
 - 本轮是用户指定的视觉减法，不是算法修复。C01 算法、C02 交互、C03 复盘沿用已有共享证据，U01 不变，未新增独立人类报错。仅本地提交，未发布或推送。
-- E057 本地实现提交 `213da4aa50260caf5d33b14018074426a8d0e861`。附件按原顺序只读复制并比对字节：[图一：去掉清单和尾注](../prompts/sessions/2026-12-13-n1-footer-1.png)、[图二：保留署名](../prompts/sessions/2026-12-13-n1-footer-2.png)。[更新后的署名](../output/report/PathLab-N1-E057-footer-20261213.png) 为 AI 离线 Edge 1366×768、像素比 1.5 的页脚左侧截图，非用户验收。
+- E057 本地实现提交 `213da4aa50260caf5d33b14018074426a8d0e861`。附件按原顺序只读复制并比对字节：[图一：去掉清单和尾注](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/prompts/sessions/2026-12-13-n1-footer-1.png)、[图二：保留署名](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/prompts/sessions/2026-12-13-n1-footer-2.png)。[更新后的署名](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/output/report/PathLab-N1-E057-footer-20261213.png) 为 AI 离线 Edge 1366×768、像素比 1.5 的页脚左侧截图，非用户验收。
 
 ## E058 · 2026-12-15 N2 八站路线：从一个入口出发
 
@@ -752,7 +752,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - 入口和状态 `179a9f215cdd376ccc0854a050781431c34046f8` → 分步与工具 `1cd2f7cae05ca1e1752b5776bd56718403df9666` → 结业初版 `fca3dad202e3a84b917eec1b7ffb85a2ba08a1ba` → 原创插画与激励预告 `db20c8fcf5cae6b11d890720ce6988ddf5c3fe01`。本段用户追加原文为 `prompts/sessions/2026-12-15-n2-optics.{md,jsonl}`，3 条可见消息；上一段为 `2026-12-15-n2-finale`，无独立末答，本次最终回复待落盘。两段连接的 URL 分别核对为 Glass Surface、Neon Logo；另参考 Holo Card、Split Flap Text。只在 N2 独立层手写离线效果，不加载外部 React、字体或网络资源。
 - 全息：证书预告、路线卡、证书边缘；玻璃：图标工具组、步骤栏、证书操作；光效：品牌与小岛路线；翻牌：真实进度、站次与步骤。AI 发现标题自动聚焦误停证书倾斜，收窄到姓名输入，复测取得非零 3D 矩阵。最初测试在关闭开场的同帧移动鼠标，关闭事件重置光效，改为等标题入场完成再测。原层和正式版不动。
 - AI 执行 `node scripts/verify-national-journey.mjs`（新增可复跑脚本）、`python -B .plj-e058/asserts.py` 及 D 盘临时 `sizes.cjs`、`nav.cjs`、`shine.cjs`、`fallback.cjs`。静态旧文件逐字节还原、8 项自检、真实逐站操作与复盘确认、未集齐锁定、姓名/编号/存档与内存回退、PNG 和打印模拟、动效和减少动态通过。三尺寸检查未发现横向溢出；在已测路径未见浏览器报错、HTTP(S) 请求或多弹窗。`docs/evidence/n2-20261215/{optics-demo,graduation-demo}.webp` 为 AI 操作 Edge 的帧采样演示，非真人/赛事验收。C01 不改内核，C02 交互反馈，C03 复盘确认与激励；三链仍共用既有来源，未修改 U01。仅本地提交。
-- E062 实现、AI 检查脚本与两段动图提交 `75e186467ab47b860d926279057c50dbe1d0de69`。交付 N2 SHA-256 `33638e760ce386e86897430bc5f12fa183340baee90fa94bc9993b7a2e41790c`；[检查记录、使用方式、动效来源和证据入口](verification-national-n2-20261215.md)。归档不代表推送、正式发布或真人验收。
+- E062 实现、AI 检查脚本与两段动图提交 `75e186467ab47b860d926279057c50dbe1d0de69`。交付 N2 SHA-256 `33638e760ce386e86897430bc5f12fa183340baee90fa94bc9993b7a2e41790c`；[检查记录、使用方式、动效来源和证据入口](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/docs/verification-national-n2-20261215.md)。归档不代表推送、正式发布或真人验收。
 
 ## E063 · 2026-12-15 把结业奖励提前打开：样张不等于发证
 
@@ -765,21 +765,21 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - E063 `1414b8ff97d1aa55b1a4230d850877cf6b0f1e71`。本轮 `prompts/sessions/2026-12-15-n2-preview.{md,jsonl}` 补至 3 条，正文摘要校验通过，末答待实际写入。新增 `docs/evidence/n2-20261215/home-preview.webp`：AI 在 1366×768 Edge 上采集标题、路线和零进度样张 98 帧，缩至 960×540，末帧延长，非真人使用记录。原 N2 文件原位更新，未替换正式版。
 - 标题“让每一步，都有理由。”的八字映射八站，逗号停在第 4 站、句号指向 G；字形、星点、岛上连线和站牌联动，指针离开即恢复。副标题、预告票、按钮和路线标题逐字反馈；图标、弹窗、卡片、任务选择、地图和答题反馈做局部动效。只拆新层短文本，保留题干、算法和视频。支持减少动态，临时预览不写入站点状态。
 - AI 检图发现通用 SVG use 动画误移树木；在 `scripts/verify-national-journey.mjs` 增加位置断言，复现失败后限定到星光并去掉位移。`node scripts/verify-national-journey.mjs` 复跑通过：标题十个字符与对应站号/终点、树木坐标、移出清理、存档、零进度及 2/8 预览、真实八次确认、完整证书、导出、打印模拟、三视口首屏、旧层及内核 8 项自检。临时 `node .plj-e063/record.cjs` 另验三个尺寸下样张无水平溢出。未见页面错误和 HTTP(S) 请求；未经真人、实机读屏或实体打印验收。C01 内核保持；C02 路线联动；C03 预告不计成绩。U01 与原链证据边界不变，未推送。
-- E064 提交 `8c80a501f64a773b095e4ffe8ad62acea6387293`，N2 SHA-256 `d4fb240f845ee72aec33d528c167732feee4ff25410ff8e1f82f7772ca0ba790`。更新 [检查记录和最新动图索引](verification-national-n2-20261215.md)，E062 的原始四入口与旧哈希作为历史保留。
+- E064 提交 `8c80a501f64a773b095e4ffe8ad62acea6387293`，N2 SHA-256 `d4fb240f845ee72aec33d528c167732feee4ff25410ff8e1f82f7772ca0ba790`。更新 [检查记录和最新动图索引](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/docs/verification-national-n2-20261215.md)，E062 的原始四入口与旧哈希作为历史保留。
 
 ## E065 · 2026-12-15 跳过不算完成，八站补齐才签发
 
 - 上轮索引 `a7c15f8`，N2 基线 `8c80a50`。用户截图指定移除「完整 HTML 单文件版…」说明条，并要求一键重头再来、每关能跳过且八关全完成才发证。`prompts/sessions/2026-12-15-n2-preview.{md,jsonl}` 已补入上轮末答（4 条）；本轮 `prompts/sessions/2026-12-15-n2-skip.{md,jsonl}` 当前 3 条，原文 SHA 校验通过，仅记录图片引用，末答待落盘。未改正式版或 N1。
 - `国赛/PathLab_AI_v4_国赛版_N2_20261215.html` 新层在启动时移除提示条和关联入口。顶栏从头再来复位本轮路线、证书及步骤，不清空原应用练习、主题或已导出文件，当前页面可撤销最近一次重开。八站底栏跳过只前进，`skipped` 不写完成时间；`current` 用于继续学习，不再决定发证。保留原来站末明确确认的完成规则。第八站有缺站只展示清单，最后补齐任一站都能签发；复习跳过不冲销先前完成。样张仍可提前预览。
 - AI 执行 `node scripts/verify-national-journey.mjs`：旧版先在说明条断言失败（1 !== 0），修改后 Edge 159.0.4402.55 离线通过：八关全跳仍 0/8，重载记住跳过后的下一站，跳过第 6 站→完成 7/8 两站→只缺第 6 站→补齐后签发；另走顺序完成全链。验证重开返回首站第一页、重开后仅有样张、撤销可恢复编号、完成站跳过复习不掉进度。内核自检 8/8、N1 逐字节保护、PNG 与打印模拟通过，未见页面错误或 HTTP(S) 请求。临时 `node .plj-e065/ui.cjs` 核对 1440×960、1366×768、390×844、360×800 的首站底栏与顶栏位置，目录撤销可用。非真人、真机或实体打印验收。C01 内核不变；C02 跳关与重开；C03 补学、发证门槛；原有共享证据及 U01 不变。未推送。
-- E065 本地提交 `9b35fd22ee9eb488c9777ca865be3a0a6873edc2`，N2 SHA-256 `75ded88cdf5ab3dabaee37d5b739f70669bfdcc622929bb4eebbf4feac7f1369`；[当前使用方式与复跑记录](verification-national-n2-20261215.md)。
+- E065 本地提交 `9b35fd22ee9eb488c9777ca865be3a0a6873edc2`，N2 SHA-256 `75ded88cdf5ab3dabaee37d5b739f70669bfdcc622929bb4eebbf4feac7f1369`；[当前使用方式与复跑记录](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/docs/verification-national-n2-20261215.md)。
 
 ## E066 · 2026-12-15 首页右上角日夜切换
 
 - E065 归档 `ec10630`，作品基线 `9b35fd2`。用户指定首页「从头再来」旁新增白天/夜航切换，其他不变。上轮 `prompts/sessions/2026-12-15-n2-skip.{md,jsonl}` 末答已补至 4 条；本轮 `prompts/sessions/2026-12-15-n2-home-theme.{md,jsonl}` 当前 2 条，含原话、截图引用和可见回应，原文 SHA 校验通过，末答待落盘。
 - 仅在 `国赛/PathLab_AI_v4_国赛版_N2_20261215.html` 新层首页顶栏增加 `#plj-home-theme`。沿用原主题代理和 `pathlab-theme`，与课内按钮同步。参考 [React Bits · Shape Blur](https://www.reactbits.dev/animations/shape-blur) 的随指针局部轮廓虚焦，原生 CSS 互补遮罩和 540 ms 滑动虚实过渡，不下载外部组件，不引入依赖。窄屏下收为单图标；减少动态时瞬切。首屏 6→7 个操作，课程、重开、跳关与证书逻辑未改。
 - AI 执行 `node scripts/verify-national-journey.mjs`。先在旧版复现首页无按钮，再发现首版高度与相邻按钮未对齐、320 宽越界，固定轨道行高并适配窄屏。修复后 Edge 159.0.4402.55 离线通过：320/360/390/1366/1440 宽顶栏、鼠标虚焦、空格、减少动态、重载、课内切换同步、学习存档不变；跳关补学、重开撤销、证书、PNG/打印模拟、N1 原层逐字节及 8 项内核自检通过，未观察到网页错误、HTTP(S) 请求或弹窗重叠。`docs/evidence/n2-20261215/home-theme.webp` 是 AI 离线采样的局部动图（71 张截图按实际时间编码，同帧合并），非真人或实体设备验收。C01/C02/C03 仅回归，未新增核心链、用户报错或改变 U01。未推送。
-- E066 本地实现 `0fc2a070a5152342039933535ced9b86366ca2ab`，N2 SHA-256 `c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`；[操作与验证](verification-national-n2-20261215.md)。
+- E066 本地实现 `0fc2a070a5152342039933535ced9b86366ca2ab`，N2 SHA-256 `c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`；[操作与验证](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/docs/verification-national-n2-20261215.md)。
 
 ## E067 · 2026-12-15 N2 技术文档：用两组对照检验意图、架构与可复现性
 
@@ -794,7 +794,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 
 ## E068 · 2026-12-16 N2 技术文档：单一网站、同页架构与独立复核
 
-- 接续 E067 文档 `3af7fd3`、索引 `f122db6`。按实际用户要求与 v2 写作材料，以指定 N2 HTML 为唯一产品主体。原路径 [技术文档](../国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 已更新；修改前将原 PDF 复制到 `国赛/techdoc_20261216/_backup_before_v2.pdf`，与 E067 SHA-256 一致，仅作本地回退。原网站、前一份排版工程、用户提供的提示词和参赛入口均未改动。
+- 接续 E067 文档 `3af7fd3`、索引 `f122db6`。按实际用户要求与 v2 写作材料，以指定 N2 HTML 为唯一产品主体。原路径 [技术文档](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 已更新；修改前将原 PDF 复制到 `国赛/techdoc_20261216/_backup_before_v2.pdf`，与 E067 SHA-256 一致，仅作本地回退。原网站、前一份排版工程、用户提供的提示词和参赛入口均未改动。
 - 真实可见 Prompt：`prompts/sessions/2026-12-16-n2-techdoc.{md,jsonl}`，当前 4 条，含用户指令、截图引用和可见回复，未包含图片本体，不是工具全量导出；末答待落盘。补齐 `2026-12-15-n2-techdoc-focus` 至 4 条含末答；逐条核对 JSONL 文本 SHA-256，Markdown 仅去除展示行尾空白。
 - 版面源、素材、验证与输出均在 `国赛/techdoc_20261216/`。保留封面插画、排版系统、双站卡、页眉导航及相同网站指纹下采集的 AI 截图。第 2–29 页页眉均为「PathLab AI · 技术文档 · N2」；移除对其他网站版本的叙述、校验和依赖。第 9–23 页连续 15 页阐明意图翻译、五层与三桥、11 条约束及 R0–R5 验证。文档提示词的禁词与前后测必备词有冲突，采用可核对的“答对题数变化 = y − x”并保持禁词零命中；提交与共用快照按事实区分。
 - AI 在仓库根执行 `python -B 国赛/techdoc_20261216/src/check_n2.py`，另在文档目录复跑 `python -B src/check_n2.py`，两次输出一致（`src/facts-check.txt`）。校验单一 HTML 指纹 `c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`；5 图 + 1 开门 + 2 竞速与加权反例独立复算通过。AI 执行 `node 国赛/techdoc_20261216/src/verify_n2.cjs`，仅加载 N2，不运行跨版本检查；Edge 159.0.4402.55 离线 47.40 s、exit 0、内核 8/8，五档顶栏、三档首页、顺学、跳关补学、重启撤销、样张、证书、减少动态、导出和打印模拟通过；未见 HTTP(S) 请求、页面或控制台错误或弹窗重叠。见 `out/verify_n2.txt`。
@@ -805,7 +805,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 ## E069 · 2026-12-16 八站实景导览：从页面问题到可复核的操作结果
 
 - 接续 E068 `f307580`、`a3e7afa`。作者要求给八站补真实网站截图、理顺文档、让不熟悉算法的评委也能读懂。真实可见消息 `prompts/sessions/2026-12-16-n2-station-guide.{md,jsonl}` 已核验 4 条，末答待落盘；上一轮 `2026-12-16-n2-techdoc` 已补齐 5 条含末答。按真实消息提取，非工具全量导出；仅去掉 Markdown 行尾空格，原文和摘要在 JSONL 中核对。
-- 成品 [技术文档](../国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 与 `国赛/techdoc_20261216/out/techdoc.pdf` 同字节：30 页 A4、5,279,557 B、SHA-256 `96aa8e6bd22ee253ed91ded6880b881b397d5dfde25a9e88d7b46922ff2bd8ec`。E068 PDF 更新前在同一文档目录备份为 `_backup_before_station_guide.pdf`，仅本地回退。网站 SHA-256 仍为 `c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`，未改变应用、其他网站或正式入口。
+- 成品 [技术文档](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 与 `国赛/techdoc_20261216/out/techdoc.pdf` 同字节：30 页 A4、5,279,557 B、SHA-256 `96aa8e6bd22ee253ed91ded6880b881b397d5dfde25a9e88d7b46922ff2bd8ec`。E068 PDF 更新前在同一文档目录备份为 `_backup_before_station_guide.pdf`，仅本地回退。网站 SHA-256 仍为 `c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`，未改变应用、其他网站或正式入口。
 - `src/doc.html` 将两站一页调整为第 4–11 页一站一页。第 2 页可从站名、问题和页码直接进入对应截图，各站按“先看哪里、动手试试、读懂结果”讲解实数。第 10 页额外展示同次预测提交后的反馈。三项技术重点安排在第 12–26 页，共 15 页；合并阅读索引、创新与界面材料、术语图例及卷末信息，避免突破 30 页。保留章节跳转与仅 N2 的页眉和内容。
 - AI 执行（以下目录 `国赛/techdoc_20261216`）：`node src/capture_stations.cjs` 用 Edge 159.0.4402.55、独立离线环境、减少动态与 1.5 倍像素倍率逐站真实点击、填表、预测、比较和回放。初次试采发现游戏地图障碍不在预想位置，改走可通行的下侧 8 步；自由实验的步数节点是说明文字，改点真实单步按钮，断言 9/9 回放完成。最终 8 站 + 1 个反馈局部通过，未见页面报错或 HTTP(S) 请求；[截图清单](../国赛/techdoc_20261216/out/station-shots.json) 保留站号、步骤、视口、裁剪范围、SHA-256 和核对文本。第 8 站擦掉 (4,0) 一格墙后，路线从 20 步变为 8 步，BFS 展开 56→32，A* 展开 35→8。实测为 AI 演示，不是参赛者成绩。
 - AI 执行 `node src/print.cjs --proof` 后修正图文页和附录末尾越界；`node src/print.cjs`、`python -B src/build_check.py`、`pdftoppm -r 110 -png out/techdoc.pdf preview/page` 后逐页检图，回读确认 9 张新截屏像素与源图相同、306 个内部链接目标有效、31 图、19 表、9 字体子集、禁词 0、无正文越界。pypdf 克隆时报告对象数超过源 trailer 的提示，成品严格重开确认 Size 与最大编号加一均为 4055。见 `out/layout.json` 和 `out/qa.txt`。本轮试采、检查图与缓存已清理，不删源图与备份。
@@ -815,7 +815,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 ## E070 · 2026-12-17 N2 技术文档：三项技术重点与可复跑反例
 
 - 接续 E069 `e3f36b9`、`19566ef`。作者要求强调上下文与 Prompt、生成代码的架构与约束、可复现性论证，提供技术栈建议截图，并保留八站。真实可见消息 `prompts/sessions/2026-12-17-n2-core-review.{md,jsonl}` 共 4 条，含截图引用而非图像本体，末答待落盘。上一轮 `2026-12-16-n2-station-guide` 补到 5 条含末答。JSONL 逐条核验文本 SHA-256；Markdown 仅去行尾空格，非工具全量导出。
-- [成品 PDF](../国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 30 页 A4，5,291,142 B，SHA-256 `e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae`。更新前在 `国赛/techdoc_20261216/_backup_before_core_20261217.pdf` 留本地备份，与 E069 同指纹。网站 `c92ef5b6…ff3ad`、Next 工程、正式入口及其他历史改动未变。
+- [成品 PDF](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/PathLab_AI_v4_国赛版_N2_技术文档.pdf) 30 页 A4，5,291,142 B，SHA-256 `e9f93c4cb835d4da3eeb2805d404d579fe396d9d92b32d32e1dbfe2078c5eeae`。更新前在 `国赛/techdoc_20261216/_backup_before_core_20261217.pdf` 留本地备份，与 E069 同指纹。网站 `c92ef5b6…ff3ad`、Next 工程、正式入口及其他历史改动未变。
 - 同一排版源 `国赛/techdoc_20261216/src/doc.html`：封面、目录、速览可直达 12、18、23 页。15 页核心采用分章色、加粗大标题、进度与案例交叉链接；第 15、20、27 页串起口语、执行条件与补学画面。核对 N2 第 2101、2144 行、`PathLab-AI/package.json`、`src/standalone.tsx`、`src/app/page.tsx`，说明 React + 原生 JavaScript/CSS、Next.js 工程入口、Node.js/Playwright 与 Python 复核工具的不同职责，不把推荐清单当安装清单。
 - AI 执行（下列命令在 `国赛/techdoc_20261216`）：`node src/verify_n2.cjs`，Edge 159.0.4402.55 离线，44.32 s、exit 0。网站内核 8/8，重开撤销、全跳、缺第六站补学和顺学签发、样张隔离、日夜主题、减少动态、PNG 与打印模拟等通过；无意外 HTTP(S)、报错或弹窗叠加。新增负对照只在内存副本把开门预期 4 改为 5，计算仍为 4，仅该项不符；未改动输入复测 8/8。`python -B src/check_n2.py` 两次结果一致，独立复算 5 选格、1 开门、2 竞速与加权算例；第 8 次选格首次分歧，候选相同，普通 A* 选 (0,4)，加权选 (4,4)。见 `src/facts-check.txt`、`out/verify_n2.txt`。
 - `node src/print.cjs --proof` 试排后 `node src/print.cjs`、`python -B src/build_check.py`、`pdftoppm -r 110 -png out/techdoc.pdf preview/page`，AI 逐页检图。30 页、332 个内部链接、31 图、19 表、9 嵌入字体、9 张站图像素一致，三章标题字号、技术职责、对照输出与禁词通过。第 4–11 页和第 27–30 页除页脚日期外文本不变。pypdf 克隆时提示对象计数高于打印源 trailer，成品严格重开核对 Size 与最大编号加一同为 4118。记录 `out/layout.json`、`out/qa.txt`。本轮检查图和临时目录已清理。
@@ -824,9 +824,9 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 
 ## E071 · 2026-12-17 国赛 N2：README、轻量包与含演示视频的完整包
 
-- 接续 E070 `9d5f915`。按作者本轮请求在 [README](../README.md) 首屏列出两个本地 ZIP 和解压入口。以 8 步的两种搜索和自由实验擦墙对照串起 10 分钟复核路径，另附实景八站、依赖、环境模板和检查边界。第 4 站教学片原本内嵌，两包均保留；差别是独立的 6 分钟演示与工程材料。纠正参考稿中两个容易误读的点：`pathlab.journey.v1` 是路线层的键，不是全站所有存储；工程构建不等于重建 N2。未改作品、PDF、视频、Next 工程或既有正式入口。
-- 本地文档及指纹提交 `9716d003b87dcaa9287834396bc7566333911008`。真实 [Prompt](../prompts/sessions/2026-12-17-n2-readme-packages.md) 与同名 JSONL 由 `scripts/Export-PromptSnapshot.ps1` 按唯一前缀提取，4 条可见文字，末答待下一轮补齐；Markdown 只去除空元数据行的行尾空格。上一轮 `2026-12-17-national-prompt-history` 只刷新本地快照至 5 条含末答，不夹带提交。两轮逐条校对文本 SHA-256。
-- Python `zipfile` 按选定文件打包到 `国赛/releases/`，标记 UTF-8 中文文件名。A `PathLab-AI-N2-minimal-html-20261215.zip`：5,116,368 字节，3 项（单文件、同名校验、30 秒上手）；B `PathLab-AI-N2-full-20261215.zip`：282,876,939 字节，129 项（含 `00-打开作品.html`、包内版 README、同一作品、PDF、视频、10 张配图、源码、测试基准、锁文件、复算脚本及 128 个文件的校验清单）。包内指南直接链接已解压的原件，不让 ZIP 间接引用自身哈希。完整指纹保存在 [SHA256SUMS.txt](../国赛/releases/SHA256SUMS.txt)，ZIP 与原始 MP4 仅本地保留，不加入 Git。按白名单排除私有配置、个人 Prompt、缓存、依赖目录和其他作品版本。
+- 接续 E070 `9d5f915`。按作者本轮请求在 [README](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/README.md) 首屏列出两个本地 ZIP 和解压入口。以 8 步的两种搜索和自由实验擦墙对照串起 10 分钟复核路径，另附实景八站、依赖、环境模板和检查边界。第 4 站教学片原本内嵌，两包均保留；差别是独立的 6 分钟演示与工程材料。纠正参考稿中两个容易误读的点：`pathlab.journey.v1` 是路线层的键，不是全站所有存储；工程构建不等于重建 N2。未改作品、PDF、视频、Next 工程或既有正式入口。
+- 本地文档及指纹提交 `9716d003b87dcaa9287834396bc7566333911008`。真实 [Prompt](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/prompts/sessions/2026-12-17-n2-readme-packages.md) 与同名 JSONL 由 `scripts/Export-PromptSnapshot.ps1` 按唯一前缀提取，4 条可见文字，末答待下一轮补齐；Markdown 只去除空元数据行的行尾空格。上一轮 `2026-12-17-national-prompt-history` 只刷新本地快照至 5 条含末答，不夹带提交。两轮逐条校对文本 SHA-256。
+- Python `zipfile` 按选定文件打包到 `国赛/releases/`，标记 UTF-8 中文文件名。A `PathLab-AI-N2-minimal-html-20261215.zip`：5,116,368 字节，3 项（单文件、同名校验、30 秒上手）；B `PathLab-AI-N2-full-20261215.zip`：282,876,939 字节，129 项（含 `00-打开作品.html`、包内版 README、同一作品、PDF、视频、10 张配图、源码、测试基准、锁文件、复算脚本及 128 个文件的校验清单）。包内指南直接链接已解压的原件，不让 ZIP 间接引用自身哈希。完整指纹保存在 [SHA256SUMS.txt](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/releases/SHA256SUMS.txt)，ZIP 与原始 MP4 仅本地保留，不加入 Git。按白名单排除私有配置、个人 Prompt、缓存、依赖目录和其他作品版本。
 - AI 执行：用 `Get-FileHash .\*.zip -Algorithm SHA256`、Python `ZipFile.testzip()`、逐项 SHA-256 与实际解压核对两包。三份 HTML 字节一致（`c92ef5b6…ff3ad`）；pypdf 严格重开确认 PDF 30 页。复核 9 张站图的指纹和 1 张首页图、12 项直接依赖与锁、8 个模板变量。Markdown 本地渲染和离线入口各检查 10 张图，根页 73 个链接及图像目标、包内入口 71 个均有效；在桌面 Edge 模拟 1366、1024、390 宽检查页面边界，点入口进入课程并播放演示、跳转到 215 秒。FFmpeg 读取实际流后对包内 MP4 完整解码音视频，360 秒、1080p30、H.264 High / AAC 立体声，未替换原件。未进行逐帧隐私审核。
 - 工程预装首次 `run check` 168/171：打包筛选漏了 `docs/evidence/stage-2-bfs.json`、`stage-3-comparison.json` 且包内 README 尚未就位。补入两份原始基准和真实 PowerShell 命令后复测。独立解压成品 B，在已备 npm 缓存、无 `node_modules` 和私有环境文件的副本执行 `.\scripts\Invoke-ProjectNpm.ps1 ci`（离线 13.17 s，ESLint 9 弃用警告）、`.\scripts\Invoke-ProjectNpm.ps1 run check`（10.11 s，类型、静态检查与 171/171 测试通过）。仓库 `PathLab-AI/` 下另跑 `node --experimental-strip-types --test tests/contracts.test.mjs` 22/22，通过 README 真实命令检查。仅检查 dev 参数，后台服务启动核验受限，未验收开发服务器 HTTP。
 - C01：包内 `python -B 国赛/techdoc_20261216/src/check_n2.py` 输出与 `facts-check.txt` 逐行一致。C02：A 解压后离线点 S、G、猜步，实走八站入口与第 4 站媒体；B 解压后 `node 国赛/techdoc_20261216/src/verify_n2.cjs` 在 Edge 159.0.4402.55 离线通过（44.57 s），跳过、补学、签发和 8/8 自检通过，内存改错预期能检出 1 项异常，恢复 8/8。C03：最初抽查在对照文字更新前读取，调整测试为等待真实结果；仅擦 `(4,0)` 复现路线 20→8、BFS 56→32、A* 35→8。以上是 AI 复核，未增加独立用户报错链或真人学习验收，原链共享证据边界不变。
@@ -834,7 +834,7 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 
 ## E072 · 2026-12-17 国赛 Git 提交日志总结与逐条核对
 
-- 交付：[评审总结](../国赛/Git提交日志总结_20261217.md)与[逐条明细](../国赛/Git提交日志明细_20261217.md)。以作者提供的 Git 说明和要求截图为依据，固定到 `a89ecb152a9145f0662294f4d13aba1c3b34c369`。该提交纳入了统计到 `603383b` 的前一份 121 条总结，本次覆盖 122 条，不把本轮归档算入自身。未改旧稿或历史提交。
+- 交付：[评审总结](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/Git提交日志总结_20261217.md)与[逐条明细](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/Git提交日志明细_20261217.md)。以作者提供的 Git 说明和要求截图为依据，固定到 `a89ecb152a9145f0662294f4d13aba1c3b34c369`。该提交纳入了统计到 `603383b` 的前一份 121 条总结，本次覆盖 122 条，不把本轮归档算入自身。未改旧稿或历史提交。
 - 核对差异：首次出现 `PathLab-AI/src/` 是第 6 条，第 4 条是规格验证索引；57 个标题提到 E 号，51 个使用 `(eNNN)`。`f30a831` 只改发布记录，README 在 `b0f096e` 更新。明细的中文说明和关联栏是阅读索引，保留原题及例外，不把文档或一次授权拆算为多次人类引导。
 - AI 执行：`git fsck --full --no-dangling --no-progress a89ecb1` 退出 0；从 `git log --reverse --topo-order --root --numstat -M50%` 取数，另用 `git log --shortstat` 和 Python 逐条核对哈希、日期、标题及文件数，122/122 一致。核对 4 个标签、60 个选列快照名、N2 页面 9 次改动、正式 HTML、N2 HTML、技术 PDF 和两个本地 ZIP 的 SHA-256。`ConvertFrom-Markdown` 解析两份交付物，18 张表、73 处链接，含 16 次章节跳转、14 个不同目标，均可定位。
 - 统计时本地 `origin/main` 为 `c9be8fa`，`git rev-list --left-right --count c9be8fa...a89ecb1` 为 0 / 42。未读取实时远端、推送、更改权限或替评审确认访问；未动既有 N1 未暂存删除、网站、交付包及其他历史改动。C01、C02、C03 沿用原实现与验证记录，共享轮不重复计数，U01 独立。本轮没有重跑产品或新增人工验收。
@@ -854,9 +854,9 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 
 - 以 `68733768cd782dd70075dbddb7939f2a471756f8`（123 条、截至 E072）为整理基线。按用户提供的目录图和总装要求，在 `国赛/国赛提交包-20261217/` 新建 01–09、提交压缩包、入口、说明和校验资料。导航与复核脚本提交 `d644be0d391036d08d50a5ca7cc217d78ce7ae7a`；仅 N2 为当前作品，`00-正式参赛入口.md`、根 README、原 HTML / PDF / MP4 / 两个 ZIP、原始 Prompt 和技术文档目录未改。`.gitignore` 只为本包排除重复源文件、原始会话拍屏、历史副本与大件；本地完整目录和 Git 索引不是同一交付视图，不能只靠当前 Git 文件还原整包。
 - 本机 373 个文件；`提交压缩包/PathLab-AI-N2-评审材料-20261217.zip` 为 25,359,125 B / 210 项，SHA-256 `6d8d9ffb1fbfca2f276c4cfcf6a80176151f18304e69488756bcb5ac935d1f9e`。本机 07 内一份独立演示，评审 ZIP 需另配 MP4，不嵌套旧 ZIP、内部原始对话和历史大件。原始包相对位置 `../releases/`。发布和评审权限未核，未 push、未发布、未代交。
-- AI 执行：`python -B 09-核验与边界/verify.py` 在新包和独立解压目录均通过，清单与摘要逐项匹配、22 份阅读文档的目标分别 590 / 588。临时 `node .n2-assembly-20261217/layout.cjs` 在 Edge 离线查看 7 页 × 5 个视口，N2 实际可进入；Python `ZipFile.testzip()` 和逐项解压字节比对通过。pypdf 严格重开 30 页 A4，FFmpeg 全音视频解码 exit 0，360 s、1080p30、10800 帧。视频 ≥2 分钟真实协同、隐私、授权、官网要求和真人真机验收仍待核。见 [最终校验回执](../国赛/国赛提交包-20261217/最终校验回执.json) 与 [文件清单](../国赛/国赛提交包-20261217/manifest.json)。
+- AI 执行：`python -B 09-核验与边界/verify.py` 在新包和独立解压目录均通过，清单与摘要逐项匹配、22 份阅读文档的目标分别 590 / 588。临时 `node .n2-assembly-20261217/layout.cjs` 在 Edge 离线查看 7 页 × 5 个视口，N2 实际可进入；Python `ZipFile.testzip()` 和逐项解压字节比对通过。pypdf 严格重开 30 页 A4，FFmpeg 全音视频解码 exit 0，360 s、1080p30、10800 帧。视频 ≥2 分钟真实协同、隐私、授权、官网要求和真人真机验收仍待核。见 [最终校验回执](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/国赛提交包-20261217/最终校验回执.json) 与 [文件清单](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/国赛提交包-20261217/manifest.json)。
 - 隔离工程 `npm ci --offline --ignore-scripts`，`./scripts/Invoke-ProjectNpm.ps1 run check` 初版因本次只提取工程时漏放父目录 README 而 170/171，补入包内适配版后 171/171，应用目录 `node --experimental-strip-types --test tests/contracts.test.mjs` 22/22 为子集，未改工程或测试。`python -B 04-源码与演进/复现脚本/check_n2.py` 两次与原脚本及独立解压副本结果相同；`node 04-源码与演进/复现脚本/verify_n2.cjs` 39.82 s，内核 8/8，改开门预期 4→5 仅 1 项异常，恢复 8/8。C01 复算，C02 交互回归，C03 跳过、补学和签发回归，非新增网站功能或独立作者报错。未将访问、自报完成当作掌握。
-- 旧 `scripts/verify-national-journey.mjs` 缺 N1 改进版工作树底稿；从 Git 只读核对，原未暂存删除保留。插入量实为 136,618 B，移除后逐字节还原，六块相同；J1 不可一键重建。`node 国赛/Prompt历史快照_20261217/92-核验/verify-prompt-history.mjs --negative-control` 前 8 项过，第 9 项缺件退出 1。按 SHA 找回 15 张移位照片的现址，2 份提示词原件缺失。独立比对 43 条引文及一字负对照成功，H1/H2/H3 不等于三次作者报错；D1、X1、U01 不重复计数。4 轮独立末答和 14 张指定拍屏仍待补。详见 [缺项与下一步](../国赛/国赛提交包-20261217/09-核验与边界/缺项清单.md)。
+- 旧 `scripts/verify-national-journey.mjs` 缺 N1 改进版工作树底稿；从 Git 只读核对，原未暂存删除保留。插入量实为 136,618 B，移除后逐字节还原，六块相同；J1 不可一键重建。`node 国赛/Prompt历史快照_20261217/92-核验/verify-prompt-history.mjs --negative-control` 前 8 项过，第 9 项缺件退出 1。按 SHA 找回 15 张移位照片的现址，2 份提示词原件缺失。独立比对 43 条引文及一字负对照成功，H1/H2/H3 不等于三次作者报错；D1、X1、U01 不重复计数。4 轮独立末答和 14 张指定拍屏仍待补。详见 [缺项与下一步](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/国赛提交包-20261217/09-核验与边界/缺项清单.md)。
 - `scripts/Export-PromptSnapshot.ps1` 真实提取 `prompts/sessions/2026-12-17-n2-assembly.{md,jsonl}`，4 条正文散列已复核；本次末答待实际落盘后补。上一轮 E072 另提 `2026-12-17-national-git-history-supplement.{md,jsonl}`，5 条含末答，前 4 条正文与原轮逐一相同，旧快照不覆盖。两份原始记录仅本地留存；以下摘录保留本轮用户正文和 AI 可见进展，省去附件包装、盘符和设备路径，非全量原生导出。
 
 > **用户 · L10**　专家，包括按照这个提示词和图片的内容，把我国赛N2版本所有的文件全部整理到一个文件夹中，
@@ -870,8 +870,8 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 ## E074 · 2026-12-17 N2 核心参赛副本、作品介绍与协同复现
 
 - 按用户连续纠正：保留核心有用材料，删除的是新参赛副本中不需要的工程和调试内容，不删内部底稿。新目录 `国赛/N2核心参赛材料-20261217/`：入口、根 README、01–07，共 21 项。ZIP `国赛/releases/PathLab-AI-N2-核心参赛包-20261217.zip`，182,232,984 B，SHA-256 `f48354516b9e468099eb0e4a08e64b38b7e7aa79db2f1dd0e8d3c7f6828c4c16`；含 MP4 一份，无内嵌 ZIP。视频和 ZIP 只在本机，直接取 Git 不含视频。HTML、技术 PDF、十张图片均与已跟踪原件为同一对象。完整网站源码即单文件；只多带一份直接复算脚本。未复制 Next 工程、测试夹具、调试构建脚本、历史大件、审核表或个人底稿。
-- [作品介绍](../国赛/N2核心参赛材料-20261217/01-作品介绍/PathLab-AI-N2-作品介绍.pdf) 与包外排版源 `国赛/N2作品介绍源稿-20261217/` 提交 `762be5ff84f9db7d63f5af6781dc27f288daf4c6`；核心导航、对话与复现指南提交 `c1c7eaff2e0a7d89387087a70cc1691fa982e58f`。以用户给的旧 12 页介绍为结构参考，N2 重写。AI 离线执行 `node 国赛/N2作品介绍源稿-20261217/print.cjs --proof` 与正式输出；pypdf 严格重开 12 页 A4、13 张实景、67 个内部跳转。PDFium 逐页渲染同校样，无页面溢出；第 9 页依据实际地图复算两条路径。原技术 PDF 仍为 30 页 / 332 个内部跳转。
-- 2.1：[7 轮网站输入与 15 条回复](../国赛/N2核心参赛材料-20261217/05-开发证据/Prompt历史快照.html)。原选编四个断点并非四个已存在却未复制的末答：同一会话的 journey、tools、finale、optics 连续追加，L1012 统一答复；另一个文档会话的 techdoc、scope、focus 在 L574 统一答复，文档链不计入三条。预览、跳过、主题分别有 L1262、L1415、L1535。原记录不改。作者限定、设计返工、E036 真实教学纠正与 AI 自测分开。14 个拍屏槽位为内部计划而非截图规则的独立硬指标；未造图。旧版 2 个额外提示词按工作区、1485 个 Git blob 和 22 个 ZIP 的尺寸索引均未检出，不声称修复旧校验器。旧包另有三个内部提示词副本不在当前目录，原文件摘要均匹配，未回填或覆盖。新包独立校验 22 条均逐条匹配，负对照替换一字会拒绝。
+- [作品介绍](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/N2核心参赛材料-20261217/01-作品介绍/PathLab-AI-N2-作品介绍.pdf) 与包外排版源 `国赛/N2作品介绍源稿-20261217/` 提交 `762be5ff84f9db7d63f5af6781dc27f288daf4c6`；核心导航、对话与复现指南提交 `c1c7eaff2e0a7d89387087a70cc1691fa982e58f`。以用户给的旧 12 页介绍为结构参考，N2 重写。AI 离线执行 `node 国赛/N2作品介绍源稿-20261217/print.cjs --proof` 与正式输出；pypdf 严格重开 12 页 A4、13 张实景、67 个内部跳转。PDFium 逐页渲染同校样，无页面溢出；第 9 页依据实际地图复算两条路径。原技术 PDF 仍为 30 页 / 332 个内部跳转。
+- 2.1：[7 轮网站输入与 15 条回复](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/国赛/N2核心参赛材料-20261217/05-开发证据/Prompt历史快照.html)。原选编四个断点并非四个已存在却未复制的末答：同一会话的 journey、tools、finale、optics 连续追加，L1012 统一答复；另一个文档会话的 techdoc、scope、focus 在 L574 统一答复，文档链不计入三条。预览、跳过、主题分别有 L1262、L1415、L1535。原记录不改。作者限定、设计返工、E036 真实教学纠正与 AI 自测分开。14 个拍屏槽位为内部计划而非截图规则的独立硬指标；未造图。旧版 2 个额外提示词按工作区、1485 个 Git blob 和 22 个 ZIP 的尺寸索引均未检出，不声称修复旧校验器。旧包另有三个内部提示词副本不在当前目录，原文件摘要均匹配，未回填或覆盖。新包独立校验 22 条均逐条匹配，负对照替换一字会拒绝。
 - 2.2：README 给出 10 分钟路径和可选工程环境，核过 12 项直接依赖及锁文件、8 个模板变量，未读取私有配置。C01 复算五选格、开门、两竞速、加权反例，与原结果逐行一致。C02 复测预测、界面和单格对照。C03 复测全跳、漏第六站补学、签发与撤销；没有把自报进度视为掌握。AI 执行 `node .n2-core-1217/capture.cjs`，沿用技术文档验证器，仅调整路径与采帧，Edge 159，45.49 s，内核 8/8、负对照检出 1 项、恢复 8/8。`node .n2-core-1217/check.cjs` 在独立解压目录测试四个阅读页五档视口，点开 N2、实际预测、单格对照 20→8 / 56→32 / 35→8。临时脚本清理，保留[结果](evidence/n2-review-20261217/离线复测.txt)。
 - 2.3：原 MP4 04:00 至片尾包含标题与片尾，不以时长推定净内容。保留原片。参赛副本在 05:56–06:56 加入跳过/发证复现，取作者 L1269、AI L1281、提交 9b35fd2 的代码、五张现场离线复测图、AI L1365，以及本地合成的无语音配乐；树木位移讨论标为复演。FFmpeg `-xerror -i <MP4> -map 0:v:0 -map 0:a:0 -f null -` 退出 0，420 秒、12600 帧、1080p30/H.264 High/AAC。章节 04:00 起；抽查画面，不代替逐帧隐私审核、本人听审或官方时长判定。
 - [内部回执](evidence/n2-review-20261217/复核.json)，仓库根 `python -B scripts/verify-n2-core-20261217.py`（需 pypdf）：白名单 21 项、91 个本地导航/图像目标、9 次真实网页提交、逐条来源和 ZIP CRC/字节一致。未改既有正式入口、作品或旧材料，未查远端、未推送、未改权限、未代交；评审访问和素材授权待本人核对。
@@ -896,3 +896,20 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 > **AI · L594**　我在核对视频时发现一处实质风险：片头把 04:00–06:00 标为 AI 协同，但约 04:02 才进入对话，05:56 已经是片尾，中间还穿插了功能画面。我会保留原片，在参赛副本里补一段真实的 Prompt、代码修改和复测演示，并标明这是根据开发记录做的复现。
 >
 > **AI · L802**　N2 作品介绍已做成 12 页 PDF，包含八站实景和两组可复算的对照实验。开发证据也核清了：此前标作缺末答的四次输入，分别能追到网站和文档的后续统一答复。参赛包会按真实对话顺序呈现网站三条迭代，不再把内部补拍清单当成提交要求。
+
+## E075 · 2026-12-18 N2 仓库整理、复现与 GitHub 交付
+
+- 基线 `25d1aa8`（128 次提交），当时 GitHub `main` 为 `c9be8fa`，本地领先 48 次。保留原提交与日期；E074 以前的归档链接指向[当时的文件树](https://github.com/ljqzs08/PathLab-AI/tree/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72)。N2 网页保留原路径与 9 次提交，字节未改。旧工程导出物、N1、重复评审副本、旧打包/排版工具及历史素材退出当前索引，不清除历史、素材或本机证据。工程本体、测试及其读取的两个 JSON 都保留。原有未提交快照未并入。
+- 对话：本地 `prompts/sessions/2026-12-18-n2-github.{md,jsonl}`，用 `scripts/Export-PromptSnapshot.ps1` 取当前会话真实可见文字。以下原文仅去除附件包装、设备路径和首尾空白；图片和工具载荷不在文字导出内。上一轮 `2026-12-17-n2-rubric-confirm` 补齐末答共 4 条。本轮最后答复须待落盘后补。
+
+> **用户 · L10**　请作为代码与仓库整理专家，检查并整理 N2 的参赛材料及其 Git 相关内容，按规范提交到我 GitHub 账户 https\://github.com/ljqzs08。全面优化 PathLab_AI 仓库：在不破坏核心功能的前提下，清理无用代码、缓存文件、临时文件及冗余解释/说明文件，保留核心功能、关键代码、必要配置和重要文档；调整目录结构与文件命名，使仓库更清晰、精简、易维护。README 参考 https\://github.com/ultralytics/ultralytics 的视觉与信息组织风格，保持并强化项目原有逻辑思路，突出项目定位、核心亮点、功能结构、成果展示与使用路径，确保重点得当、逻辑清晰、审美统一。
+>
+> **AI · L13**　我先核对 N2 实物、Git 历史和 GitHub 上的目标仓库，再确定哪些内容可以移出评审入口、哪些必须保留。整理后会从干净检出验证复现路径，并在推送前检查历史里是否有不宜公开的内容。
+>
+> **AI · L163**　已确认目标是你现有的公开仓库 `ljqzs08/PathLab-AI`，本地比远端多 48 次提交，能保留原历史直接快进。旧 README 链接的是本机压缩包，还把演示写成了 6 分钟；核验通过的 N2 核心包实际有 21 个文件，演示为 7 分钟。我会把完整包放到 GitHub Release，仓库首页直接提供单文件体验、两份 PDF 和开发证据。
+>
+> **AI · L407**　清理后的独立副本已通过 171 项工程测试和 N2 八站离线回归。我还实际擦掉了第 8 站的那格墙，确认路线从 20 步变成 8 步。旧备份、重复材料和调试脚本已从当前版本移出，原文件和历史提交仍可追溯。README 会用这组实测结果解释“少查”和“少走”的区别。
+
+- 参赛包：AI 执行 `python -B scripts/verify-n2-core-20261217.py`（E074 本地完整档案，需 pypdf）。ZIP 21 件与本地逐字节一致，CRC、91 个目标、7 次输入和 15 条回复及摘要通过，负对照拒绝改字；PDF 12 / 30 页、67 / 332 个内链，逐页渲染缩略图检查。FFmpeg `-xerror -i <MP4> -map 0:v:0 -map 0:a:0 -f null -` 退出 0，时长 420 秒、1080p；抽帧不是逐帧审查或真人听审。[可展开的三条网站迭代](../prompts/README.md)与[原工程链口径](progress-status.md)分列。
+- 复现：Windows tar 解包中文名报错，改为 `git archive --format=zip` 和 Python `zipfile` 解压，在独立目录从锁文件与本地 npm 缓存安装，未复用 node_modules。AI 执行 `scripts/Invoke-ProjectNpm.ps1 ci --offline`（354 包；ESLint 9.39.5 有弃用提示）和 `run check`：类型、lint、171/171 测试通过。`python -B 国赛/techdoc_20261216/src/check_n2.py` 复算通过；`node 国赛/techdoc_20261216/src/verify_n2.cjs`：Edge 159 离线 44.00 s，八站顺行、全跳、跳 6 补学、重开撤销、预览、主题、导出均通过；8/8 → 故意错 1 项能检出 → 恢复 8/8，无意外 HTTP(S) 或浏览器报错。
+- 八站图解：以 E074 采集脚本临时副本在干净目录实际操作。第 5 站首次只等待说明容器，文本尚未更新便断言失败；改为等待目标文字再执行相同断言，8 站与 1 个反馈细节全过。读取第 8 站操作前后各 63 格，差异只有 `(4,0)`；最短路 20→8，BFS 展开 56→32，A* 展开 35→8。只是 AI 操作，不代表真人验收或官网提交。

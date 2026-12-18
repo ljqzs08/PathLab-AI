@@ -1,40 +1,47 @@
-# Secrets and non-public source exports
+# Credentials & private conversation exports. Only reviewed extracts are tracked.
 .env
 .env.*
-**/.env
-**/.env.*
 !.env.example
-!**/.env.example
-prompts/private/
+/prompts/private/
+/prompts/sessions/
+/Prompt历史快照/
 
-# Generated dependencies, builds and disposable checks
-**/node_modules/
-**/.next/
-**/.cache/
-**/coverage/
-.evidence-checks/
-# Next.js regenerates ambient types before the standalone type check
-**/next-env.d.ts
+# Dependencies, generated types, transient builds & checks
+node_modules/
+.next/
+.cache/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+/.evidence-checks/
+/.backup/
+/.workbuddy/
+/.nx-pc-*/
+/.n2-check-*/
+/PathLab-AI/PathLab AI.html
+/PathLab-AI/test-results/
+/PathLab-AI/playwright-report/
 
-# Locally generated review packets (not uploaded)
+# Local originals, authoring copies and Release assets (not the in-app media)
+/archive/
+/output/
 /delivery/
-
-# E073: keep duplicate inputs, local transcripts and binary deliverables out of Git.
-/国赛/国赛提交包-20261217/02-技术文档/*.pdf
-/国赛/国赛提交包-20261217/03-离线体验/
-/国赛/国赛提交包-20261217/04-源码与演进/本机原文/
-/国赛/国赛提交包-20261217/04-源码与演进/工程/PathLab-AI/
-/国赛/国赛提交包-20261217/04-源码与演进/工程/docs/
-/国赛/国赛提交包-20261217/04-源码与演进/工程/scripts/
-/国赛/国赛提交包-20261217/04-源码与演进/版本历史/本机档案/
-/国赛/国赛提交包-20261217/04-源码与演进/复现脚本/仓库参考/
-/国赛/国赛提交包-20261217/05-开发证据/本机原件/
-/国赛/国赛提交包-20261217/06-实际截图/*
-!/国赛/国赛提交包-20261217/06-实际截图/八站图解.html
-/国赛/国赛提交包-20261217/07-演示视频/*.mp4
-/国赛/国赛提交包-20261217/08-文档源稿/techdoc_20261216/
-/国赛/国赛提交包-20261217/提交压缩包/*.zip
-
-# E074: keep N2 video and the review ZIP as local delivery artifacts.
-/国赛/N2核心参赛材料-20261217/07-演示视频/*.mp4
-/国赛/releases/PathLab-AI-N2-核心参赛包-20261217.zip
+/*.mp4
+/*.jpg
+/PathLab_AI_*.html
+/国赛/releases/
+/国赛/*.mp4
+/国赛/国赛提交包-*/
+/国赛/N2核心参赛材料-*/
+/国赛/N2作品介绍源稿-*/
+/国赛/Prompt历史快照_*/
+/国赛/techdoc_20261215/
+/国赛/techdoc_20261216/.cache/
+/国赛/techdoc_20261216/preview/
+/国赛/techdoc_20261216/out/*.pdf
