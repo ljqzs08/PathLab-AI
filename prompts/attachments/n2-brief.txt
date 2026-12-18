@@ -1,0 +1,418 @@
+# PathLab AI 国赛版 N2 · 学习体验重构提示词（Codex 版 · v2 · 2026-12-15）
+
+> **怎么用**：把下面 `=== 提示词正文 ===` 到 `=== 正文结束 ===` 之间的全部内容复制给 Codex。
+> **输入**：`国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html`
+> **输出**：`国赛/PathLab_AI_v4_国赛版_N2_20261215.html`
+> **取代**：`PathLab_AI_v4_国赛版_N2_改造提示词_20261215.md`（v1）。
+
+---
+
+=== 提示词正文 ===
+
+# 任务：把 PathLab AI 国赛版 N1 改进版 重构为 N2
+
+你是资深前端交互工程师 + 信息架构设计师。请在**不改变教学内容**的前提下，把下面这个**单文件离线站点**的学习体验重构一遍：一条主线、一次只学一件事、走完八站有奶娃总结与结业证书、全站统一动效。
+
+**目标文件**（唯一输入，只读）：
+`国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html`
+
+**交付文件**（新建，不得覆盖输入）：
+`国赛/PathLab_AI_v4_国赛版_N2_20261215.html`
+
+---
+
+## 0. 四条需求（按此实现）
+
+| # | 需求 | 验收句 |
+|---|---|---|
+| A | 流程化，主次分明，逻辑清晰 | 任何时刻都知道：第几站 / 这一步做什么 / 下一步去哪 |
+| B | 初学者的注意力不被分散：入口太多 → 收起来；一次只出现一项 | 首屏只有一个主按钮；站内一次只显示一步 |
+| C | 保留开场动画；每站结束奶娃做复盘总结；八站全完成后出小结业证书 + 多种烟花 | 八站走完 → 证书出现 → 烟花绽放 |
+| D | 全站 UI 动效：用 React Bits 的动效 + 苹果官网的交互逻辑；**保留基本盘内容不变** | 动效克制、统一；教学内容一字未改 |
+
+---
+
+## 1. 先读文件，再动手（结构已核实，照此行事，不要猜）
+
+### 1.1 文件事实
+- 输入文件 **7,328,926 字节 / 4127 行**；**第 2088 行是一条 6.35 MB 的 base64 媒体行**——不要整文件 `cat`/`Read`，也不要 `sed` 打印它。
+- 定位用：`grep -n 'pl-national-script\|pl-national-data\|pl-ui-script\|pl-ui-enhancement\|pl-national-style\|pathlab-root\|nx-home\|station-progress' <file>`
+- 读写用 Python（`open(path, encoding='utf-8')`），**不要用 `sed -i`**（中文 + 超长行会出事）。改前把原文件的 SHA-256 记下来，改完核对原文件没被改动。
+
+### 1.2 四层结构（你只能新增一层）
+
+| 层 | 位置（约） | 你对它的权限 |
+|---|---|---|
+| ① React 18 主应用（minified bundle，含八站页面） | 第 2089–2149 行 | **禁止改** |
+| ② UI 增强层 `<style id="pl-ui-enhancement">` + `<script id="pl-ui-script">`（练习舱、主题、复盘入口） | 1021 行 / 2151–2566 行 | 只读参考，不动 |
+| ③ 国赛层 `<style id="pl-national-style">` + `<script id="pl-national-script">`（113 KB，`一格之差 · PC 版 · 2026-12-13`） | 1382 行 / 2568–4125 行 | 尽量不动；必须改时只在末尾追加 |
+| ④ 数据 `<script id="pl-national-data">` + `<script id="pl-coach-data">` | 2567 行 / 2150 行 | **禁止改一个字符** |
+
+**你要新建一个独立层**（插在 `</body>` 之前，两段都带 id）：
+- `<style id="pl-journey-style">…</style>`
+- `<script id="pl-journey-script">…</script>`
+新加的 id / class / data 属性一律以 **`plj-`** 开头。
+
+### 1.3 已核实的事实（直接引用，不要另造）
+- **存储键**：主进度 `pathlab.progress.v1`；练习舱 `pathlab-coach-e037`；主题 `pathlab-theme`。
+  **只读前两个，永远不写**；新状态写进你自己新建的 `pathlab.journey.v1`。
+- **路由**：`location.hash` 取 `#home` `#intro` `#life` `#pictures` `#video` `#primer` `#game` `#lab` `#playground`；视图容器 `#view-<id>`。
+- **八站**（`home` 是首页不算站）：
+
+| # | id | 站名 |
+|---|---|---|
+| 1 | `intro` | 认识 A* |
+| 2 | `life` | 生活里的 A* |
+| 3 | `pictures` | 图解 A* |
+| 4 | `video` | 视频课 |
+| 5 | `primer` | 互动入门课 |
+| 6 | `game` | 闯关游戏 |
+| 7 | `lab` | 任务工作台 |
+| 8 | `playground` | 自由实验 |
+
+- **开场动画（一个字符都不改）**：`nx-opening` 这个 `<dialog>` + `openIntro`（`performance.now()` 计时 3000 ms 自动关、可跳过）+ `nx-preview` 触发 + `animateMark`（1.1 s 单次）。保留它的触发、时序、关闭逻辑；你可以不改它、只在外面加样式适配。
+- **奶娃**：`.naiwa-bubble` / `.naiwa-name` / `.naiwa-line`；CSS 变量 `--naiwa: #ffe28a`、`--naiwa-deep: #f5c84c`；React 组件 `Tt({lines, mood, size, label})`。新层不能调用 React 组件，只能用这些 class/变量做同款气泡。
+- **现存「A\* 小达人 · 通关证书」**在第 6 站闯关游戏里（`.level-badge`），那是游戏奖章，**不是**全站结业证书，别改它。
+- **现有进度文案**是「已到过 x / 8 站」（`.station-progress`）——访问记录，不是学会。你要新增真正的三态，但不要删它。
+- `nx-home` 里的 5 步 `ol`（做预测/找理由/改一格/双门实验/独立挑战）是国赛实验的 5 步，**不是**八站的学习步骤。
+- 现有入口（就是"太多入口"的来源，逐个收敛见 §4.2）：
+  - `.site-header` 里 `station-nav ol a`：出发 + 八站横排（9 项）
+  - `.pl-toolbar` 3 个按钮：练习舱 0/5、主题切换、继续学习 ↗
+  - `nx-home` 的 `nx-band-nav` 6 个按钮：双门实验 / 造个反例 / 20×20 竞速 / 进阶·估计加倍 / 重播开场 / 八站课程 ↓
+  - `.nx-stages` 5 步 ol、`.nx-cardfoot` 3 按钮、`details#nx-round`、增强层的 `pl-review-*` 复盘入口
+  - 顶部 `.standalone-notice` 横条、页脚
+
+---
+
+## 2. 红线：基本盘一个字节都不能变
+
+1. **教学内容**：八站文字、顺序、图片、视频、练习、小测——原样。
+2. **算法与数据**：`runAstar` / `runBfs` / `selfCheck` 的输出、`pl-national-data` 里的 `expect` 数字——原样。
+3. **旧存档**：`pathlab.progress.v1`、`pathlab-coach-e037`、`pathlab-theme` 的 schema 与读写逻辑——原样（你只读，不写）。
+4. **锚点**：已有 `id` / `data-testid` / `aria-label` / `data-nx` / `data-pl-action` 只增不减、不改名。
+5. **单文件离线**：不引 npm、CDN、外链字体/JS/CSS、不联网、不加自动播放音效、不劫持滚轮、不加埋点。
+6. **不改 React bundle**：不改 ① 层一个字符；不用 `value`/`checked` 去改 React 托管的表单控件（会让 React 状态脱节）。
+
+---
+
+## 3. 设计方向（先定调，再写代码）
+
+**一句话原则**：任何一屏，都能回答三个问题——**我在哪**（第 N / 8 站）、**这一步做什么**、**下一步按哪里**。
+
+**视觉母题：「一条路径」S → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → G**（A\* 自己的隐喻）
+- 进度不是一根进度条，而是一条**格子路**：走过 = 金色实心格；当前 = 发光、脉动一次；未到 = 虚线空格。
+- 全站只用站点既有的色系：站点金 `#df8e29`、奶娃黄 `#ffe28a`、米白 `#fff7e6`；不另造新色系。
+- 文案口语、短句；标题 ≤ 20 字；不写"恭喜你完全掌握了"，写"你现在能……"。
+
+**主次三层（主次分明）**
+- **L1 主线**：八站（屏幕主体 + 每屏唯一主按钮）
+- **L2 支持**：路线图 / 奶娃 / 上一步·下一步 / 顶部路径条
+- **L3 可选**：双门实验、造个反例、20×20 竞速、进阶·估计加倍、练习舱、主题、重播开场、关于本文件 → 全部收进「进阶实验室」折叠
+- 规则：**次要的、没到时机的东西默认不出现，而不是变灰禁用**（禁用按钮只会吸引注意力）。
+
+**动效哲学（照苹果官网的逻辑）**
+- 动效只为引导视线，不炫技。同屏同时运动 ≤ 12 个元素。
+- 每个元素只入场一次（`data-plj-seen` 标记）；hover 不重播；过渡只做「淡 + 短位移」。
+- 离开视口即停；`prefers-reduced-motion: reduce` 全部瞬显。
+
+---
+
+## 4. 需求 A — 流程化：一条主线，八站依次
+
+### 4.1 新建状态 `pathlab.journey.v1`（只新增，不碰旧键）
+
+```json
+{
+  "v": 1,
+  "name": "",
+  "current": "intro",
+  "stations": {
+    "intro": { "state": "doing", "step": 1, "doneAt": null }
+  },
+  "cert": { "id": "", "issuedAt": null },
+  "createdAt": null,
+  "updatedAt": null
+}
+```
+
+- `state` 三态：`todo | doing | done`。首次打开时 `intro = doing`，其余 `todo`。
+- `current` = 第一个 `state !== 'done'` 的站；全部 `done` → `current = 'done'` → 解锁证书。
+- **`done` 只能由学生点「我学完了，去下一站」触发**（第 8 站是「我学完了，领取结业证书 →」）。换 hash、看过页面、播过视频、答过题——都**不算** done。
+- 若页面里已有可读的真实完成证据（如 primer 的掌握度报告、game 通关、lab 复盘），可以**只读**地在奶娃卡上加一句「✓ 已检测到本课完成」，但**仍要学生点那一下**才写 `done`。
+- 存储损坏 / 不可用：静默回退到内存态，不抛错、不阻塞页面。
+
+### 4.2 首屏（`#home`）只做一个动作
+- **Hero**：h1 保留「让每一步，都有理由。」；副标一句「八个格子，从猜一步到会算 A\*。每站 5–15 分钟，一次只学一件事。」
+- **唯一主按钮**：
+  - 没开始 →「开始第 1 站 →」
+  - 进行中 →「继续 · 第 N 站 · 站名 →」
+  - 8/8 →「领取结业证书 →」
+- 下面一行小文字链：`8 站路线`、`重播开场`（保留原按钮功能）、`进阶实验室（可选）`。
+- **其余入口全部收进 `.plj-lab` 折叠区**（功能不变，只是换层级）：双门实验 / 造个反例 / 20×20 竞速 / 进阶·估计加倍 / 练习舱 / 主题切换。`nx-band-nav` 已有的 6 个按钮整体挪进去（保留原来的 `data-nx` 绑定）。
+- `.standalone-notice` 顶部提示条 → 移进页脚。
+- 首屏未滚动时，可见可点元素 ≤ 4 个（1 主按钮 + 3 条文字链）。
+
+### 4.3 「你的 A\* 路线」图（新 section `#plj-route`）
+- 上方画一条 **S—1…8—G** 的格子路（SVG 或 CSS 格子）：`done` 实心金、`doing` 发光、`todo` 虚线。
+- 下方 **8 张路线卡**：编号 + 站名 + 一句「学完你能…」+ 分钟数（取原站点数组的 `minutes`）+ 状态徽标。
+- 点击卡片 → `location.hash = '#' + id`。任何站都可以点（允许提前看），但主线按钮永远指向 `current`。
+
+### 4.4 顶部「路径条」（sticky，48–56px）
+- 左：`第 N / 8 站 · 站名` + 8 个点的迷你路径；右：`路线图`。
+- 在 `#home` 上显示：`已完成 x / 8` + `路线图`。
+- 滚动 > 12px 才出现底色（半透明 + `backdrop-filter: blur(14px)` + 1px 描边）；页首不加。
+- 原来的 9 项横排 `station-nav` → 收成「≡ 目录」按钮（点开弹出 8 站列表 dialog）；`.pl-toolbar` 3 个按钮只留「继续」，其余进 `…` 菜单。
+
+### 4.5 站与站的衔接
+点「我学完了，去下一站」→ 写 `done` → 路径第 N 格点亮（数字 CountUp + 一格高亮，轻提示「第 N 格 · 已点亮 ✦」）→ 站间过渡（§7 D2）→ 进入下一站。第 8 站 → 直接打开结业证书。
+
+---
+
+## 5. 需求 B — 一次只给一件事（认知减负）
+
+### 5.1 入口收敛表（逐行执行）
+
+| 现在 | 改成 |
+|---|---|
+| header 9 项横排 `station-nav` | 一个「≡ 目录」按钮 → 弹 8 站列表 dialog |
+| `.pl-toolbar` 3 个按钮 | 只留「继续」；另外两项收入 `…` 菜单 |
+| `nx-band-nav` 6 个按钮 | 全部收进「进阶实验室」折叠（`.plj-lab`） |
+| `.nx-cardfoot` 3 个按钮 | 收入 `…` 菜单（从头重练 / 下一位同学） |
+| `.nx-stages` 5 步 ol | 保留（它是实验步骤，不是全局入口），视觉降一档 |
+| `details#nx-round` | 保持默认关闭 |
+| `.standalone-notice` | 移页脚 |
+| 页脚 | 保留，视觉弱化 |
+
+### 5.2 站内步骤卡：一次只显示一步
+- 每站抽 **3–5 步**（最多 5），写成一张配置表（放在 `pl-journey-script` 顶部，方便调）：
+
+```js
+const PLJ_STEPS = {
+  intro: [ { label: '先认认地图', root: '<填一个现有容器选择器>' }, ... ],
+  // life / pictures / video / primer / game / lab / playground 同理
+};
+```
+
+- 步骤之间用**现成的 DOM 分组**；非当前步加 `hidden` / `display:none`，**只隐藏、不删节点**。
+- React 会重渲染：用 `MutationObserver`（节流 ~100ms）在 hash 变化或重渲染后重新施加，注意别死循环（过滤掉自己写的属性）。
+- 如果某个站分不干净 → 降级为「聚焦模式」：其余区域 `opacity: .35`，当前步 2px 高亮环 + `scrollIntoView({ block: 'center' })`。
+- **硬约束**：输入框和它的提交按钮不能被拆进两个不同的隐藏组；`<video>` 所在步骤切走时 `pause()`；`<canvas>` 实验 `display:none` 后再显示要重新量尺寸。
+- 底部固定条：`上一步 · 第 2 / 4 步 · 下一步 →`，`position: sticky; bottom: 0`，`padding-bottom: env(safe-area-inset-bottom)`。
+- 切步动效：淡入 + 上移 16px，420ms；reduced-motion 瞬时。
+
+### 5.3 其它「一次一项」
+- 首页：路线图默认折叠（点 `8 站路线` 才展开）；进阶实验室折叠。
+- 同一时刻全页只允许一个 `dialog` 打开。
+- 站内不再并排堆三个按钮：主按钮 1 个，其余为文字链。
+
+---
+
+## 6. 需求 C — 奶娃复盘、结业证书、烟花
+
+### 6.1 奶娃的站末复盘卡（非模态，直接出现在站末）
+- 出现：该站**最后一步**的下方（进入最后一步后追加到内容里）。
+- 结构（顺序固定）：
+  1. 标签：`奶娃的 30 秒复盘` + 小字 `第 N 站 · 站名`
+  2. 奶娃气泡（同 `.naiwa-bubble` 视觉）：**一句话**（≤ 40 字）
+  3. **记住三件事**：3 条，每条 ≤ 20 字，动词开头
+  4. **最容易错的一点**：1 条
+  5. **下一站预告**：1 句
+  6. 主按钮：`我学完了，去下一站 →`（第 8 站：`我学完了，领取结业证书 →`）；次按钮：`再讲一遍`（滚回站首 / 展开已有解释）
+- 文案是**静态表**，不随答题结果变；只用该站出现过的概念。8 站参考文案见 §附录 A（可改措辞，不许改事实）。
+- 点主按钮后：写 `done` → 路径点亮 → 轻提示 → 下一站。
+
+### 6.2 结业证书（小而完整）
+- 解锁条件：**8/8 `done`**。此前入口可见但锁定，点开显示「还差 N 站：1 认识 A\*、3 图解 A\* …」。
+- 形态：`<dialog>`，毛玻璃遮罩 + 居中一张**横版证书卡**（A4 横比 1.414 : 1，`max-width: 820px`）。
+- 版面（克制、米白纸面 `#fbf7ee` + 金棕细线 `#c8a15a` + 深墨字 `#1f2328`，留白 ≥ 40px）：
+  - 小字抬头：`PathLab AI · A* 路径学习实验室`
+  - 主标题：`结业证书`（衬线字体栈）
+  - `兹证明 [ 姓名 ] 同学`
+  - `于 2026 年 12 月 15 日 走过「A* 从零到会用」八站路线，8 / 8 站全部点亮。`
+  - 8 个站名小格（全部已勾）
+  - 右下编号：`PL-YYYYMMDD-XXXX`（随机 4 位十六进制，写入 `cert.id`）
+  - 左下圆章：SVG 双环章，内圈「奶娃」，外圈「见证 · 2026」
+  - 底边：`PathLab AI · 让每一步，都有理由。`
+- 姓名：默认「同学」，点击可内联修改，写入 `pathlab.journey.v1.name`；不强制填写。
+- 操作按钮（4 个，不加别的）：
+  - `保存这张证书` —— **纯 canvas 手绘**（2048×1448，DPR 2×，系统字体栈），`toBlob('image/png')` → `a[download]="PathLab-结业证书-YYYYMMDD.png"`。**不得用 html2canvas 等库**。
+  - `打印` —— `@media print` 只留证书本体。
+  - `再放一次烟花`
+  - `关闭`
+- 无障碍：`aria-modal="true"` + `aria-labelledby`；打开聚焦标题；Esc 关闭；关闭后焦点回到触发按钮。
+- 证书上不写无法核实的数据（如掌握度百分比），除非真能从未受保护的现存报告里读到。
+
+### 6.3 烟花：多种形态（纯原生 `<canvas id="plj-fireworks">`）
+- 画布：`position: fixed; inset: 0; pointer-events: none; aria-hidden="true"`；放在证书卡片**下方**、遮罩**上方**（绝不盖字）。
+- 至少做 **3 种形态**，随机组合：
+  1. **`ring` 环形**：等速外扩 + 轻微重力
+  2. **`willow` 柳枝**：小初速 + 大重力 + 拖尾长
+  3. **`spark` 爆闪**：短线条多色快闪、短寿命
+  - （可选）**`star` 十字星芒**
+- 节奏：每 450–600 ms 一发，共 4–6 发，总时长 ≤ 6 s，到点 `cancelAnimationFrame` 自动停。
+- 颜色：`#df8e29`、`#ffe28a`、`#fff7e6` + 少量 `#6fd6c2`；不要彩虹。
+- 粒子：单发 60–120，总量池 < 600；DPR 适配；resize 重建；`visibilitychange` 隐藏暂停。
+- `prefers-reduced-motion: reduce`：不创建 canvas，证书出现时用静态金色星屑（SVG/CSS）。
+- 不做屏幕白闪，不做 > 3 次/秒 的频闪；`再放一次烟花` 可无限重播。
+
+---
+
+## 7. 需求 D — 动效：React Bits + 苹果官网交互逻辑
+
+### 7.1 怎么从 React Bits 拿（它的组件是 React + GSAP，**不能直接引**）
+- 站点：`https://www.reactbits.dev/get-started/index`（分类：`text-animations` / `animations` / `components` / `micro` / `backgrounds`；2026-12 核过其 sitemap：共 199 个组件）。
+- 组件页 URL 规则：`https://www.reactbits.dev/<category>/<kebab-name>`，例：`https://www.reactbits.dev/animations/click-spark`。
+- 可以 `curl`/`WebFetch` 组件页或 GitHub `DavidHaz/react-bits` 源码看参数。**取不到不阻塞**：按下面 D2 表格里的参数直接实现。
+- **禁止**：npm install、`import`、`<script src>`、CDN、把 React+GSAP 代码原样贴进来。
+- 做法：读它的**关键帧参数**（时长、delay、easing、位移、颜色），用原生 CSS + 少量 JS 实现；代码注释里写「移植自 React Bits `<component>`」。
+
+### 7.2 选用清单（只用这 11 个，逐行实现）
+
+| 位置 | React Bits 组件（真实名） | 原生实现要点 |
+|---|---|---|
+| 首屏 h1 | `text-animations/split-text` | 逐字 `<span>`，`--i` 延迟 32ms，`translateY(100%)→0`，600ms，mask，只播一次 |
+| 首屏副标题 | `text-animations/blur-text` | 逐词 `filter: blur(8px)→0`，stagger 60ms，延迟 200ms |
+| 首屏主按钮 | `animations/star-border` 或 `animations/glare-hover` | hover 一道扫光（400ms）或极慢的边框流光；不要常驻闪烁 |
+| 首屏/证书背景 | `backgrounds/soft-aurora` 或 `backgrounds/grainient` | 2–3 团低饱和径向渐变，20s 缓漂；不抢字；内容页关闭 |
+| 路线卡 / 证书卡 | `components/spotlight-card` | hover 时 `--mx/--my` 跟随径向微光 |
+| 顶部路径进度 | `components/stepper` | 8 点 + 连线；done 实心；当前点一次性脉动 |
+| 站内每一步 | `animations/fade-content`（或 `animated-content`） | 进视口 / 切步时淡入 + 上移 16px，420ms，只播一次 |
+| 完成数字 | `text-animations/count-up` | 600ms easeOut，从旧值数到新值，只播一次 |
+| 答对瞬间 | `animations/click-spark` | 6 条短线放射，360ms；只指针设备触发（触屏不触发） |
+| 站间切换 | `animations/pixel-transition` | 16×9 方块 240ms 消隐 + 显现（或 200ms 淡出淡入） |
+| 证书登场 | `animations/fade-content` + `components/glare-hover` | `scale(.98)→1` + 上移 24px 560ms；印章 200ms 后转正（角 0°） |
+
+### 7.3 明确不用（会抢注意力）
+`text-animations/text-pressure`、`text-animations/variable-proximity`、`text-animations/glitch-text`、大面积 `shiny-text`、满屏 `backgrounds/particles`、`animations/magnet`、`components/dock`、`components/bounce-cards`、`components/card-swap`、`backgrounds/hyperspeed`、`text-animations/scroll-velocity`。
+
+### 7.4 苹果官网的交互逻辑（只学这 8 条，其他不学）
+1. **一屏一事**：一段只讲一件事，段间留白 ≥ 96px。
+2. **每屏一个主按钮**；次要操作一律变成无边框文字链（带 `→`）。
+3. **滚动才活**：内容进视口才出现，只出一次。
+4. **章节标题 sticky** 吸顶，滚动后加半透明底 + 模糊。
+5. **字阶**：标题 600–700 字重、`letter-spacing: -0.02em`；正文 15–16px / 行高 1.6；同屏 ≤ 3 种字重。
+6. **过渡只有「淡 + 短位移」**：不弹跳、不旋转、不 3D 翻转。
+7. **顶栏极简**：logo + 进度 + 1 个主按钮；滚动 > 12px 才加描边/阴影。
+8. **手感**：hover 200ms；按下 `scale(.97)`；`:focus-visible` 2px 可见环。
+
+**不学**：苹果官网的 mega menu、横向滚动画廊、自动播放的产品视频、滚动劫持（**永不接管滚轮**）、密集参数表。
+
+### 7.5 全局动效 token（写进 `:root`）
+```css
+--plj-ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* 入场 */
+--plj-ease-std: cubic-bezier(0.4, 0, 0.2, 1);     /* 状态变化 */
+--plj-dur-micro: 180ms;   /* hover / press */
+--plj-dur-page: 360ms;    /* 站间、dialog */
+--plj-dur-enter: 480ms;   /* 内容入场 */
+```
+- 位移 ≤ 24px；缩放 0.98–1.02；只动 `transform / opacity / filter`（不触发布局）。
+- 同屏同时运动 ≤ 12 个元素；每个元素只播一次；不得有 `idle` 的 `requestAnimationFrame`。
+- `prefers-reduced-motion: reduce`：全部瞬显，背景/烟花停。
+
+---
+
+## 8. 自检（你必须真跑，把结果贴进回复）
+
+### 8.1 静态断言（Python，写成一次性脚本跑完即删）
+```python
+from pathlib import Path
+import re, hashlib
+
+A = Path(r'国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html').read_text('utf-8')
+B = Path(r'国赛/PathLab_AI_v4_国赛版_N2_20261215.html').read_text('utf-8')
+
+def blk(s, ident):
+    m = re.search(r'<script id="%s"[^>]*>(.*?)</script>' % re.escape(ident), s, re.S)
+    return m.group(1) if m else ''
+
+# 1) 数据与旧脚本原封不动
+assert blk(A, 'pl-national-data') == blk(B, 'pl-national-data')
+assert blk(A, 'pl-coach-data')    == blk(B, 'pl-coach-data')
+assert blk(A, 'pl-ui-script')     == blk(B, 'pl-ui-script')
+# 2) 新层存在
+assert 'id="pl-journey-style"' in B and 'id="pl-journey-script"' in B
+# 3) 锚点不减少
+for attr in ('data-testid', 'data-nx', 'data-pl-action', 'aria-label'):
+    assert B.count(attr) >= A.count(attr), attr
+# 4) 没引外链
+assert B.count('<script src=') == A.count('<script src=')
+assert B.count('@import') == A.count('@import')
+# 5) 没写旧键（新层里不得出现 setItem 到旧键）
+sec = blk(B, 'pl-journey-script')
+for k in ('pathlab.progress.v1', 'pathlab-coach-e037', 'pathlab-theme'):
+    assert ('setItem("%s"' % k) not in sec
+    assert ("setItem('%s'" % k) not in sec
+print('static asserts OK; new bytes:', len(B) - len(A))
+```
+
+### 8.2 行为自检（能开浏览器就做；不能就把这些项标「未实测」）
+- [ ] 清空 localStorage → 打开：首屏可见可点元素 ≤ 4，主按钮直达 `#intro`。
+- [ ] 每站顶部显示「第 N / 8 站」；站内一次只显示一步；「下一步 / 上一步」可往返。
+- [ ] 每站最后出现奶娃复盘卡；点「我学完了，去下一站」→ `done` → 路径 +1 → 下一站。
+- [ ] 8/8 之前证书锁定并显示还差哪几站；8/8 之后可开。
+- [ ] 证书：改名 → 关闭重开仍在；保存图片得 `PathLab-结业证书-YYYYMMDD.png`；Esc 关闭焦点回位。
+- [ ] 烟花 ≤ 6s 自停、不循环；`prefers-reduced-motion` 下无 canvas。
+- [ ] `#nx-opening` 3 秒开场仍在、可跳过；`animateMark` 1.1s 仍在；`nx-preview` 仍可点。
+- [ ] 八站原有交互逐站走通；离开 `#video` 时 `<video>` 已暂停。
+- [ ] 1440×960 / 1366×768 无横向滚动；390×844 底部「下一步」不遮内容。
+- [ ] `file://` 打开：控制台 0 报错；无任何网络请求。
+- [ ] 原有 `pl-national-data` 的 `expect` 数字肉眼抽查 3 个不变；`selfCheck()` 返回仍为通过。
+
+---
+
+## 9. 回复格式（不要贴整份 HTML）
+
+只回这 5 块，每块 ≤ 5 行：
+1. **改了什么**：新增层的行号范围与字节数（`pl-journey-style` / `pl-journey-script`）；如动过 ③ 层，写明追加内容。
+2. **新增的**：`plj-` class / id 清单、新存储键 `pathlab.journey.v1` 的字段。
+3. **自检结果**：§8.1 断言输出的原样引用 + §8.2 清单逐条 ✓/✗（未实测的写「未实测」并说明原因）。
+4. **未完成 / 风险**。
+5. **假设**：你在实现里做了哪些假设（例如某个选择器是靠什么定位的）。
+
+---
+
+## 10. 执行顺序（按序做，做不完就停下报告）
+
+1. 先跑 §1 的 `grep`，把 4 层边界与关键 DOM 找出来（`#view-<id>` 的内部结构、`nx-home`、奶娃节点、station-nav）。
+2. 建 `pl-journey-style` + `pl-journey-script` 空壳 + `pathlab.journey.v1` 读写；验证不破坏原页。
+3. A（流程化）：首屏单 CTA → 路线图 → 顶部路径条 → 站末 done。
+4. B（一次一项）：入口收敛 → 站内步骤卡 → 降级方案。
+5. C（见证）：奶娃复盘卡 → 证书 → 烟花。
+6. D（动效）：token → 逐项落点 → 降级检查。
+7. §8 自检 → 按 §9 回复。
+
+---
+
+## 附录 A · 八站奶娃复盘参考文案
+> 只能改措辞，不能改事实；与站内文字冲突以页面为准。
+
+| # | 站 | 一句话 | 记住三件事 | 最容易错 | 下一站预告 |
+|---|---|---|---|---|---|
+| 1 | 认识 A\* | A\* 给每个候选格算一个分，每次先试分数最小的那一格。 | g 是已经走了几步；h 是估计还要几步；f = g + h，谁小先试谁。 | h 只是估计；f 最小不代表这一步一定更靠近终点。 | 看看手机导航和小游戏里，这套打分法怎么用。 |
+| 2 | 生活里的 A\* | 导航和游戏寻路，背后都是「打分 → 选最小 → 继续找」。 | 地图 = 格子 + 障碍；路线 = 从 S 到 G 的一串格子；A\* 借「离终点还有多远」的估计少走弯路。 | 现实导航还会算时间、拥堵，课里的格子地图是简化版。 | 四张图，把 A\* 的输入、输出和公式一次串起来。 |
+| 3 | 图解 A\* | 四张图讲的是同一件事的四个角度。 | 输入：地图、起点、终点；输出：最短路线；核心：f = g + h；用处：导航、游戏、机器人。 | 四张图不是四条新规则。 | 看一段 3 分钟的视频，再亲手把表格填一遍。 |
+| 4 | 视频课 | 把视频里的表格自己算一遍，才算真的会。 | 先看视频；再自己填表；最后对照。 | 看懂 ≠ 会算，表格要自己动手填。 | 进互动入门课，做一次前后测，看自己会了多少。 |
+| 5 | 互动入门课 | 先测、再学、再测，用前后对比看进步。 | 7 章一小步一小步走；每轮都先预测 A\* 会选哪一格；最后有掌握度报告。 | 分数高不等于真的会，重要的是前后测的变化。 | 去闯关游戏，用三关把刚学的练熟。 |
+| 6 | 闯关游戏 | 三关游戏，把「画最短路、算 f、造迷宫」各练一遍。 | 第一关自己画最短路；第二关 f 值快问快答；第三关当迷宫设计师。 | 画路线前先算分，别只凭眼睛估。 | 任务工作台，四个真实关卡等你。 |
+| 7 | 任务工作台 | 先预测、再看证据，四个真实关卡把 A\* 用起来。 | 选关卡和算法；先做预测；逐步回放看过程；生成复盘报告。 | 看过的格子数和最终路线的步数，不是一回事。 | 最后的自由实验，自己画一张地图。 |
+| 8 | 自由实验 | 自己画地图，看 BFS 和 A\* 谁试的格子更少。 | 画墙、放 S 和 G；同时跑 BFS 与 A\*；比较试过的格子数。 | A\* 不一定总比 BFS 少，要看估计（h）准不准。 | 你已走完八站，去领你的结业证书。 |
+
+## 附录 B · 路线卡上的「学完你能……」
+1. 认识 A\*：能说出 g、h、f 各是什么，并知道 A\* 先试 f 最小的格子。
+2. 生活里的 A\*：能在手机导航和游戏里认出 A\* 在哪一步起作用。
+3. 图解 A\*：能用一张图说清 A\* 的输入、输出、公式和用途。
+4. 视频课：能跟着视频，亲手把一张示例表填对。
+5. 互动入门课：能用前后测对照，看出自己哪里会了、哪里还差一点。
+6. 闯关游戏：能在三关里画最短路、快算 f、设计迷宫。
+7. 任务工作台：能先预测、再看证据，用真实关卡复盘一次自己的选择。
+8. 自由实验：能自己画地图，比较 BFS 与 A\* 谁试的格子更少。
+
+=== 正文结束 ===
+
+---
+
+## 附：给你的 3 条使用提醒（不复制给 Codex）
+
+1. **「直接复制 React Bits 的代码」这条走不通**：它的组件是 React + GSAP，而这个站点是离线单文件、不能 npm / CDN。提示词第 7 节写的是：去 reactbits.dev 看真实组件的参数，再用原生 CSS/JS 复刻——点名了 11 个它的真实组件名，既满足「用它的动效」又不破坏离线。
+2. **证书不能凭「访问过」发**：现有进度是「已到过 x / 8 站」，说明里已要求 `done` 只由站末「我学完了」确认触发，写在新键 `pathlab.journey.v1`；`pathlab.progress.v1`、`pathlab-coach-e037` 只读不写。这样证书才是「学习凭证」而不是「浏览记录」。
+3. **Codex 有可能把 7.3 MB 文件一次读崩**：提示词已说明第 2088 行是 6.35 MB 的 base64、只准 `grep -n` 定位片段读。若它第一句回复说「文件太大读不了」，把第 1 节原样贴给它。

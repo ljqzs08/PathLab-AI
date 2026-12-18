@@ -18,7 +18,9 @@ PathLab AI 是一间给初学者的寻路实验室。你先猜下一格，再逐
 
 ## 10 分钟复现
 
-下载 **[PathLab-AI-N2.html](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2.html)**（7.47 MB），用桌面 Edge 或 Chrome 打开，允许 JavaScript。图片和第 4 站教学片都在文件里，断网也能上课。**不需要安装依赖、启动服务器或注册账号。**
+**评委快速入口：** [下载一个 HTML，双击运行](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2.html) · [逐条查对话和附图](prompts/README.md) · [按提交找回 29 个网站版本](docs/site-history.md)
+
+用桌面 Edge 或 Chrome 打开下载的 `PathLab-AI-N2.html`（7.47 MB），允许 JavaScript。图片和第 4 站教学片都在文件里，断网也能上课。**不需要安装依赖、启动服务器或注册账号。**
 
 | 分钟 | 在页面里做什么 | 核对结果 |
 | :--- | :--- | :--- |
@@ -60,6 +62,8 @@ python -B 国赛/techdoc_20261216/src/check_n2.py
 
 预期末行：`PASS: 5 choices + 1 door + 2 races + weighted example`。完整参赛包内的等价命令为 `python -B 04-源码与演进/独立复算.py`。
 
+**想核对代码从哪里来？** 在带完整历史的 Git 仓库根目录运行 `python -B scripts/verify-n2-history.py`。它会比对原始提交、核对三条迭代的可见消息和附图，再运行上面的独立复算。N2 延续 N1 的教学内容，并单独开发八站学习层。[查看 29 个网站版本和基础工程构建方法](docs/site-history.md)
+
 <details>
 <summary><b>工程依赖、环境变量与离线交互回归</b></summary>
 
@@ -97,7 +101,7 @@ node 国赛/techdoc_20261216/src/verify_n2.cjs
 | 教学设计与实验结果 | [12 页作品介绍](国赛/作品介绍.pdf) · [30 页技术文档](国赛/技术文档.pdf)，第 12–26 页说明意图控制、架构与可复现性 |
 | 一条需求如何改变代码 | [分步学习](prompts/README.md#route) · [提前预览](prompts/README.md#preview) · [跳过与补学](prompts/README.md#skip)，同一会话 7 次输入、15 条可见回复，对应 9 次网页提交 |
 | 哪些修改由作者引导 | [真实纠正记录](prompts/README.md#correction) · [7 分钟视频](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2-demo.mp4)，04:00 起看 AI 协同，05:56–06:56 对照作者要求、代码与补学实测。这是依据开发记录剪辑的复现。 |
-| 完整版本演进 | [Git 历史](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [开发日志](docs/evolution-log.md) · [版本与证据边界](docs/progress-status.md) |
+| 完整版本演进 | [Git 历史](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [历版网页](docs/site-history.md) · [开发日志](docs/evolution-log.md) · [版本与证据边界](docs/progress-status.md) |
 
 ---
 
