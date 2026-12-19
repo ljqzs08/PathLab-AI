@@ -976,3 +976,10 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - `output/report/N2-首页双动效预览-20261219.html`（SHA-256 `a764beb0e7d0125a2bb59aec1f2f0b99c264f4c9e5e456301f4edafa0d46409c`）。先将 E080 网页复制为该文件，再 `git apply --no-index --directory=output/report docs/assets/n2/home-motion-preview-20261219.patch` 可复现，已实际应用、字节核对且反向预检通过。[差异](assets/n2/home-motion-preview-20261219.patch)只作用于预览副本。标题光点按实际行间距从星号走到句号；小字对应八站，指向标语时终止标题轨迹，不改学习进度。
 - AI 在 Edge 离线执行临时脚本（`.n2-check-e080/`）：`node preview-test.cjs` 及 `node capture.cjs` 复测十处触发、八站反向联动、重放、减少动态效果和六种宽度的轨迹边界。模拟触屏复现松手时 135 ms 的离开计时覆盖 950 ms 触控计时；仅预览中分开处理，440 ms 复查标签可读。`node compare-motion.cjs` 对比 17 个视口 × 明暗两主题，静态减动下原小字区域外像素一致。`node clip.cjs` 采集操作画面、`python -B render.py` 制作并回读本地 `output/report/N2-首页双动效演示-20261219.gif`（97 帧，8.05 秒）；动图循环非网站自动循环。
 - `node .n2-check-e080/suite/src/verify_motion.cjs` 仅重定向原测试的网页路径和期望摘要，实际预览 44.73 s 通过：内核 8/8、反向对照、八站和补学、证书与导出，无异常网络请求或叠窗。C01/C02/C03 仅回归既有功能，不是新增人工报错或真人、真机验收。保留原工作区改动和本地隐私快照，未推送。
+
+## E082 · 2026-12-19 将确认的双动效应用到 N2 本地离线体验
+
+- 用户确认采用 E081（`63c134a11eb2835a440d72a242738d7c98264c78`）。`scripts/Export-PromptSnapshot.ps1` 已补齐上一轮末答；本轮 `prompts/sessions/2026-12-19-n2-home-apply.{md,jsonl}` 含 2 条可见消息，末答待落盘。仅处理指定本地参赛目录；原 ZIP、仓库发布源、线上版本不变。
+- `国赛/N2核心参赛材料-20261217/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html` 与确认的离线预览逐字节相同，SHA-256 `a764beb0e7d0125a2bb59aec1f2f0b99c264f4c9e5e456301f4edafa0d46409c`。复现：在 E080 包基础上，把 [E081 补丁](assets/n2/home-motion-preview-20261219.patch)中的预览文件名替换为上述 `03-离线体验/` 相对路径，拼接[校验补丁](assets/n2/home-motion-checks-20261219.patch)，以 UTF-8 输入 `git apply --no-index --directory=国赛/N2核心参赛材料-20261217 -`。已正向应用并反向预检。包内 README 与独立复算仅更新摘要、长度和标识数（新增 `plj-half`、`plj-name-trace`），其余 18 项与归档逐字节相同。
+- AI 从 `00-打开最新参赛材料.html` 打开实际网页。临时 `node .n2-check-e082/entry.cjs` 在 Edge 1366×768 和 390×844 模拟触屏复测：标题入场、重放、标语优先、八站与终点、桌面反向联动、减少动态效果和进入首站通过，联动不写入进度。
+- 包内 `python -B 04-源码与演进/独立复算.py` 通过；`node .n2-check-e082/suite/src/verify_applied.cjs`（既有验证脚本的临时副本，仅改网页路径与期望摘要）在 Edge 159 离线 40.19 s 通过，内核 8/8、负对照、八站、补学、证书与导出均正常，无异常网络请求、报错或叠窗。C01/C02/C03 回归原有功能，不新增人工报错或真人、真机验收。仅提交本轮校验补丁及记录，既有 5 行未暂存索引与其他工作区内容保留。
