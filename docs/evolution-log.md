@@ -983,3 +983,10 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - `国赛/N2核心参赛材料-20261217/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html` 与确认的离线预览逐字节相同，SHA-256 `a764beb0e7d0125a2bb59aec1f2f0b99c264f4c9e5e456301f4edafa0d46409c`。复现：在 E080 包基础上，把 [E081 补丁](assets/n2/home-motion-preview-20261219.patch)中的预览文件名替换为上述 `03-离线体验/` 相对路径，拼接[校验补丁](assets/n2/home-motion-checks-20261219.patch)，以 UTF-8 输入 `git apply --no-index --directory=国赛/N2核心参赛材料-20261217 -`。已正向应用并反向预检。包内 README 与独立复算仅更新摘要、长度和标识数（新增 `plj-half`、`plj-name-trace`），其余 18 项与归档逐字节相同。
 - AI 从 `00-打开最新参赛材料.html` 打开实际网页。临时 `node .n2-check-e082/entry.cjs` 在 Edge 1366×768 和 390×844 模拟触屏复测：标题入场、重放、标语优先、八站与终点、桌面反向联动、减少动态效果和进入首站通过，联动不写入进度。
 - 包内 `python -B 04-源码与演进/独立复算.py` 通过；`node .n2-check-e082/suite/src/verify_applied.cjs`（既有验证脚本的临时副本，仅改网页路径与期望摘要）在 Edge 159 离线 40.19 s 通过，内核 8/8、负对照、八站、补学、证书与导出均正常，无异常网络请求、报错或叠窗。C01/C02/C03 回归原有功能，不新增人工报错或真人、真机验收。仅提交本轮校验补丁及记录，既有 5 行未暂存索引与其他工作区内容保留。
+
+## E083 · 2026-12-19 N2 首页：保留星号寻路，给主标题逐字点按反馈
+
+- 用户指明截图中的「A* 路径学习实验室。」。`scripts/Export-PromptSnapshot.ps1` 已补齐 E082 末答；`prompts/sessions/2026-12-19-n2-title-clicks.{md,jsonl}` 提取可见消息 2 条，附图仅有引用，末答待补。基线 `4f96efe4e8f03786f2970aaf4826d07b384208bf`。原索引 6 行未暂存变更保留。
+- 旧版只重放同一条路径，AI 用 `node .n2-check-e083/check.cjs before` 复现：先点「路」再点「径」，路径仍在播放时没有独立反馈。保留 `titleTrail` 原有路线和悬停，新增十种局部笔画变换与 SVG 小图案，快速点按替换前一次图案。标语地图优先；不改课程、进度或其他视觉区域。对应[本地包补丁](assets/n2/title-clicks-20261219.patch)已通过 `git apply --no-index --directory=国赛/N2核心参赛材料-20261217` 应用、字节核对及反向预检；包内 `03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html` SHA-256 `fda87fffa64b3692dd4c7152fa0b64e4c0dcf1294af1d8061fe0e5098c9b964d`。README 和独立复算只同步哈希、长度与新增标识 `plj-name-hit`；其余 18 项与原 ZIP 相同。
+- AI 在 Edge 159 离线执行临时 `.n2-check-e083/` 中 `node check.cjs live`：从材料入口打开，1366×768 鼠标、390×844 模拟触屏，十处、连续点击、地图优先、进度不变、减少动态效果、缩放和进站清理通过。`node proof.cjs compare` 比对 10 种尺寸与明暗主题，减动静态 20 组整屏像素一致；`node proof.cjs capture`、`python -B render.py` 采样实际点击并回读本地 `output/report/N2-主标题逐字动效-20261219.gif`（164 帧，10.46 秒）。非真人或真机验收。
+- 包内 `python -B 04-源码与演进/独立复算.py` 及 `node .n2-check-e083/suite/src/verify_applied.cjs`（原浏览器检查仅重定向路径与期望摘要）通过，后者 44.72 s，内核 8/8、负对照、八站、跳过补学和证书导出通过，无意外请求或报错。C01/C02/C03 沿用原链回归；不是新的用户引导算法报错。未改仓库发布源、压缩包或线上版本。
