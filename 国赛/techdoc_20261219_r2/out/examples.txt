@@ -1,0 +1,12 @@
+Edge 159.0.4402.55
+01-intro.png 4 OK
+02-life.png 2 OK
+03-pictures.png 3 OK
+Video duration 196.4
+04-video.png 2 OK
+05-primer.png 4 OK
+06-game.png 2 OK
+07-lab.png 2 OK
+07-lab-feedback.png 2 OK
+08-playground.png 2 OK
+PASS: 8 stations and one feedback detail, no HTTP(S) or page errors

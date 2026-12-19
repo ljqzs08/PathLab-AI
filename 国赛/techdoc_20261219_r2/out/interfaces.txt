@@ -1,0 +1,18 @@
+N2 E085 57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f 7476567 bytes
+runtime [[2088,2144]] 6930300 92.694%
+ui [[1021,1381],[2150,2566]] 110811 1.482%
+experiment [[1382,2080],[2567,4124]] 203383 2.720%
+journey [[4126,5834]] 147641 1.975%
+shell 84432 1.129%
+twin: baseline, (3,1), (1,2) [steps,expanded] [[9,11],[7,9],[7,12]]
+studio {"base":[12,16],"wins":[{"x":2,"y":4,"scores":[10,18]},{"x":1,"y":5,"scores":[10,20]}]}
+AI, offline Edge 159.0.4402.55
+Title mouse no-preference 10 distinct patterns, pointerdown/click [ 0, 0 ] record unchanged
+Title simulated touch reduce 10 distinct patterns, pointerdown/click [ 10, 10 ] record unchanged
+Title mouse reduce 10 distinct patterns, pointerdown/click [ 0, 0 ] record unchanged
+Studio → postcard 2120x1000; no route change
+backup pathlab-progress-v1.json schemaVersion/algorithmVersion/catalogSignature/savedAt/selectedId/sessions 1 1.0.0 4 sessions
+invalid / oversize / version / catalog rejected; preview, cancel and confirmed restore OK; journey unaffected
+Playground: isolated S, no path; 0 steps rejected, unreachable accepted
+storage denied: skipped to 2 in memory, reload returned to 1
+PASS: title, storage, progress import/export and postcard, no observed HTTP(S) or uncaught page errors
