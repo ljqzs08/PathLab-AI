@@ -89,7 +89,7 @@ PathLab AI 是给初学者的寻路实验室。先猜下一格，再对照广度
 
 ## 2.1 · 代码与演进
 
-[运行源码](国赛/PathLab_AI_v4_国赛版_N2_20261215.html) · [源码定位表](docs/README.md) · [完整 Git 历史](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [29 份网页与 5 次补丁](docs/site-history.md) · [演进日志](docs/evolution-log.md)
+[运行源码](国赛/PathLab_AI_v4_国赛版_N2_20261215.html) · [源码定位表](docs/README.md) · [完整 Git 历史](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [29 份网页与 5 次补丁](docs/site-history.md) · [分阶段演进日志](docs/evolution-log.md)
 
 **从作者的一句纠正，查到实际改动。** 参赛包保留制作时的 150 次提交记录和去重源码快照，截止到 [`fd31443`](https://github.com/ljqzs08/PathLab-AI/commit/fd31443bacdaf7d4627d860d1aaa8f5383f575da)。仓库继续记录后续整理，不把后来的提交倒填进原件。
 
@@ -99,7 +99,7 @@ PathLab AI 是给初学者的寻路实验室。先猜下一格，再对照广度
 | [辅助复盘](prompts/records.md#assist) | 独立网页里找不到手动复盘入口。 | [增加常驻入口](https://github.com/ljqzs08/PathLab-AI/commit/8c1e6c9df3178ef42a65542d9a5efbebd9e7eed2)，修正外链触发时机。 |
 | [标题交互](prompts/records.md#hover) | 作者先报图案看不见，再澄清应在鼠标移入时触发。 | [修正触发条件](https://github.com/ljqzs08/PathLab-AI/commit/9b3f5006951769394149d13016964f4f78f6ef50) → [改为悬停](https://github.com/ljqzs08/PathLab-AI/commit/210251f221c80a54eef0691af34ead12fad68f2d)，核对十个字符。 |
 
-[57 次作者输入、161 条 AI 可见回复](prompts/records.md) · [15 张原始照片与提问附件](prompts/README.md#photos) · [C01–C03 工程记录](prompts/records.md#engine)。共用的连续开发轮、作者反馈和 AI 自测分开标明。
+[57 次作者输入、161 条 AI 可见回复](prompts/records.md) · [15 张原始照片与提问附件](prompts/README.md#photos) · [C01–C03 工程记录](prompts/engineering.md#engine)。共用的连续开发轮、作者反馈和 AI 自测分开标明。
 
 <a id="verify"></a>
 
@@ -200,7 +200,7 @@ console.log('A*', curve(runAstar))  // [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
 | 材料 | 建议从哪里看 |
 | --- | --- |
-| [中文配音演示 · 07:00](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-demo.mp4) | 1080p。04:00–06:56 为 AI 协同复现，05:56 起对照[跳过与补学](prompts/records.md#c3)的需求、代码和复测。画面已含字幕，[SRT](国赛/同步字幕.srt) 可用于检索。 |
+| [中文配音演示 · 07:00](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-demo.mp4) | 1080p。04:00–06:56 为 AI 协同复现，05:56 起对照[跳过与补学](prompts/course.md#c3)的需求、代码和复测。画面已含字幕，[SRT](国赛/同步字幕.srt) 可用于检索。 |
 | [技术文档 · 30 页](国赛/技术文档.pdf) | 第 14–18 页：意图与上下文；19–23 页：架构与约束；24–28 页：复现与验证；第 30 页：网页指纹。 |
 | [作品介绍 · 12 页](国赛/作品介绍.pdf) | 先看八站实景，再看第 8、9 页的两组对照。 |
 

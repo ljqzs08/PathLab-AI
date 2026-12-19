@@ -111,7 +111,9 @@ def check_websites():
 
 
 def check_messages():
-    public = (ROOT / 'prompts/records.md').read_text('utf8')
+    # File order follows the offline review packet; pagination must not alter any message.
+    parts = ('records.md', 'course.md', 'engineering.md', 'n1.md', 'materials.md')
+    public = '\n'.join((ROOT / 'prompts' / name).read_text('utf8') for name in parts)
     messages = re.findall(r'\*\*([^*]+?)　·　L(\d+)　·　([^\n]+?)\*\*\n\n````text\n(.*?)\n````', public, re.S)
     check(len(messages) == 218 and sum(row[0] == '作者提问' for row in messages) == 57, 'Review message count')
     payload = json.dumps(messages, separators=(',', ':'), ensure_ascii=False).encode()

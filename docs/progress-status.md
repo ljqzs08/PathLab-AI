@@ -9,6 +9,6 @@
 | E093 视频 | [`5de0e6c`](https://github.com/ljqzs08/PathLab-AI/commit/5de0e6ca273e0b93a8d09d5adef2fe0d9ca60fc3) | 7 分钟中文配音，132 条[字幕](../国赛/同步字幕.srt)。独立 MP4 通过 Release 分发。 |
 | E094 评审副本 | [`fd31443`](https://github.com/ljqzs08/PathLab-AI/commit/fd31443bacdaf7d4627d860d1aaa8f5383f575da) | 材料制作时的 150 次提交、29 份网页和 5 次增量。后续仓库整理不倒填进冻结文件。 |
 
-[开发记录](../prompts/README.md)区分作者纠正与 AI 自测。[C01 算法、C02 预测回放、C03 条件实验和复盘](../prompts/records.md#engine)的工程实现与验证可追溯，部分对话共享；另有单文件交付、辅助复盘和标题触发三条用户引导的纠正。
+[开发记录](../prompts/README.md)区分作者纠正与 AI 自测。[C01 算法、C02 预测回放、C03 条件实验和复盘](../prompts/engineering.md#engine)的工程实现与验证可追溯，部分对话共享；另有单文件交付、辅助复盘和标题触发三条用户引导的纠正。
 
 [浏览器行为](evidence/n2-20261219/behavior.txt)、[接口](evidence/n2-20261219/interfaces.txt)、[独立复算](evidence/n2-20261219/independent.txt)为包内 AI 自动化记录，不等于真人课堂、真实移动设备或赛事平台验收。结业表示八站确认，不代表掌握程度。

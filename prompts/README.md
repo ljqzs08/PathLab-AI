@@ -14,16 +14,16 @@
 
 <a id="route"></a>
 
-- **[分步学习](records.md#c1)**：四次连续追加共用 L1012 的阶段答复。首次任务引用的 [N1 基线](https://github.com/ljqzs08/PathLab-AI/blob/213da4aa50260caf5d33b14018074426a8d0e861/国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html)、[同名任务书脱敏副本](attachments/n2-brief.txt) 和 [L298 工具栏](attachments/L298-2.png) 可逐项对照。任务书来自同名本地文件，原会话未独立记录其文件哈希。
+- **[分步学习](course.md#c1)**：四次连续追加共用 L1012 的阶段答复。首次任务引用的 [N1 基线](https://github.com/ljqzs08/PathLab-AI/blob/213da4aa50260caf5d33b14018074426a8d0e861/国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html)、[同名任务书脱敏副本](attachments/n2-brief.txt) 和 [L298 工具栏](attachments/L298-2.png) 可逐项对照。任务书来自同名本地文件，原会话未独立记录其文件哈希。
 
 <a id="preview"></a>
 
-- **[证书预览与标题反馈](records.md#c2)**：[预告](attachments/L1019-2.png)和[标题](attachments/L1019-5.png)是当时的输入。预览与正式签发分开；树木误动由 AI 检图发现，视频里的讨论是复演。
+- **[证书预览与标题反馈](course.md#c2)**：[预告](attachments/L1019-2.png)和[标题](attachments/L1019-5.png)是当时的输入。预览与正式签发分开；树木误动由 AI 检图发现，视频里的讨论是复演。
 
 <a id="skip"></a>
 
-- **[跳过和补学](records.md#c3)**：L1269 指向[原说明条](attachments/L1269-2.png)。从 [全部跳过](../docs/evidence/n2-review-20261217/allskip.png) 到 [只漏第 6 站](../docs/evidence/n2-review-20261217/missing.png)，再 [补学](../docs/evidence/n2-review-20261217/fix6.png)、[签发](../docs/evidence/n2-review-20261217/issued.png)，对应 [`9b35fd2`](https://github.com/ljqzs08/PathLab-AI/commit/9b35fd22ee9eb488c9777ca865be3a0a6873edc2) 和演示 05:56–06:56。
-- **[日夜切换](records.md#theme)**：对照 [L1422 的位置示意](attachments/L1422-2.png)。[基础工程 C01–C03](records.md#engine) 有共享开发轮，不能当作三次独立人类报错。
+- **[跳过和补学](course.md#c3)**：L1269 指向[原说明条](attachments/L1269-2.png)。从 [全部跳过](../docs/evidence/n2-review-20261217/allskip.png) 到 [只漏第 6 站](../docs/evidence/n2-review-20261217/missing.png)，再 [补学](../docs/evidence/n2-review-20261217/fix6.png)、[签发](../docs/evidence/n2-review-20261217/issued.png)，对应 [`9b35fd2`](https://github.com/ljqzs08/PathLab-AI/commit/9b35fd22ee9eb488c9777ca865be3a0a6873edc2) 和演示 05:56–06:56。
+- **[日夜切换](course.md#theme)**：对照 [L1422 的位置示意](attachments/L1422-2.png)。[基础工程 C01–C03](engineering.md#engine) 有共享开发轮，不能当作三次独立人类报错。
 
 <a id="correction"></a>
 <a id="photos"></a>
