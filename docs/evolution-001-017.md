@@ -1,6 +1,6 @@
 # 开发演进 · E001–017 · 立项与算法工程
 
-[E001–017](evolution-001-017.md) · [E018–042](evolution-018-042.md) · [E043–070](evolution-043-070.md) · [E071 起](evolution-log.md) · [全部 Git 提交](https://github.com/ljqzs08/PathLab-AI/commits/main/)
+[E001–017](evolution-001-017.md) · [E018–042](evolution-018-042.md) · [E043–070](evolution-043-070.md) · [E071–078](evolution-071-078.md) · [E079 起](evolution-log.md) · [全部 Git 提交](https://github.com/ljqzs08/PathLab-AI/commits/main/)
 
 > 历史记录按当时版本保留。「当前」指该阶段，路径以对应提交为准。
 
