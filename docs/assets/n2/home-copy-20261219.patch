@@ -1,0 +1,40 @@
+diff --git a/README.md b/README.md
+index b2bb2c0..bbf1da4 100644
+--- a/README.md
++++ b/README.md
+@@ -30,3 +30,3 @@ python -B .\04-源码与演进\独立复算.py
+
+-网页 SHA-256：`c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad`。第二条只需 Python 3.9+ 标准库，不写入存档；预期最后一行为 `PASS: 5 choices + 1 door + 2 races + weighted example`。这项检查从网页读取地图，独立计算结果，并非重放预先保存的结论。
++网页 SHA-256：`f82d52dfee95314605f2acc37dcb6ec3528535d4bb4fe72117dc8837ac2b9ab9`。第二条只需 Python 3.9+ 标准库，不写入存档；预期最后一行为 `PASS: 5 choices + 1 door + 2 races + weighted example`。这项检查从网页读取地图，独立计算结果，并非重放预先保存的结论。
+
+diff --git a/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html b/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
+index 1b11b9e..df778bb 100644
+--- a/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
++++ b/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
+@@ -4782,7 +4782,7 @@ function setup(){
+   menu=make('div','plj-menu',`${controls()}${icon('advanced','进阶实验室')}${icon('award','结业证书')}`);menu.id='plj-menu';menu.hidden=true;header.append(menu);
+-  const copy='让每一步，都有理由。';
++  const copy='A* 路径学习实验室。'; let glyphIndex=0;
+   const parts=['八个格子，','从猜一步到会算 A*。','每站 5–15 分钟，','一次只学一件事。'];
+   const landing=make('section','plj-landing',`<div class="plj-glow" aria-hidden="true"></div><div class="plj-hero">
+-    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>A* 路径学习实验室</b></p>
+-      <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map((part,k)=>`<span aria-hidden="true">${[...part].map((c,i)=>`<i style="--plj-i:${k*5+i}">${c}</i>`).join('')}</span>`).join('')}</h1>
++    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>算法怎样找到最短路？</b></p>
++      <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map(part=>`<span aria-hidden="true">${[...part].map(c=>c===' '?c:`<i style="--plj-i:${glyphIndex++}">${c}</i>`).join('')}</span>`).join('')}</h1>
+       <p class="plj-lead">${parts.map((s,i)=>`${i===2?'<br>':''}<span style="--plj-i:${i}">${s}</span>`).join('')}</p>
+@@ -5605,3 +5605,3 @@ function optics(){
+ }
+-// 标题的八个汉字对应八站，标点只做停顿和抵达效果。悬停不读写学习状态。
++// 标题的空格不占触发位。第 5 个字形延续第 4 站，句号点亮终点。悬停不读写学习状态。
+ const hueList=['#e88626','#07897c','#d76053','#8860c1','#2789b5','#b76a16','#438a48','#d46684'];
+diff --git a/04-源码与演进/独立复算.py b/04-源码与演进/独立复算.py
+index 11952e8..5c0d848 100644
+--- a/04-源码与演进/独立复算.py
++++ b/04-源码与演进/独立复算.py
+@@ -12,4 +12,4 @@ print('N2 SHA-256',digest)
+ print('bytes',len(b),'characters',len(t),'lines',len(lines))
+-assert digest=='c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad'
+-assert (len(b),len(t),len(lines))==(7465544,7395649,5714)
++assert digest=='f82d52dfee95314605f2acc37dcb6ec3528535d4bb4fe72117dc8837ac2b9ab9'
++assert (len(b),len(t),len(lines))==(7465589,7395686,5714)
+ extra=t[t.index('<style id="pl-journey-style">'):t.rindex('</body>')]
