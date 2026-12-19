@@ -37,7 +37,7 @@ def finish(stem,title,n,filename):
     assert not any(v['out'] or v['height']>1 or v['width']>1 for v in layout['pages'])
     assert not dom.xpath('//script') and not re.search(r'(?:src=[\'"]|url\([\'"]?)https?://',markup)
     raw=root/f'.cache/{stem}.pdf';doc=PdfReader(raw,strict=True);assert len(doc.pages)==n
-    out=PdfWriter(clone_from=doc);out.add_metadata({'/Title':title,'/Author':'PathLab AI','/Subject':'A* 路径学习实验室 | N2 · E085 | 2026-12-19','/Keywords':'A*算法实验室，路径搜索，交互教学，BFS，学习路线，可复现性'})
+    out=PdfWriter(clone_from=doc);out.add_metadata({'/Title':title,'/Author':'PathLab AI','/Subject':'A* 路径学习实验室 | N2' if stem=='doc' else 'A* 路径学习实验室 | N2 · E085 | 2026-12-19','/Keywords':'A*算法实验室，路径搜索，交互教学，BFS，学习路线，可复现性'})
     if stem=='doc':
         out.add_outline_item('《A*算法实验室》项目技术文档',0,bold=True);out.add_outline_item('目录',1)
         for block in pages[1].xpath('.//div[starts-with(@class,"tocBlock")]'):
@@ -82,6 +82,9 @@ def finish(stem,title,n,filename):
     cat='\n'.join(alltext);visible=compact(cat)
     assert not any(a in visible for a in ['清流智检','YOLO','C:\\Users','D:\\竞赛','真人测试通过','待补写','Loremipsum','TODO:'])
     if stem=='doc':
+        assert '离线单文件' not in visible and '修订二版' not in visible and '2026年12月19日' not in compact(alltext[0])
+        assert 'E085' not in alltext[0]+alltext[1] and 'E085·R2' not in visible
+        assert len(dom.xpath('//header/span[@class="unit" and text()="N2"]'))==29
         assert set(range(3,31))<=refs[2] and all({1,2,14,19,24}<=(refs[k]|{k})for k in range(3,31))
         assert all(set(range(6,14))<=refs[k]|{k} for k in range(6,14))
         assert len(dom.xpath('//section[contains(@class," core ")]'))==15 and images==13
@@ -101,5 +104,5 @@ def finish(stem,title,n,filename):
 
 print('AI verification | N2 E085 | 2026-12-19')
 print('Original HTML:',sha,'| 7,328,910 bytes before journey block match the previous web release; eight station images and one feedback image re-captured, byte-identical to originals.')
-files=[finish('doc','《A*算法实验室》项目技术文档　N2 · E085　修订二版',30,'A星算法实验室_技术文档_N2_E085_修订二版_20261219.pdf'),finish('review','《A*算法实验室》技术文档评审与交接核对　N2 · E085',4,'A星算法实验室_技术文档评审与交接核对_N2_E085_20261219.pdf')]
+files=[finish('doc','A*算法实验室_技术文档_N220261219',30,'A＊算法实验室_技术文档_N220261219.pdf'),finish('review','《A*算法实验室》技术文档评审与交接核对　N2 · E085',4,'A星算法实验室_技术文档评审与交接核对_N2_E085_20261219.pdf')]
 print('Verified copies: .cache/ (keep the existing PDFs intact).')
