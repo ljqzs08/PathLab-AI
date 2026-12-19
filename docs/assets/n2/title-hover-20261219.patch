@@ -1,0 +1,65 @@
+diff --git a/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html b/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
+--- a/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
++++ b/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
+@@ -4488,5 +4488,5 @@
+ .plj-eyebrow .plj-glyph:nth-child(5n){width:var(--plj-half);text-align:left}
+ .plj-ready .plj-copy h1{position:relative}
+-.plj-ready .plj-copy h1 .plj-letter{cursor:pointer;letter-spacing:0;--plj-hue:var(--plj-gold)}
++.plj-ready .plj-copy h1 .plj-letter{cursor:default;letter-spacing:0;--plj-hue:var(--plj-gold)}
+ .plj-name-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-linecap:round;stroke-linejoin:round;z-index:2}
+ .plj-name-hit{position:absolute;width:1.12em;height:1.12em;transform:translate(-50%,-50%);z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px var(--plj-bg))}
+@@ -5662,5 +5662,5 @@
+     pressFx=[];mark?.remove();mark=null;
+   }
+-  function press(g){
++  function showGlyph(g){
+     if(!g||document.hidden||$('dialog[open],.plj-tracing'))return;
+     const em=g.firstElementChild,ch=em.textContent;
+@@ -5681,5 +5681,5 @@
+       else move(el,{transform:['scale(.15)',end],opacity:[0,1,1,0]},1150);
+     }
+-    // 减动模式只展示所点字的静态图案，不强行动画。
++    // 减动模式只展示当前字的静态图案，不强行动画。
+     if(still)return;
+     function move(el,keys,duration,delay=0,easing='ease-out'){
+@@ -5729,12 +5729,10 @@
+   function stop(){stopTrail();clearPress();}
+   $('.plj-lead span:last-child').addEventListener('animationend',e=>{if(e.animationName==='plj-clear')requestAnimationFrame(play);},{once:true});
+-  for(const g of letters.slice(0,2))g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&top.closest('[data-plj-seen]'))play();});
+-  // 按下仍启动寻路线；每次完整点击只触发一次字形反馈，不等待副文案的 animationend。
+-  top.addEventListener('pointerdown',e=>{if(e.button===0)play();});
+-  top.addEventListener('click',e=>{
+-    if(e.button!==0)return;
+-    press(e.target.closest('i.plj-letter'));
+-    if(!trace)play();
+-  });
++  // 鼠标移入每个字只播一次；触屏没有悬停，仅在轻触时触发，避免合成点击重复播放。
++  for(const g of letters){
++    const reveal=()=>{showGlyph(g);play();};
++    g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')reveal();});
++    g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')reveal();});
++  }
+   top.addEventListener('pointercancel',clearPress);
+   for(const event of ['resize','hashchange','pagehide'])addEventListener(event,stop,{passive:true});
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -29,5 +29,5 @@
+ ```
+
+-网页 SHA-256：`a0b1e0c081ce61dad112b525ac71d43fcf1548de9459aa4d0289940bfda91b0d`。第二条只需 Python 3.9+ 标准库，不写入存档；预期最后一行为 `PASS: 5 choices + 1 door + 2 races + weighted example`。这项检查从网页读取地图，独立计算结果，并非重放预先保存的结论。
++网页 SHA-256：`57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f`。第二条只需 Python 3.9+ 标准库，不写入存档；预期最后一行为 `PASS: 5 choices + 1 door + 2 races + weighted example`。这项检查从网页读取地图，独立计算结果，并非重放预先保存的结论。
+
+ ## 3　工程环境（仅复查代码仓库时需要）
+diff --git a/04-源码与演进/独立复算.py b/04-源码与演进/独立复算.py
+--- a/04-源码与演进/独立复算.py
++++ b/04-源码与演进/独立复算.py
+@@ -11,6 +11,6 @@
+ print('N2 SHA-256',digest)
+ print('bytes',len(b),'characters',len(t),'lines',len(lines))
+-assert digest=='a0b1e0c081ce61dad112b525ac71d43fcf1548de9459aa4d0289940bfda91b0d'
+-assert (len(b),len(t),len(lines))==(7476671,7406326,5838)
++assert digest=='57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f'
++assert (len(b),len(t),len(lines))==(7476567,7406212,5836)
+ extra=t[t.index('<style id="pl-journey-style">'):t.rindex('</body>')]
+ def block(txt,id):
