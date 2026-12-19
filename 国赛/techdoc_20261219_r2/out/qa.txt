@@ -1,0 +1,7 @@
+AI verification | N2 E085 | 2026-12-19
+Original HTML: 57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f | 7,328,910 bytes before journey block match the previous web release; eight station images and one feedback image re-captured, byte-identical to originals.
+doc: PASS | 30 A4 pages, 281 internal links, 35 bookmarks, 6 embedded fonts; 13 matching screenshot images, 31 figures, 19 tables.
+A星算法实验室_技术文档_N2_E085_修订二版_20261219.pdf 5155299 a600d5c3d0fd96d6b70e02723b5464ffffb26421415c66f7912d135915ac19aa
+review: PASS | 4 A4 pages, 26 internal links, 4 bookmarks, 4 embedded fonts; 0 matching screenshot images, 0 figures, 4 tables.
+A星算法实验室_技术文档评审与交接核对_N2_E085_20261219.pdf 460169 e38666e600f0750147cfcfaae358993a7cbfcf07445ba652cf7a540521f922cb
+Verified copies: .cache/ (keep the existing PDFs intact).
