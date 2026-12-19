@@ -1,0 +1,27 @@
+{
+  "check": "anonymous HTTP GET, no cookies or authentication headers; whitelisted fields only",
+  "actor": "AI",
+  "scope": "Point-in-time public access, not proof of reviewer access or submission",
+  "responses": [
+    {
+      "url": "https://api.github.com/repos/ljqzs08/PathLab-AI",
+      "status": 200,
+      "server_date": "Sat, 19 Dec 2026 10:49:43 GMT",
+      "data": {
+        "full_name": "ljqzs08/PathLab-AI",
+        "private": false,
+        "visibility": "public",
+        "default_branch": "main",
+        "pushed_at": "2026-12-18T04:09:37Z"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/ljqzs08/PathLab-AI/commits/main",
+      "status": 200,
+      "server_date": "Sat, 19 Dec 2026 10:49:44 GMT",
+      "data": {
+        "sha": "32e04c9473513a8b6b582a46a1cb526b17f2d2f7"
+      }
+    }
+  ]
+}
