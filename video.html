@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>演示视频 · PathLab AI</title><link rel="stylesheet" href="access.css"></head>
+<body><header><nav><div class="tools"><a class="brand" href="./">PathLab AI</a><b>演示视频</b></div><div class="tools"><a href="demo.mp4" download="PathLab-AI-N2-web.mp4">下载轻量版</a><a class="btn" href="https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-demo.mp4">下载原片</a></div></nav></header>
+<main><video controls playsinline preload="metadata" src="demo.mp4" aria-label="功能演示与 AI 协同复现">浏览器不支持播放，请下载原片。</video>
+<p class="note">07:00 · 中文配音与内嵌字幕。在线播放使用轻量副本，下载原片可保留原始画质。</p>
+<div class="tools note"><a href="#start" data-time="0">00:00 作品演示</a><a href="#ai" data-time="240">04:00 AI 协同复现</a><a href="#skip" data-time="356">05:56 跳过与补学</a></div>
+<script>const video=document.querySelector('video');for(const a of document.querySelectorAll('[data-time]'))a.onclick=e=>{e.preventDefault();video.currentTime=Number(a.dataset.time);video.play().catch(()=>{});};</script></main><footer><a href="https://github.com/ljqzs08/PathLab-AI#demo">返回仓库</a>　·　<a href="./">打开在线课堂</a></footer></body></html>
