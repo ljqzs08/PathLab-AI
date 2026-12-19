@@ -968,3 +968,11 @@ E041澄清轮6条/旧版咨询2条真实末答复已补；本轮快照5条，内
 - AI 本机执行：包内 `python -B 04-源码与演进/独立复算.py` 通过；`node .n2-check-e080/suite/src/verify_n2.cjs`（原脚本临时副本，仅改对象路径与期望摘要），Edge 159 离线 40.81 s，内核 8/8、负对照、八站、跳过补学、签发与导出通过。C01 算法、C02 预测回放、C03 复盘沿用原证据，不是新增三条用户报错。
 - 临时 `node .n2-check-e080/compare.cjs live` 按 17 个视口 × 明暗两主题对比：初测一组存在栅格取色差异，固定软件栅格化和稳定等待后 34/34 组在两处文字框外像素相同。`node .n2-check-e080/effects.cjs` 核对 10 个入场、10 处悬停、8 站反向映射。实景留存于本地 `output/report/N2-首页文案-20261219.png`。非真人验收。
 - 本地 `prompts/sessions/2026-12-19-n2-home-copy.{md,jsonl}` 由 `scripts/Export-PromptSnapshot.ps1` 提取 3 条可见消息，附图仅有引用；用户在末答前追加了联动要求，前一条没有独立末答，不补造。E079 末答已补至 6 条。提交前 `main` 基于 `3857db7`，原索引 4 行未暂存变更保留。
+- E080 本地提交 `aeb82bfad92217d9b4cf717ec1001ffdd8da7a83`，仅提交本地参赛包的可复现补丁与本轮索引，未推送。
+
+## E081 · 2026-12-19 首页动效选样：星号出发，八字导览（非参赛定稿）
+
+- 用户建议恢复「让每一步，都有理由。」与地图的联动，另给「A* 路径学习实验室」动效。本地 `prompts/sessions/2026-12-19-n2-home-motion.{md,jsonl}` 经 `scripts/Export-PromptSnapshot.ps1` 提取 2 条可见消息，末答待补。仅做可操作预览，不改 E080 参赛目录、原 ZIP 与发布版。
+- `output/report/N2-首页双动效预览-20261219.html`（SHA-256 `a764beb0e7d0125a2bb59aec1f2f0b99c264f4c9e5e456301f4edafa0d46409c`）。先将 E080 网页复制为该文件，再 `git apply --no-index --directory=output/report docs/assets/n2/home-motion-preview-20261219.patch` 可复现，已实际应用、字节核对且反向预检通过。[差异](assets/n2/home-motion-preview-20261219.patch)只作用于预览副本。标题光点按实际行间距从星号走到句号；小字对应八站，指向标语时终止标题轨迹，不改学习进度。
+- AI 在 Edge 离线执行临时脚本（`.n2-check-e080/`）：`node preview-test.cjs` 及 `node capture.cjs` 复测十处触发、八站反向联动、重放、减少动态效果和六种宽度的轨迹边界。模拟触屏复现松手时 135 ms 的离开计时覆盖 950 ms 触控计时；仅预览中分开处理，440 ms 复查标签可读。`node compare-motion.cjs` 对比 17 个视口 × 明暗两主题，静态减动下原小字区域外像素一致。`node clip.cjs` 采集操作画面、`python -B render.py` 制作并回读本地 `output/report/N2-首页双动效演示-20261219.gif`（97 帧，8.05 秒）；动图循环非网站自动循环。
+- `node .n2-check-e080/suite/src/verify_motion.cjs` 仅重定向原测试的网页路径和期望摘要，实际预览 44.73 s 通过：内核 8/8、反向对照、八站和补学、证书与导出，无异常网络请求或叠窗。C01/C02/C03 仅回归既有功能，不是新增人工报错或真人、真机验收。保留原工作区改动和本地隐私快照，未推送。

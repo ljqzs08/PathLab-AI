@@ -1,0 +1,113 @@
+diff --git a/N2-首页双动效预览-20261219.html b/N2-首页双动效预览-20261219.html
+index df778bb..ce17c73 100644
+--- a/N2-首页双动效预览-20261219.html
++++ b/N2-首页双动效预览-20261219.html
+@@ -4484,6 +4484,20 @@ body>.standalone-notice{display:none!important}
+ .plj-ready :is(.plj-letter,.plj-glyph) em{pointer-events:none;transform-origin:center 78%}
+ .plj-ready .plj-landing[data-plj-seen] .plj-copy h1>span{overflow:visible}
+-.plj-ready .plj-eyebrow b{font-weight:600}
+-.plj-ready .plj-copy h1 .plj-glyph{cursor:default;letter-spacing:0}
++.plj-ready .plj-eyebrow b{font-weight:600;letter-spacing:0;position:relative;white-space:nowrap;--plj-half:max(12px,.8em)}
++.plj-eyebrow .plj-glyph{width:calc(2 * var(--plj-half));padding-block:4px 7px;margin-block:-4px -7px;text-align:center;cursor:default}
++.plj-eyebrow .plj-glyph:nth-child(5n){width:var(--plj-half);text-align:left}
++.plj-ready .plj-copy h1{position:relative}
++.plj-ready .plj-copy h1 .plj-letter{cursor:default;letter-spacing:0;--plj-hue:var(--plj-gold)}
++.plj-name-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-linecap:round;stroke-linejoin:round;z-index:2}
++.plj-name-trace path:first-child{stroke-width:clamp(1.5px,.034em,3px);opacity:.72}
++.plj-name-trace path:last-child{stroke-width:clamp(6px,.135em,12px);filter:drop-shadow(0 0 4px var(--plj-gold))}
++@media(prefers-reduced-motion:no-preference){
++  .plj-ready .plj-copy h1 .plj-letter:hover em{transform:translateY(-.06em) scale(1.04)}
++  .plj-eyebrow b:before,.plj-eyebrow .plj-glyph:not(:nth-child(5n)):before{content:'';position:absolute;bottom:-.22em;background:var(--plj-gold);pointer-events:none}
++  .plj-eyebrow b:before{left:var(--plj-half);right:calc(2 * var(--plj-half));height:1px;opacity:.32}
++  .plj-eyebrow .plj-glyph.plj-flying:after{bottom:7px}
++  .plj-eyebrow .plj-glyph:not(:nth-child(5n)):before{bottom:calc(7px - .22em);left:50%;width:4px;height:4px;border-radius:50%;transform:translate(-50%,40%);opacity:.65;transition:transform .18s,background .18s}
++  .plj-eyebrow .plj-glyph.plj-flying:not(:nth-child(5n)):before{transform:translate(-50%,40%) scale(1.8);opacity:1;background:var(--plj-hue)}
++}
+ @media(max-width:360px){.plj-ready #view-home .plj-copy h1{font-size:8vw}}
+ .plj-ready #plj-start .plj-cta-copy{white-space:pre}
+@@ -4781,9 +4795,9 @@ function setup(){
+   });
+   menu=make('div','plj-menu',`${controls()}${icon('advanced','进阶实验室')}${icon('award','结业证书')}`);menu.id='plj-menu';menu.hidden=true;header.append(menu);
+-  const copy='A* 路径学习实验室。'; let glyphIndex=0;
++  const copy='A* 路径学习实验室。',motto='让每一步，都有理由。'; let glyphIndex=0;
+   const parts=['八个格子，','从猜一步到会算 A*。','每站 5–15 分钟，','一次只学一件事。'];
+   const landing=make('section','plj-landing',`<div class="plj-glow" aria-hidden="true"></div><div class="plj-hero">
+-    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>算法怎样找到最短路？</b></p>
+-      <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map(part=>`<span aria-hidden="true">${[...part].map(c=>c===' '?c:`<i style="--plj-i:${glyphIndex++}">${c}</i>`).join('')}</span>`).join('')}</h1>
++    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>${[...motto].map(c=>`<i>${c}</i>`).join('')}</b></p>
++      <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map(part=>`<span aria-hidden="true">${[...part].map(c=>c===' '?c:`<i class="plj-letter" style="--plj-i:${glyphIndex++}"><em>${c}</em></i>`).join('')}</span>`).join('')}</h1>
+       <p class="plj-lead">${parts.map((s,i)=>`${i===2?'<br>':''}<span style="--plj-i:${i}">${s}</span>`).join('')}</p>
+       ${rewardPeek()}
+@@ -5604,5 +5618,5 @@ function optics(){
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!film.open)firstFlip();}));
+ }
+-// 标题的空格不占触发位。第 5 个字形延续第 4 站，句号点亮终点。悬停不读写学习状态。
++// 标语的八个汉字对应八站，逗号停在第 4 站，句号点亮终点。悬停不读写学习状态。
+ const hueList=['#e88626','#07897c','#d76053','#8860c1','#2789b5','#b76a16','#438a48','#d46684'];
+ function dressWords(el){
+@@ -5619,6 +5633,39 @@ function dressWords(el){
+   }
+ }
++// 标题只演示一次折线寻路，不触发地图或写入学习进度。重放时按实际换行重算轨迹。
++function titleTrail(top){
++  const letters=$$('i',top),star=letters[1],goal=letters.at(-1);
++  let trace,effects=[];
++  function stop(){
++    for(const fx of effects)fx.cancel();
++    effects=[];trace?.remove();trace=null;
++  }
++  function play(){
++    if(trace||motion.matches||document.hidden||!top.animate||$('dialog[open],.plj-tracing')||!top.getClientRects().length)return;
++    const box=top.getBoundingClientRect(),s=star.getBoundingClientRect(),g=goal.getBoundingClientRect();
++    const sx=s.left-box.left+s.width*.5,sy=s.top-box.top+s.height*.36;
++    const gx=g.left-box.left+g.width*.19,gy=g.top-box.top+g.height*.81;
++    const lane=(g.top>s.bottom?(s.bottom+g.top)/2:s.bottom+1)-box.top;
++    const path=`M${sx},${sy} V${lane} H${gx} V${gy}`;
++    top.insertAdjacentHTML('afterbegin',`<svg class="plj-name-trace" aria-hidden="true" focusable="false"><path d="${path}" pathLength="100" stroke-dasharray="100 100"/><path d="${path}" pathLength="100" stroke-dasharray=".01 200"/></svg>`);
++    trace=top.firstElementChild;
++    const travel={delay:110,duration:920,easing:'cubic-bezier(.33,0,.23,1)',fill:'both'};
++    const fade=trace.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.74},{opacity:0}],1360);
++    effects=[fade,
++      star.firstElementChild.animate({transformOrigin:'50% 36%',transform:['none','rotate(34deg) scale(1.22)','none'],color:['currentColor','var(--plj-gold)','currentColor']},470),
++      trace.firstElementChild.animate({strokeDashoffset:['100','0']},travel),
++      trace.lastElementChild.animate({strokeDashoffset:['0','-100']},travel),
++      goal.firstElementChild.animate({transformOrigin:'19% 81%',transform:['none','scale(1.35)','none']},{delay:950,duration:400})];
++    fade.onfinish=stop;
++  }
++  $('.plj-lead span:last-child').addEventListener('animationend',e=>{if(e.animationName==='plj-clear')requestAnimationFrame(play);},{once:true});
++  for(const g of letters.slice(0,2))g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&top.closest('[data-plj-seen]'))play();});
++  top.addEventListener('pointerdown',e=>{if(e.button===0&&top.closest('[data-plj-seen]'))play();});
++  for(const event of ['resize','hashchange','pagehide'])addEventListener(event,stop,{passive:true});
++  document.addEventListener('visibilitychange',stop);motion.addEventListener('change',stop);
++  return stop;
++}
+ function letterJourney(){
+-  const top=$('.plj-copy h1'),glyphs=$$('i',top),island=$('.plj-island');
++  const stopTitle=titleTrail($('.plj-copy h1')),glyphs=$$('.plj-eyebrow b i'),island=$('.plj-island');
+   const points=$$('[data-plj-point]',island),nodes=$$('.plj-overview i');
+   const label=make('div','plj-location','<b></b><strong></strong>');island.append(label);
+@@ -5632,5 +5679,5 @@ function letterJourney(){
+     g.replaceChildren(make('em','',g.textContent));
+   });
+-  for(const el of $$('.plj-eyebrow b,.plj-lead>span,.plj-card strong,.plj-sectionhead h2'))dressWords(el);
++  for(const el of $$('.plj-lead>span,.plj-card strong,.plj-sectionhead h2'))dressWords(el);
+   let active,litNode,timer;
+   function leave(){
+@@ -5640,5 +5687,5 @@ function letterJourney(){
+   function light(g){
+     if(motion.matches||document.hidden)return;
+-    clearTimeout(timer);if(active===g)return;
++    stopTitle();clearTimeout(timer);if(active===g)return;
+     active?.classList.remove('plj-flying');litNode?.classList.remove('plj-scout');
+     const i=glyphs.indexOf(g),k=stops[i],dot=points[k];
+@@ -5651,8 +5698,9 @@ function letterJourney(){
+     const r=g.getBoundingClientRect();shineAt(r.left+r.width*.62,r.top+r.height*.23,5);
+   }
++  $('.plj-copy h1').addEventListener('pointerenter',leave);
+   for(const g of [...glyphs,...nodes]){
+     const target=anchors[nodes.indexOf(g)]||g;
+     g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')light(target);});
+-    g.addEventListener('pointerleave',()=>{timer=setTimeout(leave,135);});
++    g.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')timer=setTimeout(leave,135);});
+     g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){light(target);timer=setTimeout(leave,950);}});
+     g.addEventListener('pointercancel',leave);
