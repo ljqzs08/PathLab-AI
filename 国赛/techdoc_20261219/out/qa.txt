@@ -1,0 +1,6 @@
+PASS | 《A*算法实验室》 cover + metadata + outline; PathLab AI secondary label only
+PASS | 30 A4 portrait pages, 15 core pages, 28/28 TOC section destinations; 283 internal links; 35 bookmarks
+PASS | 31 numbered figures, 19 tables, 8 individual lessons, 13 pixel-matched screenshots including 9 station images
+PASS | 6 embedded fonts; no out-of-page text, clipping, missing glyph indicators or external actions; no banned terms
+PASS | evidence excerpts matched; xref size 3514
+PDF 4940400 bytes; SHA-256 c02a98a6129df1b37ef5e0c4c4a13927035be596f1a0da3667d83eb5abb43b66

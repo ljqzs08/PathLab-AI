@@ -1,0 +1,15 @@
+N2 SHA-256 c92ef5b6738ceedd734a868614bd44707cfbfdc7212bd1eafe122a226e8ff3ad
+selfCheck 8/8
+lens: [expanded,steps] [[37,10],[21,10],[14,12]]
+AI browser test: Edge 159.0.4402.55
+Header: 320/360/390/1366/1440; scroll width OK
+Home theme, five header widths, lens, keyboard, reduced motion, persistence and course sync OK
+No notice; all eight skips, resume, lock, restart and undo OK
+Ten glyphs, preview integrity, four optical effects, theme, skip and out-of-order lock OK
+Skip 6 → 7 → 8 → lock → finish 6 → issue OK ; resume, PNG, PDF, animation and restart OK
+Eight confirmations in order OK ; resume, PNG, PDF, animation and restart OK
+gate control: expected 5, computed 4; mismatch detected 1/8
+original data rechecked: 8/8
+No unexpected HTTP(S), page errors, console errors, or overlapping dialogs observed.
+PASS: offline journey / elapsed 44.48 s
+exit 0
