@@ -1,2 +1,5 @@
 # Canonical text checkouts keep source and standalone HTML reproducible across Git clients.
 * text=auto eol=lf
+
+# Preserve the timed subtitle track byte for byte.
+*.srt binary

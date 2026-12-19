@@ -1,0 +1,52 @@
+N2 SHA-256 57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f
+bytes 7476567 characters 7406212 lines 5836
+line 2088 chars 6354605
+layers incl. tags and final LF
+runtime [(2088, 2144)] 6930300 92.694%
+ui [(1021, 1381), (2150, 2566)] 110811 1.482%
+national [(1382, 2080), (2567, 4124)] 203383 2.720%
+journey [(4126, 5834)] 147641 1.975%
+shell 84432 1.129%
+data-testid 146
+data-nx 34
+data-pl-action 12
+aria-label 155
+<script src= 0
+version:"19.3.1" 1
+pl-national-data 2434 characters
+pl-coach-data 10940 characters
+pl-ui-script 39176 characters
+pl-ui-enhancement 50822 characters
+pl-national-script 112913 characters
+pl-national-style 72676 characters
+journey CSS / JS chars: 59548 81216
+@keyframes 29 0
+@media 33 0
+prefers-reduced-motion 11 1
+motion.matches 0 21
+MutationObserver 0 2
+IntersectionObserver 0 2
+requestAnimationFrame 0 16
+localStorage.setItem 0 1
+crypto.getRandomValues 0 1
+toBlob 0 1
+plj tokens: 201
+media base64 lengths [('astar-formula.jpg', 219176), ('astar-io.jpg', 225860), ('astar-principle.jpg', 205416), ('astar-scenes.jpg', 257208), ('astar-video.mp4', 5425968), ('naiwa.webp', 20680)]
+steps: [('intro', 5), ('life', 3), ('pictures', 4), ('video', 3), ('primer', 5), ('game', 3), ('lab', 3), ('playground', 3)] 29 [8, 5, 6, 8, 10, 10, 15, 5] 67
+main 校园配送图 · 门已关闭 {'A': (1, 5), 'B': (4, 4)} A seen: [(4, 1), (3, 1), (3, 2), (2, 2)]
+door False path [(4, 1), (3, 1), (3, 2), (2, 2), (2, 3), (1, 3), (0, 3), (0, 2), (0, 1)] h(S) 4 expanded 9
+door True path [(4, 1), (3, 1), (2, 1), (1, 1), (0, 1)] h(S) 4 expanded 4
+guided 反例图 · 换一个理由试试 {'A': (4, 1), 'B': (1, 6)} A seen: [(4, 1), (4, 0), (3, 1), (2, 1), (2, 0)]
+transfer 新配送图 · 首次判断 {'A': (1, 8), 'B': (4, 3)} B seen: [(0, 3), (0, 2), (0, 1), (0, 0), (1, 1)]
+north 北区图书馆 {'A': (1, 6), 'B': (3, 2)} B seen: [(0, 1), (0, 2), (1, 2)]
+south 南区运动场 {'A': (2, 5), 'B': (5, 4)} A seen: [(0, 4), (0, 3), (0, 2), (1, 2), (1, 1), (1, 3), (2, 3), (1, 4)]
+courtyard bfs steps 23 expanded 299
+courtyard astar steps 23 expanded 70
+corridor bfs steps 23 expanded 23
+corridor astar steps 23 expanded 23
+lens (closed) weight 0 steps 10 expanded 37 [(0, 3), (0, 4), (0, 5), (1, 5), (2, 5), (3, 5), (4, 5), (5, 5), (6, 5), (6, 4), (6, 3)]
+lens (closed) weight 1 steps 10 expanded 21 [(0, 3), (0, 4), (0, 5), (1, 5), (2, 5), (3, 5), (4, 5), (5, 5), (6, 5), (6, 4), (6, 3)]
+lens (closed) weight 2 steps 12 expanded 14 [(0, 3), (0, 2), (1, 2), (2, 2), (2, 3), (3, 3), (4, 3), (4, 4), (4, 5), (5, 5), (6, 5), (6, 4), (6, 3)]
+lens first split 8 g+h picks (0, 4) g+2h picks (4, 4) candidates (g,h) [((0, 4), (1, 7)), ((1, 1), (3, 7)), ((2, 1), (4, 6)), ((3, 4), (6, 4)), ((4, 4), (7, 3))]
+plj unique 201 / setItem 1 / external False
+PASS: 5 choices + 1 door + 2 races + weighted example

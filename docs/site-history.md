@@ -2,17 +2,29 @@
 
 [当前作品](../README.md) · [逐轮 Prompt](../prompts/README.md) · [全部 Git 提交](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [整理前的完整文件树](https://github.com/ljqzs08/PathLab-AI/tree/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72)
 
-四条主要网页路径共 **29 份内容不同的单文件**。下表从真实提交反查，不把复制、打包、改说明或旧地址入口算成网站迭代。选「查看文件」后使用 **Download raw file**，保存为 `.html` 在电脑打开；GitHub 不会在文件页运行它。要还原当时的整个工程，打开对应的 Git 提交再选 **Browse files**，不必重置现有工作区。
+截至 12 月 15 日，四条主要网页路径共 **29 份内容不同的单文件**。下表从真实提交反查，不把复制、打包、改说明或旧地址入口算成网站迭代。选「查看文件」后使用 **Download raw file**，保存为 `.html` 在电脑打开；GitHub 不会在文件页运行它。要还原当时的整个工程，打开对应的 Git 提交再选 **Browse files**，不必重置现有工作区。
+
+## 12 月 19 日 · 从 E066 到 E085
+
+当前[网页](../国赛/PathLab_AI_v4_国赛版_N2_20261215.html)保留原文件名。`E081` 是动效选样，`E082` 才把它用于作品，不重复计数。完整包与 Git 仓库都能按顺序复放这 5 次网页改动。
+
+| 阶段 | 改动与提交 | 可核对的差异 |
+| --- | --- | --- |
+| E080 | [`aeb82bf`](https://github.com/ljqzs08/PathLab-AI/commit/aeb82bfad92217d9b4cf717ec1001ffdd8da7a83) 首页突出 A* 路径学习实验室 | [标题文案](assets/n2/home-copy-20261219.patch) |
+| E082 | [`4f96efe`](https://github.com/ljqzs08/PathLab-AI/commit/4f96efe4e8f03786f2970aaf4826d07b384208bf) 采用 [`63c134a`](https://github.com/ljqzs08/PathLab-AI/commit/63c134a11eb2835a440d72a242738d7c98264c78) 的动效选样 | [星号与导览](assets/n2/home-motion-preview-20261219.patch) |
+| E083 | [`0d55d33`](https://github.com/ljqzs08/PathLab-AI/commit/0d55d330354afd30a4c91699c1925b04794de71e) 逐字图案 | [交互增量](assets/n2/title-clicks-20261219.patch) |
+| E084 | [`9b3f500`](https://github.com/ljqzs08/PathLab-AI/commit/9b3f5006951769394149d13016964f4f78f6ef50) 修正动效未触发 | [解除入场依赖](assets/n2/title-click-repair-20261219.patch) |
+| E085 | [`210251f`](https://github.com/ljqzs08/PathLab-AI/commit/210251f221c80a54eef0691af34ead12fad68f2d) 鼠标划过即响应 | [悬停与触摸](assets/n2/title-hover-20261219.patch) |
 
 ## 先看版本之间的关系
 
-- [v2](https://github.com/ljqzs08/PathLab-AI/releases/tag/v2.0.0) 和 [v3](https://github.com/ljqzs08/PathLab-AI/releases/tag/v3.0.0) 保留原附件。[2026-11-15 正式包](https://github.com/ljqzs08/PathLab-AI/releases/tag/formal-submission-20261115) 是上一阶段；[国赛 N2](https://github.com/ljqzs08/PathLab-AI/releases/tag/n2-20261218) 是本次作品。原网站改版前的[单独底稿](https://github.com/ljqzs08/PathLab-AI/blob/5ddf101641521710fe380a28bb8ca7f9b8917427/output/backups/PathLab_AI_v4_optimized_final.before-ui-20261115.html)不计入下表。
+- [v2](https://github.com/ljqzs08/PathLab-AI/releases/tag/v2.0.0) 和 [v3](https://github.com/ljqzs08/PathLab-AI/releases/tag/v3.0.0) 保留原附件。[2026-11-15 正式包](https://github.com/ljqzs08/PathLab-AI/releases/tag/formal-submission-20261115) 与 [12 月 18 日版](https://github.com/ljqzs08/PathLab-AI/releases/tag/n2-20261218) 均为历史版本。[12 月 19 日版](https://github.com/ljqzs08/PathLab-AI/releases/tag/n2-20261219) 是当前交付。原网站改版前的[单独底稿](https://github.com/ljqzs08/PathLab-AI/blob/5ddf101641521710fe380a28bb8ca7f9b8917427/output/backups/PathLab_AI_v4_optimized_final.before-ui-20261115.html)不计入下表。
 - 用锁文件重建基础工程，得到的 7,012,359 字节 HTML 与 `33da034` 完全相同。它不是整个 N2。对比两版内嵌的主运行脚本，差异是 6 段教学文字，涉及最短性前提、绕行和学习反馈。界面增强、国赛实验和八站进度另有对应代码与提交。
 - 从 `179a9f2` 到 `0fc2a07`，每一版 N2 都保留 `213da4a` 的 N1 内容，新增的学习层在 `</body>` 前。第一个 N2 提交含完整 HTML，因为它从已有 N1 分出；下方命令会逐一比对这九个版本和 N1 的原始字节，验证这一继承关系。
 
 ## 自己核对
 
-完整 Git 检出后，在根目录运行 `python -B scripts/verify-n2-history.py`（Git + Python 3.9 以上，无第三方 Python 包）。它从 Git 对象检查网页谱系、会话文本、附件与成品一致性，并调用独立复算。GitHub 自动生成的源码 ZIP 没有 `.git`，只体验课程请直接用 [N2 单文件](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261218/PathLab-AI-N2.html)。
+完整 Git 检出后，在根目录运行 `python -B scripts/verify-n2-history.py`（Git + Python 3.9 以上，无第三方 Python 包）。它从 Git 对象检查网页谱系、会话文本、附件与成品一致性，并调用独立复算。GitHub 自动生成的源码 ZIP 没有 `.git`，只体验课程请直接用 [N2 单文件](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2.html)。
 
 若要另验源码构建，请在**干净副本**执行以下命令。核验器发现新生成的基础 HTML 时会与历史原件逐字节比对。构建不是体验 N2 的前置条件。
 

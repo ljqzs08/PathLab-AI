@@ -42,6 +42,17 @@ Thumbs.db
 /国赛/N2作品介绍源稿-*/
 /国赛/Prompt历史快照_*/
 /国赛/techdoc_20261215/
-/国赛/techdoc_20261216/.cache/
-/国赛/techdoc_20261216/preview/
-/国赛/techdoc_20261216/out/*.pdf
+
+# Local editing sources and retired packaging tools: frozen in fd31443.
+/国赛/techdoc_20261216/
+/国赛/techdoc_20261219/
+/国赛/techdoc_20261219_r2/
+/国赛/intro_20261219/
+/国赛/复核工程-*/
+/国赛/A＊算法实验室_*_N220261219.pdf
+/国赛/PathLab_AI_功能演示与AI协同_中文配音字幕版.srt
+/tools/video-dub/
+/scripts/n2-review-20261219/
+/国赛/.cut-check-*/
+/国赛/.video-check-*/
+/国赛/.n2-end-*/

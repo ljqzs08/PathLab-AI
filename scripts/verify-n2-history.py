@@ -6,13 +6,16 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import os
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = '25d1aa858cc4dce4d90e1bf4f6455d9901c59a72'  # last tree before repository cleanup
 ENGINE = 'PathLab-AI/PathLab AI.html'
 N1 = '国赛/PathLab_AI_v4_国赛版_N1_改进版_20261208.html'
 N2 = '国赛/PathLab_AI_v4_国赛版_N2_20261215.html'
-PAPER = '国赛/techdoc_20261216/src/check_n2.py'
+PAPER = 'scripts/check-n2.py'
+REVIEW = 'fd31443bacdaf7d4627d860d1aaa8f5383f575da'
 EVIDENCE = '国赛/N2核心参赛材料-20261217/05-开发证据/Prompt历史快照.html'
 
 
@@ -31,6 +34,42 @@ def sha(data):
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def verify_release(baseline, actual):
+    """Replay only the website sections; never apply a patch to the working tree."""
+    git('merge-base', '--is-ancestor', REVIEW, 'HEAD')
+    check(git('rev-list', '--count', REVIEW).strip() == b'150', 'Incomplete submission history')
+    changes = [
+        ('home-copy', 'f82d52dfee95314605f2acc37dcb6ec3528535d4bb4fe72117dc8837ac2b9ab9'),
+        ('home-motion-preview', 'a764beb0e7d0125a2bb59aec1f2f0b99c264f4c9e5e456301f4edafa0d46409c'),
+        ('title-clicks', 'fda87fffa64b3692dd4c7152fa0b64e4c0dcf1294af1d8061fe0e5098c9b964d'),
+        ('title-click-repair', 'a0b1e0c081ce61dad112b525ac71d43fcf1548de9459aa4d0289940bfda91b0d'),
+        ('title-hover', '57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f'),
+    ]
+    cache = ROOT / '.cache'
+    cache.mkdir(exist_ok=True)
+    check(cache.resolve() == cache, 'Cache must remain inside the project')
+    with tempfile.TemporaryDirectory(dir=cache, prefix='n2-history-') as folder:
+        env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(cache), TEMP=folder, TMP=folder, TMPDIR=folder)
+        for key in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE'):
+            env.pop(key, None)
+        site = Path(folder) / '03-离线体验' / Path(N2).name
+        site.parent.mkdir()
+        site.write_bytes(baseline)
+        name = site.relative_to(folder).as_posix().encode()
+        for stem, digest in changes:
+            patch = f'docs/assets/n2/{stem}-20261219.patch'
+            raw = at(REVIEW, patch)
+            check(raw == (ROOT / patch).read_bytes(), 'Patch changed: ' + stem)
+            raw = raw.replace('N2-首页双动效预览-20261219.html'.encode(), name)
+            sections = [p for p in raw.split(b'diff --git ') if p.startswith(b'a/' + name + b' ')]
+            check(len(sections) == 1, 'Wrong patch target: ' + stem)
+            subprocess.run(['git', '-c', 'core.autocrlf=false', 'apply', '--no-index', '-'],
+                           cwd=folder, input=b'diff --git ' + sections[0], env=env, check=True)
+            check(sha(site.read_bytes()) == digest, 'Replay mismatch: ' + stem)
+        check(site.read_bytes() == actual, 'Working N2 differs from the E085 submission')
+    print('PASS: E066 + 5 HTML changes = E085, byte for byte')
 
 
 def check_websites():
@@ -53,7 +92,7 @@ def check_websites():
                 check(b'pl-journey-style' in extra and b'pl-journey-script' in extra, 'Journey layer: ' + rev)
     check(len(seen) == 29, 'Expected 29 distinct website bodies')
     actual = (ROOT / N2).read_bytes()
-    check(actual == at(BASE, N2), 'Local N2 differs from the submitted website')
+    verify_release(at(BASE, N2), actual)
     print('PASS: 128 original commits, 29 distinct websites, N1 preserved in 9/9 N2 revisions')
 
     original = at(BASE, ENGINE)
@@ -72,13 +111,20 @@ def check_websites():
 
 
 def check_messages():
+    public = (ROOT / 'prompts/records.md').read_text('utf8')
+    messages = re.findall(r'\*\*([^*]+?)　·　L(\d+)　·　([^\n]+?)\*\*\n\n````text\n(.*?)\n````', public, re.S)
+    check(len(messages) == 218 and sum(row[0] == '作者提问' for row in messages) == 57, 'Review message count')
+    payload = json.dumps(messages, separators=(',', ':'), ensure_ascii=False).encode()
+    check(sha(payload) == '674c65b249e54932f24a4f8ba7853de77333c873c2c5b5ba2c117c0ae6e98118', 'Review transcript mismatch')
+    print('PASS: submitted transcript, 57 inputs and 161 responses, including authors and source lines')
+    # Keep the original independent E066 author / dialogue integrity check as well.
     rows = []
     for stem in ('journey', 'tools', 'finale', 'optics', 'preview', 'skip', 'home-theme'):
         raw = at(BASE, 'prompts/sessions/2026-12-15-n2-' + stem + '.jsonl')
         rows.extend(map(json.loads, raw.splitlines()))
     evidence = at(BASE, EVIDENCE).decode('utf8')
     hashes = re.findall(r'id="msg(\d+)" data-source="([a-f0-9]{64})" data-display="([a-f0-9]{64})"', evidence)
-    public = (ROOT / 'prompts/README.md').read_text('utf8')
+    public = at(REVIEW, 'prompts/README.md').decode('utf8')
     visible = re.findall(r'\*\*([^*]+?) · L(\d+)\*\*\n\n````text\n(.*?)\n````', public, re.S)
     check(len(rows) == len(hashes) == len(visible) == 22, 'Incomplete message chain')
     check(sum(row['role'] == 'user' for row in rows) == 7, 'User message count')

@@ -1,17 +1,14 @@
-# N2 版本与证据边界
+# 国赛 N2 · 交付基线与证据边界
 
-**2026-12-18** · [国赛入口](../00-正式参赛入口.md) · [本轮复现](../README.md#verify) · [演进记录](evolution-log.md)
+[参赛入口](../00-正式参赛入口.md) · [源代码定位](README.md) · [演进记录](evolution-log.md)
 
-当前评审对象是 N2 单文件，源站最后一次功能修改为 [`0fc2a07`](https://github.com/ljqzs08/PathLab-AI/commit/0fc2a070a5152342039933535ced9b86366ca2ab)。2026-11-15 正式包、N1 以及 Next 工程生成的 HTML 均不是它。此前状态按 [E074 时的进度记录](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/docs/progress-status.md) 保留，不把旧测试数字当作本次测试。
-
-## 网站与工程是两种索引
-
-| 网站迭代 | 需求与变更 | 能复核什么 |
+| 项目 | 基线 | 可核对内容 |
 | --- | --- | --- |
-| [E058–062](../prompts/README.md#route) | 分步、确认、证书与反馈 | 前四次输入共享一次阶段答复，保留作者返工要求和 AI 自测修正 |
-| [E063–064](../prompts/README.md#preview) | 预览与标题联动 | 预览不签发，站序和树木位置由 AI 检图修正 |
-| [E065](../prompts/README.md#skip) | 跳过、重开、补学 | 作者明确签发顺序，缺一站时不能领证 |
+| E085 网页 | [`210251f`](https://github.com/ljqzs08/PathLab-AI/commit/210251f221c80a54eef0691af34ead12fad68f2d) | [单文件](../国赛/PathLab_AI_v4_国赛版_N2_20261215.html)，7,476,567 字节。依次应用 5 个补丁可从 E066 重建。 |
+| E088 / E091 文档 | [`3522aa7`](https://github.com/ljqzs08/PathLab-AI/commit/3522aa786c104709bae7a6a7b2cf5973f7460aa9) / [`3f535ed`](https://github.com/ljqzs08/PathLab-AI/commit/3f535ed651587ce78369a7ddb2a88213a3331c60) | [技术文档](../国赛/技术文档.pdf) 30 页、[作品介绍](../国赛/作品介绍.pdf) 12 页。 |
+| E093 视频 | [`5de0e6c`](https://github.com/ljqzs08/PathLab-AI/commit/5de0e6ca273e0b93a8d09d5adef2fe0d9ca60fc3) | 7 分钟中文配音，132 条[字幕](../国赛/同步字幕.srt)。独立 MP4 通过 Release 分发。 |
+| E094 评审副本 | [`fd31443`](https://github.com/ljqzs08/PathLab-AI/commit/fd31443bacdaf7d4627d860d1aaa8f5383f575da) | 材料制作时的 150 次提交、29 份网页和 5 次增量。后续仓库整理不倒填进冻结文件。 |
 
-原工程功能链有代码、测试和对话来源：[C01 算法](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/prompts/submission/C01-algorithms.md)、[C02 预测与回放](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/prompts/submission/C02-prediction-replay.md)、[C03 条件实验与复盘](https://github.com/ljqzs08/PathLab-AI/blob/25d1aa858cc4dce4d90e1bf4f6455d9901c59a72/prompts/submission/C03-reflection.md)。其中部分开发使用同一段连续对话，不是三次独立的用户报错。另见[作者实际引导的纠正](../prompts/README.md#correction)。
+[开发记录](../prompts/README.md)区分作者纠正与 AI 自测。[C01 算法、C02 预测回放、C03 条件实验和复盘](../prompts/records.md#engine)的工程实现与验证可追溯，部分对话共享；另有单文件交付、辅助复盘和标题触发三条用户引导的纠正。
 
-由 AI 执行的复算和浏览器测试不替代真人验收。参赛包展示了三条 N2 迭代，不声称每条都有独立人工报错，也不代替赛事方对 Prompt 完整性、视频及素材使用权的判断。
+[浏览器行为](evidence/n2-20261219/behavior.txt)、[接口](evidence/n2-20261219/interfaces.txt)、[独立复算](evidence/n2-20261219/independent.txt)为包内 AI 自动化记录，不等于真人课堂、真实移动设备或赛事平台验收。结业表示八站确认，不代表掌握程度。

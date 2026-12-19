@@ -4483,8 +4483,25 @@ body>.standalone-notice{display:none!important}
 .plj-ready :is(.plj-letter,.plj-glyph),.plj-ready :is(.plj-letter,.plj-glyph) em{position:relative;display:inline-block;font-style:normal;vertical-align:baseline}
 .plj-ready :is(.plj-letter,.plj-glyph) em{pointer-events:none;transform-origin:center 78%}
 .plj-ready .plj-landing[data-plj-seen] .plj-copy h1>span{overflow:visible}
-.plj-ready .plj-eyebrow b{font-weight:600}
-.plj-ready .plj-copy h1 .plj-glyph{cursor:default;letter-spacing:0}
+.plj-ready .plj-eyebrow b{font-weight:600;letter-spacing:0;position:relative;white-space:nowrap;--plj-half:max(12px,.8em)}
+.plj-eyebrow .plj-glyph{width:calc(2 * var(--plj-half));padding-block:4px 7px;margin-block:-4px -7px;text-align:center;cursor:default}
+.plj-eyebrow .plj-glyph:nth-child(5n){width:var(--plj-half);text-align:left}
+.plj-ready .plj-copy h1{position:relative}
+.plj-ready .plj-copy h1 .plj-letter{cursor:default;letter-spacing:0;--plj-hue:var(--plj-gold)}
+.plj-name-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-linecap:round;stroke-linejoin:round;z-index:2}
+.plj-name-hit{position:absolute;width:1.12em;height:1.12em;transform:translate(-50%,-50%);z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px var(--plj-bg))}
+.plj-name-hit :is(g,circle,path){transform-box:fill-box;transform-origin:center}
+.plj-name-hit [pathLength]{stroke-dasharray:1 1}
+.plj-name-trace path:first-child{stroke-width:clamp(1.5px,.034em,3px);opacity:.72}
+.plj-name-trace path:last-child{stroke-width:clamp(6px,.135em,12px);filter:drop-shadow(0 0 4px var(--plj-gold))}
+@media(prefers-reduced-motion:no-preference){
+  .plj-ready .plj-copy h1 .plj-letter:hover em{transform:translateY(-.06em) scale(1.04)}
+  .plj-eyebrow b:before,.plj-eyebrow .plj-glyph:not(:nth-child(5n)):before{content:'';position:absolute;bottom:-.22em;background:var(--plj-gold);pointer-events:none}
+  .plj-eyebrow b:before{left:var(--plj-half);right:calc(2 * var(--plj-half));height:1px;opacity:.32}
+  .plj-eyebrow .plj-glyph.plj-flying:after{bottom:7px}
+  .plj-eyebrow .plj-glyph:not(:nth-child(5n)):before{bottom:calc(7px - .22em);left:50%;width:4px;height:4px;border-radius:50%;transform:translate(-50%,40%);opacity:.65;transition:transform .18s,background .18s}
+  .plj-eyebrow .plj-glyph.plj-flying:not(:nth-child(5n)):before{transform:translate(-50%,40%) scale(1.8);opacity:1;background:var(--plj-hue)}
+}
 @media(max-width:360px){.plj-ready #view-home .plj-copy h1{font-size:8vw}}
 .plj-ready #plj-start .plj-cta-copy{white-space:pre}
 .plj-confetti{position:fixed;inset:0;z-index:93;overflow:hidden;pointer-events:none;contain:strict}
@@ -4780,11 +4797,11 @@ function setup(){
     if(e.animationName==='plj-shape-blur')homeTheme.classList.remove('plj-shifting');
   });
   menu=make('div','plj-menu',`${controls()}${icon('advanced','进阶实验室')}${icon('award','结业证书')}`);menu.id='plj-menu';menu.hidden=true;header.append(menu);
-  const copy='让每一步，都有理由。';
+  const copy='A* 路径学习实验室。',motto='让每一步，都有理由。'; let glyphIndex=0;
   const parts=['八个格子，','从猜一步到会算 A*。','每站 5–15 分钟，','一次只学一件事。'];
   const landing=make('section','plj-landing',`<div class="plj-glow" aria-hidden="true"></div><div class="plj-hero">
-    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>A* 路径学习实验室</b></p>
-      <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map((part,k)=>`<span aria-hidden="true">${[...part].map((c,i)=>`<i style="--plj-i:${k*5+i}">${c}</i>`).join('')}</span>`).join('')}</h1>
+    <div class="plj-copy"><p class="plj-eyebrow"><span aria-hidden="true"></span><b>${[...motto].map(c=>`<i>${c}</i>`).join('')}</b></p>
+      <h1 aria-label="${copy}">${[copy.slice(0,5),copy.slice(5)].map(part=>`<span aria-hidden="true">${[...part].map(c=>c===' '?c:`<i class="plj-letter" style="--plj-i:${glyphIndex++}"><em>${c}</em></i>`).join('')}</span>`).join('')}</h1>
       <p class="plj-lead">${parts.map((s,i)=>`${i===2?'<br>':''}<span style="--plj-i:${i}">${s}</span>`).join('')}</p>
       ${rewardPeek()}
       ${action('resume','','plj-primary','id="plj-start"')}<nav class="plj-links" aria-label="可选内容">
@@ -5603,7 +5620,7 @@ function optics(){
   const film=$('#nx-opening');film.addEventListener('close',firstFlip,{once:true});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!film.open)firstFlip();}));
 }
-// 标题的八个汉字对应八站，标点只做停顿和抵达效果。悬停不读写学习状态。
+// 标语的八个汉字对应八站，逗号停在第 4 站，句号点亮终点。悬停不读写学习状态。
 const hueList=['#e88626','#07897c','#d76053','#8860c1','#2789b5','#b76a16','#438a48','#d46684'];
 function dressWords(el){
   // 只拆自有层的短文案，保留文本和空格；不重写课程、表单或 React 的文本节点。
@@ -5618,8 +5635,112 @@ function dressWords(el){
     node.replaceWith(words);
   }
 }
+// 标题只演示一次折线寻路，不触发地图或写入学习进度。重放时按实际换行重算轨迹。
+function titleTrail(top){
+  const letters=$$('i',top),star=letters[1],goal=letters.at(-1);
+  // 每个字只动内部笔画，保持外层命中框、原寻路线与地图三者独立。
+  const glint='M0 -10 Q1 -1 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 -1 0 -10Z';
+  const stars=n=>Array.from({length:n},(_,i)=>`<path data-ray="${i/n}" d="${glint}" fill="${i%2?'var(--plj-ink)':'#ffbd46'}" stroke="var(--plj-bg)" stroke-width="1.5"/>`).join('');
+  const seal='fill="var(--plj-bg)" stroke="var(--plj-gold)"';
+  // 横移、纵移、旋转和随字出现的图案。图案按一个字的大小绘制，手机也按字缩放。
+  const hits={
+    'A':[-4,-13,-9,`<g data-pop><circle cx="-32" cy="-32" r="21" ${seal}/><path d="M-20 -46 L-27 -27 -44 -18 -37 -37Z" fill="var(--plj-ink)" stroke="none"/><path d="M-20 -46 L-27 -27 -37 -37Z" fill="#ffbd46" stroke="none"/></g>`],
+    '*':[0,-3,180,`<circle r="20" data-ring/>${stars(8)}`],
+    '路':[-6,-5,-5,`<path pathLength="1" d="M-48 42V-18H-24V-55H37" stroke="var(--plj-ink)"/><g data-pop ${seal}><circle cx="-48" cy="42" r="6"/><circle cx="-24" cy="-18" r="5"/><circle cx="37" cy="-55" r="7" fill="#ffdb74"/></g>`],
+    '径':[10,-10,6,`<path d="M-41 38H44V-46" stroke-dasharray="4 10" opacity=".63"/><path pathLength="1" d="M-41 38L41 -46" stroke="var(--plj-ink)"/><path data-pop d="M18 -45L51 -56 40 -23 34 -39Z" fill="#ffbd46" stroke="var(--plj-ink)" stroke-width="3"/>`],
+    '学':[0,-17,-4,`<g data-book><path d="M-37 36L0 45 37 36V59L0 68 -37 59Z" stroke="var(--plj-ink)" fill="var(--plj-ink)"/><path d="M0 64Q-7 53 -32 54V30Q-11 29 0 39Q11 29 32 30V54Q7 53 0 64Z" fill="#fff8de" stroke-width="3"/><path d="M0 39V62M-24 40L-9 44M9 44L24 40" stroke-width="3"/></g>`],
+    '习':[6,-7,10,`<path d="M-43 44C-65 -18 -5 -21 -19 2S-61 -12 28 -38" stroke="var(--plj-ink)" stroke-dasharray="5 9" stroke-width="3.5"/><g data-plane><path d="M4 -39L58 -61 42 -13 29 -29 20 -22 21 -34Z" fill="#ffcf59" stroke="var(--plj-ink)" stroke-width="2.6"/><path d="M20 -22L21 -34 58 -61 29 -29Z" fill="var(--plj-ink)" stroke="none"/></g>`],
+    '实':[0,-8,4,`<circle data-bubble cx="-39" cy="-7" r="9" ${seal}/><circle data-bubble cx="31" cy="-13" r="12" fill="#87ebcb" stroke="var(--plj-ink)" stroke-width="3"/><circle data-bubble cx="5" cy="-11" r="6" fill="#ffdb74"/><circle data-bubble cx="-21" cy="-8" r="4" fill="var(--plj-ink)" stroke="none"/>`],
+    '验':[0,6,-7,`<g data-pop><circle cx="34" cy="-34" r="23" fill="#146d58" stroke="#ffcf59"/><path pathLength="1" d="M22 -34L31 -25 46 -43" stroke="#fff8de" stroke-width="5"/></g>`],
+    '室':[0,-6,3,`<path pathLength="1" d="M-52 -26L0 -59 52 -26" stroke-width="5" stroke="var(--plj-ink)"/><g data-pop><path d="M0 -59V-80" stroke="var(--plj-ink)"/><path d="M2 -79H23L17 -72 23 -66H2Z" fill="#ffbd46" stroke-width="2"/></g>`],
+    '。':[0,-12,0,`<circle data-ring r="21"/><circle data-ring r="14" stroke="var(--plj-ink)"/>${stars(12)}`]
+  };
+  let mark,pressTimer,pressFx=[];
+  function clearPress(){
+    clearTimeout(pressTimer);
+    for(const fx of pressFx)fx.cancel();
+    pressFx=[];mark?.remove();mark=null;
+  }
+  function showGlyph(g){
+    if(!g||document.hidden||$('dialog[open],.plj-tracing'))return;
+    const em=g.firstElementChild,ch=em.textContent;
+    if(!hits[ch])return;
+    clearPress();
+    // 图案放在标题层，不让字形入场时的裁剪框或变换遮住它。
+    const [dx,dy,turn,art]=hits[ch],box=top.getBoundingClientRect(),r=g.getBoundingClientRect();
+    const x=r.left-box.left+r.width*(g===goal ? .19 : .5);
+    const y=r.top-box.top+r.height*(g===star ? .36 : g===goal ? .81 : .5);
+    top.insertAdjacentHTML('afterbegin',`<svg class="plj-name-hit" viewBox="-50 -50 100 100" style="left:${x}px;top:${y}px" aria-hidden="true" focusable="false">${art}</svg>`);
+    mark=top.firstElementChild;
+    pressTimer=setTimeout(clearPress,1550);
+    const still=motion.matches||!em.animate||!mark.animate;
+    for(const [i,el] of $$('[data-ray]',mark).entries()){
+      const t=+el.dataset.ray*Math.PI*2,radius=(g===goal?73:51)*(i%2 ? .72 : 1);
+      const end=`translate(${Math.cos(t)*radius}px,${Math.sin(t)*radius}px) scale(1) rotate(48deg)`;
+      if(still)el.style.transform=end;
+      else move(el,{transform:['scale(.15)',end],opacity:[0,1,1,0]},1150);
+    }
+    // 减动模式只展示当前字的静态图案，不强行动画。
+    if(still)return;
+    function move(el,keys,duration,delay=0,easing='ease-out'){
+      pressFx.push(el.animate(keys,{duration,delay,fill:'both',easing}));
+    }
+    // 使用独立变换，不覆盖入场、悬停、星号和句号本身的 transform。
+    move(em,[{translate:'0 0',scale:'1',rotate:'0deg'},
+      {offset:.11,translate:'0 .045em',scale:'1.07 .88',rotate:'0deg'},
+      {offset:.42,translate:`${dx/100}em ${dy/100}em`,scale:ch==='实'?'1.18':ch==='验'?'.91':'1.08',rotate:`${turn}deg`},
+      {offset:.74,translate:'0 .018em',scale:'1.02 .98',rotate:g===star?'352deg':`${-turn*.24}deg`},
+      {translate:'0 0',scale:'1',rotate:g===star?'360deg':'0deg'}],660);
+    for(const neighbor of [g.previousElementSibling,g.nextElementSibling]){
+      if(neighbor)move(neighbor.firstElementChild,{translate:['0 0','0 -.055em','0 0']},440,90);
+    }
+    for(const el of $$('[pathLength]',mark))move(el,{strokeDashoffset:['1','0']},510,ch==='验'?180:60);
+    for(const el of $$('[data-pop]',mark))move(el,{transform:['scale(.18) rotate(-24deg)','scale(1.13) rotate(5deg)','scale(1) rotate(0deg)'],opacity:[0,1,1]},420,60);
+    const book=$('[data-book]',mark),plane=$('[data-plane]',mark);
+    if(book)move(book,{transform:['translateY(9px) scale(.08,.3)','translateY(-4px) scale(1.14,1.1)','none']},560);
+    if(plane)move(plane,{transform:['translate(-77px,75px) rotate(-32deg)','translate(-60px,25px) rotate(-14deg)','translate(0,0) rotate(0deg)','translate(13px,-8px) rotate(6deg)']},760);
+    $$('[data-bubble]',mark).forEach((el,i)=>move(el,{transform:['translateY(35px) scale(.1)',`translate(${i%2?6:-6}px,-18px) scale(1)`,`translateY(-54px) scale(${i%2 ? .78 : 1.15})`],opacity:[0,1,1,0]},1050,65*i));
+    $$('[data-ring]',mark).forEach((el,i)=>move(el,{transform:['scale(.3)','scale(2.5)'],opacity:[1,0]},1050,120*i));
+    move(mark,{opacity:[1,0]},300,1200,'linear');
+  }
+  let trace,effects=[];
+  function stopTrail(){
+    for(const fx of effects)fx.cancel();
+    effects=[];trace?.remove();trace=null;
+  }
+  function play(){
+    if(trace||motion.matches||document.hidden||!top.animate||$('dialog[open],.plj-tracing')||!top.getClientRects().length)return;
+    const box=top.getBoundingClientRect(),s=star.getBoundingClientRect(),g=goal.getBoundingClientRect();
+    const sx=s.left-box.left+s.width*.5,sy=s.top-box.top+s.height*.36;
+    const gx=g.left-box.left+g.width*.19,gy=g.top-box.top+g.height*.81;
+    const lane=(g.top>s.bottom?(s.bottom+g.top)/2:s.bottom+1)-box.top;
+    const path=`M${sx},${sy} V${lane} H${gx} V${gy}`;
+    top.insertAdjacentHTML('afterbegin',`<svg class="plj-name-trace" aria-hidden="true" focusable="false"><path d="${path}" pathLength="100" stroke-dasharray="100 100"/><path d="${path}" pathLength="100" stroke-dasharray=".01 200"/></svg>`);
+    trace=top.firstElementChild;
+    const travel={delay:110,duration:920,easing:'cubic-bezier(.33,0,.23,1)',fill:'both'};
+    const fade=trace.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.74},{opacity:0}],1360);
+    effects=[fade,
+      star.firstElementChild.animate({transformOrigin:'50% 36%',transform:['none','rotate(34deg) scale(1.22)','none'],color:['currentColor','var(--plj-gold)','currentColor']},470),
+      trace.firstElementChild.animate({strokeDashoffset:['100','0']},travel),
+      trace.lastElementChild.animate({strokeDashoffset:['0','-100']},travel),
+      goal.firstElementChild.animate({transformOrigin:'19% 81%',transform:['none','scale(1.35)','none']},{delay:950,duration:400})];
+    fade.onfinish=stopTrail;
+  }
+  function stop(){stopTrail();clearPress();}
+  $('.plj-lead span:last-child').addEventListener('animationend',e=>{if(e.animationName==='plj-clear')requestAnimationFrame(play);},{once:true});
+  // 鼠标移入每个字只播一次；触屏没有悬停，仅在轻触时触发，避免合成点击重复播放。
+  for(const g of letters){
+    const reveal=()=>{showGlyph(g);play();};
+    g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')reveal();});
+    g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')reveal();});
+  }
+  top.addEventListener('pointercancel',clearPress);
+  for(const event of ['resize','hashchange','pagehide'])addEventListener(event,stop,{passive:true});
+  document.addEventListener('visibilitychange',stop);motion.addEventListener('change',stop);
+  return stop;
+}
 function letterJourney(){
-  const top=$('.plj-copy h1'),glyphs=$$('i',top),island=$('.plj-island');
+  const stopTitle=titleTrail($('.plj-copy h1')),glyphs=$$('.plj-eyebrow b i'),island=$('.plj-island');
   const points=$$('[data-plj-point]',island),nodes=$$('.plj-overview i');
   const label=make('div','plj-location','<b></b><strong></strong>');island.append(label);
   const line=$('.plj-trace',island);
@@ -5631,7 +5752,7 @@ function letterJourney(){
     g.style.setProperty('--plj-turn',i%2?'7deg':'-7deg');
     g.replaceChildren(make('em','',g.textContent));
   });
-  for(const el of $$('.plj-eyebrow b,.plj-lead>span,.plj-card strong,.plj-sectionhead h2'))dressWords(el);
+  for(const el of $$('.plj-lead>span,.plj-card strong,.plj-sectionhead h2'))dressWords(el);
   let active,litNode,timer;
   function leave(){
     clearTimeout(timer);active?.classList.remove('plj-flying');litNode?.classList.remove('plj-scout');
@@ -5639,7 +5760,7 @@ function letterJourney(){
   }
   function light(g){
     if(motion.matches||document.hidden)return;
-    clearTimeout(timer);if(active===g)return;
+    stopTitle();clearTimeout(timer);if(active===g)return;
     active?.classList.remove('plj-flying');litNode?.classList.remove('plj-scout');
     const i=glyphs.indexOf(g),k=stops[i],dot=points[k];
     active=g;litNode=nodes[k];g.classList.add('plj-flying');litNode?.classList.add('plj-scout');
@@ -5650,10 +5771,11 @@ function letterJourney(){
     line.style.strokeDashoffset=String(8-k);island.classList.add('plj-tracing');
     const r=g.getBoundingClientRect();shineAt(r.left+r.width*.62,r.top+r.height*.23,5);
   }
+  $('.plj-copy h1').addEventListener('pointerenter',leave);
   for(const g of [...glyphs,...nodes]){
     const target=anchors[nodes.indexOf(g)]||g;
     g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')light(target);});
-    g.addEventListener('pointerleave',()=>{timer=setTimeout(leave,135);});
+    g.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')timer=setTimeout(leave,135);});
     g.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){light(target);timer=setTimeout(leave,950);}});
     g.addEventListener('pointercancel',leave);
   }
