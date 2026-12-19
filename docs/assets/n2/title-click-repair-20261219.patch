@@ -1,0 +1,111 @@
+diff --git a/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html b/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
+--- a/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
++++ b/03-离线体验/PathLab_AI_v4_国赛版_N2_20261215.html
+@@ -4488,7 +4488,7 @@
+ .plj-eyebrow .plj-glyph:nth-child(5n){width:var(--plj-half);text-align:left}
+ .plj-ready .plj-copy h1{position:relative}
+-.plj-ready .plj-copy h1 .plj-letter{cursor:default;letter-spacing:0;--plj-hue:var(--plj-gold)}
++.plj-ready .plj-copy h1 .plj-letter{cursor:pointer;letter-spacing:0;--plj-hue:var(--plj-gold)}
+ .plj-name-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-linecap:round;stroke-linejoin:round;z-index:2}
+-.plj-name-hit{position:absolute;width:1em;height:1em;translate:-50% -50%;z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px var(--plj-bg))}
++.plj-name-hit{position:absolute;width:1.12em;height:1.12em;transform:translate(-50%,-50%);z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--plj-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px var(--plj-bg))}
+ .plj-name-hit :is(g,circle,path){transform-box:fill-box;transform-origin:center}
+ .plj-name-hit [pathLength]{stroke-dasharray:1 1}
+@@ -5656,21 +5656,34 @@
+     '。':[0,-12,0,`<circle data-ring r="21"/><circle data-ring r="14" stroke="var(--plj-ink)"/>${stars(12)}`]
+   };
+-  let mark,pressFx=[];
++  let mark,pressTimer,pressFx=[];
+   function clearPress(){
++    clearTimeout(pressTimer);
+     for(const fx of pressFx)fx.cancel();
+     pressFx=[];mark?.remove();mark=null;
+   }
+   function press(g){
+-    if(!g||motion.matches||document.hidden||!g.animate||$('dialog[open],.plj-tracing'))return;
++    if(!g||document.hidden||$('dialog[open],.plj-tracing'))return;
+     const em=g.firstElementChild,ch=em.textContent;
+     if(!hits[ch])return;
+     clearPress();
+-    const [dx,dy,turn,art]=hits[ch],left=g===goal?19:50,y=g===star?36:g===goal?81:50;
+-    g.insertAdjacentHTML('beforeend',`<svg class="plj-name-hit" viewBox="-50 -50 100 100" style="left:${left}%;top:${y}%" aria-hidden="true" focusable="false">${art}</svg>`);
+-    mark=g.lastElementChild;
+-    const move=(el,keys,duration,delay=0,easing='ease-out')=>{
+-      const fx=el.animate(keys,{duration,delay,fill:'both',easing});
+-      pressFx.push(fx);return fx;
+-    };
++    // 图案放在标题层，不让字形入场时的裁剪框或变换遮住它。
++    const [dx,dy,turn,art]=hits[ch],box=top.getBoundingClientRect(),r=g.getBoundingClientRect();
++    const x=r.left-box.left+r.width*(g===goal ? .19 : .5);
++    const y=r.top-box.top+r.height*(g===star ? .36 : g===goal ? .81 : .5);
++    top.insertAdjacentHTML('afterbegin',`<svg class="plj-name-hit" viewBox="-50 -50 100 100" style="left:${x}px;top:${y}px" aria-hidden="true" focusable="false">${art}</svg>`);
++    mark=top.firstElementChild;
++    pressTimer=setTimeout(clearPress,1550);
++    const still=motion.matches||!em.animate||!mark.animate;
++    for(const [i,el] of $$('[data-ray]',mark).entries()){
++      const t=+el.dataset.ray*Math.PI*2,radius=(g===goal?73:51)*(i%2 ? .72 : 1);
++      const end=`translate(${Math.cos(t)*radius}px,${Math.sin(t)*radius}px) scale(1) rotate(48deg)`;
++      if(still)el.style.transform=end;
++      else move(el,{transform:['scale(.15)',end],opacity:[0,1,1,0]},1150);
++    }
++    // 减动模式只展示所点字的静态图案，不强行动画。
++    if(still)return;
++    function move(el,keys,duration,delay=0,easing='ease-out'){
++      pressFx.push(el.animate(keys,{duration,delay,fill:'both',easing}));
++    }
+     // 使用独立变换，不覆盖入场、悬停、星号和句号本身的 transform。
+     move(em,[{translate:'0 0',scale:'1',rotate:'0deg'},
+@@ -5687,14 +5700,7 @@
+     if(book)move(book,{transform:['translateY(9px) scale(.08,.3)','translateY(-4px) scale(1.14,1.1)','none']},560);
+     if(plane)move(plane,{transform:['translate(-77px,75px) rotate(-32deg)','translate(-60px,25px) rotate(-14deg)','translate(0,0) rotate(0deg)','translate(13px,-8px) rotate(6deg)']},760);
+-    $$('[data-bubble]',mark).forEach((el,i)=>move(el,{transform:['translateY(35px) scale(.1)',`translate(${i%2?6:-6}px,-18px) scale(1)`,`translateY(-54px) scale(${i%2 ? .78 : 1.15})`],opacity:[0,1,0]},720,65*i));
+-    $$('[data-ring]',mark).forEach((el,i)=>move(el,{transform:['scale(.3)','scale(2.5)'],opacity:[1,0]},760,120*i));
+-    for(const [i,el] of $$('[data-ray]',mark).entries()){
+-      const t=+el.dataset.ray*Math.PI*2,r=(g===goal?73:51)*(i%2 ? .72 : 1);
+-      move(el,{transform:['scale(.15)',`translate(${Math.cos(t)*r}px,${Math.sin(t)*r}px) scale(1) rotate(48deg)`],opacity:[0,1,1,0]},810);
+-    }
+-    const stamp=mark;
+-    move(mark,[{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.65},{opacity:0}],980,0,'linear').onfinish=()=>{
+-      if(mark===stamp)clearPress();
+-    };
++    $$('[data-bubble]',mark).forEach((el,i)=>move(el,{transform:['translateY(35px) scale(.1)',`translate(${i%2?6:-6}px,-18px) scale(1)`,`translateY(-54px) scale(${i%2 ? .78 : 1.15})`],opacity:[0,1,1,0]},1050,65*i));
++    $$('[data-ring]',mark).forEach((el,i)=>move(el,{transform:['scale(.3)','scale(2.5)'],opacity:[1,0]},1050,120*i));
++    move(mark,{opacity:[1,0]},300,1200,'linear');
+   }
+   let trace,effects=[];
+@@ -5724,7 +5730,10 @@
+   $('.plj-lead span:last-child').addEventListener('animationend',e=>{if(e.animationName==='plj-clear')requestAnimationFrame(play);},{once:true});
+   for(const g of letters.slice(0,2))g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&top.closest('[data-plj-seen]'))play();});
+-  top.addEventListener('pointerdown',e=>{
+-    if(e.button!==0||!top.closest('[data-plj-seen]'))return;
+-    play();press(e.target.closest('i.plj-letter'));
++  // 按下仍启动寻路线；每次完整点击只触发一次字形反馈，不等待副文案的 animationend。
++  top.addEventListener('pointerdown',e=>{if(e.button===0)play();});
++  top.addEventListener('click',e=>{
++    if(e.button!==0)return;
++    press(e.target.closest('i.plj-letter'));
++    if(!trace)play();
+   });
+   top.addEventListener('pointercancel',clearPress);
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -29,5 +29,5 @@
+ ```
+
+-网页 SHA-256：`fda87fffa64b3692dd4c7152fa0b64e4c0dcf1294af1d8061fe0e5098c9b964d`。第二条只需 Python 3.9+ 标准库，不写入存档；预期最后一行为 `PASS: 5 choices + 1 door + 2 races + weighted example`。这项检查从网页读取地图，独立计算结果，并非重放预先保存的结论。
++网页 SHA-256：`a0b1e0c081ce61dad112b525ac71d43fcf1548de9459aa4d0289940bfda91b0d`。第二条只需 Python 3.9+ 标准库，不写入存档；预期最后一行为 `PASS: 5 choices + 1 door + 2 races + weighted example`。这项检查从网页读取地图，独立计算结果，并非重放预先保存的结论。
+
+ ## 3　工程环境（仅复查代码仓库时需要）
+diff --git a/04-源码与演进/独立复算.py b/04-源码与演进/独立复算.py
+--- a/04-源码与演进/独立复算.py
++++ b/04-源码与演进/独立复算.py
+@@ -11,6 +11,6 @@
+ print('N2 SHA-256',digest)
+ print('bytes',len(b),'characters',len(t),'lines',len(lines))
+-assert digest=='fda87fffa64b3692dd4c7152fa0b64e4c0dcf1294af1d8061fe0e5098c9b964d'
+-assert (len(b),len(t),len(lines))==(7476121,7405938,5829)
++assert digest=='a0b1e0c081ce61dad112b525ac71d43fcf1548de9459aa4d0289940bfda91b0d'
++assert (len(b),len(t),len(lines))==(7476671,7406326,5838)
+ extra=t[t.index('<style id="pl-journey-style">'):t.rindex('</body>')]
+ def block(txt,id):
