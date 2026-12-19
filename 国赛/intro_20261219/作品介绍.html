@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>A*算法实验室_作品介绍_N220261219</title>
+<style>@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#dadfd8;color:#203932;--d:#123e34;--g:#106b50;--s:#597069;--t:#d2ded5;--m:#edf5ee;--a:#ffbf45;--p:#fffcf5;--r:#974b16;font:11.2pt/1.64 "Microsoft YaHei",DengXian,sans-serif}
+a{color:inherit;text-decoration:none}
+.pg{width:210mm;height:297mm;position:relative;break-after:page;margin:auto;background:#fffefa}
+.pg:last-child{break-after:auto}
+header,footer{position:absolute;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;color:var(--s);font-size:9pt}
+header{top:10.2mm;height:10.5mm;border-bottom:1px solid #acc6b7;padding-bottom:2.3mm}
+header b{font:800 14pt 'Segoe UI';color:var(--d)}
+header b i{font:800 9pt 'Segoe UI';color:#a8510b;font-style:normal;vertical-align:top;margin-left:3px}
+header span,footer span{letter-spacing:1.3px}
+footer{bottom:8mm;height:10mm;border-top:1px solid #c9dbd1;padding-top:2mm}
+.footnav{display:flex;gap:17px;align-items:center}
+footer strong{font:700 10pt Consolas;color:var(--g)}
+main{position:absolute;inset:27mm 16mm 23mm;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+main>*{flex:none}
+p,h1,h2,h3,h4,figure,ol{margin:0}
+h1,h2,h3,h4{color:var(--d);line-height:1.3}
+h1{font-size:44pt;letter-spacing:-2px}
+h2{font-size:24pt;letter-spacing:-.7px}
+h3{font-size:14.3pt;margin-bottom:6px}
+h4{font-size:12pt}
+p+p{margin-top:8px}
+.rub{color:var(--r);font-size:9pt;font-weight:bold;letter-spacing:2px;margin-bottom:9px}
+.subtitle{font-size:12pt;color:#4c6159;margin-top:9px;line-height:1.63}
+.hero{background:linear-gradient(165deg,#fffcf4,#fff8e8 58%,#f0f6eb)}
+.hero h1{font:800 50pt/1.04 'Segoe UI';color:#095842;letter-spacing:-3px}
+
+.hero h2{font-weight:600;font-size:22pt;margin-top:9px}
+.hero .subtitle{font-size:13pt}
+.hero main{inset:28mm 16mm 23mm}
+.pill{display:inline-block;border-radius:16px;padding:3px 12px;font-size:9.5pt;font-weight:600;background:#ffe8ad;color:#684006;letter-spacing:1.7px}
+.hero figure{border-color:#e9ddbd}
+.hero figcaption{background:#fffcf2}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #cbdbcb;border-bottom:1px solid #cbdbcb;padding:14px 0}
+.caps div{padding-left:19px;border-left:1px solid #c8d8cc}
+.caps div:first-child{padding-left:0;border:none}
+.caps b{display:block;font:750 22pt/1.18 'Segoe UI','Microsoft YaHei';color:var(--g)}
+.caps span{font-size:10pt;color:#52685e;display:block;margin-top:5px}
+.jump{color:var(--g);font-weight:700;font-size:10.5pt}
+.green{color:var(--g)}
+.warm{color:var(--r)}
+.hint,small,figcaption{font-size:9.4pt;color:#526960;line-height:1.53}
+figure{border:1px solid var(--t);border-radius:11px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto;object-fit:contain}
+figcaption{border-top:1px solid #dce5df;padding:7px 12px;background:#f7faf6}
+figcaption b{color:var(--g)}
+.note,.cream,.dark{border-radius:11px;padding:16px 19px}
+.note{background:#eaf3ed}
+.cream{background:#fff3d5}
+.dark{background:#104c3f;color:#f9fcf6}
+.dark h3,.dark h4{color:#ffe095}
+.dark b{color:#ffe09e}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.cols>div{min-width:0}
+.cols p{font-size:10.8pt}
+.cols h3{font-size:13pt}
+.line{border-top:1px solid var(--t);padding-top:12px}
+.number{font:700 10.5pt Consolas;color:var(--r);margin-right:8px}
+.toc{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.toc a{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--t);font-size:11pt}
+.toc a b{color:var(--g);font:700 10.5pt Consolas}
+.toc a i{font-style:normal;flex:1;text-align:right;color:#718b80}
+.table{border-collapse:separate;border-spacing:0;width:100%;font-size:10.6pt;line-height:1.55}
+.table th,.table td{padding:11px 12px;border-bottom:1px solid #dae4dc;text-align:left;vertical-align:middle}
+.table th{background:#174f41;color:#fff;font-weight:600;font-size:10pt}
+.table th:first-child{border-radius:9px 0 0 0}
+.table th:last-child{border-radius:0 9px 0 0}
+.table td:first-child{color:#155d48;font-weight:700}
+.table tr:nth-child(odd) td{background:#f1f6ef}
+.table tr:last-child td{border-bottom:1px solid #a9c4b7}
+.table.tight td,.table.tight th{padding:8px 11px}
+.route td{padding:14px 8px}
+.route td:first-child{white-space:nowrap}
+.route td:nth-child(3){white-space:nowrap}
+.route td:last-child,.route th:last-child{text-align:right}
+.route td:last-child a{font:bold 10pt Consolas;color:var(--g)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pair img{width:100%}
+.pair figure+figure{margin:0}
+.step{display:grid;grid-template-columns:85px 1fr;gap:18px;border-top:1px solid var(--t);padding-top:15px}
+.step .time{color:var(--g);font:bold 15pt/1.3 'Segoe UI','Microsoft YaHei'}
+.step h3{font-size:13.5pt}
+.math{font:700 19pt/1.4 'Segoe UI','Microsoft YaHei';color:var(--g);margin:2px 0 6px}
+.mid{display:grid;grid-template-columns:1.04fr 1fr;gap:20px;align-items:center}
+.mid.reverse{grid-template-columns:.92fr 1.15fr}
+.mid p{font-size:10.8pt}
+.mid h3{font-size:13.2pt}
+.shot{border-radius:10px;width:100%;border:1px solid #ccd9d1;display:block}
+.compact{font-size:10.5pt}
+.tag{font-weight:bold;color:#146348}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.trio h3{font-size:13pt}
+.trio div{border-top:3px solid #75a28a;padding-top:11px}
+.trio p{font-size:10.4pt}
+.proof{border-left:4px solid #e5a330;padding:4px 0 4px 14px;font-size:12pt;font-weight:600;color:#275948}
+.board{border:1px solid #ccddd4;border-radius:10px;padding:10px 10px 12px;background:#f6faf5;text-align:center}
+.board svg{display:block;width:100%;height:260px}
+.board b{font-size:12.5pt}
+.board .hint{font-size:10pt}
+.fin{display:flex;gap:20px;align-items:center}
+.fin div:first-child{flex:1}
+.fin strong{font-size:17pt}
+.fin a{white-space:nowrap;color:#fff2c2;font-weight:bold}
+.snip{overflow-wrap:anywhere;font:10pt/1.6 Consolas,'Microsoft YaHei'}
+@media screen{.pg{margin:18px auto;box-shadow:0 5px 30px #2342}
+}
+/* A4 overview, paired with the N2 technical report */
+body{background:#edece6;line-break:strict;color:#213633;--paper:#fffdf7;--ink:#154c40;--gold:#975820}
+.pg{background:var(--paper)}header,footer{left:17mm;right:17mm}header{top:8.4mm;height:9.5mm;padding-bottom:2.4mm;border-color:#aec0b5}header .brand{display:flex;align-items:center;gap:7px;font-size:11pt;color:#154c40;font-weight:700}header .brand svg{height:23px;width:23px}header .key{letter-spacing:1.2px;font:700 9.5pt Consolas,'Microsoft YaHei';color:#415d52}
+footer{bottom:7.6mm;border-color:#d2d7c9}footer span{font-size:8.7pt;letter-spacing:.15px}.footnav{font-size:9pt;color:#31584c}.footnav strong{color:#144b40;font-size:11pt;letter-spacing:.2px}main{inset:24mm 17mm 22mm;gap:11px}main>*{min-width:0}.rub{font-size:10pt;letter-spacing:.9px;display:flex;align-items:center;gap:9px;color:var(--gold);margin:0 0 6px}.rub:before{content:'';width:22px;background:#bf812b;height:3px}h2{font-size:23pt;color:#143f37;line-height:1.37}h3{font-size:13pt;line-height:1.48}p{font-size:10.85pt;line-height:1.73}p b{color:#195145}.subtitle{font-size:11.3pt;line-height:1.7;color:#2a403a;margin-top:8px}small,.hint,figcaption{font-size:9.3pt;line-height:1.55}figure{border-radius:6px;background:#fffcf6;border:1px solid #d7dbcb}figcaption{padding:7px 10px;border-color:#d7dbcb;background:#f3f6ef;color:#344f45}figcaption b{margin-right:9px;color:#975820;font-size:9.3pt}.cols{gap:26px}.cols>div{border-top:2px solid #3c7966;padding-top:10px}.cols>div+div{border-color:#c2832c}.cols h3{font-size:12.6pt}.cols p{font-size:10.5pt;line-height:1.68}.note,.cream,.dark{border-radius:0;padding:12px 16px}.note{background:#eaf2e9;border-left:4px solid #247058}.cream{background:#fcf2dc;border-left:4px solid #c5892e}.dark{background:#144c3f;color:#fbfbef;border-top:3px solid #d6973e}.cream h3,.note h3,.dark h3{margin:0 0 5px;font-size:12.2pt}.cream p,.note p,.dark p{font-size:10.55pt}.side{position:absolute;top:var(--tab);height:18mm;width:2.5mm;background:#ce8630;right:0}.table{font-size:10.2pt;line-height:1.58}.table td,.table th{border-radius:0!important;padding:9px 11px}.table th{font-weight:700}.table tr:nth-child(odd) td{background:#edf3eb}.table.tight td,.table.tight th{padding:8px 10px}.table td.mark{font-weight:700;color:#935719}.pair{gap:15px}.pair figcaption,.mid figcaption{font-size:9.1pt;padding:6px 8px}.mid{gap:18px}.mid p{font-size:10.5pt;line-height:1.67}.mid h3{font-size:12.6pt}.mid strong{color:#165345}.pair figure{height:auto}.num{font-family:Consolas,'Microsoft YaHei',monospace;font-weight:bold}.jump{font-size:10pt}.cross{color:#0e694d;font-weight:bold;white-space:nowrap}
+.hero{background:#fffaf0}.hero header{top:10.5mm;left:17mm;right:17mm;border-bottom:1px solid #b6b59b}.hero header .brand{font-family:Georgia;font-size:13.5pt;letter-spacing:.1px}.hero main{inset:29mm 17mm 21.5mm}.hero h1{color:#153e35;font:700 43pt/1.36 'Microsoft YaHei';margin:3px 0 4px -7.5mm;letter-spacing:-1.3px;white-space:nowrap}.hero h2{color:#8f531c;font-size:14.7pt;margin:0;letter-spacing:1px;font-weight:700}.hero .subtitle{font-size:11.75pt;line-height:1.78;margin-top:12px;max-width:98%}.hero figure{background:#fdf9ee;box-shadow:0 3px 10px #8b632819;border-color:#d9cba9}.hero figcaption{font-size:9.4pt;color:#455c50}.hero .eyeline{background:#0e5a44;height:5px;position:absolute;top:0;width:100%}.hero .caps{border-color:#d9ceb2;padding:17px 0;grid-template-columns:1fr 1fr 1fr}.hero .caps b{font-size:20pt;color:#145544}.hero .caps div+div{border-left:1px solid #d8ccb4}.hero .caps span{font-size:9.6pt;color:#425c52}.hero .caps div:nth-child(2) b{color:#965818}.hero .caps div{padding-left:19px}.hero .caps div:first-child{padding-left:0}.covernav{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:11pt;color:#fff7df;padding:16px 19px;background:#174b40;border-top:3px solid #ca8a30}.covernav a span{color:#ffda8e;font:700 11pt Consolas,'Microsoft YaHei';margin-right:10px}.hero footer{border:none}.hero .meta{letter-spacing:.55px;color:#8c5425;font:bold 10.4pt 'Microsoft YaHei'}
+.indexheading{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 5px}.indexheading h3{margin:0}.toc{column-gap:26px}.toc a{padding:9.8px 0;font-size:10.5pt}.toc a b{color:#935317}.toc a i{color:#366050}.route td{padding:13px 9px}.route td:last-child a{font-weight:700;color:#90561d}.route td:nth-child(3){font:700 10.1pt Consolas,'Microsoft YaHei',monospace;color:#466458}.route td:nth-child(2){font-size:10pt}.route th:nth-child(3){white-space:nowrap}.route td:first-child{width:24%}.stepnote{display:flex;align-items:center;gap:13px}.stepnote strong{white-space:nowrap;font-size:12pt;color:#205141}
+#p4 figure img{max-height:468px}.bargraph{display:grid;grid-template-columns:57px 1fr 93px;gap:10px 14px;align-items:center;font-size:10.3pt}.bargraph>i{display:block;height:14px;background:#e8eade}.bargraph>i:before{display:block;content:'';background:var(--color);width:var(--q);height:100%}.bargraph>strong{font:700 11.4pt Consolas,'Microsoft YaHei';color:var(--ink)}.bargraph>b{color:#264439}.bargraph>span{font-size:9.8pt}.bargraph span b{color:#86531d}
+.eqrow{display:grid;grid-template-columns:175px 1fr;gap:19px;align-items:center;background:#ebf2e9;border-top:2px solid #2b755d;padding:14px 18px}.eqrow strong{font:700 22pt Consolas,monospace;color:#194f41;text-align:center}.eqrow p{border-left:1px solid #aec8b5;padding-left:18px;font-size:10.6pt}.eqrow p b{font-family:Consolas,monospace;font-size:11.7pt}.expr{font:700 12pt/1.5 Consolas,'Microsoft YaHei';color:#96581a;margin-top:7px}.minor{font-weight:700;color:#91541c}.mid figure{margin:0}.leg{color:#5e6e67;font-size:9.45pt;margin-top:7px}
+#p6 .big img{max-height:346px}#p7 .big img{max-height:446px}#p8 .big img{max-height:448px}#p9 .board{border-radius:6px;background:#f3f7ef}.board svg{height:249px}.board b{font:700 12.1pt 'Microsoft YaHei';color:#194938}.board+.board b{color:#94551d}.board .hint{font-weight:700;font-size:10.25pt}.board+.board{background:#fff7e6;border-color:#ead6b4}.cap9{font-size:9.34pt;line-height:1.55;color:#395044;margin-top:8px}.cap9 b{color:var(--gold);margin-right:8px}.boardRow{display:grid;grid-template-columns:1fr 1fr;gap:15px}#p10 .pair{align-items:stretch}#p10 .pair img{object-fit:cover;object-position:center}#p10 .pair figcaption{font-size:9.1pt}.quote{border-left:4px solid #c1862d;background:#fff1d2;padding:13px 17px;font-size:12.5pt;line-height:1.6;font-weight:700;color:#224b3f}.quote small{display:block;font-size:8.8pt;margin-top:4px;font-weight:400}.hoverpair{display:grid;gap:14px;grid-template-columns:1.12fr 1fr;align-items:stretch}.hoverpair figure{display:flex;flex-direction:column}.hoverpair .pic{background:#172f27;height:206px;display:grid;align-items:center}.hoverpair img{max-height:206px;object-fit:contain}.hoverpair figcaption{flex:1;font-size:9.15pt;padding:8px 10px}.step{display:grid;grid-template-columns:122px 1fr;align-items:start;gap:19px;padding-top:15px;border-top:1px solid #b8caba}.step>span{font:700 14.5pt/1.25 Consolas,'Microsoft YaHei';color:#8a551b}.step>span small{display:block;font:700 9.7pt/1.5 'Microsoft YaHei';margin-top:7px;color:#255443}.step h3{margin-bottom:5px;font-size:12.8pt}.step p{font-size:10.6pt}.step .ans{margin-top:5px;color:#255644;font-size:10.2pt}.step .ans b{color:#89521c}.navline{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;background:#16493d;color:#fff5db;font-weight:700;font-size:10.5pt}.navline span{color:#ffdb8b}.hero .footnav a{color:#325c4d}
+
+#p4 figure img{max-height:448px}
+#p6 .big img{height:346px;object-fit:cover;object-position:50% 69%}
+#p6 .mid figure img{height:143px;object-fit:cover;object-position:50% 97%}
+#p7 .big img{max-height:410px}#p7 .mid{grid-template-columns:1.02fr 1fr}
+#p8 .big img{max-height:422px}#p8 .table td{padding:7px 10px}
+#p11 .hoverpair .pic{height:208px;background:#192d24}#p11 .pic img{max-height:208px}
+#p2 .hint{font-size:9.15pt}#p2 .toc a{padding-block:9px}
+</style></head>
+<body>
+<section class="pg hero" id="p1"><div class="eyeline"></div><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>PathLab AI</a><span class="key">作品介绍　 /　 N2</span></header>
+<main>
+<div><h1>《A*算法实验室》</h1><h2>面向初学者的交互式路径搜索教学网站</h2><p class="subtitle">在同一张校园地图上，两种算法找到的最短路都是 8 步，检查的范围却相差 21 格。学习者先预测下一次选择，再回放搜索过程，最后改变一格障碍，检验自己的解释。</p></div>
+<figure class=""><img src="assets/home.png" alt="网站首页。初次进入可从第 1 站开始，已有进度可继续学习，八站确认后可领取证书。"><figcaption><b>图 01</b>网站首页。初次进入可从第 1 站开始，已有进度可继续学习，八站确认后可领取证书。</figcaption></figure>
+<div class="caps"><div><b>8 站</b><span>从认识地图到自主实验</span></div><div><b>29 步</b><span>按学习任务分组的引导步骤</span></div><div><b>67 分钟</b><span>八站标称用时合计</span></div></div>
+<nav class="covernav"><a href="#p2"><span>02</span>作品概览</a><a href="#p3"><span>03</span>八站路线</a><a href="#p12"><span>12</span>十分钟体验　→</a></nav>
+</main>
+<footer><span>A*算法实验室</span><div class="footnav"><a href="#p2">目录</a><a href="#p2">下一页</a><strong>01 / 12</strong></div></footer></section>
+<section class="pg" id="p2"><i class="side" style="--tab:30mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 作品概览</span></header>
+<main>
+<div><div class="rub">教学目标</div><h2>地图上的两种记录</h2><p class="subtitle">从起点 S 到终点 G，地图上的实线只记录最后选定的走法。算法在找路时还检查过哪些位置？第 8 站生成的实验明信片把这两类信息放在了同一张图上。</p></div>
+<figure class=""><img src="assets/postcard.png" alt="“绕路挑战”原图的实验明信片。第 2 行第 3 列是第 6 次展开的位置，但没有出现在最终路径上。"><figcaption><b>图 02</b>“绕路挑战”原图的实验明信片。第 2 行第 3 列是第 6 次展开的位置，但没有出现在最终路径上。</figcaption></figure>
+<p>这里的<b>展开</b>指选中一个非终点节点并检查相邻位置。本轮 A* 共展开 35 格，其中 15 格不在这条最短路上。学习者可以在终章“最后一格”中找出这样的格子，再查看解析并保存明信片。</p>
+<div><div class="indexheading"><h3>阅读目录</h3><span class="hint">点击标题可跳转</span></div><nav class="toc"><a href="#p3"><b>03</b>八站课程与学习入口<i>↗</i></a><a href="#p8"><b>08</b>只改变一格障碍<i>↗</i></a><a href="#p4"><b>04</b>同一张图上的两种搜索<i>↗</i></a><a href="#p9"><b>09</b>估计加权的反例<i>↗</i></a><a href="#p5"><b>05</b>从导航距离到路径代价<i>↗</i></a><a href="#p10"><b>10</b>跳过、补学与结业<i>↗</i></a><a href="#p6"><b>06</b>同分候选的选择顺序<i>↗</i></a><a href="#p11"><b>11</b>教学设计与 AI 协作<i>↗</i></a><a href="#p7"><b>07</b>预测与回放的证据<i>↗</i></a><a href="#p12"><b>12</b>十分钟体验指南<i>↗</i></a></nav></div>
+<p class="hint">本册界面图和明信片均由 AI 使用桌面 Edge 从同一份 N2 网页离线采集，部分画面仅截取操作区。示例答案与完成记录用于展示功能，不代表真实学习者的成绩。第 9 页路线图根据网页地图和独立计算结果绘制。</p>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p1">上一页</a><a href="#p1">封面</a><a href="#p3">下一页</a><strong>02 / 12</strong></div></footer></section>
+<section class="pg" id="p3"><i class="side" style="--tab:47mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 学习路线</span></header>
+<main>
+<div><div class="rub">课程结构</div><h2>从识读地图到独立实验</h2><p class="subtitle">初次学习可从首页选择“开始第 1 站”。若已有明确的学习目标，可打开“8 站路线”直接选站，在课程内也能通过“八站目录”切换。下表的步数指站内引导步骤，不是地图上的路程。</p></div>
+<table class="table route"><thead><tr><th>站点</th><th>学习任务</th><th>引导与用时</th><th>页码</th></tr></thead><tbody><tr><td>01　认识 A*</td><td>识别起点、终点与障碍，比较两种搜索。</td><td>5 步 · 8 分钟</td><td><a class="cross" href="#p4">04 ↗</a></td></tr><tr><td>02　生活里的 A*</td><td>选择小镇目的地，区分行程和搜索范围。</td><td>3 步 · 5 分钟</td><td><a class="cross" href="#p5">05 ↗</a></td></tr><tr><td>03　图解 A*</td><td>从坐标计算剩余距离的估计值。</td><td>4 步 · 6 分钟</td><td><a class="cross" href="#p5">05 ↗</a></td></tr><tr><td>04　视频课</td><td>按章节回看演示，填写带权路径表。</td><td>3 步 · 8 分钟</td><td><a class="cross" href="#p5">05 ↗</a></td></tr><tr><td>05　互动入门课</td><td>比较同分候选，对照前后测作答。</td><td>5 步 · 10 分钟</td><td><a class="cross" href="#p6">06 ↗</a></td></tr><tr><td>06　闯关游戏</td><td>绘制最短路、比较分值、设计迷宫。</td><td>3 步 · 10 分钟</td><td><a class="cross" href="#p6">06 ↗</a></td></tr><tr><td>07　任务工作台</td><td>预测选格，回放并引用搜索记录。</td><td>3 步 · 15 分钟</td><td><a class="cross" href="#p7">07 ↗</a></td></tr><tr><td>08　自由实验</td><td>编辑地图，固定一轮结果后改变条件。</td><td>3 步 · 5 分钟</td><td><a class="cross" href="#p8">08 ↗</a></td></tr></tbody></table>
+<div class="cols"><div class=""><h3>第一次接触 A*</h3><p>先依次完成前四站。用小镇导航理解已走距离和剩余距离，再把两个量写成公式。遇到陌生符号，可从“更多学习工具”打开词典。</p></div><div class=""><h3>已经掌握基本公式</h3><p>从第 5 站的同分题开始，到第 7 站提交独立判断。最后在第 8 站只改变一个障碍，检验原先的解释能否预测新结果。</p></div></div>
+<div class="cream"><h3>进阶实验室与练习舱</h3><p>首页的进阶实验室另设双门实验、竞速对照和反例工坊。练习舱则把识图、算分、选格和回放串成短练习，再用四道题自测。这些活动均不替代八站的站末确认。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p2">上一页</a><a href="#p2">目录</a><a href="#p4">下一页</a><strong>03 / 12</strong></div></footer></section>
+<section class="pg" id="p4"><i class="side" style="--tab:64mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 认识 A*</span></header>
+<main>
+<div><div class="rub">第 1 站　 /　 同图比较</div><h2>两种搜索都走 8 步，展开数相差 21 格</h2><p class="subtitle">在 7×5 网格上，起点和终点相隔 6 列，两格墙挡住了直路。学习者先标出 S 和 G，预测最短步数，再播放两种搜索过程。向上绕行只需多走 2 步，最短路线为 8 步。</p></div>
+<figure class="big"><img src="../techdoc_20261219_r2/assets/stations/01-intro.png" alt="第 1 站回放结果。绿色边框标出最终路径，右侧分别列出路线步数与展开数。"><figcaption><b>图 03</b>第 1 站回放结果。绿色边框标出最终路径，右侧分别列出路线步数与展开数。</figcaption></figure>
+<div class="bargraph"><strong>BFS</strong><i style="--q:100%;--color:#637c73"></i><span><b>29 格</b> / 8 步</span><strong>A*</strong><i style="--q:27.586%;--color:#167454"></i><span><b>8 格</b> / 8 步</span></div>
+<div class="cols"><div class=""><h3>广度优先搜索（BFS）</h3><p>从起点逐层向外检查，按到达步数从少到多处理。靠近起点的格子即使不在最终路线上，也可能较早被展开。</p></div><div class=""><h3>A* 搜索</h3><p>把已经付出的代价和到终点的剩余估计一起考虑。对于这张地图，估计值使搜索优先沿着绕过墙的方向推进。</p></div></div>
+<div class="note"><h3>相同的路程，不同的搜索过程</h3><p>两种算法取出终点后均停止，终点不再计入展开数。A* 少展开 21 格，说明这次搜索检查的位置更少，不能据此推断路线更短或程序一定运行得更快。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p3">上一页</a><a href="#p2">目录</a><a href="#p5">下一页</a><strong>04 / 12</strong></div></footer></section>
+<section class="pg" id="p5"><i class="side" style="--tab:81mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 导航、图解与视频</span></header>
+<main>
+<div><div class="rub">第 2 至 4 站　 /　 距离与代价</div><h2>从小镇导航理解 A* 的估计值</h2><p class="subtitle">第 2 站将导航中的已行路程、预计剩余路程和预计全程与三个符号一一对应。将目的地设在小镇右下角后，角色实际走了 18 步，A* 展开 26 格，BFS 展开 56 格。</p></div>
+<div class="pair"><figure class=""><img src="../techdoc_20261219_r2/assets/stations/02-life.png" alt="小镇导航。勾选显示搜索范围后，角色走过的路线与被检查的格子可以分别观察。"><figcaption><b>图 04</b>小镇导航。勾选显示搜索范围后，角色走过的路线与被检查的格子可以分别观察。</figcaption></figure><figure class=""><img src="../techdoc_20261219_r2/assets/stations/03-pictures.png" alt="图解练习。节点 (2,3) 与终点 (5,1) 横向相差 3 列，纵向相差 2 行。"><figcaption><b>图 05</b>图解练习。节点 (2,3) 与终点 (5,1) 横向相差 3 列，纵向相差 2 行。</figcaption></figure></div>
+<div class="eqrow"><strong>f = g + h</strong><p><b>g</b> 是从起点到当前格的最小已知代价，<b>h</b> 是从当前格到终点的剩余代价估计。A* 优先检查总分 <b>f</b> 较小的候选。</p></div>
+<div class=""><h3>四向网格中的距离估计</h3><p>第 3 站限定每次沿水平或竖直方向移动一格，代价为 1。忽略障碍时，图 05 中的曼哈顿距离为 |5−2|+|1−3|=5。若途中需要绕墙，真实路程可能超过 5 步。</p></div>
+<div class="mid"><figure class=""><img src="../techdoc_20261219_r2/assets/stations/04-video.png" alt="第 4 站的带权图。切换至填表练习时，视频暂停。"><figcaption><b>图 06</b>第 4 站的带权图。切换至填表练习时，视频暂停。</figcaption></figure><div><h3>边权不同，先比较总代价</h3><p>视频支持章节定位、倍速和回看 10 秒。填表时，走到 A 的代价比走到 B 低，但 A 的剩余估计更高。</p><div class="expr">A　1 + 10 = 11<br>B　4 + 2 = 6</div><p>因此先选 B。沿前驱回溯得到 S→B→D→T，三条边的代价合计为 9。</p></div></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p4">上一页</a><a href="#p2">目录</a><a href="#p6">下一页</a><strong>05 / 12</strong></div></footer></section>
+<section class="pg" id="p6"><i class="side" style="--tab:98mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 入门课与闯关</span></header>
+<main>
+<div><div class="rub">第 5 至 6 站　 /　 候选排序</div><h2>总分相同时，入队顺序如何影响选择</h2><p class="subtitle">第 5 站第 4 轮有六个候选格，六格的总分均为 8。继续比较剩余估计 h，只有 (2,1) 与 (2,3) 取到最小值 5。这时，决定先后的信息藏在表格最后一列。</p></div>
+<figure class="big"><img src="../techdoc_20261219_r2/assets/stations/05-primer.png" alt="互动入门课的第 4 轮。学习者先选格，再揭示本轮的比较过程。"><figcaption><b>图 07</b>互动入门课的第 4 轮。学习者先选格，再揭示本轮的比较过程。</figcaption></figure>
+<table class="table tight"><thead><tr><th>候选格</th><th>已知代价 g</th><th>剩余估计 h</th><th>总分 f</th><th>入队序号</th></tr></thead><tbody><tr><td>(2,1)</td><td>3</td><td>5</td><td>8</td><td>7　先入队</td></tr><tr><td>(2,3)</td><td>3</td><td>5</td><td>8</td><td>8　后入队</td></tr></tbody></table>
+<p>本作品的 A* 先比较 f，再比较 h，只有两项都相同才按入队序号排序。因此先选 <b>(2,1)</b>。入门课还可比较前后测作答；跳过前测时不计算答对题数的变化。</p>
+<div class="mid reverse"><figure class=""><img src="../techdoc_20261219_r2/assets/stations/06-game.png" alt="“小区门口”的 8 步最短路。"><figcaption><b>图 08</b>“小区门口”的 8 步最短路。</figcaption></figure><div><h3>从选格判断到路径构造</h3><p>第 6 站要求亲自绘制路线。图中向下 1 步、向右 6 步、再向上 1 步，正好达到系统算出的最短步数。</p><p>后两关分别练习比较分值和设计迷宫。设置障碍时须保留一条通路。</p></div></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p5">上一页</a><a href="#p2">目录</a><a href="#p7">下一页</a><strong>06 / 12</strong></div></footer></section>
+<section class="pg" id="p7"><i class="side" style="--tab:115mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 任务工作台</span></header>
+<main>
+<div><div class="rub">第 7 站　 /　 预测与回放</div><h2>用入队记录解释一次预测</h2><p class="subtitle">在“施工区绕行”任务中选择 BFS，进入预测。程序停在第 2 次有效选择前，此时四个候选格都距起点 1 步。未选格时不能提交，地图也尚未揭示最终路线。</p></div>
+<figure class="big"><img src="../techdoc_20261219_r2/assets/stations/07-lab.png" alt="提交前的工作台。左侧显示已揭示的地图状态，右侧列出候选坐标、步数和入队序号。"><figcaption><b>图 09</b>提交前的工作台。左侧显示已揭示的地图状态，右侧列出候选坐标、步数和入队序号。</figcaption></figure>
+<div class="mid"><figure class=""><img src="../techdoc_20261219_r2/assets/stations/07-lab-feedback.png" alt="提交后，首答与实际选择并列显示。"><figcaption><b>图 10</b>提交后，首答与实际选择并列显示。</figcaption></figure><div><h3>先取出 (1,0) 的依据</h3><p>BFS 采用先进先出规则。四格距离相同，(1,0) 的入队序号为 1，排在队首。提交后，实际选择与预测一致。</p></div></div>
+<div class=""><h3>由反馈进入条件实验</h3><p>工作台提供四项校园配送任务。单步回放后，保持算法不变，按任务要求封锁一格或移动终点，再做一次预测。系统保留首轮结果供对照。</p></div>
+<div class="cream"><h3>复盘记录</h3><p>解释需引用已揭示的事件，系统不自动评判文字的正误。在“查看本机记录”中可导出任务存档（JSON），用于恢复任务，不含路线进度与证书。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p6">上一页</a><a href="#p2">目录</a><a href="#p8">下一页</a><strong>07 / 12</strong></div></footer></section>
+<section class="pg" id="p8"><i class="side" style="--tab:132mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 自由实验</span></header>
+<main>
+<div><div class="rub">第 8 站　 /　 单一条件对照</div><h2>移除一格障碍，最短路缩短 12 步</h2><p class="subtitle">选择 9×7 地图“绕路挑战”。起点和终点位于顶行两端，墙列只在最下方留出通道。先提交预测，选择“固定本轮作对照”，再用“擦除障碍”移除顶行中央的 (4,0)，重新预测并运行。</p></div>
+<figure class="big"><img src="../techdoc_20261219_r2/assets/stations/08-playground.png" alt="单格改图后的对照。坐标从左上角 (0,0) 起算，(4,0) 是第 1 行第 5 列。"><figcaption><b>图 11</b>单格改图后的对照。坐标从左上角 (0,0) 起算，(4,0) 是第 1 行第 5 列。</figcaption></figure>
+<table class="table tight"><thead><tr><th>观察量</th><th>原图</th><th>移除一格墙后</th><th>变化原因</th></tr></thead><tbody><tr><td>最短路径</td><td>20 步</td><td>8 步</td><td>无需向下绕行 6 步，再向上返回。</td></tr><tr><td>BFS 展开数</td><td>56 格</td><td>32 格</td><td>搜索仍向直路两侧扩展。</td></tr><tr><td>A* 展开数</td><td>35 格</td><td>8 格</td><td>顶行贯通，剩余估计沿直路递减。</td></tr></tbody></table>
+<p>第 2 页的明信片对应<b>改图之前</b>的 A* 结果。回到原图，若同时封住起点右侧与下方的两格，终点将不可达。此时不存在可行路线，不能将结果记为 0 步。</p>
+<div class="note"><h3>路径缩短，展开数一定随之下降吗？</h3><p>在进阶实验室的双门实验中，每次从同一张原图只开一扇门。两种开法都让路径从 9 步缩短到 7 步，A* 的展开数却分别从 11 格减到 9 格、从 11 格增到 12 格。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p7">上一页</a><a href="#p2">目录</a><a href="#p9">下一页</a><strong>08 / 12</strong></div></footer></section>
+<section class="pg" id="p9"><i class="side" style="--tab:149mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 进阶实验室</span></header>
+<main>
+<div><div class="rub">进阶对照　 /　 估计权重</div><h2>展开少了 7 格，路线反而多走 2 步</h2><p class="subtitle">完成进阶实验室的独立挑战后，进入“把估计加倍试试”。本例固定 7×7 地图、起终点和关门状态，仅把剩余估计 h 的权重从 1 调至 2。下方两图分别给出搜索范围与最终路线。</p></div>
+<div><div class="boardRow"><div class="board"><b>标准 A*　g + h</b><svg viewBox="0 0 280 280" role="img"><rect x="2" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="42" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="82" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="122" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="162" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="202" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="2" y="42" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="42" y="42" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="82" y="42" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="122" y="42" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="162" y="42" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="202" y="42" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="42" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="2" y="82" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="82" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="82" y="82" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="122" y="82" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="162" y="82" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="202" y="82" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="82" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="2" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="122" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="82" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="122" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="162" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="202" y="122" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="242" y="122" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="2" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="162" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="82" y="162" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="122" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="162" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="202" y="162" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="242" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="2" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="82" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="122" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="162" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="202" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="242" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="2" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="42" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="82" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="122" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="162" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="202" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><polyline points="20,140 20,180 20,220 60,220 100,220 140,220 180,220 220,220 260,220 260,180 260,140" stroke="#136f54" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></polyline><circle cx="20" cy="140" r="15" fill="#136f54"></circle><text x="20" y="146" fill="white" text-anchor="middle" font-size="17" font-weight="700">S</text><circle cx="260" cy="140" r="15" fill="#136f54"></circle><text x="260" y="146" fill="white" text-anchor="middle" font-size="17" font-weight="700">G</text></svg><div class="hint">展开 21 格　 /　走 10 步</div></div><div class="board"><b>加权搜索　g + 2h</b><svg viewBox="0 0 280 280" role="img"><rect x="2" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="42" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="82" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="122" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="162" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="202" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="2" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="2" y="42" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="42" y="42" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="82" y="42" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="122" y="42" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="162" y="42" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="202" y="42" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="42" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="2" y="82" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="82" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="82" y="82" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="122" y="82" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="162" y="82" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="202" y="82" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="82" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="2" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="122" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="82" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="122" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="162" y="122" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="202" y="122" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="242" y="122" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="2" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="42" y="162" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="82" y="162" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="122" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="162" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="202" y="162" width="36" height="36" rx="6" fill="#425b54" stroke="#b9cec5"></rect><rect x="242" y="162" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="2" y="202" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="42" y="202" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="82" y="202" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="122" y="202" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="162" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="202" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="242" y="202" width="36" height="36" rx="6" fill="#d2e5dc" stroke="#b9cec5"></rect><rect x="2" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="42" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="82" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="122" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="162" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="202" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><rect x="242" y="242" width="36" height="36" rx="6" fill="#fff" stroke="#b9cec5"></rect><polyline points="20,140 20,100 60,100 100,100 100,140 140,140 180,140 180,180 180,220 220,220 260,220 260,180 260,140" stroke="#b25c18" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></polyline><circle cx="20" cy="140" r="15" fill="#b25c18"></circle><text x="20" y="146" fill="white" text-anchor="middle" font-size="17" font-weight="700">S</text><circle cx="260" cy="140" r="15" fill="#b25c18"></circle><text x="260" y="146" fill="white" text-anchor="middle" font-size="17" font-weight="700">G</text></svg><div class="hint">展开 14 格　 /　走 12 步</div></div></div><div class="cap9"><b>图 12</b>深灰色表示障碍，浅绿色表示已展开的位置，折线表示从 S 到 G 的最终路线。</div></div>
+<div><h3>第 8 次选格，优先次序发生变化</h3><p>前七次选择完全相同。第八次面对同样的五个候选，下面两格分别在不同权重下取得最低分。第二格离终点更近，但到达它所付出的代价也更高。</p></div>
+<table class="table tight"><thead><tr><th>候选格</th><th>g / h</th><th>标准搜索　g + h</th><th>加权搜索　g + 2h</th></tr></thead><tbody><tr><td>(0,4)</td><td>1 / 7</td><td><b>1 + 7 = 8　优先</b></td><td>1 + 14 = 15</td></tr><tr><td>(4,4)</td><td>7 / 3</td><td>7 + 3 = 10</td><td><b>7 + 6 = 13　优先</b></td></tr></tbody></table>
+<div class="dark"><h3>展开数与路径代价需分别比较</h3><p>标准 A* 在本例中找到 10 步的最短路。估计加倍后，搜索更偏向靠近终点的位置，最终走了 12 步。展开数衡量搜索工作量，路线代价衡量所得路径，两项指标不能互相替代。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p8">上一页</a><a href="#p2">目录</a><a href="#p10">下一页</a><strong>09 / 12</strong></div></footer></section>
+<section class="pg" id="p10"><i class="side" style="--tab:166mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 进度与结业</span></header>
+<main>
+<div><div class="rub">学习反馈　 /　 结业条件</div><h2>可以调整学习顺序，八站仍须逐站确认</h2><p class="subtitle">进入一站和完成一站是两件事。在站末复盘中选择“我学完了”后，该站才计入完成数。“跳过本关”允许继续学习，跳过的站点则保留在待补清单中。</p></div>
+<div class="mid reverse"><figure class=""><img src="../techdoc_20261219_r2/assets/locked.png" alt="其余七站已确认，清单中只剩第 6 站。"><figcaption><b>图 13</b>其余七站已确认，清单中只剩第 6 站。</figcaption></figure><div><h3>从 7/8 到 8/8</h3><p>先完成第 1 至 5 站，跳过第 6 站“闯关游戏”，再完成第 7、8 站。此时只出现补学入口，不生成证书编号。</p><p>从清单返回第 6 站并在站末确认，系统随即签发证书，<strong>无需再回第 8 站</strong>。</p></div></div>
+<div class="pair"><figure class=""><img src="../techdoc_20261219_r2/assets/preview.png" alt="证书样张不写入进度，也不提供姓名输入、保存或打印。"><figcaption><b>图 14</b>证书样张不写入进度，也不提供姓名输入、保存或打印。</figcaption></figure><figure class=""><img src="assets/signed.png" alt="八站确认后可填写姓名、保存 PNG 或打印。图示为测试记录。"><figcaption><b>图 15</b>八站确认后可填写姓名、保存 PNG 或打印。图示为测试记录。</figcaption></figure></div>
+<div class="cols"><div class=""><h3>重开与撤销</h3><p>“从头再来”重置本轮路线，不清除工作台的练习记录。误操作后可在当前页面撤销，也可从八站目录恢复上一轮。刷新后无法撤销。</p></div><div class=""><h3>回看已完成的站点</h3><p>复习时跳过已确认的站点，不会撤销原有记录。切换日间与夜航模式也不会改变进度。存储受限时，刷新可能丢失本轮记录。</p></div></div>
+<div class="cream"><h3>证书的含义</h3><p>证书记录学习者对八站进度的确认。检验能否独立运用规则，仍需换一张地图，观察其首次选择、给出的理由和引用的搜索记录。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p9">上一页</a><a href="#p2">目录</a><a href="#p11">下一页</a><strong>10 / 12</strong></div></footer></section>
+<section class="pg" id="p11"><i class="side" style="--tab:183mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 教学设计与 AI 协作</span></header>
+<main>
+<div><div class="rub">开发过程　 /　 交互细节</div><h2>作者提出教学约束，AI 协助实现与复测</h2><p class="subtitle">作者确定课程顺序、交互方式和结业条件，AI 协助编写代码并执行测试。以首页为例，作者要求鼠标移入字符时立即反馈，而此前需要先点击。修改后，逐字悬停即可触发 10 种图案。</p></div>
+<div class="hoverpair"><figure class="hover"><div class="pic"><img src="assets/title.png" alt="夜航模式下，鼠标移入“学”字即出现书本图案。星号到句号的轨迹独立播放。"></div><figcaption><b>图 16</b>夜航模式下，鼠标移入“学”字即出现书本图案。星号到句号的轨迹独立播放。</figcaption></figure><figure class="hover"><div class="pic"><img src="assets/station.png" alt="指向上方短句中的“理”字，地图高亮第 7 站“任务工作台”。"></div><figcaption><b>图 17</b>指向上方短句中的“理”字，地图高亮第 7 站“任务工作台”。</figcaption></figure></div>
+<div class=""><h3>浏览提示与实际选站</h3><p>主标题支持逐字悬停反馈，触屏上通过轻触触发。上方短句“让每一步，都有理由。”的八个汉字分别对应八站。两种提示都不改变进度，进入课程仍须使用主按钮或路线中的站点入口。</p></div>
+<div class="quote">“可以跳过关卡，但结业证书必须是完成八关之后再发”<small>作者需求原文节选，见参赛材料“05-开发证据”中的跳过与补学记录。</small></div>
+<table class="table tight"><thead><tr><th>从要求到检查</th><th>实现与复测结果</th></tr></thead><tbody><tr><td>允许先学后面的站点</td><td>跳过只改变学习顺序。连续跳过八站后，完成数仍为 0/8。</td></tr><tr><td>缺站时不提前签发</td><td>只缺第 6 站时显示补学入口；补齐后直接签发，重载后编号保持一致。</td></tr></tbody></table>
+<div class="note"><h3>运行时，谁来决定下一格？</h3><p>路径、候选次序和展开数均由网页在本机计算。辅助复盘可整理提问文本，使用者核对后自行决定是否复制给外部 AI。离线网页不会自动发送学习记录，外部答复不参与评分。</p></div>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p10">上一页</a><a href="#p2">目录</a><a href="#p12">下一页</a><strong>11 / 12</strong></div></footer></section>
+<section class="pg" id="p12"><i class="side" style="--tab:200mm"></i><header><a href="#p1" class="brand"><svg viewBox="0 0 28 28"><rect width="28" height="28" fill="#285b49" rx="7"></rect><path d="M7 20V7H21V19H14V13" fill="none" stroke="#fffdf7" stroke-width="2.8" stroke-linejoin="round"></path><circle cx="7" cy="20" r="2.6" fill="#ffe28a"></circle></svg>A*算法实验室</a><span class="key">作品介绍　 /　 体验指南</span></header>
+<main>
+<div><div class="rub">快速体验　 /　 四项操作</div><h2>十分钟体验指南</h2><p class="subtitle">在电脑上完整解压材料，用桌面浏览器打开“03-离线体验”中的 HTML，允许 JavaScript 运行。课程、图片与教学视频均已内嵌，无需联网、注册或安装开发环境。</p></div>
+<div class="step"><span>0–2 分钟<small><a href="#p4">对照第 4 页 ↗</a></small></span><div><h3>预测最短步数</h3><p>从首页进入第 1 站，点“下一步”，依次选 S 与 G。先预测最短步数，再按站内引导进入两种搜索的回放。</p><p class="ans"><b>核对　</b>两条路线都是 8 步。BFS 展开 29 格，A* 展开 8 格。</p></div></div>
+<div class="step"><span>2–5 分钟<small><a href="#p7">对照第 7 页 ↗</a></small></span><div><h3>解释一次候选选择</h3><p>从“八站目录”进入第 7 站，选择“施工区绕行”和 BFS。开始预测，比较四格的入队序号，选格并提交。</p><p class="ans"><b>核对　</b>第 2 次有效选择为 (1,0)，其入队序号为 1。</p></div></div>
+<div class="step"><span>5–8 分钟<small><a href="#p8">对照第 8 页 ↗</a></small></span><div><h3>固定原图，改变一格障碍</h3><p>在第 8 站选择“绕路挑战”，预测并运行后选“固定本轮作对照”。擦除 (4,0) 的墙，重新提交预测。</p><p class="ans"><b>核对　</b>路径 20→8 步，BFS 展开 56→32 格，A* 展开 35→8 格。</p></div></div>
+<div class="step"><span>8–10 分钟<small><a href="#p9">对照第 9 页 ↗</a></small></span><div><h3>用反例检验判断</h3><p>阅读第 9 页关门图，分别计算两个候选的 g+h 与 g+2h。说明哪一项的变化导致第 8 次选择发生分歧。</p><p class="ans"><b>核对　</b>加权后展开数从 21 降到 14，路径却从 10 步增加到 12 步。</p></div></div>
+<p class="hint">十分钟是抽查路线，不是完成全部课程的用时。学习记录保存在当前浏览器；更换电脑、浏览器或文件位置后，原进度可能不可用。涉及任务备份时，请先在工作台导出当前记录。</p>
+<nav class="navline"><a href="#p3"><span>03</span>　八站路线 ↗</a><a href="#p10"><span>10</span>　补学与结业 ↗</a><a href="#p2"><span>02</span>　返回目录 ↗</a></nav>
+</main>
+<footer><span>PathLab AI　 /　 N2</span><div class="footnav"><a href="#p11">上一页</a><a href="#p2">目录</a><a href="#p1">回到封面</a><strong>12 / 12</strong></div></footer></section>
+</body></html>

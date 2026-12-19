@@ -1,0 +1,6 @@
+AI verification / local N2 57252aaf61f74e85e56f12a03b68b10ba88cc2745a6b89f6a2653377367fa55f
+p.9 A* weight 1 : 21 expanded, 10 steps, all 49 cells and route vertices matched
+p.9 A* weight 2 : 14 expanded, 12 steps, all 49 cells and route vertices matched
+PASS | 12 A4 pages, 12 bookmarks, 75 internal links, 6 embedded fonts, 17 numbered figures
+PASS | 16 matching image sources, including two unmodified vertical crops; checked all page bounds and rendered pixels
+Validated: A＊算法实验室_作品介绍_N220261219.pdf 5647661 c9fc6c353438a4f9e5b008f71b8ec03c45fe54f4eab0dd94eb64c68a2a64bd9c
