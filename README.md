@@ -6,7 +6,7 @@
 | :--- | :--- | :--- |
 | **[2.1 代码仓库与演进记录](#history)** | [作品源码](https://raw.githubusercontent.com/ljqzs08/PathLab-AI/main/国赛/PathLab_AI_v4_国赛版_N2_20261215.html) · [提交历史](https://github.com/ljqzs08/PathLab-AI/commits/main/) · [Prompt 记录](prompts/records.md) · [历版网页](docs/site-history.md) | [源码 ZIP](https://github.com/ljqzs08/PathLab-AI/archive/refs/heads/main.zip) |
 | **[2.2 复现性声明与重现指南（README.md）](#verify)** | **[在线运行课堂](https://ljqzs08.github.io/PathLab-AI/?v=0aadf5b)** · [10 分钟复现](#quickstart) · [依赖与环境变量](#setup) · [独立复算](#verify) | [离线 HTML](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2.html) |
-| **[2.3 演示视频与技术文档](#demo)** | [播放演示](https://ljqzs08.github.io/PathLab-AI/video.html) · [阅读技术文档](https://ljqzs08.github.io/PathLab-AI/technical.html) · [阅读作品介绍](https://ljqzs08.github.io/PathLab-AI/introduction.html) | [原片 MP4](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-demo.mp4) · [技术 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-technical.pdf) · [介绍 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-introduction.pdf) |
+| **[2.3 演示视频与技术文档](#demo)** | [播放演示](https://ljqzs08.github.io/PathLab-AI/video.html) · [阅读技术文档](https://ljqzs08.github.io/PathLab-AI/technical.html?v=6b65caf2) · [阅读作品介绍](https://ljqzs08.github.io/PathLab-AI/introduction.html) | [原片 MP4](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-demo.mp4) · [技术 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-technical.pdf) · [介绍 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-introduction.pdf) |
 
   <p><a href="https://ljqzs08.github.io/PathLab-AI/?v=0aadf5b"><b>在线体验</b></a> · <a href="https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab_AI_v4_N2.zip"><b>下载完整参赛包</b></a> · <a href="https://github.com/ljqzs08/PathLab-AI/releases/tag/n2-20261219">发布与校验</a></p>
   <a href="https://ljqzs08.github.io/PathLab-AI/?v=0aadf5b"><img src="docs/assets/n2/screens/home.png" width="100%" alt="PathLab AI 国赛 N2 首页：从起点出发，经过八站学习如何寻找最短路。点击在线运行课堂。"></a>
@@ -21,7 +21,7 @@ PathLab AI 是给初学者的寻路实验室。先猜下一格，再对照广度
 
 ## 10 分钟复现
 
-**评审整套材料**：下载 [PathLab_AI_v4_N2.zip](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab_AI_v4_N2.zip)（145.36 MB），完整解压后进入 `PathLab_AI_v4_N2`，双击 `00-打开最新参赛材料.html`。这是 2026 年 12 月 19 日的带视频版，共 57 项。GitHub 自动生成的 `Source code` 不含独立演示视频。
+**评审整套材料**：下载 [PathLab_AI_v4_N2.zip](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab_AI_v4_N2.zip)（145.40 MB），完整解压后进入 `PathLab_AI_v4_N2`，双击 `00-打开最新参赛材料.html`。带视频版共 57 项。2026 年 12 月 22 日同步技术文档修订稿，补充了源码行号和开发记录编号的释义。GitHub 自动生成的 `Source code` 不含独立演示视频。
 
 **只体验作品**：[直接在线运行](https://ljqzs08.github.io/PathLab-AI/?v=0aadf5b)，或下载 [单文件 HTML](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2.html)（7.48 MB），用桌面 Edge 或 Chrome 打开，允许 JavaScript。图片与第 4 站教学片已内嵌，可断网使用，无需安装、账号、服务器或密钥。GitHub 代码预览页不会运行课程。
 
@@ -201,7 +201,7 @@ console.log('A*', curve(runAstar))  // [0, 1, 2, 3, 4, 5, 6, 7, 8]
 | 材料 | 建议从哪里看 |
 | --- | --- |
 | [在线播放 · 07:00](https://ljqzs08.github.io/PathLab-AI/video.html) · [下载原片](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-demo.mp4) | 1080p。04:00–06:56 为 AI 协同复现，05:56 起对照[跳过与补学](prompts/course.md#c3)的需求、代码和复测。画面已含字幕，[SRT](国赛/同步字幕.srt) 可用于检索。 |
-| [技术文档 · 30 页](https://ljqzs08.github.io/PathLab-AI/technical.html) · [下载 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-technical.pdf) | 第 14–18 页：意图与上下文；19–23 页：架构与约束；24–28 页：复现与验证；第 30 页：网页指纹。 |
+| [技术文档 · 30 页](https://ljqzs08.github.io/PathLab-AI/technical.html?v=6b65caf2) · [下载 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-technical.pdf) | 第 14–18 页：意图与上下文；19–23 页：架构与约束；24–28 页：复现与验证；第 30 页：网页指纹与文件索引。 |
 | [作品介绍 · 12 页](https://ljqzs08.github.io/PathLab-AI/introduction.html) · [下载 PDF](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2-introduction.pdf) | 先看八站实景，再看第 8、9 页的两组对照。 |
 
 视频中的 AI 协同片段是结合开发记录与复测画面剪辑的复现，不是连续的原始开发录屏。树木位移由 AI 自测发现。项目展示不额外授予第三方素材使用许可。
