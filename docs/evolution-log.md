@@ -187,3 +187,11 @@
 - 承接 E103（`79ed39ce746e7a24b31a886d579422a19e5b6644`）。根据 `prompts/sessions/2026-12-25-n2-card-ranges` 和两幅附图，将封面、目录中“架构设计与代码约束”“可复现性论证”的范围改为 `Page 19~23` 和 `Page 24~28`，移除对应箭头。上轮快照已补末答，本轮末答待落盘。
 - 更新本地 `国赛/techdoc_20261219_r2/src/doc.html`、指定带视频目录的技术 PDF 与 `国赛/技术文档.pdf`。AI 使用 `node print-local.cjs`（原离线排版脚本隔离输出）、`python -B finalize.py`、pypdf 严格读回及 PDFium 两倍逐页比对：30 页，只有四处页码文字像素变化；272 个内部链接的目标与点击区域、35 个书签均不变。原 PDF 与检查记录见本机 `archive/N2-card-ranges-20261225/`。成品 SHA-256 `d265c6719b0d4649de9ee949a12d36b041055abef7b365aed8073de7d026db6c`。
 - C01 算法、C02 预测回放、C03 复盘均未改动、未重测。只改本地文档，不重打 ZIP，不发布。
+- E104 本地提交 `e6c73bd41238ca3eb735b15bf0997bdd68583e18`；指定文件和提交中的 PDF 逐字节一致，未推送。
+
+## E105 · 2026-12-25 带视频 ZIP 与 GitHub 技术文档同步
+
+- 用户要求以 `PathLab_AI_v4_N2` 带视频目录更新 ZIP、将一份成品放回指定目录并同步 GitHub。上轮 `2026-12-25-n2-card-ranges` 已补末答；本轮本地可见消息见 `prompts/sessions/2026-12-25-n2-release-request`、`2026-12-25-n2-release-interrupted`、`2026-12-25-n2-release-continue`，前两段中断，继续指令末答待落盘。
+- 技术文档沿用 E103（`79ed39c`）和 E104（`e6c73bd`）的 30 页修订稿，SHA-256 `d265c6719b0d4649de9ee949a12d36b041055abef7b365aed8073de7d026db6c`。AI 用 Python `zipfile` 对照上一版 57 项清单打包后再写回成品，只更新技术 PDF；旧 ZIP 与校验文件保存在本机 `archive/N2-github-sync-20261225/prior/`。
+- `国赛/releases/PathLab_AI_v4_N2.zip` 和指定目录内同名 ZIP 均为 145,370,512 字节，SHA-256 `18fe2b4ae279bd2dd1e9943d77f404f0a0ce92a3361082aad8f21347c239ce75`。CRC、57 项逐项文件摘要、480 个导航引用通过。含 420 秒 MP4 和 132 条 SRT，无嵌套 ZIP。`README.md`、`00-正式参赛入口.md`、`docs/progress-status.md` 同步版本信息。
+- `gh-pages` 候选提交 `b64926f7571af2c4f27aeaad307c94b7c0ec910e` 更新技术 PDF、30 张逐页预览与阅读器缓存参数。Release 的 ZIP、技术 PDF 与六项校验表已先行上传并比对摘要，正式切换及公开回读结果另记。C01 算法、C02 预测回放、C03 复盘均未改动，未重跑功能测试。
