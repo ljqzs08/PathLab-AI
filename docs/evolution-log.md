@@ -195,3 +195,12 @@
 - 技术文档沿用 E103（`79ed39c`）和 E104（`e6c73bd`）的 30 页修订稿，SHA-256 `d265c6719b0d4649de9ee949a12d36b041055abef7b365aed8073de7d026db6c`。AI 用 Python `zipfile` 对照上一版 57 项清单打包后再写回成品，只更新技术 PDF；旧 ZIP 与校验文件保存在本机 `archive/N2-github-sync-20261225/prior/`。
 - `国赛/releases/PathLab_AI_v4_N2.zip` 和指定目录内同名 ZIP 均为 145,370,512 字节，SHA-256 `18fe2b4ae279bd2dd1e9943d77f404f0a0ce92a3361082aad8f21347c239ce75`。CRC、57 项逐项文件摘要、480 个导航引用通过。含 420 秒 MP4 和 132 条 SRT，无嵌套 ZIP。`README.md`、`00-正式参赛入口.md`、`docs/progress-status.md` 同步版本信息。
 - `gh-pages` 候选提交 `b64926f7571af2c4f27aeaad307c94b7c0ec910e` 更新技术 PDF、30 张逐页预览与阅读器缓存参数。Release 的 ZIP、技术 PDF 与六项校验表已先行上传并比对摘要，正式切换及公开回读结果另记。C01 算法、C02 预测回放、C03 复盘均未改动，未重跑功能测试。
+
+## E106 · 2026-12-25 本地参赛包 Git 历史与 GitHub Release 资产同步
+
+- 用户要求检查并完成“参赛包和 GitHub 上都是最新”。真实可见 Prompt 快照：`prompts/sessions/2026-12-25-n2-release-sync`（当前末答在下一轮补齐）。本轮只处理 N2 评审包的历史展示和同名 Release ZIP；不改 C01、C02、C03 功能源码。
+- 依据 GitHub `main` 当前真实提交 `e27fcaed774b2548422a08506b860de62594ec55`，将指定带视频版的 `04-源码与演进/源码与演进.html` 补齐至 161 条提交（E095–E105），修正“跳到最新一条”锚点指向 `e27fcae`，并同步包内 README。`源码版本.tar.xz` 仍明确冻结在 E094 / `fd31443`，150 个提交节点、272 个去重 Git 对象，不把材料维护提交冒充源码快照。
+- 本地 ZIP 重建后为 145,353,350 字节，SHA-256 `832d81b2f6ea3f921c45f98f984d4b573b94b5bd55ab57ccfcc959c7190eed3b`。AI 在 D 盘验证 161/161 提交顺序、提交/父提交/tree、57/57 ZIP 文件逐字节一致，独立复算和 E085 网页还原均通过。
+- 经用户本轮明确授权，删除 `n2-20261219` Release 中旧同名 ZIP 并上传本次校验后的新 ZIP。GitHub API 回读的远程大小和 SHA-256 与本地完全一致，资产更新时间为 2026-12-25 15:36（UTC+8）；仓库 `main`、本地 `HEAD` 和 `origin/main` 均为 `e27fcae`。未上传凭证、未修改账号权限。
+- 本条记录待对应文档提交哈希写入后续可见索引；Release 资产已完成同步，远程发布状态以 API 回读为准。
+
