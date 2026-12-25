@@ -21,7 +21,7 @@ PathLab AI 是给初学者的寻路实验室。先猜下一格，再对照广度
 
 ## 10 分钟复现
 
-**评审整套材料**：下载 [PathLab_AI_v4_N2.zip](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab_AI_v4_N2.zip)（145.35 MB），完整解压后进入 `PathLab_AI_v4_N2`，双击 `00-打开最新参赛材料.html`。带视频版共 57 项。2026 年 12 月 25 日更新：技术文档统一了封面与目录的页码格式，包内 Git 历史同步到当前 main（163 条提交），并同步更新 Release ZIP 与 SHA-256 校验表。GitHub 自动生成的 `Source code` 不含独立演示视频。
+**评审整套材料**：下载 [PathLab_AI_v4_N2.zip](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab_AI_v4_N2.zip)（145.35 MB），完整解压后进入 `PathLab_AI_v4_N2`，双击 `00-打开最新参赛材料.html`。带视频版共 57 项。2026 年 12 月 25 日更新：技术文档统一了封面与目录的页码格式，包内 Git 历史同步到当前 main（165 条提交），并同步更新 Release ZIP 与 SHA-256 校验表。GitHub 自动生成的 `Source code` 不含独立演示视频。
 
 **只体验作品**：[直接在线运行](https://ljqzs08.github.io/PathLab-AI/?v=0aadf5b)，或下载 [单文件 HTML](https://github.com/ljqzs08/PathLab-AI/releases/download/n2-20261219/PathLab-AI-N2.html)（7.48 MB），用桌面 Edge 或 Chrome 打开，允许 JavaScript。图片与第 4 站教学片已内嵌，可断网使用，无需安装、账号、服务器或密钥。GitHub 代码预览页不会运行课程。
 
