@@ -17,7 +17,7 @@ pages=source.xpath('//section');assert len(pages)==14
 layout=json.loads((r/'.cache/layout.json').read_text('utf8'))
 assert not layout['errors'] and len(layout['pages'])==14
 assert all(p['gap']>=8 and p['free']>=-1 and not p['overflow'] for p in layout['pages'])
-assert sha(base/'国赛/作品介绍.pdf')=='c9fc6c353438a4f9e5b008f71b8ec03c45fe54f4eab0dd94eb64c68a2a64bd9c'
+assert sha(base/'国赛/作品介绍.pdf')=='cd93a9b8db7999e051e6e4877ea732bbfcba06d0f3051e42935cf8057324df03'
 class Capture(io.StringIO):
     def reconfigure(self,**kwargs):pass
 with contextlib.redirect_stdout(Capture()) as log:
